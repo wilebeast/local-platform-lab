@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#f5f7fb" />
+  <text x="60" y="72" fill="#17283f" font-size="44" text-anchor="start" font-weight="650" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">特征、因子、规则，各自解决什么问题</text>
+  <text x="60" y="120" fill="#52657e" font-size="28" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">沿着一次真实取值，观察职责如何逐层交接</text>
+  <rect x="60" y="160" width="1080" height="175" rx="22" fill="white" stroke="#d6dfed" stroke-width="2" />
+  <rect x="60" y="180" width="7" height="135" rx="3" fill="#2459ce" />
+  <text x="88" y="209" fill="#2459ce" font-size="36" text-anchor="start" font-weight="600" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">1  特征值：描述观察结果</text>
+  <text x="88" y="253" fill="#17283f" font-size="32" text-anchor="start" font-weight="400" font-family="Menlo,monospace">inflow_minor = 100000</text>
+  <text x="88" y="292" fill="#17283f" font-size="32" text-anchor="start" font-weight="400" font-family="Menlo,monospace">outflow_minor = 95000</text>
+  <line x1="600" y1="335" x2="600" y2="378" stroke="#52657e" stroke-width="3" />
+  <path d="M592 366 L600 378 L608 366" fill="none" stroke="#52657e" stroke-width="3" />
+  <rect x="60" y="386" width="1080" height="175" rx="22" fill="white" stroke="#d6dfed" stroke-width="2" />
+  <rect x="60" y="406" width="7" height="135" rx="3" fill="#7546ad" />
+  <text x="88" y="435" fill="#7546ad" font-size="36" text-anchor="start" font-weight="600" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">2  Feature Factor：把特征接进引擎</text>
+  <text x="88" y="479" fill="#17283f" font-size="30" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">inflow_minor_24h 读取特征集 v1 的 inflow_minor</text>
+  <text x="88" y="518" fill="#17283f" font-size="29" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">不绑定 MongoDB 的字段或二进制编码</text>
+  <line x1="600" y1="561" x2="600" y2="604" stroke="#52657e" stroke-width="3" />
+  <path d="M592 592 L600 604 L608 592" fill="none" stroke="#52657e" stroke-width="3" />
+  <rect x="60" y="612" width="1080" height="175" rx="22" fill="white" stroke="#d6dfed" stroke-width="2" />
+  <rect x="60" y="632" width="7" height="135" rx="3" fill="#2459ce" />
+  <text x="88" y="661" fill="#2459ce" font-size="36" text-anchor="start" font-weight="600" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">3  表达式因子：组合已有因子</text>
+  <text x="88" y="705" fill="#17283f" font-size="30" text-anchor="start" font-weight="400" font-family="Menlo,monospace">outflow_ratio_24h = 95000 / 100000 = 0.95</text>
+  <text x="88" y="744" fill="#17283f" font-size="29" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">复用两个金额因子，无须再次查询数据库</text>
+  <line x1="600" y1="787" x2="600" y2="830" stroke="#52657e" stroke-width="3" />
+  <path d="M592 818 L600 830 L608 818" fill="none" stroke="#52657e" stroke-width="3" />
+  <rect x="60" y="838" width="1080" height="175" rx="22" fill="white" stroke="#d6dfed" stroke-width="2" />
+  <rect x="60" y="858" width="7" height="135" rx="3" fill="#087e68" />
+  <text x="88" y="887" fill="#087e68" font-size="36" text-anchor="start" font-weight="600" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">4  规则与决策：判断后怎样处理</text>
+  <text x="88" y="931" fill="#17283f" font-size="32" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">入金 ≥ 50000 且比例 ≥ 0.90 → 命中</text>
+  <text x="88" y="970" fill="#17283f" font-size="30" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">本例命中返回 block；未命中返回 pass</text>
+  <text x="60" y="1100" fill="#52657e" font-size="30" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">特征平台负责供数；风控引擎通过因子取值，再执行规则。</text>
+</svg>

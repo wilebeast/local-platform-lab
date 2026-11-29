@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#f5f7fb" />
+  <text x="60" y="72" fill="#17283f" font-size="44" text-anchor="start" font-weight="650" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">同一个企业，为什么有两个特征值</text>
+  <text x="60" y="120" fill="#52657e" font-size="28" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">窗口长度相同，观察时间不同；所有时间均为 UTC</text>
+  <text x="60" y="225" fill="#17283f" font-size="34" text-anchor="start" font-weight="600" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">站在 11 月 28 日 12:00，向前观察 24 小时</text>
+  <rect x="80.0" y="272" width="656.8421052631578" height="56" rx="12" fill="#dce9ff" />
+  <line x1="80" y1="300" x2="1120" y2="300" stroke="#9badc7" stroke-width="3" />
+  <circle cx="394.7368421052632" cy="300" r="17" fill="#2459ce" stroke="white" stroke-width="3" />
+  <text x="394.7368421052632" y="261" fill="#2459ce" font-size="25" text-anchor="middle" font-weight="650" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">1</text>
+  <circle cx="435.7894736842105" cy="300" r="17" fill="#2459ce" stroke="white" stroke-width="3" />
+  <text x="435.7894736842105" y="261" fill="#2459ce" font-size="25" text-anchor="middle" font-weight="650" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">2</text>
+  <circle cx="545.2631578947369" cy="300" r="17" fill="#2459ce" stroke="white" stroke-width="3" />
+  <text x="545.2631578947369" y="261" fill="#2459ce" font-size="25" text-anchor="middle" font-weight="650" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">3</text>
+  <circle cx="709.4736842105264" cy="300" r="17" fill="#2459ce" stroke="white" stroke-width="3" />
+  <text x="709.4736842105264" y="261" fill="#2459ce" font-size="25" text-anchor="middle" font-weight="650" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">4</text>
+  <circle cx="1078.9473684210525" cy="300" r="17" fill="#a5b1c2" stroke="white" stroke-width="3" />
+  <text x="1078.9473684210525" y="261" fill="#52657e" font-size="25" text-anchor="middle" font-weight="650" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">5</text>
+  <line x1="736.8421052631578" y1="257" x2="736.8421052631578" y2="345" stroke="#087e68" stroke-width="3" />
+  <text x="80" y="376" fill="#52657e" font-size="26" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">11/27 12:00</text>
+  <text x="1120" y="376" fill="#52657e" font-size="26" text-anchor="end" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">11/29 02:00</text>
+  <text x="80" y="436" fill="#087e68" font-size="39" text-anchor="start" font-weight="600" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">入金 300000，出金 95000</text>
+  <text x="60" y="545" fill="#17283f" font-size="34" text-anchor="start" font-weight="600" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">站在 11 月 29 日 00:00，向前观察 24 小时</text>
+  <rect x="408.4210526315789" y="592" width="656.8421052631577" height="56" rx="12" fill="#dce9ff" />
+  <line x1="80" y1="620" x2="1120" y2="620" stroke="#9badc7" stroke-width="3" />
+  <circle cx="394.7368421052632" cy="620" r="17" fill="#a5b1c2" stroke="white" stroke-width="3" />
+  <text x="394.7368421052632" y="581" fill="#52657e" font-size="25" text-anchor="middle" font-weight="650" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">1</text>
+  <circle cx="435.7894736842105" cy="620" r="17" fill="#2459ce" stroke="white" stroke-width="3" />
+  <text x="435.7894736842105" y="581" fill="#2459ce" font-size="25" text-anchor="middle" font-weight="650" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">2</text>
+  <circle cx="545.2631578947369" cy="620" r="17" fill="#2459ce" stroke="white" stroke-width="3" />
+  <text x="545.2631578947369" y="581" fill="#2459ce" font-size="25" text-anchor="middle" font-weight="650" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">3</text>
+  <circle cx="709.4736842105264" cy="620" r="17" fill="#2459ce" stroke="white" stroke-width="3" />
+  <text x="709.4736842105264" y="581" fill="#2459ce" font-size="25" text-anchor="middle" font-weight="650" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">4</text>
+  <circle cx="1078.9473684210525" cy="620" r="17" fill="#a5b1c2" stroke="white" stroke-width="3" />
+  <text x="1078.9473684210525" y="581" fill="#52657e" font-size="25" text-anchor="middle" font-weight="650" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">5</text>
+  <line x1="1065.2631578947367" y1="577" x2="1065.2631578947367" y2="665" stroke="#087e68" stroke-width="3" />
+  <text x="80" y="696" fill="#52657e" font-size="26" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">11/27 12:00</text>
+  <text x="1120" y="696" fill="#52657e" font-size="26" text-anchor="end" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">11/29 02:00</text>
+  <text x="80" y="756" fill="#087e68" font-size="39" text-anchor="start" font-weight="600" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">入金 100000，出金 95000</text>
+  <text x="65" y="855" fill="#17283f" font-size="29" text-anchor="start" font-weight="600" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">1   11/27 23:30</text>
+  <text x="320" y="855" fill="#17283f" font-size="29" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">入金 200000</text>
+  <text x="640" y="855" fill="#17283f" font-size="29" text-anchor="start" font-weight="600" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">2   11/28 01:00</text>
+  <text x="895" y="855" fill="#17283f" font-size="29" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">入金 100000</text>
+  <text x="65" y="933" fill="#17283f" font-size="29" text-anchor="start" font-weight="600" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">3   11/28 05:00</text>
+  <text x="320" y="933" fill="#17283f" font-size="29" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">出金 60000</text>
+  <text x="640" y="933" fill="#17283f" font-size="29" text-anchor="start" font-weight="600" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">4   11/28 11:00</text>
+  <text x="895" y="933" fill="#17283f" font-size="29" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">出金 35000</text>
+  <text x="65" y="1011" fill="#17283f" font-size="29" text-anchor="start" font-weight="600" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">5   11/29 00:30</text>
+  <text x="320" y="1011" fill="#17283f" font-size="29" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">入金 900000</text>
+  <text x="60" y="1112" fill="#52657e" font-size="28" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">第二个时点：1 已滑出窗口；5 尚未发生；2、3、4 仍被计入。</text>
+</svg>

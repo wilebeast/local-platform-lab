@@ -1,0 +1,6 @@
+event_id,subject_id,currency,inflow_amt,outflow_amt,ts,ds
+old,org-chronon-coach,USD,200000,0,1795822200000,2026-11-27
+in,org-chronon-coach,USD,100000,0,1795827600000,2026-11-28
+out-1,org-chronon-coach,USD,0,60000,1795842000000,2026-11-28
+out-2,org-chronon-coach,USD,0,35000,1795863600000,2026-11-28
+future,org-chronon-coach,USD,900000,0,1795912200000,2026-11-29

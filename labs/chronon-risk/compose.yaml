@@ -1,0 +1,47 @@
+name: chronon-coach
+services:
+  mongodb:
+    image: mongo:7.0.16
+    command: ["mongod", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    mem_limit: 512m
+    cpus: 0.5
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: coach
+      MONGO_INITDB_ROOT_PASSWORD: coach-local-only
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+  main:
+    image: ezvz/chronon@sha256:a3f6b5e1aa85bb23269ebd67fc7e4b0fb2d0cf3e53bc2a45abdc23c95769415c
+    platform: linux/arm64
+    command: ["tail", "-f", "/dev/null"]
+    mem_limit: 3g
+    cpus: 2
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:18087:18087"
+      - "127.0.0.1:14040:4040"
+    environment:
+      USER: root
+      SPARK_SUBMIT_PATH: spark-submit
+      SPARK_VERSION: 3.1.1
+      PYTHONPATH: /srv/chronon
+      JOB_MODE: "local[2]"
+      PARALLELISM: "2"
+      EXECUTOR_MEMORY: 1G
+      EXECUTOR_CORES: "2"
+      DRIVER_MEMORY: 1G
+      CHRONON_LOG_TABLE: default.chronon_log_table
+      CHRONON_ONLINE_CLASS: ai.chronon.quickstart.online.ChrononMongoOnlineImpl
+      CHRONON_ONLINE_ARGS: -Zuser=coach -Zpassword=coach-local-only -Zhost=mongodb -Zport=27017 -Zdatabase=admin
+    volumes:
+      - .:/lab:ro
+      - ./evidence:/evidence
+volumes:
+  mongo-data:

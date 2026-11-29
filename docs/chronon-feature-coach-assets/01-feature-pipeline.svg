@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#f5f7fb" />
+  <text x="60" y="72" fill="#17283f" font-size="44" text-anchor="start" font-weight="650" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">交易怎样变成规则可以使用的值</text>
+  <text x="60" y="120" fill="#52657e" font-size="28" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">本地实验的真实链路 · 图中箭头表示数据交接</text>
+  <rect x="60" y="155" width="1080" height="120" rx="22" fill="white" stroke="#d6dfed" stroke-width="2" />
+  <rect x="60" y="175" width="7" height="80" rx="3" fill="#2459ce" />
+  <text x="88" y="204" fill="#2459ce" font-size="36" text-anchor="start" font-weight="600" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">交易事实：Spark SQL 表</text>
+  <text x="88" y="248" fill="#17283f" font-size="30" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">CSV 加载为 data.coach_movements</text>
+  <line x1="600" y1="275" x2="600" y2="310" stroke="#52657e" stroke-width="3" />
+  <path d="M592 298 L600 310 L608 298" fill="none" stroke="#52657e" stroke-width="3" />
+  <rect x="60" y="315" width="1080" height="145" rx="22" fill="white" stroke="#d6dfed" stroke-width="2" />
+  <rect x="60" y="335" width="7" height="105" rx="3" fill="#2459ce" />
+  <text x="88" y="364" fill="#2459ce" font-size="36" text-anchor="start" font-weight="600" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">Chronon 定义，Spark 执行</text>
+  <text x="88" y="408" fill="#17283f" font-size="30" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">Source 读数据；GroupBy 定义聚合；Join 指定主体与时点</text>
+  <text x="88" y="447" fill="#17283f" font-size="28" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">Python 描述计算方法，保存定义后还需要执行任务</text>
+  <path d="M600 460 V485 H300 V515 M600 485 H900 V515" fill="none" stroke="#52657e" stroke-width="3" />
+  <rect x="60" y="520" width="500" height="145" rx="22" fill="white" stroke="#d6dfed" stroke-width="2" />
+  <rect x="60" y="540" width="7" height="105" rx="3" fill="#087e68" />
+  <text x="88" y="569" fill="#087e68" font-size="36" text-anchor="start" font-weight="600" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">历史回算结果</text>
+  <text x="88" y="613" fill="#17283f" font-size="30" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">Spark SQL 结果表</text>
+  <text x="88" y="652" fill="#17283f" font-size="27" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">可按历史主体、时间核对数值</text>
+  <rect x="640" y="520" width="500" height="145" rx="22" fill="white" stroke="#d6dfed" stroke-width="2" />
+  <rect x="640" y="540" width="7" height="105" rx="3" fill="#7546ad" />
+  <text x="668" y="569" fill="#7546ad" font-size="36" text-anchor="start" font-weight="600" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">在线聚合状态</text>
+  <text x="668" y="613" fill="#17283f" font-size="28" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">upload 生成，写入 MongoDB</text>
+  <text x="668" y="652" fill="#17283f" font-size="27" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">状态与 schema 以二进制保存</text>
+  <text x="85" y="728" fill="#087e68" font-size="29" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">历史表用于核对回算结果</text>
+  <text x="85" y="775" fill="#52657e" font-size="27" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">本轮在线查询走右侧链路</text>
+  <line x1="890" y1="665" x2="890" y2="705" stroke="#52657e" stroke-width="3" />
+  <path d="M882 693 L890 705 L898 693" fill="none" stroke="#52657e" stroke-width="3" />
+  <rect x="640" y="710" width="500" height="130" rx="22" fill="white" stroke="#d6dfed" stroke-width="2" />
+  <rect x="640" y="730" width="7" height="90" rx="3" fill="#7546ad" />
+  <text x="668" y="759" fill="#7546ad" font-size="36" text-anchor="start" font-weight="600" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">Chronon Fetcher</text>
+  <text x="668" y="803" fill="#17283f" font-size="30" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">结合状态与查询时间取值</text>
+  <path d="M890 840 V877 H600 V910" fill="none" stroke="#52657e" stroke-width="3" />
+  <rect x="60" y="915" width="1080" height="130" rx="22" fill="white" stroke="#d6dfed" stroke-width="2" />
+  <rect x="60" y="935" width="7" height="90" rx="3" fill="#087e68" />
+  <text x="88" y="964" fill="#087e68" font-size="36" text-anchor="start" font-weight="600" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">Feature Factor → 表达式因子 → CEL</text>
+  <text x="88" y="1008" fill="#17283f" font-size="32" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">取得金额 → 算出比例 → 产生 pass / block</text>
+  <text x="60" y="1090" fill="#52657e" font-size="28" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">本轮完成批量物化与 SDK 读取；后续再接入流式更新。</text>
+</svg>

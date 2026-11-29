@@ -1,0 +1,1 @@
+inflow_minor_24h >= 50000 && outflow_ratio_24h >= 0.90
