@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1400" viewBox="0 0 1400 1400" role="img" aria-labelledby="title desc">
+  <title id="title">相同逻辑职责对应两种部署候选</title>
+  <desc id="desc">左侧出款与账本位于同一应用和同一数据库，可通过受控接口共享明确实现的事务上下文。右侧采用独立进程和数据库，出现网络与部分完成问题，需要可靠交接和幂等恢复。两侧均为候选，不是同时存在的现状。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#586f96"/></marker>
+    <style>text{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}.title{font-size:35px;font-weight:700;fill:#182841}.sub{font-size:21px;fill:#586b86}.head{font-size:28px;font-weight:700;fill:#253b5b}.body{font-size:25px;fill:#3e5676}.small{font-size:21px;fill:#506887}.line{fill:none;stroke:#586f96;stroke-width:3;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="1400" height="1400" rx="28" fill="#f4f7fd"/>
+  <text x="50" y="65" class="title">职责边界与部署边界，需要分别做决定</text>
+  <text x="50" y="108" class="sub">部署对照视图 · 读者：技术负责人 · 决策：是否承担独立发布、资源与分布式成本</text>
+  <rect x="50" y="150" width="1300" height="96" rx="18" fill="#263c6d"/>
+  <text x="80" y="190" style="font-size:27px;font-weight:700;fill:#fff">两种候选保持同一逻辑职责：出款拥有业务状态，账本拥有资金事实。</text>
+  <text x="80" y="228" style="font-size:21px;fill:#e0e9fb">这里只比较出款与账本；渠道与通知不在本图的部署范围内。</text>
+  <rect x="50" y="300" width="620" height="830" rx="20" fill="#fff" stroke="#b8ccec" stroke-width="2"/>
+  <rect x="710" y="300" width="640" height="830" rx="20" fill="#fff" stroke="#b8ccec" stroke-width="2"/>
+  <text x="80" y="355" class="head">候选 A：同一应用与数据库</text>
+  <text x="740" y="355" class="head">候选 B：独立进程与数据库</text>
+  <rect x="80" y="405" width="560" height="235" rx="18" fill="#f4f7fd" stroke="#b8ccec"/>
+  <text x="110" y="447" class="body">同一应用进程</text>
+  <rect x="110" y="485" width="220" height="95" rx="15" fill="#e5eeff" stroke="#b8ccec"/>
+  <rect x="380" y="485" width="230" height="95" rx="15" fill="#e9f6ed" stroke="#acd2ba"/>
+  <text x="150" y="543" class="head">出款模块</text>
+  <text x="425" y="543" class="head">账本模块</text>
+  <path d="M330 530H380" class="line"/>
+  <text x="110" y="615" class="small">箭头：受控本地接口调用</text>
+  <path d="M360 640V745" class="line"/>
+  <text x="380" y="705" class="small">本地事务上下文</text>
+  <rect x="80" y="745" width="560" height="136" rx="18" fill="#e9f6ed" stroke="#acd2ba"/>
+  <text x="110" y="797" class="head">同一数据库实例</text>
+  <text x="110" y="845" class="body">各模块仍通过受控入口维护事实</text>
+  <text x="80" y="949" class="body">可组织同一连接内的原子提交</text>
+  <text x="80" y="995" class="small">前提：正确传递并实现事务上下文。</text>
+  <text x="80" y="1040" class="small">代价：可能共享资源、故障与发布。</text>
+  <rect x="750" y="405" width="240" height="180" rx="18" fill="#e5eeff" stroke="#b8ccec"/>
+  <rect x="1070" y="405" width="240" height="180" rx="18" fill="#e9f6ed" stroke="#acd2ba"/>
+  <text x="790" y="465" class="head">出款进程</text>
+  <text x="790" y="515" class="small">业务状态与意图</text>
+  <text x="1110" y="465" class="head">账本进程</text>
+  <text x="1110" y="515" class="small">资金动作与证据</text>
+  <path d="M990 550H1070" class="line"/>
+  <text x="1006" y="529" class="small">RPC</text>
+  <path d="M870 585V745" class="line"/>
+  <path d="M1190 585V745" class="line"/>
+  <text x="770" y="675" class="small">本地事务</text>
+  <text x="1090" y="675" class="small">本地事务</text>
+  <rect x="750" y="745" width="240" height="136" rx="18" fill="#e5eeff" stroke="#b8ccec"/>
+  <rect x="1070" y="745" width="240" height="136" rx="18" fill="#e9f6ed" stroke="#acd2ba"/>
+  <text x="780" y="797" class="head">出款数据库</text>
+  <text x="1098" y="797" class="head">账本数据库</text>
+  <text x="780" y="845" class="small">本地可靠交接</text>
+  <text x="1098" y="845" class="small">幂等结果与确认</text>
+  <text x="740" y="949" class="body">增加网络与部分完成的恢复路径</text>
+  <text x="740" y="995" class="small">收益：可独立治理容量、发布与故障。</text>
+  <text x="740" y="1040" class="small">代价：兼容性、可靠交接与运维。</text>
+  <rect x="50" y="1175" width="1300" height="170" rx="20" fill="#fff2e1" stroke="#dfc5a0"/>
+  <text x="80" y="1220" class="head">跨图检查：名字相同，职责、操作身份与完成契约也要一致。</text>
+  <text x="80" y="1266" class="body">同库不自动处于同一事务；可靠消息也不自动产生跨库原子事务。</text>
+  <text x="80" y="1308" class="small">框表示进程、模块或数据库时均已标注；颜色仅对应职责；实线箭头表示图中注明的调用或持久化。</text>
+</svg>

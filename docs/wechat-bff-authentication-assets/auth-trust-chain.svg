@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">认证信任链总览</title>
+  <desc id="desc">从浏览器、网关、BFF、用户服务到 PostgreSQL 与 Redis 的认证信任链。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7f9fc"/>
+      <stop offset="1" stop-color="#eaf1ff"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#1b315f" flood-opacity="0.14"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#5470c6"/>
+    </marker>
+    <style>
+      .title{font:700 34px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;fill:#18243d}
+      .sub{font:400 17px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;fill:#5d6b85}
+      .boxTitle{font:700 21px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;fill:#1b2844}
+      .body{font:400 15px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;fill:#4d5b72}
+      .note{font:600 14px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;fill:#3859a9}
+    </style>
+  </defs>
+  <rect width="1200" height="700" rx="28" fill="url(#bg)"/>
+  <text x="60" y="70" class="title">一次登录背后的认证信任链</text>
+  <text x="60" y="102" class="sub">每一层只解决一个明确问题：身份、会话、请求来源、完整性与撤销</text>
+
+  <g filter="url(#shadow)">
+    <rect x="55" y="170" width="205" height="250" rx="22" fill="#ffffff" stroke="#cfd9ef"/>
+    <rect x="290" y="170" width="205" height="250" rx="22" fill="#ffffff" stroke="#cfd9ef"/>
+    <rect x="525" y="170" width="205" height="250" rx="22" fill="#ffffff" stroke="#cfd9ef"/>
+    <rect x="760" y="170" width="205" height="250" rx="22" fill="#ffffff" stroke="#cfd9ef"/>
+  </g>
+
+  <circle cx="157" cy="220" r="28" fill="#e6f0ff"/><text x="145" y="228" class="boxTitle">1</text>
+  <text x="92" y="278" class="boxTitle">浏览器</text>
+  <text x="82" y="316" class="body">Access JWT Cookie</text>
+  <text x="82" y="344" class="body">Refresh Token Cookie</text>
+  <text x="82" y="372" class="body">CSRF Token Cookie</text>
+  <text x="82" y="400" class="note">承载凭证，不判定身份</text>
+
+  <circle cx="392" cy="220" r="28" fill="#e9e6ff"/><text x="380" y="228" class="boxTitle">2</text>
+  <text x="344" y="278" class="boxTitle">API 网关</text>
+  <text x="317" y="316" class="body">路由、限流、来源控制</text>
+  <text x="317" y="344" class="body">Body Hash + Request ID</text>
+  <text x="317" y="372" class="body">Gateway HMAC</text>
+  <text x="317" y="400" class="note">证明请求经过可信入口</text>
+
+  <circle cx="627" cy="220" r="28" fill="#e2f7f1"/><text x="615" y="228" class="boxTitle">3</text>
+  <text x="584" y="278" class="boxTitle">BFF</text>
+  <text x="552" y="316" class="body">JWT 公钥验签</text>
+  <text x="552" y="344" class="body">Session / Version 校验</text>
+  <text x="552" y="372" class="body">CSRF / Origin 校验</text>
+  <text x="552" y="400" class="note">把凭证还原成可信 Actor</text>
+
+  <circle cx="862" cy="220" r="28" fill="#fff0df"/><text x="850" y="228" class="boxTitle">4</text>
+  <text x="809" y="278" class="boxTitle">用户服务</text>
+  <text x="787" y="316" class="body">密码 / TOTP / Passkey</text>
+  <text x="787" y="344" class="body">创建与撤销 Session</text>
+  <text x="787" y="372" class="body">Ed25519 签发 JWT</text>
+  <text x="787" y="400" class="note">认证事实的唯一责任方</text>
+
+  <path d="M260 295 H286" stroke="#5470c6" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M495 295 H521" stroke="#5470c6" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M730 295 H756" stroke="#5470c6" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="815" y="490" width="150" height="130" rx="18" fill="#fff" stroke="#d8dfec"/>
+    <rect x="990" y="490" width="150" height="130" rx="18" fill="#fff" stroke="#d8dfec"/>
+  </g>
+  <text x="833" y="530" class="boxTitle">PostgreSQL</text>
+  <text x="835" y="562" class="body">长期凭证事实</text>
+  <text x="835" y="588" class="body">身份与审计</text>
+  <text x="1034" y="530" class="boxTitle">Redis</text>
+  <text x="1010" y="562" class="body">Session / Refresh</text>
+  <text x="1010" y="588" class="body">短期 Challenge</text>
+  <path d="M860 420 V482" stroke="#5470c6" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M910 420 C930 458 1040 455 1060 482" fill="none" stroke="#5470c6" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="55" y="490" width="690" height="130" rx="20" fill="#1f3565"/>
+  <text x="85" y="535" style="font:700 22px -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;fill:#fff">核心原则</text>
+  <text x="85" y="572" style="font:400 17px -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;fill:#dce7ff">安全不是增加更多 Token，而是让每一种凭证都有明确含义、存储位置、</text>
+  <text x="85" y="600" style="font:400 17px -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;fill:#dce7ff">验证责任、有效期与撤销方式。</text>
+</svg>

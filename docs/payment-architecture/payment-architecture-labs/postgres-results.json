@@ -1,0 +1,37 @@
+{
+  "kind": "isolated local PostgreSQL experiment",
+  "real_provider_called": false,
+  "server_version": "18.4 (Homebrew)",
+  "unsafe_precheck": {
+    "both_reads": 10000,
+    "held": 16000,
+    "available": -6000
+  },
+  "guarded_update": {
+    "second_connection_waited_for_lock": true,
+    "accepted": 1,
+    "rejected": 1,
+    "held": 8000,
+    "available": 2000
+  },
+  "reservation_rollback": "no partial hold remains",
+  "refund_without_prior_permit": {
+    "simulated_external_refund": 6000,
+    "approved_payout": 8000,
+    "total_claims": 14000,
+    "original": 10000
+  },
+  "refund_commit_failure": {
+    "posted": 10000,
+    "refund_held": 6000,
+    "available": 4000,
+    "payout_8000_rejected": true
+  },
+  "refund_recovery": {
+    "refund_applied_once": true,
+    "approved_payout": 4000,
+    "final_posted": 0,
+    "final_holds": 0
+  },
+  "temporary_server_stopped": true
+}

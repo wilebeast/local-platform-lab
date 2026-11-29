@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1400" viewBox="0 0 1400 1400" role="img" aria-labelledby="title desc">
+  <title id="title">按事实与裁决划分逻辑职责</title>
+  <desc id="desc">商户与外部渠道位于平台之外。平台内部出款模块裁决业务状态，账本拥有资金事实，渠道对接拥有本地操作和协议转换，通知拥有投递。实线表示命令或调用职责，虚线表示事实交接，不指定部署与时间顺序。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#586f96"/></marker>
+    <style>text{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}.title{font-size:35px;font-weight:700;fill:#182841}.sub{font-size:21px;fill:#586b86}.head{font-size:28px;font-weight:700;fill:#253b5b}.body{font-size:25px;fill:#3e5676}.small{font-size:21px;fill:#506887}.line{fill:none;stroke:#586f96;stroke-width:3;marker-end:url(#arrow)}.fact{stroke-dasharray:10 7}</style>
+  </defs>
+  <rect width="1400" height="1400" rx="28" fill="#f4f7fd"/>
+  <text x="50" y="65" class="title">一个框先说明职责，再决定它怎样部署</text>
+  <text x="50" y="108" class="sub">逻辑职责与协作视图 · 读者：业务负责人、研发 · 决策：事实与结果由谁拥有</text>
+  <rect x="80" y="155" width="500" height="80" rx="17" fill="#fff" stroke="#bdcce3"/>
+  <text x="110" y="205" class="head">商户：申请出款、查询结果</text>
+  <rect x="800" y="155" width="500" height="80" rx="17" fill="#fff" stroke="#bdcce3"/>
+  <text x="830" y="205" class="head">外部渠道：外部执行事实</text>
+  <rect x="50" y="280" width="1300" height="865" rx="22" fill="#fff" stroke="#bdcce3" stroke-width="2"/>
+  <text x="80" y="326" class="head">平台逻辑范围</text>
+  <rect x="80" y="390" width="500" height="220" rx="18" fill="#e5eeff" stroke="#b8ccec"/>
+  <text x="110" y="438" class="head">出款模块</text>
+  <text x="110" y="490" class="body">拥有申请、取消意图和业务状态</text>
+  <text x="110" y="536" class="body">依约定完成条件裁决业务结果</text>
+  <text x="110" y="580" class="small">超时不能单独作为失败依据</text>
+  <rect x="800" y="390" width="500" height="220" rx="18" fill="#fff2e1" stroke="#dfc5a0"/>
+  <text x="830" y="438" class="head">渠道对接模块</text>
+  <text x="830" y="490" class="body">保存本地操作、请求与回调证据</text>
+  <text x="830" y="536" class="body">按渠道能力执行、查单与归一化</text>
+  <text x="830" y="580" class="small">渠道受理与最终成功分开表达</text>
+  <rect x="80" y="810" width="500" height="220" rx="18" fill="#e9f6ed" stroke="#acd2ba"/>
+  <text x="110" y="858" class="head">账本模块</text>
+  <text x="110" y="910" class="body">拥有资金预占、释放与扣账事实</text>
+  <text x="110" y="956" class="body">原子资金约束、幂等与审计证据</text>
+  <text x="110" y="1000" class="small">不裁决商户取消诉求是否成立</text>
+  <rect x="800" y="810" width="500" height="220" rx="18" fill="#f0eafb" stroke="#c9bae3"/>
+  <text x="830" y="858" class="head">通知模块</text>
+  <text x="830" y="910" class="body">拥有投递任务、尝试与目标确认</text>
+  <text x="830" y="956" class="body">可靠交付商户通知，独立恢复</text>
+  <text x="830" y="1000" class="small">投递失败不回退已成立的出款结果</text>
+  <path d="M330 235V390" class="line"/>
+  <text x="350" y="365" class="small">申请 / 查询</text>
+  <path d="M1050 390V235" class="line"/>
+  <text x="825" y="360" class="small">执行 / 查单</text>
+  <path d="M1200 235V390" class="line fact"/>
+  <text x="1220" y="360" class="small">回调</text>
+  <path d="M580 465H800" class="line"/>
+  <text x="598" y="438" class="small">提交 / 查询操作</text>
+  <path d="M800 550H580" class="line fact"/>
+  <text x="598" y="586" class="small">标准化渠道事实</text>
+  <path d="M330 610V810" class="line"/>
+  <text x="90" y="725" class="small">预占 / 确认 / 释放</text>
+  <path d="M540 610V710H1050V810" class="line fact"/>
+  <text x="725" y="684" class="small">交接通知事实</text>
+  <text x="80" y="1100" class="small">颜色仅区分模块；图中只绘制当前评审需要的主关系。</text>
+  <rect x="50" y="1190" width="1300" height="155" rx="20" fill="#263c6d"/>
+  <text x="80" y="1236" style="font-size:26px;font-weight:700;fill:#fff">图例：实线 = 命令或调用职责；虚线 = 事实交接；箭头指向接收方。</text>
+  <text x="80" y="1283" style="font-size:24px;fill:#e0e9fb">本图不表达先后顺序、通信协议、事务边界或实例数量。</text>
+  <text x="80" y="1320" style="font-size:21px;fill:#e0e9fb">四个逻辑模块可以位于同一应用；它们不是已经决定拆分的四个微服务。</text>
+</svg>

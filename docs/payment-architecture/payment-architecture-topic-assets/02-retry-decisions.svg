@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#61738a"/></marker></defs>
+<rect width="1080" height="1080" fill="#f7f9fc"/>
+<text x="55" y="66" font-family="PingFang SC, sans-serif" font-size="35" fill="#24364c" font-weight="600" text-anchor="start">超时之后，先确认原操作</text>
+<text x="55" y="109" font-family="PingFang SC, sans-serif" font-size="24" fill="#66788f" font-weight="400" text-anchor="start">恢复决策图 · 针对可能已提交的请求 · 不是渠道执行顺序</text>
+<rect x="55" y="155" width="970" height="155" rx="18" fill="#e9f0ff" stroke="#8daae1" stroke-width="2"/>
+<text x="90" y="210" font-family="PingFang SC, sans-serif" font-size="32" fill="#24364c" font-weight="600" text-anchor="start">OP1 调用超时：是否已付款，仍然未知</text>
+<text x="90" y="261" font-family="PingFang SC, sans-serif" font-size="27" fill="#24364c" font-weight="400" text-anchor="start">保留原请求身份、原输入与必要资金预占</text>
+<path d="M210 310 L210 409" stroke="#61738a" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<path d="M540 310 L540 409" stroke="#61738a" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<path d="M870 310 L870 409" stroke="#61738a" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="55" y="420" width="310" height="350" rx="18" fill="#fff" stroke="#cbd6e4" stroke-width="2"/>
+<rect x="385" y="420" width="310" height="350" rx="18" fill="#fff" stroke="#cbd6e4" stroke-width="2"/>
+<rect x="715" y="420" width="310" height="350" rx="18" fill="#fff" stroke="#cbd6e4" stroke-width="2"/>
+<text x="82" y="477" font-family="PingFang SC, sans-serif" font-size="29" fill="#24364c" font-weight="600" text-anchor="start">渠道支持查询</text>
+<text x="82" y="539" font-family="PingFang SC, sans-serif" font-size="24" fill="#24364c" font-weight="400" text-anchor="start">查询原请求</text>
+<text x="82" y="593" font-family="PingFang SC, sans-serif" font-size="24" fill="#24364c" font-weight="400" text-anchor="start">成功：完成本地结果</text>
+<text x="82" y="647" font-family="PingFang SC, sans-serif" font-size="24" fill="#24364c" font-weight="400" text-anchor="start">暂未查到：继续确认</text>
+<text x="82" y="713" font-family="PingFang SC, sans-serif" font-size="24" fill="#24364c" font-weight="400" text-anchor="start">不默认换号重付</text>
+<text x="412" y="477" font-family="PingFang SC, sans-serif" font-size="27" fill="#24364c" font-weight="600" text-anchor="start">无查询，重放安全</text>
+<text x="412" y="539" font-family="PingFang SC, sans-serif" font-size="24" fill="#24364c" font-weight="400" text-anchor="start">原号、原内容重放</text>
+<text x="412" y="593" font-family="PingFang SC, sans-serif" font-size="24" fill="#24364c" font-weight="400" text-anchor="start">核实作用域与有效期</text>
+<text x="412" y="647" font-family="PingFang SC, sans-serif" font-size="24" fill="#24364c" font-weight="400" text-anchor="start">请求可以多次</text>
+<text x="412" y="713" font-family="PingFang SC, sans-serif" font-size="24" fill="#24364c" font-weight="400" text-anchor="start">资金副作用一次</text>
+<text x="742" y="477" font-family="PingFang SC, sans-serif" font-size="27" fill="#24364c" font-weight="600" text-anchor="start">两种能力都没有</text>
+<text x="742" y="539" font-family="PingFang SC, sans-serif" font-size="24" fill="#24364c" font-weight="400" text-anchor="start">等可信回调</text>
+<text x="742" y="593" font-family="PingFang SC, sans-serif" font-size="24" fill="#24364c" font-weight="400" text-anchor="start">对账或人工调查</text>
+<text x="742" y="647" font-family="PingFang SC, sans-serif" font-size="24" fill="#24364c" font-weight="400" text-anchor="start">不能盲目再付</text>
+<text x="742" y="713" font-family="PingFang SC, sans-serif" font-size="24" fill="#24364c" font-weight="400" text-anchor="start">不能凭超时释放资金</text>
+<rect x="55" y="835" width="970" height="158" rx="18" fill="#edf6f1" stroke="#9cbea9" stroke-width="2"/>
+<text x="90" y="888" font-family="PingFang SC, sans-serif" font-size="29" fill="#24364c" font-weight="500" text-anchor="start">只有确认原尝试最终未付，且不会再执行，</text>
+<text x="90" y="934" font-family="PingFang SC, sans-serif" font-size="29" fill="#24364c" font-weight="400" text-anchor="start">才可以按业务策略建立受控的新尝试。</text>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1400" viewBox="0 0 1400 1400" role="img" aria-labelledby="title desc">
+  <title id="title">架构职责映射为代码模块与受控写入</title>
+  <desc id="desc">同一进程内，传输入口调用模块用例。出款通过Funds接口请求账本操作，各模块维护自己的私有存储。禁止出款跨过账本入口直接修改余额。渠道和通知通过各自公开入口提供能力，bootstrap只装配。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#587298"/></marker>
+    <marker id="denied" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#b95950"/></marker>
+    <style>text{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}.title{font-size:35px;font-weight:700;fill:#182841}.sub{font-size:21px;fill:#586b86}.head{font-size:28px;font-weight:700;fill:#253b5b}.body{font-size:24px;fill:#3e5676}.small{font-size:21px;fill:#506887}.line{fill:none;stroke:#587298;stroke-width:3;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="1400" height="1400" rx="28" fill="#f4f7fd"/>
+  <text x="50" y="65" class="title">让职责进入代码：公开行为，收起写入实现</text>
+  <text x="50" y="108" class="sub">代码职责与依赖视图 · 同进程、同数据库候选 · 不表示微服务部署或执行顺序</text>
+  <rect x="60" y="155" width="1280" height="95" rx="18" fill="#263c6d"/>
+  <text x="90" y="195" style="font-size:27px;font-weight:700;fill:#fff">transport：HTTP/gRPC 输入输出 → 对应模块的用例入口</text>
+  <text x="90" y="232" style="font-size:21px;fill:#e0e9fb">身份与参数边界不代替业务和资金校验；传输入口不直接改业务表或余额。</text>
+  <path d="M330 250V335" class="line"/>
+  <text x="350" y="302" class="small">申请 / 查询 / 取消意图</text>
+  <rect x="60" y="335" width="540" height="600" rx="20" fill="#fff" stroke="#b8ccec" stroke-width="2"/>
+  <text x="90" y="380" class="head">payout：出款用例与状态</text>
+  <rect x="90" y="415" width="480" height="135" rx="16" fill="#e5eeff" stroke="#b8ccec"/>
+  <text x="115" y="461" class="body">service.go / accept_sql.go / ports.go</text>
+  <text x="115" y="508" class="body">编排动作，按可信证据推进业务状态</text>
+  <path d="M330 550V700" class="line"/>
+  <text x="350" y="625" class="small">本模块的受控写入</text>
+  <rect x="90" y="700" width="480" height="145" rx="16" fill="#e5eeff" stroke="#b8ccec"/>
+  <text x="115" y="748" class="body">payout/internal/store</text>
+  <text x="115" y="795" class="body">出款记录、状态与关联身份</text>
+  <text x="90" y="894" class="small">出款知道要做什么，不接管账本内部规则。</text>
+  <rect x="800" y="335" width="540" height="600" rx="20" fill="#fff" stroke="#acd2ba" stroke-width="2"/>
+  <text x="830" y="380" class="head">ledger：资金操作与证据</text>
+  <rect x="830" y="415" width="480" height="135" rx="16" fill="#e9f6ed" stroke="#acd2ba"/>
+  <text x="855" y="461" class="body">公开操作 / BindTx(tx) / 契约类型</text>
+  <text x="855" y="502" class="body">Reserve / Capture</text>
+  <text x="855" y="537" class="body">Release / GetOperation</text>
+  <path d="M1070 550V700" class="line"/>
+  <text x="1090" y="625" class="small">原子约束与资金记录</text>
+  <rect x="830" y="700" width="480" height="145" rx="16" fill="#e9f6ed" stroke="#acd2ba"/>
+  <text x="855" y="748" class="body">ledger/internal/store</text>
+  <text x="855" y="795" class="body">分录、余额、幂等与数据库约束</text>
+  <text x="830" y="894" class="small">私有实现不向调用方开放任意余额修改。</text>
+  <path d="M600 465H800" class="line"/>
+  <text x="631" y="436" class="small">Funds 接口</text>
+  <text x="618" y="506" class="small">请求资金动作</text>
+  <path d="M600 780H800" fill="none" stroke="#b95950" stroke-width="3" stroke-dasharray="9 7" marker-end="url(#denied)"/>
+  <path d="M682 762L718 798M718 762L682 798" stroke="#b95950" stroke-width="4"/>
+  <text x="626" y="736" style="font-size:21px;fill:#b95950">禁止直写余额</text>
+  <rect x="60" y="1015" width="600" height="170" rx="18" fill="#fff2e1" stroke="#dfc5a0"/>
+  <text x="90" y="1063" class="head">channel：渠道操作公开入口</text>
+  <text x="90" y="1110" class="body">持久化操作、按能力执行、归一化事实</text>
+  <text x="90" y="1155" class="small">外部协议实现留在 channel/internal/provider</text>
+  <rect x="740" y="1015" width="600" height="170" rx="18" fill="#f0eafb" stroke="#c9bae3"/>
+  <text x="770" y="1063" class="head">notification：通知任务入口</text>
+  <text x="770" y="1110" class="body">独立任务、尝试、重试与恢复</text>
+  <text x="770" y="1155" class="small">通知结果不决定出款是否已经成立</text>
+  <path d="M300 935V1015" class="line"/>
+  <text x="320" y="981" class="small">提交 / 查询</text>
+  <path d="M550 935V975H1040V1015" class="line"/>
+  <text x="820" y="956" class="small">交接通知任务</text>
+  <rect x="60" y="1240" width="1280" height="108" rx="18" fill="#263c6d"/>
+  <text x="90" y="1282" style="font-size:24px;font-weight:700;fill:#fff">实线：允许的调用或模块内持久化；红色虚线：需要禁止的越权写入。</text>
+  <text x="90" y="1324" style="font-size:22px;fill:#e0e9fb">accept_sql.go 管事务并绑定同一 sql.Tx；bootstrap 装配运行角色；约束仍须实际验证。</text>
+</svg>

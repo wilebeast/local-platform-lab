@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1050" viewBox="0 0 1400 1050" role="img" aria-labelledby="title desc">
+  <title id="title">拆开余额记录与分配消费权利的区别</title>
+  <desc id="desc">两个执行者都看到余额100元，不能各批准80元支出。额度预分配将100万元的独占消费权利分别分配40万、30万、30万，父资金池和其他分区不能再使用同一份权利。局部不足需要调拨；超时不是重复发放额度的依据。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#60779c"/></marker>
+    <style>text{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}.title{font-size:35px;font-weight:700;fill:#17233c}.sub{font-size:20px;fill:#586b88}.head{font-size:25px;font-weight:700;fill:#253855}.body{font-size:23px;fill:#3d5271}.small{font-size:21px;fill:#526781}.line{fill:none;stroke:#60779c;stroke-width:3;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="1400" height="1050" rx="28" fill="#f4f7fd"/>
+  <text x="50" y="65" class="title">并行支出，需要互不重叠的消费权利</text>
+  <text x="50" y="107" class="sub">热点账户 · 资金许可视图 · 逻辑余额分桶本身不保证共享资金不被超扣</text>
+  <rect x="50" y="147" width="1300" height="189" rx="18" fill="#fff0ec" stroke="#e7b5a9"/>
+  <text x="80" y="191" class="head">危险做法：两个执行者都依据同一份旧总余额批准支出</text>
+  <text x="80" y="241" class="body">余额 100 元 → 执行者 A 批准 80 元</text>
+  <text x="80" y="285" class="body">余额 100 元 → 执行者 B 又批准 80 元 → 总支出 160 元，超出资金</text>
+  <rect x="50" y="381" width="1300" height="101" rx="18" fill="#263c6d"/>
+  <text x="80" y="422" style="font-size:27px;font-weight:700;fill:#fff">独立示例：100 万元已确认的可支配资金</text>
+  <text x="80" y="460" style="font-size:21px;fill:#dce6fc">先原子地分配权利，再允许各分区在自己的额度内执行；本图不把金额再记一遍资产。</text>
+  <path d="M265 482V540" class="line"/>
+  <path d="M700 482V540" class="line"/>
+  <path d="M1135 482V540" class="line"/>
+  <rect x="50" y="540" width="405" height="186" rx="18" fill="#eaf7f0" stroke="#afd6c2"/>
+  <rect x="495" y="540" width="405" height="186" rx="18" fill="#eaf7f0" stroke="#afd6c2"/>
+  <rect x="940" y="540" width="410" height="186" rx="18" fill="#eaf7f0" stroke="#afd6c2"/>
+  <text x="80" y="586" class="head">分区 A：40 万元权利</text>
+  <text x="80" y="634" class="body">只在本地额度内消费</text>
+  <text x="80" y="683" class="small">不足时申请调拨或排队</text>
+  <text x="525" y="586" class="head">分区 B：30 万元权利</text>
+  <text x="525" y="634" class="body">不消费 A 或 C 的额度</text>
+  <text x="525" y="683" class="small">持久化消费与冻结状态</text>
+  <text x="970" y="586" class="head">分区 C：30 万元权利</text>
+  <text x="970" y="634" class="body">重试不重复扣减权利</text>
+  <text x="970" y="683" class="small">接管时隔离旧执行者</text>
+  <rect x="50" y="775" width="1300" height="216" rx="18" fill="#fff" stroke="#bbcee9"/>
+  <text x="80" y="822" class="head">必须保持的边界</text>
+  <text x="80" y="870" class="body">分配出去的同一份权利，父资金池与其他分区不能再次使用。</text>
+  <text x="80" y="915" class="body">分配、消费、冻结、释放、调拨与回收，都需要可审计且幂等的状态变化。</text>
+  <text x="80" y="960" class="small">节点失联或租约超时，不足以证明其额度尚未消费；结果未确认前不能重复发放。</text>
+</svg>

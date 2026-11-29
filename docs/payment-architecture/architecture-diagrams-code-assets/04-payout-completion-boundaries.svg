@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L9,5 L0,10 Z" fill="#52657c"/></marker></defs>
+<rect width="1200" height="1200" fill="#f7f9fc"/>
+<g transform="translate(60,0)">
+<text x="60" y="65" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="36" fill="#26364a" font-weight="600" text-anchor="start">两个本地提交点，隔开外部执行</text>
+<text x="60" y="107" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="25" fill="#62748b" font-weight="400" text-anchor="start">执行与事务视图 · 同库方案 · 展示付款成功路径</text>
+<rect x="60" y="145" width="960" height="210" rx="18" fill="#e9f0ff" stroke="#8daae1" stroke-width="2"/>
+<text x="100" y="196" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="32" fill="#26364a" font-weight="600" text-anchor="start">提交点 1：接受出款申请</text>
+<text x="100" y="245" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="28" fill="#26364a" font-weight="400" text-anchor="start">PO1 出款单 + R1 资金预占</text>
+<text x="100" y="286" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="28" fill="#26364a" font-weight="400" text-anchor="start">+ OP1 待执行渠道操作</text>
+<text x="100" y="329" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="26" fill="#435d83" font-weight="400" text-anchor="start">一起提交，或一起回滚；提交后才允许执行。</text>
+<path d="M540,355 L540,422" fill="none" stroke="#52657c" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="60" y="430" width="960" height="160" rx="18" fill="#fff5e8" stroke="#d6b78b" stroke-width="2"/>
+<text x="100" y="479" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="31" fill="#26364a" font-weight="600" text-anchor="start">事务外：渠道执行、查单与回调</text>
+<text x="100" y="527" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="27" fill="#26364a" font-weight="400" text-anchor="start">提交前有资金许可；外部结果需要可靠确认。</text>
+<text x="100" y="568" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="27" fill="#965e20" font-weight="400" text-anchor="start">超时 → 结果未知，保留预占。</text>
+<path d="M540,590 L540,682" fill="none" stroke="#52657c" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="575" y="644" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="25" fill="#62748b" font-weight="400" text-anchor="start">可信成功，核对关联与金额</text>
+<rect x="60" y="690" width="960" height="210" rx="18" fill="#edf6f1" stroke="#9cbea9" stroke-width="2"/>
+<text x="100" y="741" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="32" fill="#26364a" font-weight="600" text-anchor="start">提交点 2：完成出款业务</text>
+<text x="100" y="789" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="28" fill="#26364a" font-weight="400" text-anchor="start">消费 R1 + PO1 成功</text>
+<text x="100" y="830" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="28" fill="#26364a" font-weight="400" text-anchor="start">+ 待投递通知 + 来源结果已处理</text>
+<text x="100" y="873" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="26" fill="#3a6b50" font-weight="400" text-anchor="start">一起提交后，才对外报告业务成功。</text>
+<path d="M540,900 L540,970" fill="none" stroke="#52657c" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="60" y="980" width="960" height="115" rx="18" fill="#f1edfa" stroke="#b4a2d6" stroke-width="2"/>
+<text x="100" y="1028" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="30" fill="#26364a" font-weight="600" text-anchor="start">事务外：通知模块独立投递</text>
+<text x="100" y="1071" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="27" fill="#26364a" font-weight="400" text-anchor="start">失败只重试原通知，不重跑付款与扣账。</text>
+<text x="60" y="1144" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="25" fill="#62748b" font-weight="400" text-anchor="start">本地事务不覆盖外部渠道；安全取消与释放分支见正文。</text>
+</g>
+</svg>

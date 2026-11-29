@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#61738a"/></marker></defs>
+<rect width="1080" height="1080" fill="#f7f9fc"/>
+<text x="55" y="66" font-family="PingFang SC, sans-serif" font-size="35" fill="#24364c" font-weight="600" text-anchor="start">退款与结算，必须争取同一资金许可</text>
+<text x="55" y="109" font-family="PingFang SC, sans-serif" font-size="24" fill="#66788f" font-weight="400" text-anchor="start">资金视图 · 同商户、同币种、同一可支配资金池</text>
+<rect x="55" y="155" width="970" height="125" rx="18" fill="#e9f0ff" stroke="#8daae1" stroke-width="2"/>
+<text x="90" y="207" font-family="PingFang SC, sans-serif" font-size="32" fill="#24364c" font-weight="600" text-anchor="start">初始余额 100，可用 100</text>
+<text x="90" y="253" font-family="PingFang SC, sans-serif" font-size="27" fill="#24364c" font-weight="400" text-anchor="start">退款准备退 60；结算准备付 80</text>
+<path d="M540 280 L540 344" stroke="#61738a" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="55" y="355" width="970" height="160" rx="18" fill="#fff5e8" stroke="#d6b78b" stroke-width="2"/>
+<text x="90" y="410" font-family="PingFang SC, sans-serif" font-size="32" fill="#24364c" font-weight="600" text-anchor="start">外部退款前，先预占 60</text>
+<text x="90" y="460" font-family="PingFang SC, sans-serif" font-size="28" fill="#24364c" font-weight="400" text-anchor="start">余额 100，退款预占 60，可用 40</text>
+<path d="M540 515 L540 579" stroke="#61738a" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="55" y="590" width="970" height="172" rx="18" fill="#fff" stroke="#cbd6e4" stroke-width="2"/>
+<text x="90" y="644" font-family="PingFang SC, sans-serif" font-size="31" fill="#24364c" font-weight="600" text-anchor="start">渠道已退款，本地确认失败</text>
+<text x="90" y="695" font-family="PingFang SC, sans-serif" font-size="28" fill="#24364c" font-weight="400" text-anchor="start">原预占仍保留：可用仍为 40</text>
+<text x="90" y="738" font-family="PingFang SC, sans-serif" font-size="26" fill="#24364c" font-weight="400" text-anchor="start">结算申请 80 → 拒绝；合法的 40 可申请许可</text>
+<path d="M540 762 L540 826" stroke="#61738a" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="55" y="837" width="970" height="135" rx="18" fill="#edf6f1" stroke="#9cbea9" stroke-width="2"/>
+<text x="90" y="888" font-family="PingFang SC, sans-serif" font-size="29" fill="#24364c" font-weight="500" text-anchor="start">恢复确认：扣除 60，同时消费原退款预占</text>
+<text x="90" y="937" font-family="PingFang SC, sans-serif" font-size="27" fill="#24364c" font-weight="400" text-anchor="start">余额变为 40；这笔钱不会再次恢复为可用。</text>
+<text x="55" y="1030" font-family="PingFang SC, sans-serif" font-size="25" fill="#66788f" font-weight="400" text-anchor="start">事前限制错误支出，事后对账发现遗漏；两者共同建设。</text>
+</svg>

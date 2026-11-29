@@ -1,0 +1,845 @@
+{
+  "date": "2026-11-29",
+  "articles": [
+    {
+      "source": "outputs/payment-architecture/两个请求都查到余额100-为什么还是会超扣.md",
+      "title": "两个请求都查到余额 100，为什么还是会超扣？",
+      "destination": "docs/payment-architecture/两个请求都查到余额100-为什么还是会超扣.md",
+      "handling": "moved_with_bundle",
+      "archive": null
+    },
+    {
+      "source": "outputs/payment-architecture/架构图别再乱画-第三篇-从架构图到代码边界.md",
+      "title": "架构图别再乱画（三）：图上分了模块，代码为什么还没解耦？",
+      "destination": "docs/payment-architecture/架构图别再乱画-第三篇-从架构图到代码边界.md",
+      "handling": "moved_with_bundle",
+      "archive": null
+    },
+    {
+      "source": "outputs/payment-architecture/架构图别再乱画-进阶-用五个问题审查架构.md",
+      "title": "架构图别再乱画（进阶）：图画完了，怎么证明架构合理？",
+      "destination": "docs/payment-architecture/架构图别再乱画-进阶-用五个问题审查架构.md",
+      "handling": "moved_with_bundle",
+      "archive": null
+    },
+    {
+      "source": "outputs/payment-architecture/架构图别再乱画：八类架构图的关系与选图方法.md",
+      "title": "架构图别再乱画：八类架构图，到底是什么关系？",
+      "destination": "docs/payment-architecture/架构图别再乱画：八类架构图的关系与选图方法.md",
+      "handling": "moved_with_bundle",
+      "archive": null
+    },
+    {
+      "source": "outputs/payment-architecture/渠道超时之后-这笔付款到底能不能重试.md",
+      "title": "渠道超时之后，这笔付款到底能不能重试？",
+      "destination": "docs/payment-architecture/渠道超时之后-这笔付款到底能不能重试.md",
+      "handling": "moved_with_bundle",
+      "archive": null
+    },
+    {
+      "source": "outputs/payment-architecture/退款已经成功-商户结算为什么仍可能多付.md",
+      "title": "退款已经成功，商户结算为什么仍可能多付？",
+      "destination": "docs/payment-architecture/退款已经成功-商户结算为什么仍可能多付.md",
+      "handling": "moved_with_bundle",
+      "archive": null
+    },
+    {
+      "source": "outputs/coach-change-driven-layered-architecture-stage-1.md",
+      "title": "为什么接口改名、增加风控、修改手续费，不应该改在同一个地方？",
+      "destination": "docs/payment-architecture-evolution/coach-change-driven-layered-architecture-stage-1.md",
+      "handling": "kept_project_version_archived_external_snapshot",
+      "archive": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/coach-change-driven-layered-architecture-stage-1.md"
+    },
+    {
+      "source": "outputs/coach-payment-account-ledger-balance-stage-5.md",
+      "title": "支付记录都在，为什么商户余额还是说不清？",
+      "destination": "docs/payment-architecture-evolution/coach-payment-account-ledger-balance-stage-5.md",
+      "handling": "kept_project_version_archived_external_snapshot",
+      "archive": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/coach-payment-account-ledger-balance-stage-5.md"
+    },
+    {
+      "source": "outputs/coach-payment-fee-clearing-settlement-payout-stage-6.md",
+      "title": "用户已经付了钱，为什么商户还没收到？",
+      "destination": "docs/payment-architecture-evolution/coach-payment-fee-clearing-settlement-payout-stage-6.md",
+      "handling": "kept_project_version_archived_external_snapshot",
+      "archive": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/coach-payment-fee-clearing-settlement-payout-stage-6.md"
+    },
+    {
+      "source": "outputs/coach-payment-order-attempt-payment-refund-stage-2.md",
+      "title": "一次订单为什么装不下两次支付？",
+      "destination": "docs/payment-architecture-evolution/coach-payment-order-attempt-payment-refund-stage-2.md",
+      "handling": "kept_project_version_archived_external_snapshot",
+      "archive": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/coach-payment-order-attempt-payment-refund-stage-2.md"
+    },
+    {
+      "source": "outputs/coach-payment-reliable-operations-outbox-inbox-stage-4.md",
+      "title": "渠道已扣款，服务却宕机了：一个重试任务为什么还不够？",
+      "destination": "docs/payment-architecture-evolution/coach-payment-reliable-operations-outbox-inbox-stage-4.md",
+      "handling": "kept_project_version_archived_external_snapshot",
+      "archive": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/coach-payment-reliable-operations-outbox-inbox-stage-4.md"
+    },
+    {
+      "source": "outputs/coach-payment-routing-channel-adapter-stage-3.md",
+      "title": "接入第二个支付渠道，为什么不能只加一个 Adapter？",
+      "destination": "docs/payment-architecture-evolution/coach-payment-routing-channel-adapter-stage-3.md",
+      "handling": "kept_project_version_archived_external_snapshot",
+      "archive": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/coach-payment-routing-channel-adapter-stage-3.md"
+    },
+    {
+      "source": "outputs/coach-payment-scale-isolation-service-evolution-stage-8.md",
+      "title": "模块已经分清楚了，什么时候才值得拆成微服务？",
+      "destination": "docs/payment-architecture-evolution/coach-payment-scale-isolation-service-evolution-stage-8.md",
+      "handling": "kept_project_version_archived_external_snapshot",
+      "archive": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/coach-payment-scale-isolation-service-evolution-stage-8.md"
+    },
+    {
+      "source": "outputs/coach-payment-shared-risk-notification-authorization-stage-7.md",
+      "title": "收款、提现、卡交易都有风控，为什么不能直接合成一个大服务？",
+      "destination": "docs/payment-architecture-evolution/coach-payment-shared-risk-notification-authorization-stage-7.md",
+      "handling": "kept_project_version_archived_external_snapshot",
+      "archive": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/coach-payment-shared-risk-notification-authorization-stage-7.md"
+    },
+    {
+      "source": "outputs/coach-ed25519-api-key-principles-and-practice.md",
+      "title": "从一把 API Key 开始，亲手拆解 Ed25519 接口认证",
+      "destination": "docs/wechat-ed25519-api-key-principles-and-practice.md",
+      "handling": "already_in_project_identical_or_asset_path_only",
+      "archive": null
+    },
+    {
+      "source": "outputs/coach-risk-factor-design-principles-and-practice.md",
+      "title": "从一次提现风控说起：如何设计可复用的风险因子体系",
+      "destination": "docs/wechat-risk-factor-design-principles-and-practice.md",
+      "handling": "already_in_project_identical_or_asset_path_only",
+      "archive": null
+    },
+    {
+      "source": "outputs/coach-operational-ledger-principles-and-practice.md",
+      "title": "从 100000 入金开始：亲手搭建一套可审计的复式账本",
+      "destination": "docs/wechat-operational-ledger-principles-and-practice.md",
+      "handling": "already_in_project_identical_or_asset_path_only",
+      "archive": null
+    },
+    {
+      "source": "outputs/webhook-coach-principles-and-practice.md",
+      "title": "从一条 `profile.updated` 开始：亲手搭建可靠 Webhook 的原理与实践",
+      "destination": "docs/wechat-webhook-principles-and-practice.md",
+      "handling": "already_in_project_identical_or_asset_path_only",
+      "archive": null
+    },
+    {
+      "source": "risk-feature-engineering-learning-guide.md",
+      "title": "风控特征工程学习指南：从业务信号到特征平台",
+      "destination": "docs/risk-feature-engineering-learning-guide.md",
+      "handling": "already_in_project_identical_or_asset_path_only",
+      "archive": null
+    },
+    {
+      "source": "outputs/coach-bff-authentication-session-principles-and-practice.md",
+      "title": "一次登录之后，系统究竟做了什么？",
+      "destination": "docs/wechat-bff-authentication-session-principles-and-practice.md",
+      "handling": "moved_new_article_rebased_asset_links",
+      "archive": null
+    }
+  ],
+  "copied_files": [
+    {
+      "source": "outputs/payment-architecture/.DS_Store",
+      "destination": "docs/payment-architecture/.DS_Store",
+      "source_sha256": "69eaaf0b42aebb98885429bef92227047736910c50002e3bc973dabfdaebae6a",
+      "destination_sha256": "69eaaf0b42aebb98885429bef92227047736910c50002e3bc973dabfdaebae6a",
+      "bytes": 6148
+    },
+    {
+      "source": "outputs/payment-architecture/README.md",
+      "destination": "docs/payment-architecture/README.md",
+      "source_sha256": "75355748c5aa8d05038eaca2d7db7bad84dd6cc6646820d0a415f258a1f1b7a6",
+      "destination_sha256": "75355748c5aa8d05038eaca2d7db7bad84dd6cc6646820d0a415f258a1f1b7a6",
+      "bytes": 1789
+    },
+    {
+      "source": "outputs/payment-architecture/architecture-diagrams-advanced-assets/01-responsibility-and-facts.png",
+      "destination": "docs/payment-architecture/architecture-diagrams-advanced-assets/01-responsibility-and-facts.png",
+      "source_sha256": "f7f5c28fe13412bff49bd95379dc856639f8bf5f534536216fdeee90f3e5e75b",
+      "destination_sha256": "f7f5c28fe13412bff49bd95379dc856639f8bf5f534536216fdeee90f3e5e75b",
+      "bytes": 317892
+    },
+    {
+      "source": "outputs/payment-architecture/architecture-diagrams-advanced-assets/01-responsibility-and-facts.svg",
+      "destination": "docs/payment-architecture/architecture-diagrams-advanced-assets/01-responsibility-and-facts.svg",
+      "source_sha256": "667878f05ccc33c94b0d3518293ae2e483371ed6dca5fb25fd9eeb3c13fb0888",
+      "destination_sha256": "667878f05ccc33c94b0d3518293ae2e483371ed6dca5fb25fd9eeb3c13fb0888",
+      "bytes": 4934
+    },
+    {
+      "source": "outputs/payment-architecture/architecture-diagrams-advanced-assets/02-use-case-walkthrough.png",
+      "destination": "docs/payment-architecture/architecture-diagrams-advanced-assets/02-use-case-walkthrough.png",
+      "source_sha256": "965c7d67b0a2e4a3986a6a03eed187253fdddf45d5ab047288dffc2935205e52",
+      "destination_sha256": "965c7d67b0a2e4a3986a6a03eed187253fdddf45d5ab047288dffc2935205e52",
+      "bytes": 266661
+    },
+    {
+      "source": "outputs/payment-architecture/architecture-diagrams-advanced-assets/02-use-case-walkthrough.svg",
+      "destination": "docs/payment-architecture/architecture-diagrams-advanced-assets/02-use-case-walkthrough.svg",
+      "source_sha256": "af1be723228afbe801a495adab4f54beb440956df7fe6dcaf19b71b5290f643a",
+      "destination_sha256": "af1be723228afbe801a495adab4f54beb440956df7fe6dcaf19b71b5290f643a",
+      "bytes": 3986
+    },
+    {
+      "source": "outputs/payment-architecture/architecture-diagrams-advanced-assets/03-logical-and-deployment-boundaries.png",
+      "destination": "docs/payment-architecture/architecture-diagrams-advanced-assets/03-logical-and-deployment-boundaries.png",
+      "source_sha256": "3bd445dd2c097df0085d3c8b78808aba957513da7e5dde700dd7cc502dc93fa3",
+      "destination_sha256": "3bd445dd2c097df0085d3c8b78808aba957513da7e5dde700dd7cc502dc93fa3",
+      "bytes": 315156
+    },
+    {
+      "source": "outputs/payment-architecture/architecture-diagrams-advanced-assets/03-logical-and-deployment-boundaries.svg",
+      "destination": "docs/payment-architecture/architecture-diagrams-advanced-assets/03-logical-and-deployment-boundaries.svg",
+      "source_sha256": "ee0b3be52ad1c8968e3e81cfb3008603c488a12c16519b8ec6f5aefd010da58f",
+      "destination_sha256": "ee0b3be52ad1c8968e3e81cfb3008603c488a12c16519b8ec6f5aefd010da58f",
+      "bytes": 5282
+    },
+    {
+      "source": "outputs/payment-architecture/architecture-diagrams-code-assets/01-responsibility-to-code.png",
+      "destination": "docs/payment-architecture/architecture-diagrams-code-assets/01-responsibility-to-code.png",
+      "source_sha256": "b65554cecc72ba85d65d270aa3d59b7fed13aa467279be0a201bb35ca5fab185",
+      "destination_sha256": "b65554cecc72ba85d65d270aa3d59b7fed13aa467279be0a201bb35ca5fab185",
+      "bytes": 353157
+    },
+    {
+      "source": "outputs/payment-architecture/architecture-diagrams-code-assets/01-responsibility-to-code.svg",
+      "destination": "docs/payment-architecture/architecture-diagrams-code-assets/01-responsibility-to-code.svg",
+      "source_sha256": "98450efd13937e98d5257ea0591c81388c3d034f52c051870aef74d1d06d9858",
+      "destination_sha256": "98450efd13937e98d5257ea0591c81388c3d034f52c051870aef74d1d06d9858",
+      "bytes": 5636
+    },
+    {
+      "source": "outputs/payment-architecture/architecture-diagrams-code-assets/02-transactions-and-recovery.png",
+      "destination": "docs/payment-architecture/architecture-diagrams-code-assets/02-transactions-and-recovery.png",
+      "source_sha256": "1e2efb12c44566588b5e191a9e8a672354f75e2a1b077a97128bca7b589f9ff9",
+      "destination_sha256": "1e2efb12c44566588b5e191a9e8a672354f75e2a1b077a97128bca7b589f9ff9",
+      "bytes": 418449
+    },
+    {
+      "source": "outputs/payment-architecture/architecture-diagrams-code-assets/02-transactions-and-recovery.svg",
+      "destination": "docs/payment-architecture/architecture-diagrams-code-assets/02-transactions-and-recovery.svg",
+      "source_sha256": "53e5906a2bb5922c07e949082bf2c7d125fc1fed2be3da439391876e0f763c43",
+      "destination_sha256": "53e5906a2bb5922c07e949082bf2c7d125fc1fed2be3da439391876e0f763c43",
+      "bytes": 5692
+    },
+    {
+      "source": "outputs/payment-architecture/architecture-diagrams-code-assets/03-module-responsibilities.png",
+      "destination": "docs/payment-architecture/architecture-diagrams-code-assets/03-module-responsibilities.png",
+      "source_sha256": "7b953e310a0d9bc0c7a395078b3cf45cffa497688bf2a03dabbbbb1ebbac35f8",
+      "destination_sha256": "7b953e310a0d9bc0c7a395078b3cf45cffa497688bf2a03dabbbbb1ebbac35f8",
+      "bytes": 341121
+    },
+    {
+      "source": "outputs/payment-architecture/architecture-diagrams-code-assets/03-module-responsibilities.svg",
+      "destination": "docs/payment-architecture/architecture-diagrams-code-assets/03-module-responsibilities.svg",
+      "source_sha256": "35d09bcb36e8a54f782814be4442c586b062b290dd2cf1eccc3a721a7d33d30c",
+      "destination_sha256": "35d09bcb36e8a54f782814be4442c586b062b290dd2cf1eccc3a721a7d33d30c",
+      "bytes": 5943
+    },
+    {
+      "source": "outputs/payment-architecture/architecture-diagrams-code-assets/04-payout-completion-boundaries.png",
+      "destination": "docs/payment-architecture/architecture-diagrams-code-assets/04-payout-completion-boundaries.png",
+      "source_sha256": "5553e42d9d6ebef803acae07e0b09b78c6aac05983c0ab1fbc558a92925a7e18",
+      "destination_sha256": "5553e42d9d6ebef803acae07e0b09b78c6aac05983c0ab1fbc558a92925a7e18",
+      "bytes": 309160
+    },
+    {
+      "source": "outputs/payment-architecture/architecture-diagrams-code-assets/04-payout-completion-boundaries.svg",
+      "destination": "docs/payment-architecture/architecture-diagrams-code-assets/04-payout-completion-boundaries.svg",
+      "source_sha256": "829fcb85533945b8a9c7208198e26447ff849fe06db3339038bb1b1271232564",
+      "destination_sha256": "829fcb85533945b8a9c7208198e26447ff849fe06db3339038bb1b1271232564",
+      "bytes": 4422
+    },
+    {
+      "source": "outputs/payment-architecture/payment-architecture-labs/01-boundary-checklist.md",
+      "destination": "docs/payment-architecture/payment-architecture-labs/01-boundary-checklist.md",
+      "source_sha256": "4309c73c8dc1e98d21bb771f3b008c68a6787e91b33bfa66334fc3c51e4f4018",
+      "destination_sha256": "4309c73c8dc1e98d21bb771f3b008c68a6787e91b33bfa66334fc3c51e4f4018",
+      "bytes": 1244
+    },
+    {
+      "source": "outputs/payment-architecture/payment-architecture-labs/03-session-walkthrough.sql",
+      "destination": "docs/payment-architecture/payment-architecture-labs/03-session-walkthrough.sql",
+      "source_sha256": "09700af92db298a9c6a64f596ab2911c11339c165f95fc02e7ecb61a556d4df1",
+      "destination_sha256": "09700af92db298a9c6a64f596ab2911c11339c165f95fc02e7ecb61a556d4df1",
+      "bytes": 1570
+    },
+    {
+      "source": "outputs/payment-architecture/payment-architecture-labs/README.md",
+      "destination": "docs/payment-architecture/payment-architecture-labs/README.md",
+      "source_sha256": "bdf82921d463578dba8d81b5a5db647f837dad33eacc922c9c55227b972c937b",
+      "destination_sha256": "bdf82921d463578dba8d81b5a5db647f837dad33eacc922c9c55227b972c937b",
+      "bytes": 4984
+    },
+    {
+      "source": "outputs/payment-architecture/payment-architecture-labs/contracts_test.go",
+      "destination": "docs/payment-architecture/payment-architecture-labs/contracts_test.go",
+      "source_sha256": "26a851e93984bca21fad35209e46c87d438368ffc25fe2c25084a5392da472f1",
+      "destination_sha256": "26a851e93984bca21fad35209e46c87d438368ffc25fe2c25084a5392da472f1",
+      "bytes": 4556
+    },
+    {
+      "source": "outputs/payment-architecture/payment-architecture-labs/go-test-results.txt",
+      "destination": "docs/payment-architecture/payment-architecture-labs/go-test-results.txt",
+      "source_sha256": "ca6e935a1dc162177b966e8ea7b51d8b1639ee7a991a7ba61fb2426b3eab2a98",
+      "destination_sha256": "ca6e935a1dc162177b966e8ea7b51d8b1639ee7a991a7ba61fb2426b3eab2a98",
+      "bytes": 1327
+    },
+    {
+      "source": "outputs/payment-architecture/payment-architecture-labs/go.mod",
+      "destination": "docs/payment-architecture/payment-architecture-labs/go.mod",
+      "source_sha256": "fc2fb1e193c9af0689a9bb16b5b72605f3ba70122001e580739625350c2aab0a",
+      "destination_sha256": "fc2fb1e193c9af0689a9bb16b5b72605f3ba70122001e580739625350c2aab0a",
+      "bytes": 54
+    },
+    {
+      "source": "outputs/payment-architecture/payment-architecture-labs/metrics-template.csv",
+      "destination": "docs/payment-architecture/payment-architecture-labs/metrics-template.csv",
+      "source_sha256": "795e6da4e08042f4b611111b1ec6bd8cff7621968670aa6c9894b6f60bb2de10",
+      "destination_sha256": "21ff595abc946b0b2a5697f3ba5bc4a6549df5ec064169d2209f1cf08ab13eb1",
+      "bytes": 818
+    },
+    {
+      "source": "outputs/payment-architecture/payment-architecture-labs/postgres-results.json",
+      "destination": "docs/payment-architecture/payment-architecture-labs/postgres-results.json",
+      "source_sha256": "38c6831ad58d7860beede160f73cbebc8481348e612d5b2446d96ceef0c65de5",
+      "destination_sha256": "38c6831ad58d7860beede160f73cbebc8481348e612d5b2446d96ceef0c65de5",
+      "bytes": 888
+    },
+    {
+      "source": "outputs/payment-architecture/payment-architecture-labs/postgres_experiments.py",
+      "destination": "docs/payment-architecture/payment-architecture-labs/postgres_experiments.py",
+      "source_sha256": "da24e8adf83c1453229fda4629e499d040ecd83b2df88055e9e3d0784233a8e2",
+      "destination_sha256": "da24e8adf83c1453229fda4629e499d040ecd83b2df88055e9e3d0784233a8e2",
+      "bytes": 11172
+    },
+    {
+      "source": "outputs/payment-architecture/payment-architecture-labs.zip",
+      "destination": "docs/payment-architecture/payment-architecture-labs.zip",
+      "source_sha256": "27a550453a71a3f3b7c0a942b60e2e6ce75123e7564060e854e81b34e24f4666",
+      "destination_sha256": "c1d218d805c3888f7f4369dab576fe423cb458b92aa9993f2f4cb7fa22191297",
+      "bytes": 12280
+    },
+    {
+      "source": "outputs/payment-architecture/payment-architecture-topic-assets/02-retry-decisions.png",
+      "destination": "docs/payment-architecture/payment-architecture-topic-assets/02-retry-decisions.png",
+      "source_sha256": "7f12d9b0e456ea473c8b021d80b10f3d8fd295185c9f8a0926b48a218400f1ab",
+      "destination_sha256": "7f12d9b0e456ea473c8b021d80b10f3d8fd295185c9f8a0926b48a218400f1ab",
+      "bytes": 296446
+    },
+    {
+      "source": "outputs/payment-architecture/payment-architecture-topic-assets/02-retry-decisions.svg",
+      "destination": "docs/payment-architecture/payment-architecture-topic-assets/02-retry-decisions.svg",
+      "source_sha256": "e01eb5f5907ddaa58c6c94b84946b6eab5caaa1199a69151a09224a0a3119b08",
+      "destination_sha256": "e01eb5f5907ddaa58c6c94b84946b6eab5caaa1199a69151a09224a0a3119b08",
+      "bytes": 4596
+    },
+    {
+      "source": "outputs/payment-architecture/payment-architecture-topic-assets/03-concurrent-reservations.png",
+      "destination": "docs/payment-architecture/payment-architecture-topic-assets/03-concurrent-reservations.png",
+      "source_sha256": "3d757889bb0727d92a3cef13dd69d07ccd2261fbed85d2f3b4c4eb8de276b281",
+      "destination_sha256": "3d757889bb0727d92a3cef13dd69d07ccd2261fbed85d2f3b4c4eb8de276b281",
+      "bytes": 278538
+    },
+    {
+      "source": "outputs/payment-architecture/payment-architecture-topic-assets/03-concurrent-reservations.svg",
+      "destination": "docs/payment-architecture/payment-architecture-topic-assets/03-concurrent-reservations.svg",
+      "source_sha256": "ec6c4d6d13d4b0497e340c59e2d46f51c6b7a26bf5a47e7fbf5781a7e34f1f34",
+      "destination_sha256": "ec6c4d6d13d4b0497e340c59e2d46f51c6b7a26bf5a47e7fbf5781a7e34f1f34",
+      "bytes": 3028
+    },
+    {
+      "source": "outputs/payment-architecture/payment-architecture-topic-assets/04-refund-settlement-permits.png",
+      "destination": "docs/payment-architecture/payment-architecture-topic-assets/04-refund-settlement-permits.png",
+      "source_sha256": "8450278f3f91009e50334635cf5a3c9feb9af11eccb48a21f1473316afb86a3c",
+      "destination_sha256": "8450278f3f91009e50334635cf5a3c9feb9af11eccb48a21f1473316afb86a3c",
+      "bytes": 279161
+    },
+    {
+      "source": "outputs/payment-architecture/payment-architecture-topic-assets/04-refund-settlement-permits.svg",
+      "destination": "docs/payment-architecture/payment-architecture-topic-assets/04-refund-settlement-permits.svg",
+      "source_sha256": "b6a08d90b06d0f1ab6699471376ea50747999332bb19d42c4f36065c931e83e4",
+      "destination_sha256": "b6a08d90b06d0f1ab6699471376ea50747999332bb19d42c4f36065c931e83e4",
+      "bytes": 3191
+    },
+    {
+      "source": "outputs/payment-architecture/work/architecture-third-article-review-20261128.md",
+      "destination": "docs/payment-architecture/work/architecture-third-article-review-20261128.md",
+      "source_sha256": "c4f95dc8c1aea33475604326a2a5bd9cfa1d3fe1865c2270e1ce0ce1d9262696",
+      "destination_sha256": "c4f95dc8c1aea33475604326a2a5bd9cfa1d3fe1865c2270e1ce0ce1d9262696",
+      "bytes": 4859
+    },
+    {
+      "source": "outputs/payment-architecture/work/architecture-third-before-publication-pass-20261129.md",
+      "destination": "docs/payment-architecture/work/architecture-third-before-publication-pass-20261129.md",
+      "source_sha256": "db3744e143412b766eae3d8cc2a3db78cfe2396471f04a7d80eaa4f51fa81fc4",
+      "destination_sha256": "db3744e143412b766eae3d8cc2a3db78cfe2396471f04a7d80eaa4f51fa81fc4",
+      "bytes": 15666
+    },
+    {
+      "source": "outputs/payment-architecture/work/architecture-third-before-simplification-20261128.md",
+      "destination": "docs/payment-architecture/work/architecture-third-before-simplification-20261128.md",
+      "source_sha256": "eeead694e457b17029a580dc08f139ed4d854647e003fbc3b61e34daaf44a924",
+      "destination_sha256": "eeead694e457b17029a580dc08f139ed4d854647e003fbc3b61e34daaf44a924",
+      "bytes": 32347
+    },
+    {
+      "source": "outputs/payment-architecture/work/公众号内容质量与选题建议-2026-11-29.md",
+      "destination": "docs/payment-architecture/work/公众号内容质量与选题建议-2026-11-29.md",
+      "source_sha256": "4c762f785289166ce89920d5dd01945d930159fb8bea88242b1b6f634118de1e",
+      "destination_sha256": "4c762f785289166ce89920d5dd01945d930159fb8bea88242b1b6f634118de1e",
+      "bytes": 13269
+    },
+    {
+      "source": "outputs/payment-architecture/两个请求都查到余额100-为什么还是会超扣.md",
+      "destination": "docs/payment-architecture/两个请求都查到余额100-为什么还是会超扣.md",
+      "source_sha256": "1e2e339d49fe57b0cdf26cf892a78e331d94ecd88819b8dc8ecc90f827514a58",
+      "destination_sha256": "1e2e339d49fe57b0cdf26cf892a78e331d94ecd88819b8dc8ecc90f827514a58",
+      "bytes": 7154
+    },
+    {
+      "source": "outputs/payment-architecture/四篇选题实施与发布验收.md",
+      "destination": "docs/payment-architecture/四篇选题实施与发布验收.md",
+      "source_sha256": "ef369bad8c56f977e09c933762cadc13685b3ee40fcad9584117f4c43d26f233",
+      "destination_sha256": "ef369bad8c56f977e09c933762cadc13685b3ee40fcad9584117f4c43d26f233",
+      "bytes": 2757
+    },
+    {
+      "source": "outputs/payment-architecture/架构图别再乱画-第三篇-从架构图到代码边界.md",
+      "destination": "docs/payment-architecture/架构图别再乱画-第三篇-从架构图到代码边界.md",
+      "source_sha256": "e9ca4899f97d8204bd0b6dedcf4b316588106792cc9c4f166141d0c889b9dcd7",
+      "destination_sha256": "e9ca4899f97d8204bd0b6dedcf4b316588106792cc9c4f166141d0c889b9dcd7",
+      "bytes": 16490
+    },
+    {
+      "source": "outputs/payment-architecture/架构图别再乱画-进阶-用五个问题审查架构.md",
+      "destination": "docs/payment-architecture/架构图别再乱画-进阶-用五个问题审查架构.md",
+      "source_sha256": "2ac4ba1f658b2fa02881bc2678c2efc899bb597ecd094be857ecc78b14f3549a",
+      "destination_sha256": "2ac4ba1f658b2fa02881bc2678c2efc899bb597ecd094be857ecc78b14f3549a",
+      "bytes": 15964
+    },
+    {
+      "source": "outputs/payment-architecture/架构图别再乱画：八类架构图的关系与选图方法.md",
+      "destination": "docs/payment-architecture/架构图别再乱画：八类架构图的关系与选图方法.md",
+      "source_sha256": "4ae99c3c6a3fab1428cd0a74f43b198b5e5a0050354f7fa02405e0e2994f5681",
+      "destination_sha256": "4ae99c3c6a3fab1428cd0a74f43b198b5e5a0050354f7fa02405e0e2994f5681",
+      "bytes": 11716
+    },
+    {
+      "source": "outputs/payment-architecture/渠道超时之后-这笔付款到底能不能重试.md",
+      "destination": "docs/payment-architecture/渠道超时之后-这笔付款到底能不能重试.md",
+      "source_sha256": "434b0a6612152a50a6f5986289de03a2ba2589841bdfe3969691b0e2c9a0388f",
+      "destination_sha256": "434b0a6612152a50a6f5986289de03a2ba2589841bdfe3969691b0e2c9a0388f",
+      "bytes": 6185
+    },
+    {
+      "source": "outputs/payment-architecture/退款已经成功-商户结算为什么仍可能多付.md",
+      "destination": "docs/payment-architecture/退款已经成功-商户结算为什么仍可能多付.md",
+      "source_sha256": "4b95c58e0506f484292e168742bb59ea8b5e6aba9fae7386f623114be98d7e12",
+      "destination_sha256": "4b95c58e0506f484292e168742bb59ea8b5e6aba9fae7386f623114be98d7e12",
+      "bytes": 6942
+    },
+    {
+      "source": "outputs/coach-change-driven-layered-architecture-stage-1.md",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/coach-change-driven-layered-architecture-stage-1.md",
+      "source_sha256": "1bfcdf94be555836b8cc56189ee1d362ad49b5ef47bf0419467b9df2b49e86cc",
+      "destination_sha256": "e358da70a0159ca4b2d21577da6fc463c3a5ad8915a3d952fe4dd60c80f176f6",
+      "bytes": 17894
+    },
+    {
+      "source": "outputs/coach-payment-account-ledger-balance-stage-5.md",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/coach-payment-account-ledger-balance-stage-5.md",
+      "source_sha256": "16c0ba41fe90bb5d822dff4d8f1af78d91a0d543453617be197c1815e3ae1a7a",
+      "destination_sha256": "16c0ba41fe90bb5d822dff4d8f1af78d91a0d543453617be197c1815e3ae1a7a",
+      "bytes": 31169
+    },
+    {
+      "source": "outputs/coach-payment-fee-clearing-settlement-payout-stage-6.md",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/coach-payment-fee-clearing-settlement-payout-stage-6.md",
+      "source_sha256": "388a5a35075c560923842a70fe746890a4375163472c1cc705ed5dc7480ad013",
+      "destination_sha256": "388a5a35075c560923842a70fe746890a4375163472c1cc705ed5dc7480ad013",
+      "bytes": 32875
+    },
+    {
+      "source": "outputs/coach-payment-order-attempt-payment-refund-stage-2.md",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/coach-payment-order-attempt-payment-refund-stage-2.md",
+      "source_sha256": "2ccb1543b61cd6b8bc97fff8652e97ff0bd7a6a952252620ffc399bd70536a05",
+      "destination_sha256": "7789b7d47a98a12e8b0098c0802724e6cadce8ba36b2a8aa18025b6f6f3a8cf9",
+      "bytes": 23941
+    },
+    {
+      "source": "outputs/coach-payment-reliable-operations-outbox-inbox-stage-4.md",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/coach-payment-reliable-operations-outbox-inbox-stage-4.md",
+      "source_sha256": "920aa3709f0cfc4b174487bcb4e574fa7508f918cbcf054c9aacdf17e8142d0b",
+      "destination_sha256": "920aa3709f0cfc4b174487bcb4e574fa7508f918cbcf054c9aacdf17e8142d0b",
+      "bytes": 30880
+    },
+    {
+      "source": "outputs/coach-payment-routing-channel-adapter-stage-3.md",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/coach-payment-routing-channel-adapter-stage-3.md",
+      "source_sha256": "e11575c802900a876f88a5d3a43456bf9ed3dd6ba88880821a140062c039de4a",
+      "destination_sha256": "e11575c802900a876f88a5d3a43456bf9ed3dd6ba88880821a140062c039de4a",
+      "bytes": 27456
+    },
+    {
+      "source": "outputs/coach-payment-scale-isolation-service-evolution-stage-8.md",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/coach-payment-scale-isolation-service-evolution-stage-8.md",
+      "source_sha256": "6b58b9458b7768ba0de93d8fa48c4627fc2f340b02eab3577b70111b6aaf7385",
+      "destination_sha256": "6b58b9458b7768ba0de93d8fa48c4627fc2f340b02eab3577b70111b6aaf7385",
+      "bytes": 27856
+    },
+    {
+      "source": "outputs/coach-payment-shared-risk-notification-authorization-stage-7.md",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/coach-payment-shared-risk-notification-authorization-stage-7.md",
+      "source_sha256": "06308f7d1e2b3068f8f6a09f6ea2f7778154f194a763ab41daf643d40ea73a35",
+      "destination_sha256": "06308f7d1e2b3068f8f6a09f6ea2f7778154f194a763ab41daf643d40ea73a35",
+      "bytes": 29161
+    },
+    {
+      "source": "outputs/assets/auth-csrf-defense.svg",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/assets/auth-csrf-defense.svg",
+      "source_sha256": "a5d9694a9db8946420365afdcf3e04ea06a8176f5dcc0af7221eb0c197aaddf6",
+      "destination_sha256": "a5d9694a9db8946420365afdcf3e04ea06a8176f5dcc0af7221eb0c197aaddf6",
+      "bytes": 3696
+    },
+    {
+      "source": "outputs/assets/auth-token-redis-map.svg",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/assets/auth-token-redis-map.svg",
+      "source_sha256": "71bc41c841e08f46514b0e28a2af954da043ad3046f31bc247965d14c5b484ee",
+      "destination_sha256": "71bc41c841e08f46514b0e28a2af954da043ad3046f31bc247965d14c5b484ee",
+      "bytes": 3944
+    },
+    {
+      "source": "outputs/assets/auth-trust-chain.svg",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/assets/auth-trust-chain.svg",
+      "source_sha256": "b929ad0ea35d63b88d8e525b0c07e3a8c73aed56331bfd7cdab010e61307489d",
+      "destination_sha256": "b929ad0ea35d63b88d8e525b0c07e3a8c73aed56331bfd7cdab010e61307489d",
+      "bytes": 5462
+    },
+    {
+      "source": "outputs/assets/change-driven-layered-architecture.svg",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/assets/change-driven-layered-architecture.svg",
+      "source_sha256": "1d404442761d7a7c3e932dfae2e5d3d61b55f18a0435bf6d0ad211611e7f89ba",
+      "destination_sha256": "1d404442761d7a7c3e932dfae2e5d3d61b55f18a0435bf6d0ad211611e7f89ba",
+      "bytes": 5125
+    },
+    {
+      "source": "outputs/assets/change-propagation-examples.svg",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/assets/change-propagation-examples.svg",
+      "source_sha256": "69123ea464d2ab4aa009901f1f7f61ecc51587511c818179fdd2abd4cadcd3b1",
+      "destination_sha256": "69123ea464d2ab4aa009901f1f7f61ecc51587511c818179fdd2abd4cadcd3b1",
+      "bytes": 3958
+    },
+    {
+      "source": "outputs/assets/double-payment-race-timeline.svg",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/assets/double-payment-race-timeline.svg",
+      "source_sha256": "9939703c23b0f7a9812f83e7fd5ae638f993c67a069d8ded926e92764b1a8e5f",
+      "destination_sha256": "9939703c23b0f7a9812f83e7fd5ae638f993c67a069d8ded926e92764b1a8e5f",
+      "bytes": 4672
+    },
+    {
+      "source": "outputs/assets/multi-channel-responsibility-map.svg",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/assets/multi-channel-responsibility-map.svg",
+      "source_sha256": "528434dfc5f450afee57cdd9db74a165c866928966dc740ead2667f91c3db8e7",
+      "destination_sha256": "528434dfc5f450afee57cdd9db74a165c866928966dc740ead2667f91c3db8e7",
+      "bytes": 6026
+    },
+    {
+      "source": "outputs/assets/payment-architecture-eight-stage-summary.svg",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/assets/payment-architecture-eight-stage-summary.svg",
+      "source_sha256": "8d138a7d594d9d7b881293d1f5289f3bebe677b315a436f1e45934ee0c2a638c",
+      "destination_sha256": "8d138a7d594d9d7b881293d1f5289f3bebe677b315a436f1e45934ee0c2a638c",
+      "bytes": 4946
+    },
+    {
+      "source": "outputs/assets/payment-clearing-allocation-example.svg",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/assets/payment-clearing-allocation-example.svg",
+      "source_sha256": "7bffb46e2db6ac3e2d918bde62623c31b4c4a85a1b6c2cd41e3a341452e6c21c",
+      "destination_sha256": "7bffb46e2db6ac3e2d918bde62623c31b4c4a85a1b6c2cd41e3a341452e6c21c",
+      "bytes": 3555
+    },
+    {
+      "source": "outputs/assets/payment-crash-recovery-timeline.svg",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/assets/payment-crash-recovery-timeline.svg",
+      "source_sha256": "699e782e538d412f1e4d38b3bc47015ed89a8a7d52ddb13360fc95594e8d3615",
+      "destination_sha256": "699e782e538d412f1e4d38b3bc47015ed89a8a7d52ddb13360fc95594e8d3615",
+      "bytes": 4987
+    },
+    {
+      "source": "outputs/assets/payment-data-capacity-evolution.svg",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/assets/payment-data-capacity-evolution.svg",
+      "source_sha256": "a05de8cc89058540d7d9b8703fed7e8dbec8e5597cd5cb382f8d9321d9f6dd3d",
+      "destination_sha256": "a05de8cc89058540d7d9b8703fed7e8dbec8e5597cd5cb382f8d9321d9f6dd3d",
+      "bytes": 3916
+    },
+    {
+      "source": "outputs/assets/payment-facts-domain-model.svg",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/assets/payment-facts-domain-model.svg",
+      "source_sha256": "93bf56b8dd90d91fd73458ea7e8948ad549d176f87836c2779030360e492a7fa",
+      "destination_sha256": "93bf56b8dd90d91fd73458ea7e8948ad549d176f87836c2779030360e492a7fa",
+      "bytes": 4970
+    },
+    {
+      "source": "outputs/assets/payment-fee-clearing-settlement-boundaries.svg",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/assets/payment-fee-clearing-settlement-boundaries.svg",
+      "source_sha256": "6ca67ae55b74e49c5ca11603a04cb6d68a7aeb85b940de7ddc68e6c9f2fa445c",
+      "destination_sha256": "6ca67ae55b74e49c5ca11603a04cb6d68a7aeb85b940de7ddc68e6c9f2fa445c",
+      "bytes": 4984
+    },
+    {
+      "source": "outputs/assets/payment-ledger-equity-income-expense.svg",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/assets/payment-ledger-equity-income-expense.svg",
+      "source_sha256": "6eadad73069fa86dbcb7433c521540c8150179fefc9d18d9d5b59fc4704923e7",
+      "destination_sha256": "6eadad73069fa86dbcb7433c521540c8150179fefc9d18d9d5b59fc4704923e7",
+      "bytes": 3035
+    },
+    {
+      "source": "outputs/assets/payment-ledger-fact-model.svg",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/assets/payment-ledger-fact-model.svg",
+      "source_sha256": "afeaf5683d137bc76e457ef6089fd99cc9c127d61130b1fbd6ac4d83d886f5ac",
+      "destination_sha256": "afeaf5683d137bc76e457ef6089fd99cc9c127d61130b1fbd6ac4d83d886f5ac",
+      "bytes": 4647
+    },
+    {
+      "source": "outputs/assets/payment-ledger-journal-postings.svg",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/assets/payment-ledger-journal-postings.svg",
+      "source_sha256": "d359fd5ee8e8359e5eee65d5986a43859a05c4f28170c4130c904752a3a80368",
+      "destination_sha256": "d359fd5ee8e8359e5eee65d5986a43859a05c4f28170c4130c904752a3a80368",
+      "bytes": 3585
+    },
+    {
+      "source": "outputs/assets/payment-ledger-refund-reservation.svg",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/assets/payment-ledger-refund-reservation.svg",
+      "source_sha256": "b428f485d781c61ffdf57dbc26b4e363a8a2418775c41affb80d22b1fa08a5e5",
+      "destination_sha256": "b428f485d781c61ffdf57dbc26b4e363a8a2418775c41affb80d22b1fa08a5e5",
+      "bytes": 4542
+    },
+    {
+      "source": "outputs/assets/payment-logical-to-physical-evolution.svg",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/assets/payment-logical-to-physical-evolution.svg",
+      "source_sha256": "e417c4a093a22bc8aad0bf3986bea1b4331e869b876adb3a0d012af237add075",
+      "destination_sha256": "e417c4a093a22bc8aad0bf3986bea1b4331e869b876adb3a0d012af237add075",
+      "bytes": 5109
+    },
+    {
+      "source": "outputs/assets/payment-outbox-inbox-transaction-boundaries.svg",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/assets/payment-outbox-inbox-transaction-boundaries.svg",
+      "source_sha256": "94e0b078fdbbb2102c3d6a84334dd2a15ca96e1059243ffa493ce9376c7ee4db",
+      "destination_sha256": "94e0b078fdbbb2102c3d6a84334dd2a15ca96e1059243ffa493ce9376c7ee4db",
+      "bytes": 4459
+    },
+    {
+      "source": "outputs/assets/payment-risk-evidence-action-recovery.svg",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/assets/payment-risk-evidence-action-recovery.svg",
+      "source_sha256": "51e39b483b1192fc82db4ad0ed9cd6096ec0d8f5467a587fe11b4aa44221fcc3",
+      "destination_sha256": "51e39b483b1192fc82db4ad0ed9cd6096ec0d8f5467a587fe11b4aa44221fcc3",
+      "bytes": 3759
+    },
+    {
+      "source": "outputs/assets/payment-risk-execution-modes.svg",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/assets/payment-risk-execution-modes.svg",
+      "source_sha256": "0850b290cb720a7d522d3201a815b58cc4bc3c0432d7701ec15d3bbf919fd685",
+      "destination_sha256": "0850b290cb720a7d522d3201a815b58cc4bc3c0432d7701ec15d3bbf919fd685",
+      "bytes": 4155
+    },
+    {
+      "source": "outputs/assets/payment-risk-rule-factor-plan.svg",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/assets/payment-risk-rule-factor-plan.svg",
+      "source_sha256": "9acd6b13863f8d1cfc42c12c5301e78d5901ecd9dee8c32ef608981f46ff75cb",
+      "destination_sha256": "9acd6b13863f8d1cfc42c12c5301e78d5901ecd9dee8c32ef608981f46ff75cb",
+      "bytes": 4112
+    },
+    {
+      "source": "outputs/assets/payment-settlement-independent-lifecycles.svg",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/assets/payment-settlement-independent-lifecycles.svg",
+      "source_sha256": "289f84e19dfa8209f1200975e616fdaca115426d0d87c0079bd6895dc22d6982",
+      "destination_sha256": "289f84e19dfa8209f1200975e616fdaca115426d0d87c0079bd6895dc22d6982",
+      "bytes": 4245
+    },
+    {
+      "source": "outputs/assets/payment-settlement-payout-claims.svg",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/assets/payment-settlement-payout-claims.svg",
+      "source_sha256": "b561ece9c0538f51cdf258150ff0ec0752753d410ff7bb6e5e2ce762bcc0f023",
+      "destination_sha256": "b561ece9c0538f51cdf258150ff0ec0752753d410ff7bb6e5e2ce762bcc0f023",
+      "bytes": 3991
+    },
+    {
+      "source": "outputs/assets/payment-shared-platform-responsibilities.svg",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/assets/payment-shared-platform-responsibilities.svg",
+      "source_sha256": "e3dde6bfb2c93cea74ccec5adebf73657b50f8b020507367c95c278fc1a30552",
+      "destination_sha256": "e3dde6bfb2c93cea74ccec5adebf73657b50f8b020507367c95c278fc1a30552",
+      "bytes": 4742
+    },
+    {
+      "source": "outputs/assets/payment-three-independent-lifecycles.svg",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/assets/payment-three-independent-lifecycles.svg",
+      "source_sha256": "b3b7f2c713db766c019087213f129b7b7d2c2bea829d8fde2c31d33b7f46cd91",
+      "destination_sha256": "b3b7f2c713db766c019087213f129b7b7d2c2bea829d8fde2c31d33b7f46cd91",
+      "bytes": 3426
+    },
+    {
+      "source": "outputs/assets/payment-worker-lease-fencing.svg",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/assets/payment-worker-lease-fencing.svg",
+      "source_sha256": "1f5370220d2580f394727c02d4c575b1992f38383c8d397f952c7c306e2131ae",
+      "destination_sha256": "1f5370220d2580f394727c02d4c575b1992f38383c8d397f952c7c306e2131ae",
+      "bytes": 4045
+    },
+    {
+      "source": "outputs/assets/payment-workload-isolation-capacity.svg",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/assets/payment-workload-isolation-capacity.svg",
+      "source_sha256": "cb10667a4a2d1d28e1b3f0ff14f47067bf037611ba239279380c9709cbb52372",
+      "destination_sha256": "cb10667a4a2d1d28e1b3f0ff14f47067bf037611ba239279380c9709cbb52372",
+      "bytes": 3717
+    },
+    {
+      "source": "outputs/assets/routing-eligibility-and-score.svg",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/assets/routing-eligibility-and-score.svg",
+      "source_sha256": "3380d1fc96394e611c27962b75e8d1ad22593840dfe12de64b4a2123ca57553c",
+      "destination_sha256": "3380d1fc96394e611c27962b75e8d1ad22593840dfe12de64b4a2123ca57553c",
+      "bytes": 3898
+    },
+    {
+      "source": "outputs/assets/unknown-outcome-retry-boundary.svg",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/assets/unknown-outcome-retry-boundary.svg",
+      "source_sha256": "edb98e0a402c630f49a575ed915d778a4b77f7543fde42e5db780ee49978cc29",
+      "destination_sha256": "edb98e0a402c630f49a575ed915d778a4b77f7543fde42e5db780ee49978cc29",
+      "bytes": 4054
+    },
+    {
+      "source": "outputs/examples/architecture-stage-8-capacity.json",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/examples/architecture-stage-8-capacity.json",
+      "source_sha256": "f7b64cd5d1f913cfe54b1633246cf990937c2161bd4e7cd59d23746058f18c86",
+      "destination_sha256": "f7b64cd5d1f913cfe54b1633246cf990937c2161bd4e7cd59d23746058f18c86",
+      "bytes": 910
+    },
+    {
+      "source": "outputs/examples/ledger-stage-5-journals.json",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/examples/ledger-stage-5-journals.json",
+      "source_sha256": "087bfd2300c21aba7c13447ea42201f01eb30d8423e7aa7242965170ee7a7ec2",
+      "destination_sha256": "087bfd2300c21aba7c13447ea42201f01eb30d8423e7aa7242965170ee7a7ec2",
+      "bytes": 5659
+    },
+    {
+      "source": "outputs/examples/risk-stage-7/engine.go",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/examples/risk-stage-7/engine.go",
+      "source_sha256": "a424d8a6f5ad85f841bf1380faac7457b19374540c42d7f76e7ac4f38a2edb24",
+      "destination_sha256": "a424d8a6f5ad85f841bf1380faac7457b19374540c42d7f76e7ac4f38a2edb24",
+      "bytes": 18791
+    },
+    {
+      "source": "outputs/examples/risk-stage-7/engine_test.go",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/examples/risk-stage-7/engine_test.go",
+      "source_sha256": "3344e2958d70041e3df3a6671ba9298e8a05651e5458b877a3a48054e5e5c013",
+      "destination_sha256": "3344e2958d70041e3df3a6671ba9298e8a05651e5458b877a3a48054e5e5c013",
+      "bytes": 11542
+    },
+    {
+      "source": "outputs/examples/risk-stage-7/go.mod",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/examples/risk-stage-7/go.mod",
+      "source_sha256": "8046753136a93153a1b2a7b58b1d651ca5ff4beae9f135751ab2f3fb63f08f26",
+      "destination_sha256": "8046753136a93153a1b2a7b58b1d651ca5ff4beae9f135751ab2f3fb63f08f26",
+      "bytes": 556
+    },
+    {
+      "source": "outputs/examples/risk-stage-7/go.sum",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/examples/risk-stage-7/go.sum",
+      "source_sha256": "2e323d6c295b5c52a3377749169e2c4507dcdbb839783fba38c747f9958380d2",
+      "destination_sha256": "2e323d6c295b5c52a3377749169e2c4507dcdbb839783fba38c747f9958380d2",
+      "bytes": 2055
+    },
+    {
+      "source": "outputs/examples/risk-stage-7/scenario.json",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/examples/risk-stage-7/scenario.json",
+      "source_sha256": "ae90921c203c16809d50cf229d36b6e86f15b01841175cbe027df5bd2242fc86",
+      "destination_sha256": "ae90921c203c16809d50cf229d36b6e86f15b01841175cbe027df5bd2242fc86",
+      "bytes": 1120
+    },
+    {
+      "source": "outputs/examples/settlement-stage-6-scenario.json",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/examples/settlement-stage-6-scenario.json",
+      "source_sha256": "b0f3be60ab78a5dda6b2adc1b682ac4d7933a2dfc1ef053ac8977fafe3d1a0a2",
+      "destination_sha256": "b0f3be60ab78a5dda6b2adc1b682ac4d7933a2dfc1ef053ac8977fafe3d1a0a2",
+      "bytes": 1165
+    },
+    {
+      "source": "outputs/examples/verify-architecture-stage-8-capacity.mjs",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/examples/verify-architecture-stage-8-capacity.mjs",
+      "source_sha256": "ce1590ccba3ad9653dcdbcfeddd071be1f0a74126013f2810090dc4191780300",
+      "destination_sha256": "ce1590ccba3ad9653dcdbcfeddd071be1f0a74126013f2810090dc4191780300",
+      "bytes": 7392
+    },
+    {
+      "source": "outputs/examples/verify-ledger-stage-5.mjs",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/examples/verify-ledger-stage-5.mjs",
+      "source_sha256": "de93ffe84cc1b7bcf9cccf39910e8958d57eb4aa98078b1b3d8f3b1028e88339",
+      "destination_sha256": "de93ffe84cc1b7bcf9cccf39910e8958d57eb4aa98078b1b3d8f3b1028e88339",
+      "bytes": 7631
+    },
+    {
+      "source": "outputs/examples/verify-settlement-stage-6.mjs",
+      "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/examples/verify-settlement-stage-6.mjs",
+      "source_sha256": "74d4f97aed7c9777b49cc22c422a6679d1b9993871a4ab4810882529e8489812",
+      "destination_sha256": "74d4f97aed7c9777b49cc22c422a6679d1b9993871a4ab4810882529e8489812",
+      "bytes": 17181
+    },
+    {
+      "source": "outputs/coach-bff-authentication-session-principles-and-practice.md",
+      "destination": "docs/wechat-bff-authentication-session-principles-and-practice.md",
+      "source_sha256": "f79056c593525d990acf958e58d188e93a4df1da2c86565e80697b7a9d589352",
+      "destination_sha256": "daf5d73d32c801a4b95c6c1f65d09857af12e69d32a34c215e2a8cd31d29542e",
+      "bytes": 22675
+    },
+    {
+      "source": "outputs/assets/auth-trust-chain.svg",
+      "destination": "docs/wechat-bff-authentication-assets/auth-trust-chain.svg",
+      "source_sha256": "b929ad0ea35d63b88d8e525b0c07e3a8c73aed56331bfd7cdab010e61307489d",
+      "destination_sha256": "b929ad0ea35d63b88d8e525b0c07e3a8c73aed56331bfd7cdab010e61307489d",
+      "bytes": 5462
+    },
+    {
+      "source": "outputs/assets/auth-token-redis-map.svg",
+      "destination": "docs/wechat-bff-authentication-assets/auth-token-redis-map.svg",
+      "source_sha256": "71bc41c841e08f46514b0e28a2af954da043ad3046f31bc247965d14c5b484ee",
+      "destination_sha256": "71bc41c841e08f46514b0e28a2af954da043ad3046f31bc247965d14c5b484ee",
+      "bytes": 3944
+    },
+    {
+      "source": "outputs/assets/auth-csrf-defense.svg",
+      "destination": "docs/wechat-bff-authentication-assets/auth-csrf-defense.svg",
+      "source_sha256": "a5d9694a9db8946420365afdcf3e04ea06a8176f5dcc0af7221eb0c197aaddf6",
+      "destination_sha256": "a5d9694a9db8946420365afdcf3e04ea06a8176f5dcc0af7221eb0c197aaddf6",
+      "bytes": 3696
+    }
+  ],
+  "post_migration_adjustments": {
+    "date": "2026-11-30",
+    "source_sha256": "Original source digests remain unchanged. Destination digests and byte counts reflect the formatting cleanup.",
+    "files": [
+      {
+        "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/coach-change-driven-layered-architecture-stage-1.md",
+        "reason": "Remove extra blank lines at end of file; body unchanged."
+      },
+      {
+        "destination": "docs/article-archive/external-drafts/2026-11-29/du-y-outputs/coach-payment-order-attempt-payment-refund-stage-2.md",
+        "reason": "Remove extra blank lines at end of file; body unchanged."
+      },
+      {
+        "destination": "docs/wechat-bff-authentication-session-principles-and-practice.md",
+        "reason": "Remove extra blank lines at end of file; body unchanged."
+      },
+      {
+        "destination": "docs/payment-architecture/payment-architecture-labs/metrics-template.csv",
+        "reason": "Normalize CSV line endings to LF; fields and rows unchanged."
+      },
+      {
+        "destination": "docs/payment-architecture/payment-architecture-labs.zip",
+        "reason": "Refresh packaged metrics template to match normalized source files."
+      }
+    ]
+  }
+}

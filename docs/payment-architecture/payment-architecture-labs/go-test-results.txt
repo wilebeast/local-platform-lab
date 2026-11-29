@@ -1,0 +1,21 @@
+=== RUN   TestNotificationFailureDoesNotReexecutePayment
+    contracts_test.go:68: HTTP 500 twice, then delivered; posted=7000 captures=1 notices=1
+--- PASS: TestNotificationFailureDoesNotReexecutePayment (0.00s)
+=== RUN   TestCompletedResultReplayDoesNotDuplicateCaptureOrNotice
+--- PASS: TestCompletedResultReplayDoesNotDuplicateCaptureOrNotice (0.00s)
+=== RUN   TestCapturedReservationCannotBeReleased
+--- PASS: TestCapturedReservationCannotBeReleased (0.00s)
+=== RUN   TestTimeoutAfterPaymentUsesQueryInsteadOfNewPayment
+    contracts_test.go:119: OP1 applied before timeout; original query confirms it; transfers=1
+--- PASS: TestTimeoutAfterPaymentUsesQueryInsteadOfNewPayment (0.00s)
+=== RUN   TestDocumentedIdempotentReplayKeepsOriginalIdentity
+--- PASS: TestDocumentedIdempotentReplayKeepsOriginalIdentity (0.00s)
+=== RUN   TestNotFoundAloneDoesNotAuthorizeResend
+--- PASS: TestNotFoundAloneDoesNotAuthorizeResend (0.00s)
+=== RUN   TestUnknownWithoutQueryOrSafeReplayStaysPending
+--- PASS: TestUnknownWithoutQueryOrSafeReplayStaysPending (0.00s)
+=== RUN   TestNewRequestIDCanDuplicateAnAlreadyPaidOperation
+    contracts_test.go:171: unsafe counterexample: OP1 and OP2 both applied; transfers=2
+--- PASS: TestNewRequestIDCanDuplicateAnAlreadyPaidOperation (0.00s)
+PASS
+ok  	example.org/payment-architecture-labs	2.545s

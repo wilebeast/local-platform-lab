@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L9,5 L0,10 Z" fill="#52657c"/></marker></defs>
+<rect width="1080" height="1080" fill="#f7f9fc"/>
+<text x="60" y="65" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="36" fill="#26364a" font-weight="600" text-anchor="start">让四个模块分别维护自己的规则</text>
+<text x="60" y="107" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="24" fill="#62748b" font-weight="400" text-anchor="start">职责与调用视图 · 同进程候选设计 · 箭头不表示执行顺序</text>
+<rect x="60" y="155" width="960" height="190" rx="18" fill="#e9f0ff" stroke="#8daae1" stroke-width="2"/>
+<text x="100" y="210" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="32" fill="#26364a" font-weight="600" text-anchor="start">payout：出款业务与用例编排</text>
+<text x="100" y="263" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="28" fill="#26364a" font-weight="400" text-anchor="start">认回同一申请，决定等待、完成或取消</text>
+<text x="100" y="307" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="28" fill="#26364a" font-weight="400" text-anchor="start">请求资金动作、渠道执行，安排结果通知</text>
+<path d="M190,345 L190,505" fill="none" stroke="#52657c" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="190" y="427" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="27" fill="#26364a" font-weight="400" text-anchor="middle">资金请求</text>
+<path d="M490,345 L490,505" fill="none" stroke="#52657c" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="477" y="398" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="24" fill="#26364a" font-weight="400" text-anchor="end">执行请求</text>
+<path d="M610,505 L610,345" fill="none" stroke="#52657c" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="625" y="457" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="24" fill="#26364a" font-weight="400" text-anchor="start">确认结果</text>
+<path d="M890,345 L890,505" fill="none" stroke="#52657c" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="890" y="427" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="27" fill="#26364a" font-weight="400" text-anchor="middle">通知工作</text>
+<rect x="40" y="505" width="300" height="330" rx="18" fill="#edf6f1" stroke="#9cbea9" stroke-width="2"/>
+<rect x="390" y="505" width="300" height="330" rx="18" fill="#fff5e8" stroke="#d6b78b" stroke-width="2"/>
+<rect x="740" y="505" width="300" height="330" rx="18" fill="#f1edfa" stroke="#b4a2d6" stroke-width="2"/>
+<text x="70" y="560" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="30" fill="#26364a" font-weight="600" text-anchor="start">ledger：账本</text>
+<text x="70" y="615" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="25" fill="#26364a" font-weight="400" text-anchor="start">预占 / 消费 / 释放</text>
+<text x="70" y="660" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="25" fill="#26364a" font-weight="400" text-anchor="start">余额与预占约束</text>
+<text x="70" y="705" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="25" fill="#26364a" font-weight="400" text-anchor="start">操作幂等、凭证</text>
+<text x="70" y="775" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="25" fill="#26364a" font-weight="400" text-anchor="start">私有：资金写入</text>
+<text x="420" y="560" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="30" fill="#26364a" font-weight="600" text-anchor="start">channel：渠道</text>
+<text x="420" y="615" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="25" fill="#26364a" font-weight="400" text-anchor="start">执行 / 查单 / 撤销</text>
+<text x="420" y="660" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="25" fill="#26364a" font-weight="400" text-anchor="start">归一化外部结果</text>
+<text x="420" y="705" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="25" fill="#26364a" font-weight="400" text-anchor="start">保留操作与证据</text>
+<text x="420" y="775" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="25" fill="#26364a" font-weight="400" text-anchor="start">私有：渠道协议</text>
+<text x="770" y="560" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="29" fill="#26364a" font-weight="600" text-anchor="start">notification</text>
+<text x="770" y="615" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="25" fill="#26364a" font-weight="400" text-anchor="start">投递通知</text>
+<text x="770" y="660" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="25" fill="#26364a" font-weight="400" text-anchor="start">记录尝试与进度</text>
+<text x="770" y="705" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="25" fill="#26364a" font-weight="400" text-anchor="start">退避与重试</text>
+<text x="770" y="775" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="25" fill="#26364a" font-weight="400" text-anchor="start">私有：投递状态</text>
+<rect x="60" y="900" width="960" height="115" rx="18" fill="#fff" stroke="#cfd9e6" stroke-width="2"/>
+<text x="90" y="946" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="28" fill="#26364a" font-weight="500" text-anchor="start">规则留在拥有者内部；调用方通过契约请求动作。</text>
+<text x="90" y="988" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="27" fill="#62748b" font-weight="400" text-anchor="start">失败从相应工作继续，不重做已完成的付款。</text>
+</svg>

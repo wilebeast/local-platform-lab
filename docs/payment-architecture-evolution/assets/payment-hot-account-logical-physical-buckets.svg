@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1100" viewBox="0 0 1400 1100" role="img" aria-labelledby="title desc">
+  <title id="title">业务账户、逻辑余额桶与物理落点</title>
+  <desc id="desc">平台手续费收入是汇总分组，下面四个独立记账账户作为逻辑桶。初期四桶可存在同库同表的不同行。后续可将不同桶映射到不同数据库，但需另行保证跨账户和跨分片的原子入账。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#60779c"/></marker>
+    <style>text{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}.title{font-size:35px;font-weight:700;fill:#17233c}.sub{font-size:20px;fill:#586b88}.head{font-size:25px;font-weight:700;fill:#253855}.body{font-size:23px;fill:#3d5271}.small{font-size:21px;fill:#526781}.line{fill:none;stroke:#60779c;stroke-width:3;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="1400" height="1100" rx="28" fill="#f4f7fd"/>
+  <text x="50" y="65" class="title">逻辑层拆开写入点，物理层决定落在哪里</text>
+  <text x="50" y="107" class="sub">热点账户 · 数据与部署映射视图 · 此图采用“每个桶一个独立记账子账户”的候选模型</text>
+  <rect x="50" y="147" width="1300" height="96" rx="18" fill="#263c6d"/>
+  <text x="80" y="188" style="font-size:27px;font-weight:700;fill:#fff">业务视图：平台手续费收入 / USD</text>
+  <text x="80" y="226" style="font-size:21px;fill:#dce6fc">只负责汇总分组；每笔交易不再同步更新一条公共父余额。</text>
+  <path d="M220 243V295" class="line"/>
+  <path d="M540 243V295" class="line"/>
+  <path d="M860 243V295" class="line"/>
+  <path d="M1180 243V295" class="line"/>
+  <rect x="70" y="295" width="300" height="128" rx="18" fill="#e6efff" stroke="#bbcee9"/>
+  <rect x="390" y="295" width="300" height="128" rx="18" fill="#e6efff" stroke="#bbcee9"/>
+  <rect x="710" y="295" width="300" height="128" rx="18" fill="#e6efff" stroke="#bbcee9"/>
+  <rect x="1030" y="295" width="300" height="128" rx="18" fill="#e6efff" stroke="#bbcee9"/>
+  <text x="100" y="344" class="head">bucket_0</text><text x="100" y="389" class="small">account: fee_usd_b0</text>
+  <text x="420" y="344" class="head">bucket_1</text><text x="420" y="389" class="small">account: fee_usd_b1</text>
+  <text x="740" y="344" class="head">bucket_2</text><text x="740" y="389" class="small">account: fee_usd_b2</text>
+  <text x="1060" y="344" class="head">bucket_3</text><text x="1060" y="389" class="small">account: fee_usd_b3</text>
+  <text x="70" y="470" class="body">稳定业务键选择桶；Postings 固定引用实际 account_id，重试不改变入账归属。</text>
+  <rect x="50" y="514" width="1300" height="171" rx="18" fill="#eaf7f0" stroke="#afd6c2"/>
+  <text x="80" y="559" class="head">物理选择 A：同一个数据库、同一张余额表、四条不同记录</text>
+  <text x="80" y="605" class="body">ledger_db / ledger_balances</text>
+  <text x="80" y="649" class="small">row: fee_usd_b0　　row: fee_usd_b1　　row: fee_usd_b2　　row: fee_usd_b3</text>
+  <text x="70" y="733" class="body">只有当共享数据库资源成为瓶颈，才进一步评估下面的物理分布。</text>
+  <rect x="50" y="771" width="620" height="127" rx="18" fill="#fff" stroke="#bbcee9"/>
+  <rect x="710" y="771" width="640" height="127" rx="18" fill="#fff" stroke="#bbcee9"/>
+  <text x="80" y="817" class="head">物理选择 B：数据库 A</text>
+  <text x="80" y="864" class="body">bucket_0、bucket_1 的数据</text>
+  <text x="740" y="817" class="head">物理选择 B：数据库 B</text>
+  <text x="740" y="864" class="body">bucket_2、bucket_3 的数据</text>
+  <rect x="50" y="944" width="1300" height="103" rx="18" fill="#fff3e4" stroke="#e0c79e"/>
+  <text x="80" y="986" class="head">跨数据库的落点只是候选，不是已解决的资金事务方案。</text>
+  <text x="80" y="1025" class="small">多账户凭证的原子性、业务幂等、迁移所有权，以及一致口径的汇总，需要单独设计。</text>
+</svg>

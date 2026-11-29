@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">双提交 Cookie 的 CSRF 防护</title>
+  <desc id="desc">对比合法同源页面与恶意跨站页面提交请求时是否能够构造匹配的 CSRF Header。</desc>
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fbfcff"/><stop offset="1" stop-color="#fff7f0"/></linearGradient>
+    <filter id="s3" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#22355c" flood-opacity=".13"/></filter>
+    <marker id="g3" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2f9d75"/></marker>
+    <marker id="r3" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#d45b65"/></marker>
+    <style>.t{font:700 33px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;fill:#17233c}.h{font:700 22px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;fill:#1d2b49}.b{font:400 16px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;fill:#536078}.code{font:500 15px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#30415f}.ok{font:700 18px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;fill:#27815f}.bad{font:700 18px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;fill:#b74450}</style>
+  </defs>
+  <rect width="1200" height="630" rx="28" fill="url(#bg3)"/>
+  <text x="55" y="67" class="t">为什么 Cookie Token 与 Header Token 相等就能防 CSRF？</text>
+  <text x="55" y="99" class="b">浏览器会自动带 Cookie，但跨站页面读不到目标站点的随机 CSRF Token</text>
+
+  <g filter="url(#s3)">
+    <rect x="55" y="145" width="520" height="390" rx="24" fill="#fff" stroke="#cae8dc"/>
+    <rect x="625" y="145" width="520" height="390" rx="24" fill="#fff" stroke="#f0cfd3"/>
+  </g>
+  <rect x="55" y="145" width="520" height="65" rx="24" fill="#e5f7f0"/><text x="85" y="187" class="h">合法同源页面 platform.example</text>
+  <text x="85" y="250" class="b">① 能读取自己的 csrf_token Cookie</text>
+  <text x="85" y="290" class="code">Cookie: csrf_token=random-abc</text>
+  <text x="85" y="342" class="b">② 主动写入相同的请求头</text>
+  <text x="85" y="382" class="code">X-CSRF-Token: random-abc</text>
+  <path d="M160 424H455" stroke="#2f9d75" stroke-width="3" marker-end="url(#g3)"/>
+  <text x="85" y="476" class="ok">Cookie Token == Header Token → 通过</text>
+  <text x="85" y="508" class="b">请求来自能够读取目标域 Cookie 的页面</text>
+
+  <rect x="625" y="145" width="520" height="65" rx="24" fill="#fff0f1"/><text x="655" y="187" class="h">恶意跨站页面 evil.example</text>
+  <text x="655" y="250" class="b">① 浏览器可能自动携带目标站 Cookie</text>
+  <text x="655" y="290" class="b">② 但同源策略禁止读取其内容</text>
+  <text x="655" y="342" class="b">③ 普通表单不能设置自定义 Header</text>
+  <text x="655" y="382" class="code">X-CSRF-Token: ???</text>
+  <path d="M730 424H1025" stroke="#d45b65" stroke-width="3" marker-end="url(#r3)"/>
+  <text x="655" y="476" class="bad">Cookie Token != Header Token → 拒绝</text>
+  <text x="655" y="508" class="b">还需配合 SameSite、Origin 与严格 CORS</text>
+
+  <rect x="55" y="565" width="1090" height="36" rx="10" fill="#243963"/>
+  <text x="75" y="589" style="font:500 15px -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;fill:#fff">CSRF Token 防跨站伪造，不防同源 XSS；一旦恶意脚本进入真实页面，它同样能够读取 Token。</text>
+</svg>

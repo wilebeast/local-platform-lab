@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1400" viewBox="0 0 1400 1400" role="img" aria-labelledby="title desc">
+  <title id="title">用超时取消与迟到成功走查出款协作</title>
+  <desc id="desc">先持久化出款单和资金操作意图，再预占资金、执行渠道操作。渠道超时后保持必要预占，取消意图不能替代撤销确认。迟到成功被可靠交接后，确认原预占，再按契约裁决业务成功。每个模块的本地提交并不是跨库原子事务。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#586f96"/></marker>
+    <style>text{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}.title{font-size:35px;font-weight:700;fill:#182841}.sub{font-size:21px;fill:#586b86}.head{font-size:27px;font-weight:700;fill:#253b5b}.body{font-size:24px;fill:#3e5676}.small{font-size:21px;fill:#506887}.line{fill:none;stroke:#586f96;stroke-width:3;marker-end:url(#arrow)}.fact{stroke-dasharray:10 7}.life{stroke:#b4c2d7;stroke-width:2;stroke-dasharray:6 7}</style>
+  </defs>
+  <rect width="1400" height="1400" rx="28" fill="#f4f7fd"/>
+  <text x="50" y="65" class="title">把一个异常场景真正走完，边界才会显露</text>
+  <text x="50" y="108" class="sub">用例协作时序图 · 读者：研发 · 决策：完成点与恢复依据 · 自上而下表示顺序</text>
+  <rect x="50" y="145" width="1300" height="76" rx="17" fill="#e5eeff" stroke="#b8ccec"/>
+  <text x="80" y="191" class="body">前置：出款单 PO1、资金操作 R1 与待执行意图已持久化；以下展示关键交接。</text>
+  <rect x="30" y="250" width="260" height="80" rx="17" fill="#e5eeff" stroke="#b8ccec"/>
+  <rect x="520" y="250" width="260" height="80" rx="17" fill="#e9f6ed" stroke="#acd2ba"/>
+  <rect x="1030" y="250" width="320" height="80" rx="17" fill="#fff2e1" stroke="#dfc5a0"/>
+  <text x="95" y="300" class="head">出款模块</text>
+  <text x="585" y="300" class="head">账本模块</text>
+  <text x="1095" y="300" class="head">渠道对接模块</text>
+  <path d="M160 330V1130M650 330V1130M1190 330V1130" class="life"/>
+  <path d="M160 390H650" class="line"/>
+  <text x="190" y="368" class="body">① Reserve(R1)：原子预占指定资金</text>
+  <path d="M650 470H160" class="line fact"/>
+  <text x="190" y="445" class="small">可信预占结果；丢回复时可按 R1 查询或幂等重试</text>
+  <path d="M160 570H1190" class="line"/>
+  <text x="190" y="545" class="body">② 提交渠道操作；OP1 先持久化，再按执行条件调用外部渠道</text>
+  <path d="M1190 680H160" class="line fact"/>
+  <text x="355" y="653" class="body">③ 超时：外部结果未知，保留必要预占</text>
+  <rect x="55" y="725" width="820" height="77" rx="17" fill="#fff2e1" stroke="#dfc5a0"/>
+  <text x="85" y="774" class="body">④ 收到取消意图；等待撤销确认或可信最终结果</text>
+  <path d="M1190 875H160" class="line fact"/>
+  <text x="340" y="848" class="body">⑤ 迟到成功：可靠保存并交接渠道成功事实</text>
+  <path d="M160 980H650" class="line"/>
+  <text x="190" y="953" class="body">⑥ Capture：幂等确认原预占 R1</text>
+  <path d="M650 1075H160" class="line fact"/>
+  <text x="190" y="1048" class="body">资金动作完成证据；丢回复不重复扣账</text>
+  <rect x="50" y="1165" width="1300" height="178" rx="20" fill="#263c6d"/>
+  <text x="80" y="1212" style="font-size:26px;font-weight:700;fill:#fff">⑦ 出款按完成契约裁决业务成功；通知投递状态独立管理。</text>
+  <text x="80" y="1258" style="font-size:23px;fill:#e0e9fb">实线 = 命令；虚线 = 结果或事实；灰色竖线 = 各模块的逻辑时间线。</text>
+  <text x="80" y="1304" style="font-size:23px;fill:#e0e9fb">每项本地更新都需要明确持久化边界；箭头不构成跨数据库原子事务。</text>
+</svg>

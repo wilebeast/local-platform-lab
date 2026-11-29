@@ -1,0 +1,71 @@
+# 公众号文章索引
+
+公众号正文、配图、随文代码与实验附件统一在本项目内维护。
+此索引用于查找本地稿件；迁移不代表发表，也不改变各篇已有的线上状态。
+
+新增正文直接写入项目 docs 的相应主题目录。外部临时目录只保留迁移入口。
+
+## 架构图与资金系统专题
+
+- [架构图别再乱画：八类架构图，到底是什么关系？](<../payment-architecture/架构图别再乱画：八类架构图的关系与选图方法.md>)
+- [架构图别再乱画（进阶）：图画完了，怎么证明架构合理？](<../payment-architecture/架构图别再乱画-进阶-用五个问题审查架构.md>)
+- [架构图别再乱画（三）：图上分了模块，代码为什么还没解耦？](<../payment-architecture/架构图别再乱画-第三篇-从架构图到代码边界.md>)
+- [渠道超时之后，这笔付款到底能不能重试？](<../payment-architecture/渠道超时之后-这笔付款到底能不能重试.md>)
+- [两个请求都查到余额 100，为什么还是会超扣？](<../payment-architecture/两个请求都查到余额100-为什么还是会超扣.md>)
+- [退款已经成功，商户结算为什么仍可能多付？](<../payment-architecture/退款已经成功-商户结算为什么仍可能多付.md>)
+
+## 支付架构演进系列
+
+- [为什么接口改名、增加风控、修改手续费，不应该改在同一个地方？](<../payment-architecture-evolution/coach-change-driven-layered-architecture-stage-1.md>)
+- [一次订单为什么装不下两次支付？](<../payment-architecture-evolution/coach-payment-order-attempt-payment-refund-stage-2.md>)
+- [接入第二个支付渠道，为什么不能只加一个 Adapter？](<../payment-architecture-evolution/coach-payment-routing-channel-adapter-stage-3.md>)
+- [渠道已扣款，服务却宕机了：一个重试任务为什么还不够？](<../payment-architecture-evolution/coach-payment-reliable-operations-outbox-inbox-stage-4.md>)
+- [支付记录都在，为什么商户余额还是说不清？](<../payment-architecture-evolution/coach-payment-account-ledger-balance-stage-5.md>)
+- [用户已经付了钱，为什么商户还没收到？](<../payment-architecture-evolution/coach-payment-fee-clearing-settlement-payout-stage-6.md>)
+- [收款、提现、卡交易都有风控，为什么不能直接合成一个大服务？](<../payment-architecture-evolution/coach-payment-shared-risk-notification-authorization-stage-7.md>)
+- [模块已经分清楚了，什么时候才值得拆成微服务？](<../payment-architecture-evolution/coach-payment-scale-isolation-service-evolution-stage-8.md>)
+- [热点账户怎么治？从业务用例推导八类方案，讲透逻辑分桶与物理分片](<../payment-architecture-evolution/coach-payment-hot-account-use-case-evolution.md>)
+
+## 认证、权限与通知
+
+- [从一次登录开始，讲清 JWT、Cookie、Refresh Token 与 API 网关安全（配图版）](<../wechat-authentication-security-with-images.md>)
+- [从一次登录开始，讲清 JWT、Cookie、Refresh Token 与 API 网关安全（文字版）](<../wechat-authentication-security.md>)
+- [从 JWT 到可撤销会话：我们在本地 Kubernetes 集群落地 BFF 认证治理](<../wechat-bff-auth-session-governance-practice.md>)
+- [一次登录之后，系统究竟做了什么？](<../wechat-bff-authentication-session-principles-and-practice.md>)
+- [从一把 API Key 开始，亲手拆解 Ed25519 接口认证](<../wechat-ed25519-api-key-principles-and-practice.md>)
+- [外部系统回调，不只是一个 HTTP 接口：多 Provider 入站 Webhook 原理与实战](<../wechat-inbound-webhook-principles-and-practice.md>)
+- [从一封本地邮件开始：亲手拆解通知服务的安全与可靠性](<../wechat-notification-service-principles-and-practice.md>)
+- [密码没有上网：我们在本地 Kubernetes 集群里完整跑通了 Passkey](<../wechat-passkey-principles-and-practice.md>)
+- [从“登录成功”到“允许访问”：在本地 Kubernetes 集群落地一套可实时生效的 RBAC](<../wechat-rbac-principles-and-practice.md>)
+- [从密码登录到 TOTP 双因素认证：一套本地微服务的安全加固实践](<../wechat-totp-2fa-principles-and-practice.md>)
+- [从“用户登录”到“账户上下文”：在 Kind 集群实战 User、BFF 与可信 RPC](<../wechat-user-bff-account-context-coach-practice.md>)
+- [从一条 `profile.updated` 开始：亲手搭建可靠 Webhook 的原理与实践](<../wechat-webhook-principles-and-practice.md>)
+
+## 卡、账本与资金流
+
+- [一笔支付之后，钱到底去了哪里：从渠道入金、商户出金到对账冲正的完整实战](<../wechat-acquiring-payin-payout-reconciliation-practice.md>)
+- [一张企业卡背后的系统：从申请、授权到清算退款的 Kind 实战](<../wechat-enterprise-card-principles-and-practice.md>)
+- [从 100000 入金开始：亲手搭建一套可审计的复式账本](<../wechat-operational-ledger-principles-and-practice.md>)
+- [别把虚拟账户当成一串银行卡号：从异步开户到可信入账的完整实战](<../wechat-virtual-account-principles-and-practice.md>)
+
+## 风控与数据平台
+
+- [风控特征工程学习指南：从业务信号到特征平台](<../risk-feature-engineering-learning-guide.md>)
+- [风控特征到底是什么？从五笔交易到一条拦截规则，亲手跑一遍](<../wechat-chronon-feature-engineering-coach-practice.md>)
+- [从一次同步拦截到实时、近线与离线：在 Kind 集群搭建一套可解释风控平台](<../wechat-risk-control-platform-principles-and-practice.md>)
+- [一张风险画像为什么会越存越多：从 DWD、DWS 到 Feature Factor 的教练实战](<../wechat-risk-data-plane-feature-factor-practice.md>)
+- [从一次提现风控说起：如何设计可复用的风险因子体系](<../wechat-risk-factor-design-principles-and-practice.md>)
+- [把主体事实与能力准入接成一条线：从“资料档案”到统一风控决策平台](<../wechat-unified-risk-control-subject-eligibility-practice.md>)
+
+## 其他工程实践
+
+- [我们把 Go 微服务的 gRPC 调用“配置化”了：从 JSON 到 Protobuf、热更新与失败回退](<../wechat-generic-rpc-practice.md>)
+- [从 CronJob 到任务中心：一次把 XXL-JOB 调度、阻塞、超时、补跑与幂等讲清楚](<../wechat-xxl-job-scheduling-principles-and-practice.md>)
+
+## 目录与历史稿
+
+- [架构与资金系统专题、配图和实验附件](<../payment-architecture/README.md>)
+- [本轮迁移记录](<migration-2026-11-29.md>)
+- [迁移前的八阶段旧稿归档](<../article-archive/external-drafts/2026-11-29/du-y-outputs/README.md>)
+
+项目现稿优先；旧稿按历史快照保存，避免覆盖后续修订。

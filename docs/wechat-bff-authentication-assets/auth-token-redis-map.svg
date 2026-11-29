@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+  <title id="title">JWT、Session 与 Refresh Token 的映射</title>
+  <desc id="desc">展示 JWT Claims、Redis Session、用户版本及 Refresh Token 摘要之间的关系。</desc>
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fbfcff"/><stop offset="1" stop-color="#eef5f3"/></linearGradient>
+    <filter id="s2" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#22355c" flood-opacity=".14"/></filter>
+    <marker id="a2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#4f6fb5"/></marker>
+    <style>
+      .t{font:700 33px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;fill:#17233c}.h{font:700 21px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;fill:#1d2b49}.b{font:400 16px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#41516d}.n{font:500 15px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;fill:#64718a}.label{font:700 14px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;fill:#4161a8}
+    </style>
+  </defs>
+  <rect width="1200" height="650" rx="28" fill="url(#bg2)"/>
+  <text x="55" y="65" class="t">Token 是凭证，Session 是状态</text>
+  <text x="55" y="96" class="n">sid 串起一整次登录；jti 只标识某一枚 Access JWT</text>
+
+  <g filter="url(#s2)">
+    <rect x="55" y="145" width="330" height="390" rx="22" fill="#fff" stroke="#d4deee"/>
+    <rect x="435" y="145" width="330" height="390" rx="22" fill="#fff" stroke="#d4deee"/>
+    <rect x="815" y="145" width="330" height="390" rx="22" fill="#fff" stroke="#d4deee"/>
+  </g>
+
+  <rect x="55" y="145" width="330" height="64" rx="22" fill="#e7efff"/><text x="85" y="186" class="h">Access JWT</text>
+  <text x="85" y="250" class="b">sub = user-001</text>
+  <text x="85" y="292" class="b">sid = session-A</text>
+  <text x="85" y="334" class="b">jti = token-002</text>
+  <text x="85" y="376" class="b">ver = 1</text>
+  <text x="85" y="418" class="b">amr = [pwd, totp]</text>
+  <text x="85" y="460" class="b">exp = +30 min</text>
+  <text x="85" y="505" class="label">Ed25519 私钥签发</text>
+
+  <rect x="435" y="145" width="330" height="64" rx="22" fill="#e5f7f1"/><text x="465" y="186" class="h">Redis Session</text>
+  <text x="465" y="250" class="b">auth:session:session-A</text>
+  <text x="465" y="292" class="b">userID = user-001</text>
+  <text x="465" y="334" class="b">version = 1</text>
+  <text x="465" y="376" class="b">status = active</text>
+  <text x="465" y="418" class="b">authMethods = [...]</text>
+  <text x="465" y="460" class="b">expiresAt = ...</text>
+  <text x="465" y="505" class="label">可撤销的服务端状态</text>
+
+  <rect x="815" y="145" width="330" height="64" rx="22" fill="#fff0df"/><text x="845" y="186" class="h">Refresh Token</text>
+  <text x="845" y="250" class="b">Browser: raw token</text>
+  <text x="845" y="292" class="b">Server: SHA-256(raw)</text>
+  <text x="845" y="350" class="b">auth:refresh:&lt;hash&gt;</text>
+  <text x="845" y="392" class="b">value = user-001|session-A</text>
+  <text x="845" y="450" class="b">GETDEL → one-time use</text>
+  <text x="845" y="505" class="label">轮换后旧 Token 立即失效</text>
+
+  <path d="M385 312H427" stroke="#4f6fb5" stroke-width="3" marker-end="url(#a2)"/><text x="390" y="293" class="label">sid</text>
+  <path d="M815 393H773" stroke="#4f6fb5" stroke-width="3" marker-end="url(#a2)"/><text x="773" y="373" class="label">sid</text>
+
+  <rect x="55" y="567" width="1090" height="45" rx="12" fill="#253b6e"/>
+  <text x="78" y="596" style="font:500 16px -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;fill:#fff">jti 当前不落 Redis；sid 查 Session；Refresh Token 原文只在 HttpOnly Cookie 中，服务端只存摘要。</text>
+</svg>

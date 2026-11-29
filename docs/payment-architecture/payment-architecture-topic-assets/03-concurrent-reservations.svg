@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#61738a"/></marker></defs>
+<rect width="1080" height="1080" fill="#f7f9fc"/>
+<text x="55" y="66" font-family="PingFang SC, sans-serif" font-size="35" fill="#24364c" font-weight="600" text-anchor="start">两笔 80，竞争同一份 100</text>
+<text x="55" y="109" font-family="PingFang SC, sans-serif" font-size="24" fill="#66788f" font-weight="400" text-anchor="start">并发时序对照 · 美元展示 · 单行资金许可演练</text>
+<rect x="55" y="155" width="970" height="330" rx="18" fill="#fff0ef" stroke="#dca8a2" stroke-width="2"/>
+<text x="90" y="209" font-family="PingFang SC, sans-serif" font-size="32" fill="#24364c" font-weight="600" text-anchor="start">错误：先查余额，再无条件更新</text>
+<text x="90" y="266" font-family="PingFang SC, sans-serif" font-size="28" fill="#24364c" font-weight="400" text-anchor="start">A：读取可用 100        B：读取可用 100</text>
+<text x="90" y="324" font-family="PingFang SC, sans-serif" font-size="28" fill="#24364c" font-weight="400" text-anchor="start">A：预占 80，提交       → held = 80</text>
+<text x="90" y="382" font-family="PingFang SC, sans-serif" font-size="28" fill="#24364c" font-weight="400" text-anchor="start">B：再预占 80，提交     → held = 160</text>
+<text x="90" y="443" font-family="PingFang SC, sans-serif" font-size="27" fill="#9b4b43" font-weight="400" text-anchor="start">过时的检查通过了，但实际可用已经不足。</text>
+<rect x="55" y="535" width="970" height="365" rx="18" fill="#edf6f1" stroke="#9cbea9" stroke-width="2"/>
+<text x="90" y="589" font-family="PingFang SC, sans-serif" font-size="32" fill="#24364c" font-weight="600" text-anchor="start">正确：UPDATE 行锁 + 余额条件</text>
+<text x="90" y="647" font-family="PingFang SC, sans-serif" font-size="28" fill="#24364c" font-weight="400" text-anchor="start">A：UPDATE 获得行锁，暂不提交</text>
+<text x="90" y="702" font-family="PingFang SC, sans-serif" font-size="28" fill="#24364c" font-weight="400" text-anchor="start">B：UPDATE 同一行，等待 A 的行锁</text>
+<text x="90" y="757" font-family="PingFang SC, sans-serif" font-size="28" fill="#24364c" font-weight="400" text-anchor="start">A：提交；B 重新检查，只剩可用 20</text>
+<text x="90" y="817" font-family="PingFang SC, sans-serif" font-size="28" fill="#24364c" font-weight="400" text-anchor="start">B：条件不成立，更新 0 行</text>
+<text x="90" y="869" font-family="PingFang SC, sans-serif" font-size="27" fill="#35664c" font-weight="400" text-anchor="start">最终：held = 80，available = 20</text>
+<text x="55" y="975" font-family="PingFang SC, sans-serif" font-size="25" fill="#66788f" font-weight="400" text-anchor="start">同一操作重试还需幂等；完整资金记录必须同事务保存。</text>
+</svg>
