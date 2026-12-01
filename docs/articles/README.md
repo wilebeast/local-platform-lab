@@ -3,7 +3,7 @@
 公众号正文、配图、随文代码与实验附件统一在本项目内维护。
 此索引用于查找本地稿件；迁移不代表发表，也不改变各篇已有的线上状态。
 
-新增正文直接写入项目 docs 的相应主题目录。外部临时目录只保留迁移入口。
+后续新增正文直接写入本仓库 `docs/` 的相应主题目录，并在此添加索引。配图、生成脚本和随文实验一并纳入仓库，作为后续编辑与版本管理的主版本。外部临时目录只保留迁移入口。
 
 ## 架构图与资金系统专题
 
@@ -51,6 +51,7 @@
 ## 风控与数据平台
 
 - [风控特征工程学习指南：从业务信号到特征平台](<../risk-feature-engineering-learning-guide.md>)
+- [到底什么是风控特征](<../wechat-what-is-a-risk-feature-from-definition-to-serving.md>)
 - [风控特征到底是什么？从五笔交易到一条拦截规则，亲手跑一遍](<../wechat-chronon-feature-engineering-coach-practice.md>)
 - [从一次同步拦截到实时、近线与离线：在 Kind 集群搭建一套可解释风控平台](<../wechat-risk-control-platform-principles-and-practice.md>)
 - [一张风险画像为什么会越存越多：从 DWD、DWS 到 Feature Factor 的教练实战](<../wechat-risk-data-plane-feature-factor-practice.md>)

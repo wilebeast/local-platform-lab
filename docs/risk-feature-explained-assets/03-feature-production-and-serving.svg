@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#f5f7fb" />
+  <text x="60" y="75" fill="#17283f" font-size="44" text-anchor="start" font-weight="650" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">从特征定义到可读取的结果</text>
+  <text x="60" y="124" fill="#52657e" font-size="27" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">箭头表示定义或数据交接；计算与读取各有职责</text>
+  <rect x="60" y="165" width="500" height="145" rx="22" fill="white" stroke="#d6dfed" stroke-width="2" />
+  <rect x="60" y="185" width="7" height="105" rx="3" fill="#7546ad" />
+  <text x="88" y="213" fill="#7546ad" font-size="34" text-anchor="start" font-weight="600" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">定义与注册</text>
+  <text x="88" y="256" fill="#17283f" font-size="28" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">主体、字段、窗口、版本</text>
+  <text x="88" y="295" fill="#17283f" font-size="28" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">来源、口径、类型与单位</text>
+  <rect x="640" y="165" width="500" height="145" rx="22" fill="white" stroke="#d6dfed" stroke-width="2" />
+  <rect x="640" y="185" width="7" height="105" rx="3" fill="#2459ce" />
+  <text x="668" y="213" fill="#2459ce" font-size="34" text-anchor="start" font-weight="600" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">业务事实与明细</text>
+  <text x="668" y="256" fill="#17283f" font-size="27" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">采集并标准化成功资金事实</text>
+  <text x="668" y="295" fill="#17283f" font-size="27" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">保留事件时间与获知时间</text>
+  <path d="M310 310 V340 H600 V370 M890 310 V340 H600" fill="none" stroke="#52657e" stroke-width="3" />
+  <rect x="60" y="375" width="1080" height="145" rx="22" fill="white" stroke="#d6dfed" stroke-width="2" />
+  <rect x="60" y="395" width="7" height="105" rx="3" fill="#2459ce" />
+  <text x="88" y="423" fill="#2459ce" font-size="34" text-anchor="start" font-weight="600" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">计算与校验</text>
+  <text x="88" y="466" fill="#17283f" font-size="30" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">批任务或流任务执行同一口径；处理去重、迟到与修正</text>
+  <text x="88" y="505" fill="#17283f" font-size="30" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">校验结果，并记录计算来源</text>
+  <path d="M600 520 V550 H310 V585 M600 550 H890 V585" fill="none" stroke="#52657e" stroke-width="3" />
+  <rect x="60" y="590" width="500" height="145" rx="22" fill="white" stroke="#d6dfed" stroke-width="2" />
+  <rect x="60" y="610" width="7" height="105" rx="3" fill="#087e68" />
+  <text x="88" y="638" fill="#087e68" font-size="34" text-anchor="start" font-weight="600" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">历史结果 History</text>
+  <text x="88" y="681" fill="#17283f" font-size="28" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">保存多个观察点与修订</text>
+  <text x="88" y="720" fill="#17283f" font-size="28" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">用于追溯、回放和对账</text>
+  <rect x="640" y="590" width="500" height="145" rx="22" fill="white" stroke="#d6dfed" stroke-width="2" />
+  <rect x="640" y="610" width="7" height="105" rx="3" fill="#7546ad" />
+  <text x="668" y="638" fill="#7546ad" font-size="34" text-anchor="start" font-weight="600" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">在线投影 Current</text>
+  <text x="668" y="681" fill="#17283f" font-size="28" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">保存可服务的最新结果</text>
+  <text x="668" y="720" fill="#17283f" font-size="28" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">或读取所需的聚合状态</text>
+  <path d="M310 735 V765 H600 V795 M890 735 V765 H600" fill="none" stroke="#52657e" stroke-width="3" />
+  <rect x="60" y="800" width="1080" height="130" rx="22" fill="white" stroke="#d6dfed" stroke-width="2" />
+  <rect x="60" y="820" width="7" height="90" rx="3" fill="#087e68" />
+  <text x="88" y="848" fill="#087e68" font-size="34" text-anchor="start" font-weight="600" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">Feature Serving 统一读取契约</text>
+  <text x="88" y="891" fill="#17283f" font-size="30" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">校验权限、类型、时间与状态；返回快照与来源信息</text>
+  <line x1="600" y1="930" x2="600" y2="990" stroke="#52657e" stroke-width="3" />
+  <path d="M592 978 L600 990 L608 978" fill="none" stroke="#52657e" stroke-width="3" />
+  <rect x="60" y="995" width="1080" height="130" rx="22" fill="white" stroke="#d6dfed" stroke-width="2" />
+  <rect x="60" y="1015" width="7" height="90" rx="3" fill="#2459ce" />
+  <text x="88" y="1043" fill="#2459ce" font-size="34" text-anchor="start" font-weight="600" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">风控引擎</text>
+  <text x="88" y="1086" fill="#17283f" font-size="30" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">因子取值 → 规则判断 → 决策与动作</text>
+  <text x="60" y="1170" fill="#52657e" font-size="27" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">History 和 Current 是职责划分，不要求所有特征共用一张表。</text>
+</svg>

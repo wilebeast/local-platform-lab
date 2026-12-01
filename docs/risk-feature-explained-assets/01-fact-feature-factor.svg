@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#f5f7fb" />
+  <text x="60" y="75" fill="#17283f" font-size="44" text-anchor="start" font-weight="650" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">从一笔事实到一次决策</text>
+  <text x="60" y="124" fill="#52657e" font-size="27" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">同一企业、USD、过去 24 小时；每一层回答不同的问题</text>
+  <rect x="60" y="165" width="1080" height="175" rx="22" fill="white" stroke="#d6dfed" stroke-width="2" />
+  <rect x="60" y="185" width="7" height="135" rx="3" fill="#2459ce" />
+  <text x="88" y="213" fill="#2459ce" font-size="34" text-anchor="start" font-weight="600" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">事实  发生了什么</text>
+  <text x="88" y="256" fill="#17283f" font-size="30" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">E2：入金 100000；E3、E4：出金 60000、35000</text>
+  <text x="88" y="295" fill="#17283f" font-size="30" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">各自携带主体、币种、交易时间与事件标识</text>
+  <line x1="600" y1="340" x2="600" y2="383" stroke="#52657e" stroke-width="3" />
+  <path d="M592 371 L600 383 L608 371" fill="none" stroke="#52657e" stroke-width="3" />
+  <rect x="60" y="391" width="1080" height="175" rx="22" fill="white" stroke="#d6dfed" stroke-width="2" />
+  <rect x="60" y="411" width="7" height="135" rx="3" fill="#087e68" />
+  <text x="88" y="439" fill="#087e68" font-size="34" text-anchor="start" font-weight="600" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">特征  按口径观察到什么</text>
+  <text x="88" y="482" fill="#17283f" font-size="30" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">截至 12:10：入金总额 100000，出金总额 95000</text>
+  <text x="88" y="521" fill="#17283f" font-size="30" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">特征集与版本确定含义；快照记录本次取值</text>
+  <line x1="600" y1="566" x2="600" y2="609" stroke="#52657e" stroke-width="3" />
+  <path d="M592 597 L600 609 L608 597" fill="none" stroke="#52657e" stroke-width="3" />
+  <rect x="60" y="617" width="1080" height="175" rx="22" fill="white" stroke="#d6dfed" stroke-width="2" />
+  <rect x="60" y="637" width="7" height="135" rx="3" fill="#7546ad" />
+  <text x="88" y="665" fill="#7546ad" font-size="34" text-anchor="start" font-weight="600" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">因子  引擎怎样取得和组合数据</text>
+  <text x="88" y="708" fill="#17283f" font-size="30" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">两个 Feature Factor 读取金额；表达式因子计算比例</text>
+  <text x="88" y="747" fill="#17283f" font-size="30" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">outflow_ratio_24h = 95000 / 100000 = 0.95</text>
+  <line x1="600" y1="792" x2="600" y2="835" stroke="#52657e" stroke-width="3" />
+  <path d="M592 823 L600 835 L608 823" fill="none" stroke="#52657e" stroke-width="3" />
+  <rect x="60" y="843" width="1080" height="175" rx="22" fill="white" stroke="#d6dfed" stroke-width="2" />
+  <rect x="60" y="863" width="7" height="135" rx="3" fill="#2459ce" />
+  <text x="88" y="891" fill="#2459ce" font-size="34" text-anchor="start" font-weight="600" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">规则与策略  条件是否命中，如何处理</text>
+  <text x="88" y="934" fill="#17283f" font-size="30" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">示例条件：入金 ≥ 50000，且比例 ≥ 0.90</text>
+  <text x="88" y="973" fill="#17283f" font-size="30" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">规则命中后，由策略返回 block 及配置的动作</text>
+  <text x="60" y="1118" fill="#52657e" font-size="27" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">示例阈值用于解释机制；满足观察条件不等于已经确认欺诈。</text>
+</svg>

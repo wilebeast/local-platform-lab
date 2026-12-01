@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#f5f7fb" />
+  <text x="60" y="75" fill="#17283f" font-size="44" text-anchor="start" font-weight="650" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">特征的时间需要分别说明</text>
+  <text x="60" y="124" fill="#52657e" font-size="27" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">所有时间为 2026 年 12 月 2 日 UTC；窗口长度为 24 小时</text>
+  <line x1="165" y1="245" x2="1035" y2="245" stroke="#b3c3dc" stroke-width="4" />
+  <circle cx="165" cy="245" r="17" fill="#2459ce" />
+  <text x="165" y="209" fill="#17283f" font-size="32" text-anchor="middle" font-weight="600" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">12:10:00</text>
+  <text x="165" y="303" fill="#17283f" font-size="32" text-anchor="middle" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">窗口截止</text>
+  <text x="165" y="344" fill="#52657e" font-size="26" text-anchor="middle" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">snapshot_as_of</text>
+  <circle cx="455" cy="245" r="17" fill="#2459ce" />
+  <text x="455" y="209" fill="#17283f" font-size="32" text-anchor="middle" font-weight="600" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">12:10:03</text>
+  <text x="455" y="303" fill="#17283f" font-size="32" text-anchor="middle" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">计算完成</text>
+  <text x="455" y="344" fill="#52657e" font-size="26" text-anchor="middle" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">computed_at</text>
+  <circle cx="745" cy="245" r="17" fill="#2459ce" />
+  <text x="745" y="209" fill="#17283f" font-size="32" text-anchor="middle" font-weight="600" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">12:10:04</text>
+  <text x="745" y="303" fill="#17283f" font-size="32" text-anchor="middle" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">对外可读</text>
+  <text x="745" y="344" fill="#52657e" font-size="26" text-anchor="middle" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">available_at</text>
+  <circle cx="1035" cy="245" r="17" fill="#2459ce" />
+  <text x="1035" y="209" fill="#17283f" font-size="32" text-anchor="middle" font-weight="600" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">12:10:30</text>
+  <text x="1035" y="303" fill="#17283f" font-size="32" text-anchor="middle" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">业务读取</text>
+  <text x="1035" y="344" fill="#52657e" font-size="26" text-anchor="middle" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">cutoff</text>
+  <rect x="60" y="410" width="1080" height="125" rx="22" fill="white" stroke="#d6dfed" stroke-width="2" />
+  <rect x="60" y="430" width="7" height="85" rx="3" fill="#087e68" />
+  <text x="88" y="458" fill="#087e68" font-size="34" text-anchor="start" font-weight="600" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">请求时间不会改写数据时间</text>
+  <text x="88" y="501" fill="#17283f" font-size="30" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">12:10:30 读取的这一份数据，仍然只统计到 12:10:00。</text>
+  <text x="60" y="608" fill="#17283f" font-size="35" text-anchor="start" font-weight="600" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">同一观察点，也可能有不同数据修订</text>
+  <text x="90" y="671" fill="#52657e" font-size="28" text-anchor="start" font-weight="600" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">快照</text>
+  <text x="315" y="671" fill="#52657e" font-size="28" text-anchor="start" font-weight="600" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">观察点</text>
+  <text x="570" y="671" fill="#52657e" font-size="28" text-anchor="start" font-weight="600" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">对外可读</text>
+  <text x="910" y="671" fill="#52657e" font-size="28" text-anchor="start" font-weight="600" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">入金 minor</text>
+  <text x="90" y="730" fill="#2459ce" font-size="32" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">r1</text>
+  <text x="315" y="730" fill="#2459ce" font-size="32" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">12:10</text>
+  <text x="570" y="730" fill="#2459ce" font-size="32" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">12:10:04</text>
+  <text x="910" y="730" fill="#2459ce" font-size="32" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">100000</text>
+  <text x="90" y="791" fill="#7546ad" font-size="32" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">r2</text>
+  <text x="315" y="791" fill="#7546ad" font-size="32" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">12:10</text>
+  <text x="570" y="791" fill="#7546ad" font-size="32" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">12:15</text>
+  <text x="910" y="791" fill="#7546ad" font-size="32" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">105000</text>
+  <line x1="60" y1="820" x2="1140" y2="820" stroke="#d6dfed" stroke-width="2" />
+  <rect x="60" y="865" width="1080" height="165" rx="22" fill="white" stroke="#d6dfed" stroke-width="2" />
+  <rect x="60" y="885" width="7" height="125" rx="3" fill="#7546ad" />
+  <text x="88" y="913" fill="#7546ad" font-size="34" text-anchor="start" font-weight="600" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">迟到事实会改变修订，不改变原决策用过的证据</text>
+  <text x="88" y="956" fill="#17283f" font-size="30" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">一笔 5000 的入金发生在 12:05，但 12:13 才被采集。</text>
+  <text x="88" y="995" fill="#17283f" font-size="30" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">补齐事实后重算得到 r2；复现原决策仍应读取 r1。</text>
+  <text x="60" y="1100" fill="#52657e" font-size="28" text-anchor="start" font-weight="400" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">定义版本回答怎么算；快照修订回答这次用的是哪一份数据。</text>
+</svg>
