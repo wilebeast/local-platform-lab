@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#f4f7fb" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#52667e" />
+    </marker>
+  </defs>
+  <text x="60" y="75" fill="#172d45" font-size="43" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">退款和结算 竞争同一份资金许可</text>
+  <text x="60" y="125" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">示例：可用 100 元；退款与结算分别申请使用 80 元</text>
+  <rect x="60" y="185" width="500" height="140" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="205" width="6" height="100" rx="3" fill="#285cbd" />
+  <text x="86" y="232" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">退款流程</text>
+  <text x="86" y="277" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">申请预占 80 元</text>
+  <rect x="640" y="185" width="500" height="140" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="640" y="205" width="6" height="100" rx="3" fill="#7553ab" />
+  <text x="666" y="232" fill="#7553ab" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">结算流程</text>
+  <text x="666" y="277" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">申请预占 80 元</text>
+  <path d="M310 325 V365 H510 V410" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <path d="M890 325 V365 H690 V410" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="420" width="1080" height="185" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="440" width="6" height="145" rx="3" fill="#087b67" />
+  <text x="86" y="467" fill="#087b67" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">账本 在同一个权威余额上原子判断</text>
+  <text x="86" y="512" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">可用余额 ≥ 申请金额，才允许预占。</text>
+  <text x="86" y="554" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">许可、预占凭证与余额变化一起提交。</text>
+  <path d="M600 605 V645 H310 V690" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <path d="M600 645 H890 V690" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="700" width="500" height="185" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="720" width="6" height="145" rx="3" fill="#285cbd" />
+  <text x="86" y="747" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">假设退款先取得许可</text>
+  <text x="86" y="792" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">预占 80；剩余可用 20</text>
+  <text x="86" y="834" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">之后才调用外部退款</text>
+  <rect x="640" y="700" width="500" height="185" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="640" y="720" width="6" height="145" rx="3" fill="#7553ab" />
+  <text x="666" y="747" fill="#7553ab" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">结算随后申请 80</text>
+  <text x="666" y="792" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">可用 20，不足 80</text>
+  <text x="666" y="834" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">不能继续执行外部付款</text>
+  <rect x="60" y="955" width="1080" height="165" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="975" width="6" height="125" rx="3" fill="#b84347" />
+  <text x="86" y="1002" fill="#b84347" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">外部结果未知 预占继续保留</text>
+  <text x="86" y="1047" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">确认成功后消费预占；确认失败或可靠取消后才释放。</text>
+  <text x="60" y="1168" fill="#52667e" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">对账发现差异；事前资金许可阻止同一份钱被付出两次。</text>
+</svg>

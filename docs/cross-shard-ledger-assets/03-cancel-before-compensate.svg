@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#f4f7fb" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#52667e" />
+    </marker>
+  </defs>
+  <text x="60" y="75" fill="#172d45" font-size="43" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">取消必须阻止迟到的入账</text>
+  <text x="60" y="125" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">先确认 A 已扣款；再由 B 数据库裁决 T1:credit 的唯一结果</text>
+  <rect x="60" y="180" width="1080" height="130" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="200" width="6" height="90" rx="3" fill="#7553ab" />
+  <text x="86" y="227" fill="#7553ab" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">目标侧操作 T1:credit</text>
+  <text x="86" y="272" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">入账与取消竞争同一操作记录，结果必须持久、互斥。</text>
+  <path d="M600 310 V355 H310 V405" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <path d="M600 355 H890 V405" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="415" width="500" height="260" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="435" width="6" height="220" rx="3" fill="#087b67" />
+  <text x="86" y="462" fill="#087b67" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">入账先提交 applied</text>
+  <text x="86" y="507" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">取消返回已入账与凭证号</text>
+  <text x="86" y="549" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">不能因此给 A 退钱</text>
+  <text x="86" y="591" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">继续确认转账成功</text>
+  <rect x="640" y="415" width="500" height="260" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="640" y="435" width="6" height="220" rx="3" fill="#285cbd" />
+  <text x="666" y="462" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">取消先提交 cancelled</text>
+  <text x="666" y="507" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">迟到的入账必须被拒绝</text>
+  <text x="666" y="549" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">确认取消后才补偿 A</text>
+  <text x="666" y="591" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">补偿重复执行也只能退一次</text>
+  <rect x="60" y="755" width="1080" height="180" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="775" width="6" height="140" rx="3" fill="#b84347" />
+  <text x="86" y="802" fill="#b84347" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">查不到记录 不能代替可靠取消</text>
+  <text x="86" y="847" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">即使原请求尚未抵达，也要保存取消记录。</text>
+  <text x="86" y="889" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">不能删除取消依据，让一个迟到的旧请求重新入账。</text>
+  <rect x="60" y="990" width="1080" height="130" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="1010" width="6" height="90" rx="3" fill="#7553ab" />
+  <text x="86" y="1037" fill="#7553ab" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">B 不可达时等待确认</text>
+  <text x="86" y="1082" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">超时、租约到期、父单据改状态，都不授权直接补偿。</text>
+</svg>

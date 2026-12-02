@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#f4f7fb" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#52667e" />
+    </marker>
+  </defs>
+  <text x="60" y="75" fill="#172d45" font-size="43" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">账户跨库后 用转账单协调两张凭证</text>
+  <text x="60" y="125" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">同一平台的内部客户余额划拨；金额均为 100 元</text>
+  <rect x="60" y="180" width="1080" height="145" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="200" width="6" height="105" rx="3" fill="#7553ab" />
+  <text x="86" y="227" fill="#7553ab" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">TransferOrder T1</text>
+  <text x="86" y="272" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">A → B；分别保存两侧操作、凭证引用与处理进度。</text>
+  <path d="M600 325 V355 H310 V405" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <path d="M600 355 H890 V405" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="415" width="500" height="485" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="435" width="6" height="445" rx="3" fill="#285cbd" />
+  <text x="86" y="462" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">分片 A 本地事务</text>
+  <text x="86" y="507" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">操作 T1:debit</text>
+  <text x="86" y="549" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">Journal JA</text>
+  <text x="86" y="591" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">借 A 客户资金负债 100</text>
+  <text x="86" y="633" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">贷 内部清算应付 100</text>
+  <text x="86" y="675" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">分录 + 余额 + 操作结果</text>
+  <text x="86" y="717" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">一起提交；JA = posted</text>
+  <rect x="640" y="415" width="500" height="485" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="640" y="435" width="6" height="445" rx="3" fill="#087b67" />
+  <text x="666" y="462" fill="#087b67" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">分片 B 本地事务</text>
+  <text x="666" y="507" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">操作 T1:credit</text>
+  <text x="666" y="549" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">Journal JB</text>
+  <text x="666" y="591" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">借 内部清算应收 100</text>
+  <text x="666" y="633" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">贷 B 客户资金负债 100</text>
+  <text x="666" y="675" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">分录 + 余额 + 操作结果</text>
+  <text x="666" y="717" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">一起提交；JB = posted</text>
+  <rect x="60" y="960" width="1080" height="150" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="980" width="6" height="110" rx="3" fill="#7553ab" />
+  <text x="86" y="1007" fill="#7553ab" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">统一结果不等于跨库原子性</text>
+  <text x="86" y="1052" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">确认两侧都完成，T1 才成功；中间状态可以是 processing。</text>
+  <text x="60" y="1163" fill="#52667e" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">内部应收、应付按 T1 核对，在平台汇总口径中对应抵销。</text>
+</svg>

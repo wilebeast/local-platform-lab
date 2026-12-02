@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#f4f7fb" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#52667e" />
+    </marker>
+  </defs>
+  <text x="60" y="75" fill="#172d45" font-size="43" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">服务分库 凭证仍可本地完整提交</text>
+  <text x="60" y="125" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">两个本地事务；箭头表示可重试的交接，不表示跨库事务</text>
+  <rect x="60" y="185" width="1080" height="135" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="205" width="6" height="95" rx="3" fill="#7553ab" />
+  <text x="86" y="232" fill="#7553ab" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">业务用例</text>
+  <text x="86" y="277" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">A 向 B 转账 100 元；本图 A、B 的账本账户仍在同一个库。</text>
+  <rect x="60" y="390" width="500" height="425" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="410" width="6" height="385" rx="3" fill="#285cbd" />
+  <text x="86" y="437" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">Payment 数据库</text>
+  <text x="86" y="482" fill="#172d45" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">本地事务 P</text>
+  <text x="86" y="524" fill="#172d45" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">保存业务意图 T1</text>
+  <text x="86" y="566" fill="#172d45" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">保存 Outbox 待交付记录</text>
+  <text x="86" y="608" fill="#172d45" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">提交后可恢复地交付记账命令</text>
+  <text x="86" y="650" fill="#172d45" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">收到凭证确认后推进业务状态</text>
+  <rect x="640" y="390" width="500" height="425" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="640" y="410" width="6" height="385" rx="3" fill="#087b67" />
+  <text x="666" y="437" fill="#087b67" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">Ledger 数据库</text>
+  <text x="666" y="482" fill="#172d45" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">本地事务 L</text>
+  <text x="666" y="524" fill="#172d45" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">J1 与全部分录</text>
+  <text x="666" y="566" fill="#172d45" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">借 A 100；贷 B 100</text>
+  <text x="666" y="608" fill="#172d45" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">权威余额、幂等与确认记录</text>
+  <text x="666" y="650" fill="#172d45" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">全部成功后一起提交</text>
+  <path d="M560 480 H640" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <path d="M640 755 H560" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <text x="600" y="455" fill="#52667e" font-size="24" font-weight="400" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">命令</text>
+  <text x="600" y="797" fill="#52667e" font-size="24" font-weight="400" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">确认</text>
+  <rect x="60" y="885" width="1080" height="185" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="905" width="6" height="145" rx="3" fill="#087b67" />
+  <text x="86" y="932" fill="#087b67" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">Journal 的 posted 是本地完成承诺</text>
+  <text x="86" y="977" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">不能已标记 posted，却仍缺少分录或必要的余额更新。</text>
+  <text x="86" y="1019" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">业务状态可以等待交接；单张凭证不能以部分成功冒充完整入账。</text>
+  <text x="60" y="1140" fill="#52667e" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">Outbox 保留交接意图；稳定业务键防止重复入账。</text>
+</svg>

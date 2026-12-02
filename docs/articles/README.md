@@ -46,6 +46,7 @@
 - [一笔支付之后，钱到底去了哪里：从渠道入金、商户出金到对账冲正的完整实战](<../wechat-acquiring-payin-payout-reconciliation-practice.md>)
 - [一张企业卡背后的系统：从申请、授权到清算退款的 Kind 实战](<../wechat-enterprise-card-principles-and-practice.md>)
 - [从 100000 入金开始：亲手搭建一套可审计的复式账本](<../wechat-operational-ledger-principles-and-practice.md>)
+- [账本拆成两个库后 怎样避免重复入账和错误退款](<../wechat-cross-shard-ledger-fund-safety.md>)（含四张配图与[状态演算](<../cross-shard-ledger-assets/README.md>)）
 - [别把虚拟账户当成一串银行卡号：从异步开户到可信入账的完整实战](<../wechat-virtual-account-principles-and-practice.md>)
 
 ## 风控与数据平台
