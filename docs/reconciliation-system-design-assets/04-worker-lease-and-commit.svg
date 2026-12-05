@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#f4f7fb" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#52667e" />
+    </marker>
+  </defs>
+  <text x="60" y="52" fill="#285cbd" font-size="23" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">对账系统设计 · 图 04</text>
+  <text x="60" y="108" fill="#172d45" font-size="40" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">租约可到期 旧 Worker 不能迟到提交</text>
+  <text x="60" y="154" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">claim_token 是本任务的处理代次；提交校验比仅有领取锁更关键</text>
+  <rect x="60" y="215" width="500" height="185" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="233" width="6" height="149" rx="3" fill="#285cbd" />
+  <text x="87" y="261" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">Worker A 领取任务</text>
+  <text x="87" y="306" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">token = 7；租约有效</text>
+  <text x="87" y="349" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">事务外读取固定输入并计算</text>
+  <rect x="640" y="215" width="500" height="185" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="640" y="233" width="6" height="149" rx="3" fill="#7553ab" />
+  <text x="667" y="261" fill="#7553ab" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">A 失联，租约到期</text>
+  <text x="667" y="306" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">Worker B 接手</text>
+  <text x="667" y="349" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">token 增加到 8</text>
+  <path d="M560 310 H630" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <path d="M310 400 V460" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <path d="M890 400 V460" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="470" width="500" height="180" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="488" width="6" height="144" rx="3" fill="#b84347" />
+  <text x="87" y="516" fill="#b84347" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">A 携 token 7 返回</text>
+  <text x="87" y="561" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">与数据库代次不符</text>
+  <text x="87" y="604" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">拒绝正式提交</text>
+  <rect x="640" y="470" width="500" height="180" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="640" y="488" width="6" height="144" rx="3" fill="#087b67" />
+  <text x="667" y="516" fill="#087b67" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">B 携 token 8 返回</text>
+  <text x="667" y="561" fill="#172d45" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">仍需检查运行状态、任务状态</text>
+  <text x="667" y="604" fill="#172d45" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">代次和租约均有效才可提交</text>
+  <path d="M890 650 V710" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="720" width="1080" height="215" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="738" width="6" height="179" rx="3" fill="#087b67" />
+  <text x="87" y="766" fill="#087b67" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">短事务提交：先锁 Run，再锁 Task</text>
+  <text x="87" y="811" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">校验提交权 → 写入 Observation、结果摘要与计数。</text>
+  <text x="87" y="854" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">同一事务把 Task 改为 completed；失败则一起回滚。</text>
+  <text x="87" y="897" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">响应丢失后查询 completed 与摘要，不覆盖已有结果。</text>
+  <rect x="60" y="985" width="1080" height="105" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="1003" width="6" height="69" rx="3" fill="#7553ab" />
+  <text x="87" y="1031" fill="#7553ab" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">运行汇总：全部预期任务完成后，检查守恒再发布结论</text>
+  <text x="60" y="1150" fill="#52667e" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">租约不能保证代码只计算一次；它与代次校验共同限制正式效果。</text>
+</svg>

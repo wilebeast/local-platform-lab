@@ -43,6 +43,7 @@
 
 ## 卡、账本与资金流
 
+- [对账系统怎么设计？从业务用例到模块、库表与故障恢复](<../wechat-reconciliation-system-design.md>)（含[6 张设计图、PostgreSQL 库表稿与 Go 核对内核](<../reconciliation-system-design-assets/README.md>)）
 - [一笔支付之后，钱到底去了哪里：从渠道入金、商户出金到对账冲正的完整实战](<../wechat-acquiring-payin-payout-reconciliation-practice.md>)
 - [一张企业卡背后的系统：从申请、授权到清算退款的 Kind 实战](<../wechat-enterprise-card-principles-and-practice.md>)
 - [从 100000 入金开始：亲手搭建一套可审计的复式账本](<../wechat-operational-ledger-principles-and-practice.md>)

@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#f4f7fb" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#52667e" />
+    </marker>
+  </defs>
+  <text x="60" y="52" fill="#285cbd" font-size="23" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">对账系统设计 · 图 05</text>
+  <text x="60" y="108" fill="#172d45" font-size="40" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">修复命令成功 仍不等于案件已解决</text>
+  <text x="60" y="154" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">示例：渠道退款 R1 成功，本地需要恢复原有记账工作</text>
+  <rect x="60" y="210" width="1080" height="135" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="228" width="6" height="99" rx="3" fill="#285cbd" />
+  <text x="87" y="256" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">① 调查 Case</text>
+  <text x="87" y="301" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">确认当前事实，提出 restore_posting；不是再次退款。</text>
+  <path d="M600 345 V375" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="387" width="1080" height="135" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="405" width="6" height="99" rx="3" fill="#7553ab" />
+  <text x="87" y="433" fill="#7553ab" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">② 批准具体方案</text>
+  <text x="87" y="478" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">绑定 Case revision 与 payload_digest；修改内容重新审批。</text>
+  <path d="M600 522 V552" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="564" width="1080" height="135" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="582" width="6" height="99" rx="3" fill="#285cbd" />
+  <text x="87" y="610" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">③ 同一事务保存批准与 Outbox</text>
+  <text x="87" y="655" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">重复交接使用稳定 business_request_id。</text>
+  <path d="M600 699 V729" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="741" width="1080" height="135" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="759" width="6" height="99" rx="3" fill="#087b67" />
+  <text x="87" y="787" fill="#087b67" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">④ 业务系统校验并执行</text>
+  <text x="87" y="832" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">检查当前状态、资金约束与原记账身份；超时查询原工作。</text>
+  <path d="M600 876 V906" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="918" width="1080" height="135" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="936" width="6" height="99" rx="3" fill="#087b67" />
+  <text x="87" y="964" fill="#087b67" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">⑤ 新证据复核 → 更新 Case</text>
+  <text x="87" y="1009" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">已受理 ≠ 执行完成；执行完成 ≠ 差异已验证消失。</text>
+  <text x="60" y="1150" fill="#52667e" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">历史 replay 不创建真实修复命令，也不能自动覆盖线上案件状态。</text>
+</svg>

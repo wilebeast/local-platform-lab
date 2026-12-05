@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#f4f7fb" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#52667e" />
+    </marker>
+  </defs>
+  <text x="60" y="52" fill="#285cbd" font-size="23" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">对账系统设计 · 图 02</text>
+  <text x="60" y="108" fill="#172d45" font-size="40" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">输入、运行、观察、案件 分开保存</text>
+  <text x="60" y="154" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">实线为本图中列出的引用；虚线为稳定问题身份的逻辑关联</text>
+  <rect x="60" y="220" width="500" height="170" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="238" width="6" height="134" rx="3" fill="#7553ab" />
+  <text x="87" y="266" fill="#7553ab" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">ContractVersion</text>
+  <text x="87" y="311" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">规则语义与算法版本</text>
+  <text x="87" y="354" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">1 个版本可被多个 Run 使用</text>
+  <rect x="640" y="220" width="500" height="170" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="640" y="238" width="6" height="134" rx="3" fill="#285cbd" />
+  <text x="667" y="266" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">Snapshot × 2</text>
+  <text x="667" y="311" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">左侧：平台；右侧：渠道</text>
+  <text x="667" y="354" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">同一快照可被多次复用</text>
+  <path d="M310 390 V420 H490 V450" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <path d="M890 390 V420 H710 V450" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="460" width="1080" height="140" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="478" width="6" height="104" rx="3" fill="#285cbd" />
+  <text x="87" y="506" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">Run：固定两个快照、规则、模式与分区参数</text>
+  <text x="87" y="551" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">Run 1 → N PartitionTask；每个任务只发布被接受的结果。</text>
+  <path d="M600 600 V650" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="660" width="1080" height="150" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="678" width="6" height="114" rx="3" fill="#7553ab" />
+  <text x="87" y="706" fill="#7553ab" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">Observation：Run + MatchKey 唯一</text>
+  <text x="87" y="751" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">保存当次观察；保留证据、原因码与 problem_key。</text>
+  <path d="M310 810 V870" fill="none" stroke="#52667e" stroke-width="3" stroke-dasharray="9 8" marker-end="url(#arrow)" />
+  <text x="340" y="852" fill="#52667e" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">多轮观察可关联同一案件</text>
+  <rect x="60" y="880" width="500" height="185" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="898" width="6" height="149" rx="3" fill="#087b67" />
+  <text x="87" y="926" fill="#087b67" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">Case + 处理历史</text>
+  <text x="87" y="971" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">problem_key 唯一</text>
+  <text x="87" y="1014" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">当前状态与 revision</text>
+  <rect x="640" y="880" width="500" height="185" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="640" y="898" width="6" height="149" rx="3" fill="#087b67" />
+  <text x="667" y="926" fill="#087b67" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">RepairCommand</text>
+  <text x="667" y="971" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">一个案件可有多个修复动作</text>
+  <text x="667" y="1014" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">每个动作保留稳定业务身份</text>
+  <path d="M560 972 H630" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <text x="60" y="1150" fill="#52667e" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">replay 可以只生成 Observation；不要求它创建或更新线上 Case。</text>
+</svg>

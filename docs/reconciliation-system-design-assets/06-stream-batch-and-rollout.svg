@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#f4f7fb" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#52667e" />
+    </marker>
+  </defs>
+  <text x="60" y="52" fill="#285cbd" font-size="23" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">对账系统设计 · 图 06</text>
+  <text x="60" y="108" fill="#172d45" font-size="40" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">实时与批量 共用语义而非全部生命周期</text>
+  <text x="60" y="154" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">先完成有界输入的可恢复核对，再按具体检查扩展流式能力</text>
+  <rect x="60" y="215" width="500" height="310" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="233" width="6" height="274" rx="3" fill="#285cbd" />
+  <text x="87" y="261" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">批量核对</text>
+  <text x="87" y="306" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">两份 ready Snapshot</text>
+  <text x="87" y="349" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">范围有界、输入可固定</text>
+  <text x="87" y="392" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">Run + 分区 + 最终汇总</text>
+  <text x="87" y="435" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">适合账单与历史重跑</text>
+  <rect x="640" y="215" width="500" height="310" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="640" y="233" width="6" height="274" rx="3" fill="#7553ab" />
+  <text x="667" y="261" fill="#7553ab" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">实时核对</text>
+  <text x="667" y="306" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">持续事件 / CDC</text>
+  <text x="667" y="349" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">状态、计时器、迟到处理</text>
+  <text x="667" y="392" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">Checkpoint 与恢复</text>
+  <text x="667" y="435" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">尽早观察超期或不一致</text>
+  <path d="M310 525 V575 H490 V620" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <path d="M890 525 V575 H710 V620" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="630" width="1080" height="180" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="648" width="6" height="144" rx="3" fill="#087b67" />
+  <text x="87" y="676" fill="#087b67" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">可复用：语义、纯比较函数、原因码、案件入口</text>
+  <text x="87" y="721" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">Observation 带来源、版本与观察时间；不直接修改资金。</text>
+  <text x="87" y="764" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">独立渠道账单与银行证据，继续补充日终覆盖。</text>
+  <rect x="60" y="875" width="1080" height="210" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="893" width="6" height="174" rx="3" fill="#285cbd" />
+  <text x="87" y="921" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">分步落地，每一步都有验收条件</text>
+  <text x="87" y="966" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">S1 输入 → S2 内核 → S3 持久化运行与故障恢复</text>
+  <text x="87" y="1009" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">S4 调查 / replay 隔离 → S5 授权修复 → S6 实时与规模</text>
+  <text x="87" y="1052" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">本篇 Go 实验仅验证内核，不代表后续工程阶段完成。</text>
+  <text x="60" y="1150" fill="#52667e" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">Flink 只是实现工具；事件身份、关联键、迟到与副作用边界先确定。</text>
+</svg>
