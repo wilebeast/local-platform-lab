@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1430" viewBox="0 0 1200 1430" role="img">
+<title>状态约束：允许正确操作，拒绝错误操作</title>
+<desc>当前实现只允许未保存草稿的问卷取消</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#526773"/></marker></defs>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif} .line{fill:none;stroke:#526773;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;marker-end:url(#arrow)}</style>
+<rect width="1200" height="1430" fill="#F6F4EF"/>
+<rect x="60" y="48" width="70" height="52" rx="15" fill="#16796F"/>
+<text x="95" y="84" font-size="29" font-weight="700" fill="#FFFFFF" text-anchor="middle">04</text>
+<text x="150" y="84" font-size="26" font-weight="400" fill="#526773" text-anchor="start">通用问卷服务 · 业务用例推导</text>
+<text x="60" y="151" font-size="40" font-weight="700" fill="#142E3B" text-anchor="start">状态约束：允许正确操作，拒绝错误操作</text>
+<text x="60" y="195" font-size="27" font-weight="400" fill="#526773" text-anchor="start">当前实现只允许未保存草稿的问卷取消</text>
+<rect x="380" y="250" width="440" height="145" rx="22" fill="#EAF0F8" stroke="#2B5F9E" stroke-width="2"/>
+<text x="408" y="300" font-size="31" font-weight="700" fill="#2B5F9E" text-anchor="start">CREATED</text>
+<text x="408" y="351" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">已发起，尚未保存草稿</text>
+<polyline points="600,395 600,510" class="line"/>
+<text x="624" y="461" font-size="28" font-weight="400" fill="#526773" text-anchor="start">保存草稿</text>
+<rect x="380" y="510" width="440" height="155" rx="22" fill="#FBEDD9" stroke="#B56724" stroke-width="2"/>
+<text x="408" y="560" font-size="29" font-weight="700" fill="#B56724" text-anchor="start">DRAFT_SUBMITTED</text>
+<text x="408" y="611" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">草稿已保存，可继续编辑</text>
+<polyline points="600,665 600,795" class="line"/>
+<text x="624" y="734" font-size="28" font-weight="400" fill="#526773" text-anchor="start">完整校验后提交</text>
+<rect x="380" y="795" width="440" height="155" rx="22" fill="#E6F1ED" stroke="#16796F" stroke-width="2"/>
+<text x="408" y="845" font-size="31" font-weight="700" fill="#16796F" text-anchor="start">SUBMITTED</text>
+<text x="408" y="896" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">正式答案固定，等待审核</text>
+<polyline points="380,322 190,322 190,510" class="line"/>
+<text x="65" y="410" font-size="28" font-weight="400" fill="#526773" text-anchor="start">取消本轮</text>
+<rect x="60" y="510" width="270" height="155" rx="22" fill="#F8E8E4" stroke="#B34944" stroke-width="2"/>
+<text x="88" y="560" font-size="28" font-weight="700" fill="#B34944" text-anchor="start">CANCELLED</text>
+<text x="88" y="611" font-size="26" font-weight="400" fill="#142E3B" text-anchor="start">禁止继续填写</text>
+<polyline points="820,322 1060,322 1060,872 820,872" class="line"/>
+<text x="910" y="443" font-size="28" font-weight="400" fill="#526773" text-anchor="start">直接提交</text>
+<text x="885" y="489" font-size="26" font-weight="400" fill="#526773" text-anchor="start">也要完整校验</text>
+<polyline points="600,950 600,1000 300,1000 300,1080" class="line"/>
+<polyline points="600,1000 900,1000 900,1080" class="line"/>
+<text x="112" y="1054" font-size="27" font-weight="400" fill="#526773" text-anchor="start">审核通过</text>
+<text x="720" y="1054" font-size="27" font-weight="400" fill="#526773" text-anchor="start">审核驳回</text>
+<rect x="60" y="1080" width="480" height="145" rx="22" fill="#E6F1ED" stroke="#16796F" stroke-width="2"/>
+<text x="88" y="1130" font-size="31" font-weight="700" fill="#16796F" text-anchor="start">APPROVED</text>
+<text x="88" y="1181" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">保留提交与审核记录</text>
+<rect x="660" y="1080" width="480" height="145" rx="22" fill="#F8E8E4" stroke="#B34944" stroke-width="2"/>
+<text x="688" y="1130" font-size="31" font-weight="700" fill="#B34944" text-anchor="start">REJECTED</text>
+<text x="688" y="1181" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">继续补充：另开新问卷</text>
+<rect x="60" y="1270" width="1080" height="112" rx="22" fill="#E6F1ED"/>
+<text x="86" y="1313" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">正式提交后不改答案；驳回不让旧问卷退回草稿。</text>
+<text x="86" y="1353" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">创建下一轮须检查当前轮状态，并锁定同一任务。</text>
+<text x="60" y="1412" font-size="22" font-weight="400" fill="#526773" text-anchor="start">资料收集与人工审核｜示例数据均为虚构</text>
+</svg>

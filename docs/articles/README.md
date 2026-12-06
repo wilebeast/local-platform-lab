@@ -63,6 +63,7 @@
 
 ## 其他工程实践
 
+- [别再为每个业务重做“补充资料”：一套通用问卷服务如何设计](<../wechat-generic-questionnaire-service-design.md>)（含[8 张原创配图、封面与实现核对说明](<../generic-questionnaire-service-assets/README.md>)）
 - [我们把 Go 微服务的 gRPC 调用“配置化”了：从 JSON 到 Protobuf、热更新与失败回退](<../wechat-generic-rpc-practice.md>)
 - [从 CronJob 到任务中心：一次把 XXL-JOB 调度、阻塞、超时、补跑与幂等讲清楚](<../wechat-xxl-job-scheduling-principles-and-practice.md>)
 

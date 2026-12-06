@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1370" viewBox="0 0 1200 1370" role="img">
+<title>业务不同，资料收集过程可以复用</title>
+<desc>先分清各方拥有的结果，再提炼通用能力</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#526773"/></marker></defs>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif} .line{fill:none;stroke:#526773;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;marker-end:url(#arrow)}</style>
+<rect width="1200" height="1370" fill="#F6F4EF"/>
+<rect x="60" y="48" width="70" height="52" rx="15" fill="#16796F"/>
+<text x="95" y="84" font-size="29" font-weight="700" fill="#FFFFFF" text-anchor="middle">01</text>
+<text x="150" y="84" font-size="26" font-weight="400" fill="#526773" text-anchor="start">通用问卷服务 · 业务用例推导</text>
+<text x="60" y="151" font-size="40" font-weight="700" fill="#142E3B" text-anchor="start">业务不同，资料收集过程可以复用</text>
+<text x="60" y="195" font-size="27" font-weight="400" fill="#526773" text-anchor="start">先分清各方拥有的结果，再提炼通用能力</text>
+<rect x="60" y="250" width="340" height="190" rx="22" fill="#EAF0F8" stroke="#2B5F9E" stroke-width="2"/>
+<text x="88" y="300" font-size="32" font-weight="700" fill="#2B5F9E" text-anchor="start">商户入驻</text>
+<text x="88" y="351" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">经营说明、证明文件</text>
+<text x="88" y="395" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">业务决定是否准入</text>
+<polyline points="230,440 230,490 600,490 600,530" class="line"/>
+<rect x="430" y="250" width="340" height="190" rx="22" fill="#EAF0F8" stroke="#2B5F9E" stroke-width="2"/>
+<text x="458" y="300" font-size="32" font-weight="700" fill="#2B5F9E" text-anchor="start">交易审核</text>
+<text x="458" y="351" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">用途、合同与凭证</text>
+<text x="458" y="395" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">业务决定是否处理</text>
+<polyline points="600,440 600,490 600,490 600,530" class="line"/>
+<rect x="800" y="250" width="340" height="190" rx="22" fill="#EAF0F8" stroke="#2B5F9E" stroke-width="2"/>
+<text x="828" y="300" font-size="32" font-weight="700" fill="#2B5F9E" text-anchor="start">账户复核</text>
+<text x="828" y="351" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">变更说明、相关文件</text>
+<text x="828" y="395" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">业务决定是否更新</text>
+<polyline points="970,440 970,490 600,490 600,530" class="line"/>
+<rect x="210" y="530" width="780" height="200" rx="22" fill="#E6F1ED" stroke="#16796F" stroke-width="2"/>
+<text x="238" y="580" font-size="32" font-weight="700" fill="#16796F" text-anchor="start">同一套问卷协作</text>
+<text x="238" y="631" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">发起 → 填写／存草稿 → 提交 → 审核</text>
+<text x="238" y="675" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">继续补充时，新建一轮并保留历史</text>
+<rect x="60" y="825" width="520" height="270" rx="22" fill="#FFFFFF" stroke="#16796F" stroke-width="2"/>
+<text x="88" y="875" font-size="32" font-weight="700" fill="#16796F" text-anchor="start">问卷服务拥有</text>
+<text x="88" y="926" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">内容项与模板版本</text>
+<text x="88" y="970" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">问卷、答卷与审核记录</text>
+<text x="88" y="1014" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">状态约束与历史查询</text>
+<rect x="620" y="825" width="520" height="270" rx="22" fill="#FFFFFF" stroke="#2B5F9E" stroke-width="2"/>
+<text x="648" y="875" font-size="32" font-weight="700" fill="#2B5F9E" text-anchor="start">接入业务拥有</text>
+<text x="648" y="926" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">什么时候需要收资料</text>
+<text x="648" y="970" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">关联哪一笔业务单据</text>
+<text x="648" y="1014" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">审核之后的业务动作</text>
+<rect x="60" y="1170" width="1080" height="112" rx="22" fill="#E6F1ED"/>
+<text x="86" y="1213" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">资料审核通过，只说明本次资料的审核结论。</text>
+<text x="86" y="1253" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">付款、准入、解限等业务结果仍由业务方裁决。</text>
+<text x="60" y="1352" font-size="22" font-weight="400" fill="#526773" text-anchor="start">资料收集与人工审核｜示例数据均为虚构</text>
+</svg>

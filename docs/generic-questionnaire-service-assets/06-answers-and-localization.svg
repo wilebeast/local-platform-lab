@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1410" viewBox="0 0 1200 1410" role="img">
+<title>答案靠稳定的 key，展示文案按语言解析</title>
+<desc>语言变化不改变答案关联，业务对象映射交给消费方</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#526773"/></marker></defs>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif} .line{fill:none;stroke:#526773;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;marker-end:url(#arrow)}</style>
+<rect width="1200" height="1410" fill="#F6F4EF"/>
+<rect x="60" y="48" width="70" height="52" rx="15" fill="#16796F"/>
+<text x="95" y="84" font-size="29" font-weight="700" fill="#FFFFFF" text-anchor="middle">06</text>
+<text x="150" y="84" font-size="26" font-weight="400" fill="#526773" text-anchor="start">通用问卷服务 · 业务用例推导</text>
+<text x="60" y="151" font-size="40" font-weight="700" fill="#142E3B" text-anchor="start">答案靠稳定的 key，展示文案按语言解析</text>
+<text x="60" y="195" font-size="27" font-weight="400" fill="#526773" text-anchor="start">语言变化不改变答案关联，业务对象映射交给消费方</text>
+<rect x="60" y="250" width="1080" height="200" rx="22" fill="#E6F1ED" stroke="#16796F" stroke-width="2"/>
+<text x="88" y="300" font-size="32" font-weight="700" fill="#16796F" text-anchor="start">程序关联：item_key 保持稳定</text>
+<text x="88" y="351" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">answers.payment_purpose = 用户填写的用途</text>
+<text x="88" y="395" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">documents：contract_copy → doc_demo_1</text>
+<polyline points="320,450 320,545" class="line"/>
+<polyline points="880,450 880,545" class="line"/>
+<rect x="60" y="545" width="520" height="200" rx="22" fill="#EAF0F8" stroke="#2B5F9E" stroke-width="2"/>
+<text x="88" y="595" font-size="32" font-weight="700" fill="#2B5F9E" text-anchor="start">中文展示</text>
+<text x="88" y="646" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">名称：交易用途</text>
+<text x="88" y="690" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">文件项：合同副本</text>
+<rect x="620" y="545" width="520" height="200" rx="22" fill="#EAF0F8" stroke="#2B5F9E" stroke-width="2"/>
+<text x="648" y="595" font-size="32" font-weight="700" fill="#2B5F9E" text-anchor="start">英文展示</text>
+<text x="648" y="646" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">名称：Payment purpose</text>
+<text x="648" y="690" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">文件项：Contract copy</text>
+<rect x="60" y="845" width="1080" height="280" rx="22" fill="#FFFFFF" stroke="#16796F" stroke-width="2"/>
+<text x="88" y="896" font-size="32" font-weight="700" fill="#16796F" text-anchor="start">页面组装的可信入口</text>
+<text x="88" y="953" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">① 接入层先检查账户权限与问卷归属</text>
+<text x="88" y="998" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">② 问卷返回内容引用，接入层批量读取指定语言</text>
+<text x="88" y="1043" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">③ 组装名称、说明、本轮提示与用户答案</text>
+<text x="88" y="1088" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">④ 业务方用 item_key 映射自己的业务字段</text>
+<rect x="60" y="1210" width="1080" height="112" rx="22" fill="#E6F1ED"/>
+<text x="86" y="1253" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">不同语言不改 item_key；不依赖中文标题取答案。</text>
+<text x="86" y="1293" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">缺失翻译须有明确约定，当前不自动回退另一种语言。</text>
+<text x="60" y="1392" font-size="22" font-weight="400" fill="#526773" text-anchor="start">资料收集与人工审核｜示例数据均为虚构</text>
+</svg>

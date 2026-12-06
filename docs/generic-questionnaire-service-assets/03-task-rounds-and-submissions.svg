@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1480" viewBox="0 0 1200 1480" role="img">
+<title>草稿是填写进度，下一轮是新的要求</title>
+<desc>Task 关联历次问卷；每轮最多一份正式答卷</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#526773"/></marker></defs>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif} .line{fill:none;stroke:#526773;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;marker-end:url(#arrow)}</style>
+<rect width="1200" height="1480" fill="#F6F4EF"/>
+<rect x="60" y="48" width="70" height="52" rx="15" fill="#16796F"/>
+<text x="95" y="84" font-size="29" font-weight="700" fill="#FFFFFF" text-anchor="middle">03</text>
+<text x="150" y="84" font-size="26" font-weight="400" fill="#526773" text-anchor="start">通用问卷服务 · 业务用例推导</text>
+<text x="60" y="151" font-size="40" font-weight="700" fill="#142E3B" text-anchor="start">草稿是填写进度，下一轮是新的要求</text>
+<text x="60" y="195" font-size="27" font-weight="400" fill="#526773" text-anchor="start">Task 关联历次问卷；每轮最多一份正式答卷</text>
+<rect x="60" y="245" width="1080" height="150" rx="22" fill="#E6F1ED" stroke="#16796F" stroke-width="2"/>
+<text x="88" y="295" font-size="32" font-weight="700" fill="#16796F" text-anchor="start">Task 301 · 同账户、同模板的一条收集线索</text>
+<text x="88" y="346" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">current_questionnaire = 202</text>
+<polyline points="600,395 600,460" class="line"/>
+<rect x="60" y="460" width="1080" height="290" rx="22" fill="#FFFFFF" stroke="#2B5F9E" stroke-width="2"/>
+<text x="88" y="512" font-size="32" font-weight="700" fill="#2B5F9E" text-anchor="start">第一轮 Q201 · REJECTED</text>
+<text x="88" y="558" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">要求：用途 + 合同｜template_id = 101</text>
+<rect x="90" y="590" width="490" height="125" rx="22" fill="#EAF0F8" stroke="#2B5F9E" stroke-width="2"/>
+<text x="118" y="640" font-size="29" font-weight="700" fill="#2B5F9E" text-anchor="start">Submission 401</text>
+<text x="118" y="691" font-size="26" font-weight="400" fill="#142E3B" text-anchor="start">正式答案保留，不能覆盖</text>
+<rect x="610" y="590" width="500" height="125" rx="22" fill="#FBEDD9" stroke="#B56724" stroke-width="2"/>
+<text x="638" y="640" font-size="29" font-weight="700" fill="#B56724" text-anchor="start">审核结果</text>
+<text x="638" y="691" font-size="26" font-weight="400" fill="#142E3B" text-anchor="start">驳回原因、审核人、时间</text>
+<polyline points="600,750 600,835" class="line"/>
+<text x="623" y="799" font-size="28" font-weight="400" fill="#526773" text-anchor="start">继续补充 → 新建一轮</text>
+<rect x="60" y="835" width="1080" height="340" rx="22" fill="#FFFFFF" stroke="#16796F" stroke-width="2"/>
+<text x="88" y="887" font-size="32" font-weight="700" fill="#16796F" text-anchor="start">第二轮 Q202 · 当前轮</text>
+<text x="88" y="933" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">要求：只补合同｜本轮提示独立保存</text>
+<rect x="90" y="970" width="450" height="170" rx="22" fill="#FBEDD9" stroke="#B56724" stroke-width="2"/>
+<text x="118" y="1020" font-size="30" font-weight="700" fill="#B56724" text-anchor="start">Draft</text>
+<text x="118" y="1071" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">填写中，可覆盖保存</text>
+<text x="118" y="1115" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">不是一份正式答卷</text>
+<polyline points="540,1045 650,1045" class="line"/>
+<text x="559" y="1018" font-size="26" font-weight="400" fill="#526773" text-anchor="start">提交</text>
+<rect x="650" y="970" width="460" height="170" rx="22" fill="#E6F1ED" stroke="#16796F" stroke-width="2"/>
+<text x="678" y="1020" font-size="30" font-weight="700" fill="#16796F" text-anchor="start">Submission 402</text>
+<text x="678" y="1071" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">正式提交时创建</text>
+<text x="678" y="1115" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">同时删除本轮草稿</text>
+<rect x="60" y="1280" width="1080" height="112" rx="22" fill="#E6F1ED"/>
+<text x="86" y="1323" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">当前轮按显式指针判断，不能靠最后更新时间猜测。</text>
+<text x="86" y="1363" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">旧轮晚到的审核，不得覆盖新轮的任务状态。</text>
+<text x="60" y="1462" font-size="22" font-weight="400" fill="#526773" text-anchor="start">资料收集与人工审核｜示例数据均为虚构</text>
+</svg>
