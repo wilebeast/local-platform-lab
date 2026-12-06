@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1530" viewBox="0 0 1200 1530">
+  <rect width="1200" height="1530" fill="#f4f7fb" />
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#2861bd" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#087e70" />
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#536980" />
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#af6419" />
+    </marker>
+  </defs>
+  <text x="60" y="52" fill="#2861bd" font-size="23" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">支付系统图谱   /   09</text>
+  <text x="60" y="108" fill="#19324d" font-size="38" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">100 元收款 怎样变成 98 元付款</text>
+  <text x="60" y="158" fill="#536980" font-size="24" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">平台视角 · 费用已赚取，无渠道费和垫资；借贷均为元</text>
+  <rect x="60" y="225" width="1080" height="195" rx="18" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <rect x="60" y="241" width="6" height="163" rx="3" fill="#2861bd" />
+  <text x="85" y="267" fill="#2861bd" font-size="29" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">J1 · 收款确认与归属</text>
+  <text x="85" y="307" fill="#19324d" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">借：渠道应收资产 100</text>
+  <text x="85" y="346" fill="#19324d" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">贷：商户待结算负债 98</text>
+  <text x="85" y="385" fill="#19324d" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">贷：平台服务费收入 2</text>
+  <path d="M600 420 L600 473" fill="none" stroke="#536980" stroke-width="3" marker-end="url(#arrow-muted)" />
+  <rect x="60" y="485" width="1080" height="150" rx="18" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <rect x="60" y="501" width="6" height="118" rx="3" fill="#087e70" />
+  <text x="85" y="527" fill="#087e70" font-size="29" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">J2 · 渠道回款、银行到账已确认</text>
+  <text x="85" y="567" fill="#19324d" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">借：平台银行现金资产 100</text>
+  <text x="85" y="606" fill="#19324d" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">贷：渠道应收资产 100</text>
+  <path d="M600 635 L600 688" fill="none" stroke="#536980" stroke-width="3" marker-end="url(#arrow-muted)" />
+  <rect x="60" y="700" width="1080" height="150" rx="18" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <rect x="60" y="716" width="6" height="118" rx="3" fill="#7753ad" />
+  <text x="85" y="742" fill="#7753ad" font-size="29" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">J3 · 满足条件，资金转为可用</text>
+  <text x="85" y="782" fill="#19324d" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">借：商户待结算负债 98</text>
+  <text x="85" y="821" fill="#19324d" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">贷：商户可用负债 98</text>
+  <path d="M600 850 L600 903" fill="none" stroke="#536980" stroke-width="3" marker-end="url(#arrow-muted)" />
+  <rect x="60" y="915" width="1080" height="150" rx="18" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <rect x="60" y="931" width="6" height="118" rx="3" fill="#2861bd" />
+  <text x="85" y="957" fill="#2861bd" font-size="29" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">J4 · 批准付款，原子预占</text>
+  <text x="85" y="997" fill="#19324d" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">借：商户可用负债 98</text>
+  <text x="85" y="1036" fill="#19324d" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">贷：商户付款预占负债 98</text>
+  <path d="M600 1065 L600 1118" fill="none" stroke="#536980" stroke-width="3" marker-end="url(#arrow-muted)" />
+  <rect x="60" y="1130" width="1080" height="150" rx="18" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <rect x="60" y="1146" width="6" height="118" rx="3" fill="#087e70" />
+  <text x="85" y="1172" fill="#087e70" font-size="29" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">J5 · 付款完成且现金扣出已确认</text>
+  <text x="85" y="1212" fill="#19324d" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">借：商户付款预占负债 98</text>
+  <text x="85" y="1251" fill="#19324d" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">贷：平台银行现金资产 98</text>
+  <text x="60" y="1380" fill="#536980" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">J3 / J4 不改变现金。若只确认出账、尚未完成交付，需另建在途表达。</text>
+  <text x="60" y="1488" fill="#536980" font-size="23" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">五张 Journal 各自完整平衡；J1 不是银行到账，J5 不能用于仍未知的付款。</text>
+</svg>

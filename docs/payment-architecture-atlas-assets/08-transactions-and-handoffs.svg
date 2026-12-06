@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500">
+  <rect width="1200" height="1500" fill="#f4f7fb" />
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#2861bd" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#087e70" />
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#536980" />
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#af6419" />
+    </marker>
+  </defs>
+  <text x="60" y="52" fill="#2861bd" font-size="23" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">支付系统图谱   /   08</text>
+  <text x="60" y="108" fill="#19324d" font-size="38" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">本地一起提交 跨库可靠交接</text>
+  <text x="60" y="158" fill="#536980" font-size="24" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">分库参考设计 · 每个框是一笔本地事务；跨框允许重复，必须幂等</text>
+  <rect x="60" y="225" width="1080" height="180" rx="18" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <rect x="60" y="241" width="6" height="148" rx="3" fill="#087e70" />
+  <text x="85" y="267" fill="#087e70" font-size="29" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">T1 · 平台渠道库</text>
+  <text x="85" y="307" fill="#19324d" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">已验证证据 + 渠道确认结果 + 结果 Outbox</text>
+  <text x="85" y="344" fill="#19324d" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">提交只证明本地完成，不代表支付侧已接收</text>
+  <path d="M600 405 L600 498" fill="none" stroke="#2861bd" stroke-width="3" marker-end="url(#arrow-blue)" />
+  <rect x="429.95500000000004" y="438" width="340.09" height="34" fill="#f4f7fb" rx="5" />
+  <text x="600" y="460" fill="#2861bd" font-size="23" font-weight="400" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">Relay / CDC → MQ → 消费方</text>
+  <rect x="60" y="510" width="1080" height="180" rx="18" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <rect x="60" y="526" width="6" height="148" rx="3" fill="#2861bd" />
+  <text x="85" y="552" fill="#2861bd" font-size="29" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">T2 · 支付库</text>
+  <text x="85" y="592" fill="#19324d" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">Inbox + Payment 结果 + accepted / surplus 归属</text>
+  <text x="85" y="629" fill="#19324d" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">订单接受关系 + 按对应归属准备入账 Outbox</text>
+  <path d="M600 690 L600 783" fill="none" stroke="#2861bd" stroke-width="3" marker-end="url(#arrow-blue)" />
+  <rect x="429.95500000000004" y="723" width="340.09" height="34" fill="#f4f7fb" rx="5" />
+  <text x="600" y="745" fill="#2861bd" font-size="23" font-weight="400" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">Relay / CDC → MQ → 消费方</text>
+  <rect x="60" y="795" width="1080" height="180" rx="18" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <rect x="60" y="811" width="6" height="148" rx="3" fill="#7753ad" />
+  <text x="85" y="837" fill="#7753ad" font-size="29" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">T3 · 账本库</text>
+  <text x="85" y="877" fill="#19324d" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">Inbox + 入账键 + Journal / Postings + 余额</text>
+  <text x="85" y="914" fill="#19324d" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">约束满足后提交，并写 LedgerPosted Outbox</text>
+  <path d="M600 975 L600 1068" fill="none" stroke="#2861bd" stroke-width="3" marker-end="url(#arrow-blue)" />
+  <rect x="429.95500000000004" y="1008" width="340.09" height="34" fill="#f4f7fb" rx="5" />
+  <text x="600" y="1030" fill="#2861bd" font-size="23" font-weight="400" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">Relay / CDC → MQ → 消费方</text>
+  <rect x="60" y="1080" width="1080" height="180" rx="18" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <rect x="60" y="1096" width="6" height="148" rx="3" fill="#2861bd" />
+  <text x="85" y="1122" fill="#2861bd" font-size="29" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">T4 · 支付库</text>
+  <text x="85" y="1162" fill="#19324d" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">Inbox + 账务确认 + 本例相应业务完成结果</text>
+  <text x="85" y="1199" fill="#19324d" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">同一事务内写商户通知 Outbox；送达另行确认</text>
+  <text x="60" y="1395" fill="#536980" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">入账已成功、确认丢失：查询或重试原业务键，不能换新键再记。</text>
+  <text x="60" y="1458" fill="#536980" font-size="23" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">Outbox 不提供跨库原子性；账本去重与资金约束仍需在本地事务中完成。</text>
+</svg>

@@ -1,0 +1,72 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1740" viewBox="0 0 1200 1740">
+  <rect width="1200" height="1740" fill="#f4f7fb" />
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#2861bd" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#087e70" />
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#536980" />
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#af6419" />
+    </marker>
+  </defs>
+  <text x="60" y="52" fill="#2861bd" font-size="23" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">支付系统图谱   /   05</text>
+  <text x="60" y="108" fill="#19324d" font-size="38" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">正常支付怎样推进 把交接顺序画出来</text>
+  <text x="60" y="158" fill="#536980" font-size="24" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">教学时序 · 上半段取得渠道事实，下半段确认账务并安排通知</text>
+  <rect x="45" y="230" width="230" height="65" rx="12" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <text x="160" y="272" fill="#2861bd" font-size="26" font-weight="600" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">商户</text>
+  <path d="M160 295 V975" stroke="#a9b8c9" stroke-width="2" stroke-dasharray="8 7" fill="none" />
+  <rect x="335" y="230" width="230" height="65" rx="12" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <text x="450" y="272" fill="#2861bd" font-size="26" font-weight="600" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">支付</text>
+  <path d="M450 295 V975" stroke="#a9b8c9" stroke-width="2" stroke-dasharray="8 7" fill="none" />
+  <rect x="635" y="230" width="230" height="65" rx="12" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <text x="750" y="272" fill="#2861bd" font-size="26" font-weight="600" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">平台渠道</text>
+  <path d="M750 295 V975" stroke="#a9b8c9" stroke-width="2" stroke-dasharray="8 7" fill="none" />
+  <rect x="925" y="230" width="230" height="65" rx="12" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <text x="1040" y="272" fill="#2861bd" font-size="26" font-weight="600" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">外部机构</text>
+  <path d="M1040 295 V975" stroke="#a9b8c9" stroke-width="2" stroke-dasharray="8 7" fill="none" />
+  <path d="M160 360 L450 360" fill="none" stroke="#2861bd" stroke-width="3" marker-end="url(#arrow-blue)" />
+  <rect x="209.3" y="322" width="191.39999999999998" height="33" fill="#f4f7fb" rx="5" />
+  <text x="305.0" y="343" fill="#2861bd" font-size="22" font-weight="400" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">① 创建 O1 / P1</text>
+  <path d="M450 480 L750 480" fill="none" stroke="#2861bd" stroke-width="3" marker-end="url(#arrow-blue)" />
+  <rect x="488.46" y="442" width="223.08" height="33" fill="#f4f7fb" rx="5" />
+  <text x="600.0" y="463" fill="#2861bd" font-size="22" font-weight="400" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">② 可靠交接支付命令</text>
+  <path d="M750 600 L1040 600" fill="none" stroke="#2861bd" stroke-width="3" marker-end="url(#arrow-blue)" />
+  <rect x="780.38" y="562" width="229.24" height="33" fill="#f4f7fb" rx="5" />
+  <text x="895.0" y="583" fill="#2861bd" font-size="22" font-weight="400" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">③ 执行已持久化 OP1</text>
+  <path d="M1040 720 L750 720" fill="none" stroke="#2861bd" stroke-width="3" marker-end="url(#arrow-blue)" stroke-dasharray="9 7" />
+  <rect x="797.65" y="682" width="194.7" height="33" fill="#f4f7fb" rx="5" />
+  <text x="895.0" y="703" fill="#2861bd" font-size="22" font-weight="400" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">④ 受理 / 处理中</text>
+  <path d="M1040 840 L750 840" fill="none" stroke="#2861bd" stroke-width="3" marker-end="url(#arrow-blue)" stroke-dasharray="9 7" />
+  <rect x="772.46" y="802" width="245.08" height="33" fill="#f4f7fb" rx="5" />
+  <text x="895.0" y="823" fill="#2861bd" font-size="22" font-weight="400" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">⑤ 回调确认；可靠接收</text>
+  <path d="M750 960 L450 960" fill="none" stroke="#2861bd" stroke-width="3" marker-end="url(#arrow-blue)" stroke-dasharray="9 7" />
+  <rect x="488.46" y="922" width="223.08" height="33" fill="#f4f7fb" rx="5" />
+  <text x="600.0" y="943" fill="#2861bd" font-size="22" font-weight="400" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">⑥ 交接标准收款事实</text>
+  <text x="60" y="1040" fill="#536980" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">同步响应也可能直接确认结果；本图选择异步分支。</text>
+  <text x="60" y="1077" fill="#536980" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">接收应答与业务处理分开，事务边界在图 8 展开。</text>
+  <rect x="85" y="1170" width="230" height="65" rx="12" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <text x="200" y="1212" fill="#2861bd" font-size="26" font-weight="600" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">支付</text>
+  <path d="M200 1235 V1600" stroke="#a9b8c9" stroke-width="2" stroke-dasharray="8 7" fill="none" />
+  <rect x="485" y="1170" width="230" height="65" rx="12" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <text x="600" y="1212" fill="#2861bd" font-size="26" font-weight="600" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">账本</text>
+  <path d="M600 1235 V1600" stroke="#a9b8c9" stroke-width="2" stroke-dasharray="8 7" fill="none" />
+  <rect x="885" y="1170" width="230" height="65" rx="12" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <text x="1000" y="1212" fill="#2861bd" font-size="26" font-weight="600" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">商户通知</text>
+  <path d="M1000 1235 V1600" stroke="#a9b8c9" stroke-width="2" stroke-dasharray="8 7" fill="none" />
+  <path d="M200 1300 L600 1300" fill="none" stroke="#2861bd" stroke-width="3" marker-end="url(#arrow-blue)" />
+  <rect x="255.45999999999998" y="1262" width="289.08000000000004" height="33" fill="#f4f7fb" rx="5" />
+  <text x="400.0" y="1283" fill="#2861bd" font-size="22" font-weight="400" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">⑦ 先确定归属，再交接入账</text>
+  <path d="M600 1410 L200 1410" fill="none" stroke="#2861bd" stroke-width="3" marker-end="url(#arrow-blue)" stroke-dasharray="9 7" />
+  <rect x="288.46" y="1372" width="223.08" height="33" fill="#f4f7fb" rx="5" />
+  <text x="400.0" y="1393" fill="#2861bd" font-size="22" font-weight="400" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">⑧ 凭证及余额已提交</text>
+  <path d="M200 1540 L1000 1540" fill="none" stroke="#2861bd" stroke-width="3" marker-end="url(#arrow-blue)" />
+  <rect x="411.46" y="1502" width="377.08000000000004" height="33" fill="#f4f7fb" rx="5" />
+  <text x="600.0" y="1523" fill="#2861bd" font-size="22" font-weight="400" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">⑨ 本例业务完成；独立投递商户通知</text>
+  <text x="60" y="1698" fill="#536980" font-size="23" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">本例最终完成依赖所需账务确认；箭头本身没有必达和自动回滚能力。</text>
+</svg>

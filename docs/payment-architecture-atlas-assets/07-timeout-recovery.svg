@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1400" viewBox="0 0 1200 1400">
+  <rect width="1200" height="1400" fill="#f4f7fb" />
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#2861bd" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#087e70" />
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#536980" />
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#af6419" />
+    </marker>
+  </defs>
+  <text x="60" y="52" fill="#2861bd" font-size="23" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">支付系统图谱   /   07</text>
+  <text x="60" y="108" fill="#19324d" font-size="38" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">超时只说明未知 恢复先看原操作</text>
+  <text x="60" y="158" fill="#536980" font-size="24" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">恢复决策图 · 首次选路与已有未知操作的恢复，是不同决策</text>
+  <rect x="260" y="225" width="680" height="125" rx="18" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <rect x="260" y="241" width="6" height="93" rx="3" fill="#af6419" />
+  <text x="285" y="267" fill="#af6419" font-size="29" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">调用超时 / 响应丢失</text>
+  <text x="285" y="307" fill="#19324d" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">保留原 Payment、OP 与请求内容</text>
+  <rect x="260" y="470" width="680" height="135" rx="18" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <rect x="260" y="486" width="6" height="103" rx="3" fill="#2861bd" />
+  <text x="285" y="512" fill="#2861bd" font-size="29" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">按原引用取得可靠结果</text>
+  <text x="285" y="552" fill="#19324d" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">查单、回调，或协议保证的同键重试</text>
+  <path d="M600 350 L600 470" fill="none" stroke="#af6419" stroke-width="3" marker-end="url(#arrow-orange)" />
+  <rect x="497.0" y="393" width="206" height="34" fill="#f4f7fb" rx="5" />
+  <text x="600" y="415" fill="#af6419" font-size="23" font-weight="400" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">不能直接断言失败</text>
+  <rect x="60" y="795" width="310" height="100" rx="18" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <rect x="60" y="811" width="6" height="68" rx="3" fill="#087e70" />
+  <text x="85" y="837" fill="#087e70" font-size="28" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">确认成功</text>
+  <rect x="445" y="795" width="310" height="100" rx="18" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <rect x="445" y="811" width="6" height="68" rx="3" fill="#2861bd" />
+  <text x="470" y="837" fill="#2861bd" font-size="28" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">确认终态失败</text>
+  <rect x="830" y="795" width="310" height="100" rx="18" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <rect x="830" y="811" width="6" height="68" rx="3" fill="#af6419" />
+  <text x="855" y="837" fill="#af6419" font-size="28" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">仍然未知</text>
+  <path d="M400 605 L400 700 L215 700 L215 795" fill="none" stroke="#087e70" stroke-width="3" marker-end="url(#arrow-green)" />
+  <path d="M600 605 L600 795" fill="none" stroke="#2861bd" stroke-width="3" marker-end="url(#arrow-blue)" />
+  <path d="M800 605 L800 700 L985 700 L985 795" fill="none" stroke="#af6419" stroke-width="3" marker-end="url(#arrow-orange)" />
+  <rect x="60" y="1030" width="310" height="190" rx="18" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <rect x="60" y="1046" width="6" height="158" rx="3" fill="#087e70" />
+  <text x="85" y="1072" fill="#087e70" font-size="27" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">应用原结果</text>
+  <text x="85" y="1112" fill="#19324d" font-size="24" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">原操作幂等确认</text>
+  <text x="85" y="1147" fill="#19324d" font-size="24" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">不再重复收款</text>
+  <rect x="445" y="1030" width="310" height="190" rx="18" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <rect x="445" y="1046" width="6" height="158" rx="3" fill="#2861bd" />
+  <text x="470" y="1072" fill="#2861bd" font-size="24" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">按资格开启新尝试</text>
+  <text x="470" y="1112" fill="#19324d" font-size="24" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">先确认不会再成功</text>
+  <text x="470" y="1147" fill="#19324d" font-size="24" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">再选择方式 / 渠道</text>
+  <rect x="830" y="1030" width="310" height="190" rx="18" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <rect x="830" y="1046" width="6" height="158" rx="3" fill="#af6419" />
+  <text x="855" y="1072" fill="#af6419" font-size="26" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">继续恢复 / 调查</text>
+  <text x="855" y="1112" fill="#19324d" font-size="24" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">同键须符合渠道契约</text>
+  <text x="855" y="1147" fill="#19324d" font-size="24" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">不盲目换键再扣款</text>
+  <path d="M215 895 L215 1030" fill="none" stroke="#536980" stroke-width="3" marker-end="url(#arrow-muted)" />
+  <path d="M600 895 L600 1030" fill="none" stroke="#536980" stroke-width="3" marker-end="url(#arrow-muted)" />
+  <path d="M985 895 L985 1030" fill="none" stroke="#536980" stroke-width="3" marker-end="url(#arrow-muted)" />
+  <text x="60" y="1358" fill="#536980" font-size="23" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">查不到不必然等于未受理；结果未知不能靠重试次数耗尽变成失败。</text>
+</svg>

@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1400" viewBox="0 0 1200 1400">
+  <rect width="1200" height="1400" fill="#f4f7fb" />
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#2861bd" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#087e70" />
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#536980" />
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#af6419" />
+    </marker>
+  </defs>
+  <text x="60" y="52" fill="#2861bd" font-size="23" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">支付系统图谱   /   01</text>
+  <text x="60" y="108" fill="#19324d" font-size="38" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">先画平台边界 再画内部服务</text>
+  <text x="60" y="158" fill="#536980" font-size="24" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">上下文视图 · 实线为信息请求，虚线为结果返回；此图不表示现金流</text>
+  <rect x="60" y="245" width="460" height="125" rx="18" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <rect x="60" y="261" width="6" height="93" rx="3" fill="#087e70" />
+  <text x="85" y="287" fill="#087e70" font-size="29" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">消费者</text>
+  <text x="85" y="327" fill="#19324d" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">购买商品、发起支付</text>
+  <rect x="680" y="245" width="460" height="125" rx="18" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <rect x="680" y="261" width="6" height="93" rx="3" fill="#087e70" />
+  <text x="705" y="287" fill="#087e70" font-size="29" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">商户系统</text>
+  <text x="705" y="327" fill="#19324d" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">创建收款意图、查询业务结果</text>
+  <rect x="260" y="515" width="680" height="160" rx="18" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <rect x="260" y="531" width="6" height="128" rx="3" fill="#2861bd" />
+  <text x="285" y="557" fill="#2861bd" font-size="29" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">支付平台 · 本文设计边界</text>
+  <text x="285" y="597" fill="#19324d" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">拥有商户侧契约、业务状态与资金归属</text>
+  <text x="285" y="633" fill="#19324d" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">取得并核对外部处理证据</text>
+  <path d="M290 370 L290 440 L410 440 L410 515" fill="none" stroke="#2861bd" stroke-width="3" marker-end="url(#arrow-blue)" />
+  <rect x="293.0" y="410" width="114" height="34" fill="#f4f7fb" rx="5" />
+  <text x="350" y="432" fill="#2861bd" font-size="23" font-weight="400" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">支付交互</text>
+  <path d="M910 370 L910 440 L790 440 L790 515" fill="none" stroke="#2861bd" stroke-width="3" marker-end="url(#arrow-blue)" />
+  <rect x="773.335" y="410" width="153.33" height="34" fill="#f4f7fb" rx="5" />
+  <text x="850" y="432" fill="#2861bd" font-size="23" font-weight="400" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">创建 / 查询</text>
+  <rect x="60" y="865" width="500" height="160" rx="18" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <rect x="60" y="881" width="6" height="128" rx="3" fill="#087e70" />
+  <text x="85" y="907" fill="#087e70" font-size="29" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">银行与账户提供方</text>
+  <text x="85" y="947" fill="#19324d" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">账户流水、回款及付款结果</text>
+  <text x="85" y="983" fill="#19324d" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">资金证据来自外部账户体系</text>
+  <rect x="640" y="865" width="500" height="160" rx="18" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <rect x="640" y="881" width="6" height="128" rx="3" fill="#087e70" />
+  <text x="665" y="907" fill="#087e70" font-size="29" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">外部支付机构</text>
+  <text x="665" y="947" fill="#19324d" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">收款、退款、查询等渠道能力</text>
+  <text x="665" y="983" fill="#19324d" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">卡组织及发卡行可折叠在其背后</text>
+  <path d="M380 675 L380 760 L270 760 L270 865" fill="none" stroke="#2861bd" stroke-width="3" marker-end="url(#arrow-blue)" />
+  <rect x="200.33499999999998" y="726" width="199.33" height="34" fill="#f4f7fb" rx="5" />
+  <text x="300" y="748" fill="#2861bd" font-size="23" font-weight="400" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">查询 / 付款指令</text>
+  <path d="M100 865 L100 650 L260 650" fill="none" stroke="#2861bd" stroke-width="3" marker-end="url(#arrow-blue)" stroke-dasharray="9 7" />
+  <rect x="98.0" y="613" width="114" height="34" fill="#f4f7fb" rx="5" />
+  <text x="155" y="635" fill="#2861bd" font-size="23" font-weight="400" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">银行结果</text>
+  <path d="M800 675 L800 865" fill="none" stroke="#2861bd" stroke-width="3" marker-end="url(#arrow-blue)" />
+  <rect x="743.0" y="743" width="114" height="34" fill="#f4f7fb" rx="5" />
+  <text x="800" y="765" fill="#2861bd" font-size="23" font-weight="400" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">渠道请求</text>
+  <path d="M1050 865 L1050 730 L940 730 L940 650" fill="none" stroke="#2861bd" stroke-width="3" marker-end="url(#arrow-blue)" stroke-dasharray="9 7" />
+  <rect x="920.335" y="693" width="199.33" height="34" fill="#f4f7fb" rx="5" />
+  <text x="1020" y="715" fill="#2861bd" font-size="23" font-weight="400" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">回调 / 查单结果</text>
+  <text x="60" y="1140" fill="#536980" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">外部成功与平台业务完成分别确认。</text>
+  <text x="60" y="1181" fill="#536980" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">平台内部记录不能冒充外部机构出具的证据。</text>
+  <text x="60" y="1358" fill="#536980" font-size="23" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">教学上下文：不是厂商内部架构；平台是否承接现金依具体业务模式。</text>
+</svg>

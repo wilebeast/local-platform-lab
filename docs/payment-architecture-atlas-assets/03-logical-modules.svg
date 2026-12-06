@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1400" viewBox="0 0 1200 1400">
+  <rect width="1200" height="1400" fill="#f4f7fb" />
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#2861bd" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#087e70" />
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#536980" />
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#af6419" />
+    </marker>
+  </defs>
+  <text x="60" y="52" fill="#2861bd" font-size="23" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">支付系统图谱   /   03</text>
+  <text x="60" y="108" fill="#19324d" font-size="38" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">先确定谁拥有事实 再决定拆几个服务</text>
+  <text x="60" y="158" fill="#536980" font-size="24" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">目标逻辑模块 · 箭头表示使用能力；模块框不是 Pod 或数据库数量</text>
+  <rect x="60" y="225" width="740" height="120" rx="18" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <rect x="60" y="241" width="6" height="88" rx="3" fill="#2861bd" />
+  <text x="85" y="267" fill="#2861bd" font-size="29" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">接入：商户 API / 收银台</text>
+  <text x="85" y="307" fill="#19324d" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">鉴权、参数与对外契约</text>
+  <rect x="60" y="445" width="345" height="180" rx="18" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <rect x="60" y="461" width="6" height="148" rx="3" fill="#2861bd" />
+  <text x="85" y="487" fill="#2861bd" font-size="28" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">支付与退款</text>
+  <text x="85" y="527" fill="#19324d" font-size="24" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">意图、尝试结果</text>
+  <text x="85" y="562" fill="#19324d" font-size="24" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">接受规则、退款资格</text>
+  <rect x="455" y="445" width="345" height="180" rx="18" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <rect x="455" y="461" width="6" height="148" rx="3" fill="#087e70" />
+  <text x="480" y="487" fill="#087e70" font-size="28" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">渠道能力</text>
+  <text x="480" y="527" fill="#19324d" font-size="24" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">路由、操作、查单</text>
+  <text x="480" y="562" fill="#19324d" font-size="24" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">外部结果标准化</text>
+  <path d="M250 345 L250 445" fill="none" stroke="#2861bd" stroke-width="3" marker-end="url(#arrow-blue)" />
+  <rect x="193.0" y="378" width="114" height="34" fill="#f4f7fb" rx="5" />
+  <text x="250" y="400" fill="#2861bd" font-size="23" font-weight="400" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">业务命令</text>
+  <path d="M405 520 L455 520" fill="none" stroke="#2861bd" stroke-width="3" marker-end="url(#arrow-blue)" />
+  <rect x="60" y="795" width="220" height="195" rx="18" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <rect x="60" y="811" width="6" height="163" rx="3" fill="#7753ad" />
+  <text x="85" y="837" fill="#7753ad" font-size="26" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">计费 / 清分</text>
+  <text x="85" y="877" fill="#19324d" font-size="24" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">费用依据</text>
+  <text x="85" y="912" fill="#19324d" font-size="24" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">金额归属</text>
+  <rect x="320" y="795" width="220" height="195" rx="18" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <rect x="320" y="811" width="6" height="163" rx="3" fill="#7753ad" />
+  <text x="345" y="837" fill="#7753ad" font-size="26" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">结算 / 付款</text>
+  <text x="345" y="877" fill="#19324d" font-size="24" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">到期与来源</text>
+  <text x="345" y="912" fill="#19324d" font-size="24" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">对外执行进度</text>
+  <rect x="580" y="795" width="220" height="195" rx="18" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <rect x="580" y="811" width="6" height="163" rx="3" fill="#7753ad" />
+  <text x="605" y="837" fill="#7753ad" font-size="26" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">账本</text>
+  <text x="605" y="877" fill="#19324d" font-size="24" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">资金约束</text>
+  <text x="605" y="912" fill="#19324d" font-size="24" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">凭证与预占</text>
+  <path d="M210 625 L210 710 L170 710 L170 795" fill="none" stroke="#2861bd" stroke-width="3" marker-end="url(#arrow-blue)" />
+  <rect x="113.0" y="678" width="114" height="34" fill="#f4f7fb" rx="5" />
+  <text x="170" y="700" fill="#2861bd" font-size="23" font-weight="400" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">归属计算</text>
+  <path d="M310 625 L310 685 L690 685 L690 795" fill="none" stroke="#2861bd" stroke-width="3" marker-end="url(#arrow-blue)" />
+  <rect x="548.0" y="653" width="114" height="34" fill="#f4f7fb" rx="5" />
+  <text x="605" y="675" fill="#2861bd" font-size="23" font-weight="400" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">受控记账</text>
+  <path d="M320 890 L280 890" fill="none" stroke="#2861bd" stroke-width="3" marker-end="url(#arrow-blue)" />
+  <path d="M540 890 L580 890" fill="none" stroke="#2861bd" stroke-width="3" marker-end="url(#arrow-blue)" />
+  <rect x="60" y="1110" width="740" height="130" rx="18" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <rect x="60" y="1126" width="6" height="98" rx="3" fill="#087e70" />
+  <text x="85" y="1152" fill="#087e70" font-size="28" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">渠道适配器 · 属于渠道能力内部</text>
+  <text x="85" y="1192" fill="#19324d" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">调用已选渠道，将外部协议映射为标准事实</text>
+  <path d="M740 625 L820 625 L820 1060 L740 1060 L740 1110" fill="none" stroke="#2861bd" stroke-width="3" marker-end="url(#arrow-blue)" />
+  <rect x="650.0" y="1026" width="160" height="34" fill="#f4f7fb" rx="5" />
+  <text x="730" y="1048" fill="#2861bd" font-size="23" font-weight="400" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">渠道内部使用</text>
+  <rect x="870" y="250" width="270" height="175" rx="18" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <rect x="870" y="266" width="6" height="143" rx="3" fill="#af6419" />
+  <text x="895" y="292" fill="#af6419" font-size="28" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">风控</text>
+  <text x="895" y="332" fill="#19324d" font-size="24" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">产生决策</text>
+  <text x="895" y="367" fill="#19324d" font-size="24" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">业务应用决策</text>
+  <rect x="870" y="600" width="270" height="175" rx="18" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <rect x="870" y="616" width="6" height="143" rx="3" fill="#af6419" />
+  <text x="895" y="642" fill="#af6419" font-size="28" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">商户通知</text>
+  <text x="895" y="682" fill="#19324d" font-size="24" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">投递业务结果</text>
+  <text x="895" y="717" fill="#19324d" font-size="24" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">独立恢复</text>
+  <rect x="870" y="950" width="270" height="175" rx="18" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <rect x="870" y="966" width="6" height="143" rx="3" fill="#af6419" />
+  <text x="895" y="992" fill="#af6419" font-size="28" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">对账</text>
+  <text x="895" y="1032" fill="#19324d" font-size="24" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">比较独立事实</text>
+  <text x="895" y="1067" fill="#19324d" font-size="24" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">跟进差异</text>
+  <text x="870" y="1200" fill="#536980" font-size="23" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">横切能力</text>
+  <text x="870" y="1235" fill="#536980" font-size="23" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">关系按用例补充</text>
+  <text x="60" y="1358" fill="#536980" font-size="23" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">未画出的依赖需用具体用例补充；任何模块都不能绕过事实所有者直接改表。</text>
+</svg>

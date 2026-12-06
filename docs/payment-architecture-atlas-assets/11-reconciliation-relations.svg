@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1550" viewBox="0 0 1200 1550">
+  <rect width="1200" height="1550" fill="#f4f7fb" />
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#2861bd" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#087e70" />
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#536980" />
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#af6419" />
+    </marker>
+  </defs>
+  <text x="60" y="52" fill="#2861bd" font-size="23" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">支付系统图谱   /   11</text>
+  <text x="60" y="108" fill="#19324d" font-size="38" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">对账检查事实之间的关系 不强求金额全相等</text>
+  <text x="60" y="158" fill="#536980" font-size="24" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">事实关系视图 · 箭头标识核对关系，不表示调用方向或现金流</text>
+  <rect x="60" y="225" width="500" height="130" rx="18" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <rect x="60" y="241" width="6" height="98" rx="3" fill="#2861bd" />
+  <text x="85" y="267" fill="#2861bd" font-size="29" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">业务订单事实</text>
+  <text x="85" y="307" fill="#19324d" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">订单要求、接受的收款与归属</text>
+  <rect x="60" y="555" width="310" height="175" rx="18" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <rect x="60" y="571" width="6" height="143" rx="3" fill="#2861bd" />
+  <text x="85" y="597" fill="#2861bd" font-size="27" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">支付侧记录</text>
+  <text x="85" y="637" fill="#19324d" font-size="24" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">Payment / Refund</text>
+  <text x="85" y="672" fill="#19324d" font-size="24" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">业务处理及确认进度</text>
+  <rect x="445" y="555" width="310" height="175" rx="18" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <rect x="445" y="571" width="6" height="143" rx="3" fill="#087e70" />
+  <text x="470" y="597" fill="#087e70" font-size="27" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">平台渠道记录</text>
+  <text x="470" y="637" fill="#19324d" font-size="24" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">本地操作与确认结果</text>
+  <text x="470" y="672" fill="#19324d" font-size="24" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">是平台内部记录</text>
+  <rect x="830" y="555" width="310" height="175" rx="18" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <rect x="830" y="571" width="6" height="143" rx="3" fill="#087e70" />
+  <text x="855" y="597" fill="#087e70" font-size="27" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">外部原始交易</text>
+  <text x="855" y="637" fill="#19324d" font-size="24" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">另行取得的渠道明细</text>
+  <text x="855" y="672" fill="#19324d" font-size="24" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">不能由本地表冒充</text>
+  <path d="M215 355 L215 555" fill="none" stroke="#536980" stroke-width="3" marker-end="url(#arrow-muted)" />
+  <rect x="126.835" y="443" width="176.33" height="34" fill="#f4f7fb" rx="5" />
+  <text x="215" y="465" fill="#536980" font-size="23" font-weight="400" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">C1 足额与归属</text>
+  <path d="M370 640 L445 640" fill="none" stroke="#536980" stroke-width="3" marker-end="url(#arrow-muted)" />
+  <rect x="376.335" y="603" width="61.33" height="34" fill="#f4f7fb" rx="5" />
+  <text x="407" y="625" fill="#536980" font-size="23" font-weight="400" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">C2a</text>
+  <path d="M755 640 L830 640" fill="none" stroke="#536980" stroke-width="3" marker-end="url(#arrow-muted)" />
+  <rect x="762.335" y="603" width="61.33" height="34" fill="#f4f7fb" rx="5" />
+  <text x="793" y="625" fill="#536980" font-size="23" font-weight="400" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">C2b</text>
+  <rect x="60" y="960" width="500" height="170" rx="18" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <rect x="60" y="976" width="6" height="138" rx="3" fill="#7753ad" />
+  <text x="85" y="1002" fill="#7753ad" font-size="29" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">资金账务事实</text>
+  <text x="85" y="1042" fill="#19324d" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">应收、凭证与账户角色</text>
+  <text x="85" y="1078" fill="#19324d" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">C6：分录 ↔ 余额投影</text>
+  <rect x="640" y="960" width="500" height="170" rx="18" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <rect x="640" y="976" width="6" height="138" rx="3" fill="#087e70" />
+  <text x="665" y="1002" fill="#087e70" font-size="29" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">外部渠道结算与回款</text>
+  <text x="665" y="1042" fill="#19324d" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">收款、退款、渠道费等组成</text>
+  <text x="665" y="1078" fill="#19324d" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">回款引用与应结净额</text>
+  <path d="M215 730 L215 960" fill="none" stroke="#536980" stroke-width="3" marker-end="url(#arrow-muted)" />
+  <rect x="107.33500000000001" y="828" width="245.32999999999998" height="34" fill="#f4f7fb" rx="5" />
+  <text x="230" y="850" fill="#536980" font-size="23" font-weight="400" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">C3 该记、重记、错记</text>
+  <path d="M560 1045 L640 1045" fill="none" stroke="#536980" stroke-width="3" marker-end="url(#arrow-muted)" />
+  <rect x="575.89" y="1008" width="48.22" height="34" fill="#f4f7fb" rx="5" />
+  <text x="600" y="1030" fill="#536980" font-size="23" font-weight="400" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">C4</text>
+  <rect x="640" y="1295" width="500" height="130" rx="18" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <rect x="640" y="1311" width="6" height="98" rx="3" fill="#087e70" />
+  <text x="665" y="1337" fill="#087e70" font-size="29" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">银行资金事实</text>
+  <text x="665" y="1377" fill="#19324d" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">银行流水、到账与实际扣出</text>
+  <path d="M890 1130 L890 1295" fill="none" stroke="#536980" stroke-width="3" marker-end="url(#arrow-muted)" />
+  <rect x="801.835" y="1198" width="176.33" height="34" fill="#f4f7fb" rx="5" />
+  <text x="890" y="1220" fill="#536980" font-size="23" font-weight="400" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">C5 回款与到账</text>
+  <path d="M640 1360 L310 1360 L310 1130" fill="none" stroke="#536980" stroke-width="3" marker-end="url(#arrow-muted)" />
+  <rect x="311.835" y="1323" width="176.33" height="34" fill="#f4f7fb" rx="5" />
+  <text x="400" y="1345" fill="#536980" font-size="23" font-weight="400" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">C5 现金与核销</text>
+  <text x="60" y="1508" fill="#536980" font-size="23" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">实时发现交接延迟；固定范围的离线外部明细核对补充完整性覆盖。</text>
+</svg>

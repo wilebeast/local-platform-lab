@@ -1,0 +1,71 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1400" viewBox="0 0 1200 1400">
+  <rect width="1200" height="1400" fill="#f4f7fb" />
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#2861bd" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#087e70" />
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#536980" />
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#af6419" />
+    </marker>
+  </defs>
+  <text x="60" y="52" fill="#2861bd" font-size="23" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">支付系统图谱   /   04</text>
+  <text x="60" y="108" fill="#19324d" font-size="38" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">业务身份 渠道身份 凭证身份分别保留</text>
+  <text x="60" y="158" fill="#536980" font-size="24" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">对象关系视图 · 箭头为关联导航，不表示全部同库或同步创建</text>
+  <rect x="380" y="230" width="440" height="125" rx="18" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <rect x="380" y="246" width="6" height="93" rx="3" fill="#2861bd" />
+  <text x="405" y="272" fill="#2861bd" font-size="28" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">PaymentOrder O1</text>
+  <text x="405" y="312" fill="#19324d" font-size="24" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">应收 100；最多接受一笔收款</text>
+  <rect x="380" y="520" width="440" height="180" rx="18" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <rect x="380" y="536" width="6" height="148" rx="3" fill="#2861bd" />
+  <text x="405" y="562" fill="#2861bd" font-size="28" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">Payment P1 / P2</text>
+  <text x="405" y="602" fill="#19324d" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">一次实际支付尝试</text>
+  <text x="405" y="638" fill="#19324d" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">同一记录保存过程与结果</text>
+  <path d="M600 355 L600 520" fill="none" stroke="#2861bd" stroke-width="3" marker-end="url(#arrow-blue)" />
+  <rect x="556.225" y="423" width="87.55" height="34" fill="#f4f7fb" rx="5" />
+  <text x="600" y="445" fill="#2861bd" font-size="23" font-weight="400" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">1 : N</text>
+  <rect x="60" y="520" width="260" height="180" rx="18" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <rect x="60" y="536" width="6" height="148" rx="3" fill="#087e70" />
+  <text x="85" y="562" fill="#087e70" font-size="23" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">ChannelOperation</text>
+  <text x="85" y="602" fill="#19324d" font-size="23" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">OP1：逻辑操作</text>
+  <text x="85" y="636" fill="#19324d" font-size="23" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">原操作重发不新收款</text>
+  <rect x="880" y="520" width="260" height="180" rx="18" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <rect x="880" y="536" width="6" height="148" rx="3" fill="#af6419" />
+  <text x="905" y="562" fill="#af6419" font-size="28" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">Refund</text>
+  <text x="905" y="602" fill="#19324d" font-size="24" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">关联原 Payment</text>
+  <text x="905" y="637" fill="#19324d" font-size="24" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">保存独立退款结果</text>
+  <path d="M380 600 L320 600" fill="none" stroke="#2861bd" stroke-width="3" marker-end="url(#arrow-blue)" />
+  <rect x="316.0" y="568" width="68" height="34" fill="#f4f7fb" rx="5" />
+  <text x="350" y="590" fill="#2861bd" font-size="23" font-weight="400" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">操作</text>
+  <path d="M820 600 L880 600" fill="none" stroke="#2861bd" stroke-width="3" marker-end="url(#arrow-blue)" />
+  <rect x="816.0" y="568" width="68" height="34" fill="#f4f7fb" rx="5" />
+  <text x="850" y="590" fill="#2861bd" font-size="23" font-weight="400" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">退款</text>
+  <rect x="60" y="930" width="340" height="180" rx="18" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <rect x="60" y="946" width="6" height="148" rx="3" fill="#087e70" />
+  <text x="85" y="972" fill="#087e70" font-size="27" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">ProviderEvent</text>
+  <text x="85" y="1012" fill="#19324d" font-size="24" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">E1：原始外部证据</text>
+  <text x="85" y="1047" fill="#19324d" font-size="24" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">保留外部引用及验签结果</text>
+  <rect x="600" y="930" width="540" height="180" rx="18" fill="white" stroke="#d6e1ee" stroke-width="2" />
+  <rect x="600" y="946" width="6" height="148" rx="3" fill="#7753ad" />
+  <text x="625" y="972" fill="#7753ad" font-size="28" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">Journal / Postings</text>
+  <text x="625" y="1012" fill="#19324d" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">以业务引用关联 Payment 或 Refund</text>
+  <text x="625" y="1048" fill="#19324d" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">账本拥有凭证，业务模块拥有业务状态</text>
+  <path d="M190 700 L190 930" fill="none" stroke="#536980" stroke-width="3" marker-end="url(#arrow-muted)" />
+  <rect x="110.0" y="803" width="160" height="34" fill="#f4f7fb" rx="5" />
+  <text x="190" y="825" fill="#536980" font-size="23" font-weight="400" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">关联渠道引用</text>
+  <path d="M650 700 L650 820 L870 820 L870 930" fill="none" stroke="#536980" stroke-width="3" marker-end="url(#arrow-muted)" />
+  <rect x="700.67" y="783" width="238.66" height="34" fill="#f4f7fb" rx="5" />
+  <text x="820" y="805" fill="#536980" font-size="23" font-weight="400" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">业务入账引用 1 : N</text>
+  <path d="M1010 700 L1010 930" fill="none" stroke="#536980" stroke-width="3" marker-end="url(#arrow-muted)" />
+  <rect x="930.0" y="843" width="160" height="34" fill="#f4f7fb" rx="5" />
+  <text x="1010" y="865" fill="#536980" font-size="23" font-weight="400" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">退款入账引用</text>
+  <text x="60" y="1210" fill="#536980" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">订单身份：merchant_order_no；尝试身份：payment_id。</text>
+  <text x="60" y="1247" fill="#536980" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">渠道身份：operation_id / provider_reference；凭证另有业务入账键。</text>
+  <text x="60" y="1358" fill="#536980" font-size="23" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">Payment 已包含尝试与结果，不再另建 PaymentAttempt；关系不代表写入权限。</text>
+</svg>

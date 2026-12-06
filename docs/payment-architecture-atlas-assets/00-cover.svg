@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="680" viewBox="0 0 1600 680">
+  <rect width="1600" height="680" fill="#142e49" />
+  <rect x="80" y="74" width="8" height="48" rx="4" fill="#60d3b5" />
+  <text x="112" y="111" fill="#b5cce4" font-size="33" font-weight="500" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">支付系统设计 · 原创图谱</text>
+  <text x="80" y="245" fill="white" font-size="76" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">支付架构，别只画服务</text>
+  <text x="80" y="340" fill="#e2ecf6" font-size="45" font-weight="500" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">12 张图，串起交易、资金与故障恢复</text>
+  <text x="1480" y="244" fill="#60d3b5" font-size="148" font-weight="650" text-anchor="end" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">12</text>
+  <rect x="80" y="430" width="450" height="135" rx="18" fill="#213f5b" stroke="#45627d" stroke-width="1" />
+  <text x="104" y="480" fill="#60d3b5" font-size="37" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">边界与对象</text>
+  <text x="104" y="530" fill="#e2ecf6" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">谁拥有哪种事实</text>
+  <rect x="575" y="430" width="450" height="135" rx="18" fill="#213f5b" stroke="#45627d" stroke-width="1" />
+  <text x="599" y="480" fill="#60d3b5" font-size="37" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">时序与状态</text>
+  <text x="599" y="530" fill="#e2ecf6" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">成功到底完成了什么</text>
+  <rect x="1070" y="430" width="450" height="135" rx="18" fill="#213f5b" stroke="#45627d" stroke-width="1" />
+  <text x="1094" y="480" fill="#60d3b5" font-size="37" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">事务与资金</text>
+  <text x="1094" y="530" fill="#e2ecf6" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">失败以后从哪里恢复</text>
+  <text x="80" y="636" fill="#b5cce4" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">从一笔 100 元收款开始，补齐超时、退款与结算竞态</text>
+</svg>

@@ -7,6 +7,7 @@
 
 ## 架构图与资金系统专题
 
+- [支付系统到底该怎么画？12 张图，串起交易、资金与故障恢复](<../wechat-payment-architecture-diagram-atlas.md>)（含[原图、官方来源与用例检查表](<../payment-architecture-atlas-assets/README.md>)）
 - [架构图别再乱画：八类架构图，到底是什么关系？](<../payment-architecture/架构图别再乱画：八类架构图的关系与选图方法.md>)
 - [架构图别再乱画（进阶）：图画完了，怎么证明架构合理？](<../payment-architecture/架构图别再乱画-进阶-用五个问题审查架构.md>)
 - [架构图别再乱画（三）：图上分了模块，代码为什么还没解耦？](<../payment-architecture/架构图别再乱画-第三篇-从架构图到代码边界.md>)
