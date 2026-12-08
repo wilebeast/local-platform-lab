@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1390" viewBox="0 0 1200 1390" role="img">
+<title>撤销分配，保留原事实与纠正依据</title>
+<desc>分配的纠正，不是银行退款，也不是删除原来款</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#526773"/></marker></defs>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif} .line{fill:none;stroke:#526773;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;marker-end:url(#arrow)}</style>
+<rect width="1200" height="1390" fill="#F6F4EF"/>
+<rect x="60" y="48" width="70" height="52" rx="15" fill="#16796F"/>
+<text x="95" y="84" font-size="29" font-weight="700" fill="#FFFFFF" text-anchor="middle">11</text>
+<text x="150" y="84" font-size="26" font-weight="400" fill="#526773" text-anchor="start">关系建模 · 从用例到约束</text>
+<text x="60" y="151" font-size="40" font-weight="700" fill="#142E3B" text-anchor="start">撤销分配，保留原事实与纠正依据</text>
+<text x="60" y="195" font-size="27" font-weight="400" fill="#526773" text-anchor="start">分配的纠正，不是银行退款，也不是删除原来款</text>
+<rect x="160" y="255" width="880" height="200" rx="22" fill="#EAF0F8" stroke="#2B5F9E" stroke-width="2"/>
+<text x="188" y="305" font-size="32" font-weight="700" fill="#2B5F9E" text-anchor="start">原分配 AL2：R1 → B</text>
+<text x="188" y="356" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">原金额 8000 元</text>
+<text x="188" y="400" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">已确认事实保留，不直接改成 5000 元</text>
+<polyline points="600,455 600,560" class="line"/>
+<text x="625" y="516" font-size="28" font-weight="400" fill="#526773" text-anchor="start">追加纠正记录</text>
+<rect x="160" y="560" width="880" height="200" rx="22" fill="#FBEDD9" stroke="#B56724" stroke-width="2"/>
+<text x="188" y="610" font-size="32" font-weight="700" fill="#B56724" text-anchor="start">撤销 RV1：引用 AL2</text>
+<text x="188" y="661" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">撤销 3000 元；独立请求键、操作者与时间</text>
+<text x="188" y="705" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">累计撤销不能超过 AL2 原金额</text>
+<polyline points="600,760 600,875" class="line"/>
+<rect x="160" y="875" width="880" height="200" rx="22" fill="#E6F1ED" stroke="#16796F" stroke-width="2"/>
+<text x="188" y="925" font-size="31" font-weight="700" fill="#16796F" text-anchor="start">当前净额：8000 - 3000 = 5000 元</text>
+<text x="188" y="976" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">来源剩余额度与目标未收齐金额相应恢复</text>
+<text x="188" y="1020" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">可以从原分配与撤销明细重新核对</text>
+<rect x="60" y="1185" width="1080" height="112" rx="22" fill="#E6F1ED"/>
+<text x="86" y="1228" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">这里只调整内部匹配关系，没有对外退回现金。</text>
+<text x="86" y="1268" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">实际退款、退票与资金可用性，仍需各自的业务契约。</text>
+<text x="60" y="1372" font-size="22" font-weight="400" fill="#526773" text-anchor="start">支付与出入金建模｜教学示例，非真实资金记录</text>
+</svg>

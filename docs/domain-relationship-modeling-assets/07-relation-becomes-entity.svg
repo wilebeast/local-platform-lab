@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1450" viewBox="0 0 1200 1450" role="img">
+<title>关系带上数量与历史，就有了业务身份</title>
+<desc>结构上的连接，要进一步成为可校验、可追溯的记录</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#526773"/></marker></defs>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif} .line{fill:none;stroke:#526773;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;marker-end:url(#arrow)}</style>
+<rect width="1200" height="1450" fill="#F6F4EF"/>
+<rect x="60" y="48" width="70" height="52" rx="15" fill="#16796F"/>
+<text x="95" y="84" font-size="29" font-weight="700" fill="#FFFFFF" text-anchor="middle">07</text>
+<text x="150" y="84" font-size="26" font-weight="400" fill="#526773" text-anchor="start">关系建模 · 从用例到约束</text>
+<text x="60" y="151" font-size="40" font-weight="700" fill="#142E3B" text-anchor="start">关系带上数量与历史，就有了业务身份</text>
+<text x="60" y="195" font-size="27" font-weight="400" fill="#526773" text-anchor="start">结构上的连接，要进一步成为可校验、可追溯的记录</text>
+<rect x="60" y="255" width="1080" height="165" rx="22" fill="#EAF0F8" stroke="#2B5F9E" stroke-width="2"/>
+<text x="88" y="305" font-size="32" font-weight="700" fill="#2B5F9E" text-anchor="start">只存两个 ID：R1 ↔ B</text>
+<text x="88" y="356" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">能回答关联了谁，不能回答分了多少、怎样纠正。</text>
+<polyline points="600,420 600,525" class="line"/>
+<rect x="60" y="525" width="1080" height="570" rx="22" fill="#FFFFFF" stroke="#16796F" stroke-width="2"/>
+<text x="90" y="581" font-size="35" font-weight="700" fill="#16796F" text-anchor="start">ReceiptAllocation AL2 · 来款分配记录</text>
+<text x="90" y="650" font-size="30" font-weight="700" fill="#16796F" text-anchor="start">身份</text>
+<text x="205" y="650" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">allocation_id；同一次命令的稳定 request_key</text>
+<text x="90" y="745" font-size="30" font-weight="700" fill="#16796F" text-anchor="start">端点</text>
+<text x="205" y="745" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">receipt_id = R1；receivable_id = B</text>
+<text x="90" y="840" font-size="30" font-weight="700" fill="#16796F" text-anchor="start">数量</text>
+<text x="205" y="840" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">amount = 8000 元；currency = CNY；资金归属</text>
+<text x="90" y="935" font-size="30" font-weight="700" fill="#16796F" text-anchor="start">依据</text>
+<text x="205" y="935" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">操作者、时间、批准与分配说明</text>
+<text x="90" y="1030" font-size="30" font-weight="700" fill="#16796F" text-anchor="start">历史</text>
+<text x="205" y="1030" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">关联撤销记录；原金额与当前净额分别保留</text>
+<rect x="60" y="1235" width="1080" height="112" rx="22" fill="#E6F1ED"/>
+<text x="86" y="1278" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">接口应表达分配、查询与纠正，而不只是抽象的 Bind。</text>
+<text x="86" y="1318" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">有业务身份，不等于必须独立拆成一个微服务。</text>
+<text x="60" y="1432" font-size="22" font-weight="400" fill="#526773" text-anchor="start">支付与出入金建模｜教学示例，非真实资金记录</text>
+</svg>

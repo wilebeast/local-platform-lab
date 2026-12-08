@@ -1,0 +1,81 @@
+{
+  "postgres_version": "18.4 (Homebrew)",
+  "cases": [
+    {
+      "case": "01_matrix",
+      "result": "passed",
+      "evidence": "receipts = allocations = receivables = 2500000 minor units"
+    },
+    {
+      "case": "02_idempotent_replay",
+      "result": "passed",
+      "evidence": "same key and payload return AL1; still three allocations"
+    },
+    {
+      "case": "03_key_conflict",
+      "result": "passed",
+      "evidence": "same key with different amount rejected"
+    },
+    {
+      "case": "04_join_fanout",
+      "result": "passed",
+      "evidence": "bad JOIN SUM = 4300000; EXISTS SUM = 2500000; DISTINCT values loses a real receipt"
+    },
+    {
+      "case": "05_same_pair_new_facts",
+      "result": "passed",
+      "evidence": "same endpoints, two distinct allocation commands, net 5000"
+    },
+    {
+      "case": "06_reversal_and_replay",
+      "result": "passed",
+      "evidence": "original allocations retained; one reversal; net reduced to 4000"
+    },
+    {
+      "case": "07_excess_reversal",
+      "result": "passed",
+      "evidence": "cannot reverse more than remaining original allocation"
+    },
+    {
+      "case": "08_transaction_rollback",
+      "result": "passed",
+      "evidence": "receivable limit failure rolls back receipt counter and allocation insert"
+    },
+    {
+      "case": "09_composite_foreign_keys",
+      "result": "passed",
+      "evidence": "direct inserts crossing owner or currency rejected by database"
+    },
+    {
+      "case": "10_two_connections",
+      "result": "passed",
+      "evidence": "second writer waited, then rejected; 10000 capacity allocated only 8000"
+    },
+    {
+      "case": "11_payout_plan",
+      "result": "passed",
+      "evidence": "plan only: W1=9800,W2=4900; T1=10000,T2=4700; no bank call"
+    },
+    {
+      "case": "12_posting_identity",
+      "result": "passed",
+      "evidence": "balanced journal; same income account has two distinct sequence numbers"
+    },
+    {
+      "case": "13_one_to_one_optional",
+      "result": "passed",
+      "evidence": "balance identity allows at most one per account; A2 still has none, so minimum existence needs an extra business check"
+    },
+    {
+      "case": "14_one_to_many_and_inverse",
+      "result": "passed",
+      "evidence": "O1 has two payments; each refers to one order; the chosen delete policy retains referenced records"
+    },
+    {
+      "case": "15_current_and_history",
+      "result": "passed",
+      "evidence": "C1 has two historical bindings but one active; A2 can currently fund two cards"
+    }
+  ],
+  "case_count": 15
+}

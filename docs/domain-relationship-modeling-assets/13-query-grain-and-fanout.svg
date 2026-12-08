@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1470" viewBox="0 0 1200 1470" role="img">
+<title>JOIN 以后，一行代表的东西变了</title>
+<desc>一笔来款展开成多条分配，不能继续随意累加来款金额</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#526773"/></marker></defs>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif} .line{fill:none;stroke:#526773;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;marker-end:url(#arrow)}</style>
+<rect width="1200" height="1470" fill="#F6F4EF"/>
+<rect x="60" y="48" width="70" height="52" rx="15" fill="#16796F"/>
+<text x="95" y="84" font-size="29" font-weight="700" fill="#FFFFFF" text-anchor="middle">13</text>
+<text x="150" y="84" font-size="26" font-weight="400" fill="#526773" text-anchor="start">关系建模 · 从用例到约束</text>
+<text x="60" y="151" font-size="40" font-weight="700" fill="#142E3B" text-anchor="start">JOIN 以后，一行代表的东西变了</text>
+<text x="60" y="195" font-size="27" font-weight="400" fill="#526773" text-anchor="start">一笔来款展开成多条分配，不能继续随意累加来款金额</text>
+<rect x="60" y="250" width="1080" height="145" rx="22" fill="#E6F1ED" stroke="#16796F" stroke-width="2"/>
+<text x="88" y="300" font-size="31" font-weight="700" fill="#16796F" text-anchor="start">原来款：R1 18000 元 + R2 7000 元 = 25000 元</text>
+<text x="88" y="351" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">原始粒度：一笔来款一行</text>
+<polyline points="600,395 600,485" class="line"/>
+<text x="625" y="451" font-size="28" font-weight="400" fill="#526773" text-anchor="start">JOIN 分配明细</text>
+<rect x="60" y="485" width="1080" height="90" rx="14" fill="#F8E8E4"/>
+<text x="90" y="542" font-size="31" font-weight="600" fill="#142E3B" text-anchor="start">R1 → A</text>
+<text x="360" y="542" font-size="30" font-weight="400" fill="#B34944" text-anchor="start">来款 18000</text>
+<text x="790" y="542" font-size="30" font-weight="400" fill="#16796F" text-anchor="start">分配 10000</text>
+<rect x="60" y="590" width="1080" height="90" rx="14" fill="#F8E8E4"/>
+<text x="90" y="647" font-size="31" font-weight="600" fill="#142E3B" text-anchor="start">R1 → B</text>
+<text x="360" y="647" font-size="30" font-weight="400" fill="#B34944" text-anchor="start">来款 18000</text>
+<text x="790" y="647" font-size="30" font-weight="400" fill="#16796F" text-anchor="start">分配 8000</text>
+<rect x="60" y="695" width="1080" height="90" rx="14" fill="#EAF0F8"/>
+<text x="90" y="752" font-size="31" font-weight="600" fill="#142E3B" text-anchor="start">R2 → B</text>
+<text x="360" y="752" font-size="30" font-weight="400" fill="#2B5F9E" text-anchor="start">来款 7000</text>
+<text x="790" y="752" font-size="30" font-weight="400" fill="#16796F" text-anchor="start">分配 7000</text>
+<rect x="60" y="865" width="1080" height="165" rx="22" fill="#F8E8E4" stroke="#B34944" stroke-width="2"/>
+<text x="88" y="915" font-size="30" font-weight="700" fill="#B34944" text-anchor="start">错误 SUM：18000 + 18000 + 7000 = 43000 元</text>
+<text x="88" y="966" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">R1 被复制到两条结果行；不是又收到了一笔钱。</text>
+<rect x="60" y="1090" width="1080" height="170" rx="22" fill="#E6F1ED" stroke="#16796F" stroke-width="2"/>
+<text x="88" y="1140" font-size="32" font-weight="700" fill="#16796F" text-anchor="start">先选统计粒度，再写 SQL</text>
+<text x="88" y="1191" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">统计来款：在来款表求和，或用 EXISTS 筛选。</text>
+<text x="88" y="1235" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">统计已分配：汇总分配净额，再按需要 JOIN 父表。</text>
+<rect x="60" y="1310" width="1080" height="112" rx="22" fill="#E6F1ED"/>
+<text x="86" y="1353" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">SUM(DISTINCT 金额) 也不对：两笔同为 100 元，会漏算一笔。</text>
+<text x="86" y="1393" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">应该按记录身份保留一行，不是按数值去重。</text>
+<text x="60" y="1452" font-size="22" font-weight="400" fill="#526773" text-anchor="start">支付与出入金建模｜教学示例，非真实资金记录</text>
+</svg>

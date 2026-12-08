@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1580" viewBox="0 0 1200 1580" role="img">
+<title>当前只有一个，历史却可以有多个</title>
+<desc>本例产品：同卡同币种最多一个有效资金来源；账户可供多卡使用</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#526773"/></marker></defs>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif} .line{fill:none;stroke:#526773;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;marker-end:url(#arrow)}</style>
+<rect width="1200" height="1580" fill="#F6F4EF"/>
+<rect x="60" y="48" width="70" height="52" rx="15" fill="#16796F"/>
+<text x="95" y="84" font-size="29" font-weight="700" fill="#FFFFFF" text-anchor="middle">06</text>
+<text x="150" y="84" font-size="26" font-weight="400" fill="#526773" text-anchor="start">关系建模 · 从用例到约束</text>
+<text x="60" y="151" font-size="40" font-weight="700" fill="#142E3B" text-anchor="start">当前只有一个，历史却可以有多个</text>
+<text x="60" y="195" font-size="27" font-weight="400" fill="#526773" text-anchor="start">本例产品：同卡同币种最多一个有效资金来源；账户可供多卡使用</text>
+<rect x="60" y="270" width="500" height="155" rx="22" fill="#EAF0F8" stroke="#2B5F9E" stroke-width="2"/>
+<text x="88" y="320" font-size="32" font-weight="700" fill="#2B5F9E" text-anchor="start">卡 C1</text>
+<text x="88" y="371" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">当前有效绑定 B2</text>
+<rect x="640" y="270" width="500" height="155" rx="22" fill="#EAF0F8" stroke="#2B5F9E" stroke-width="2"/>
+<text x="668" y="320" font-size="32" font-weight="700" fill="#2B5F9E" text-anchor="start">卡 C2</text>
+<text x="668" y="371" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">当前有效绑定 B3</text>
+<polyline points="310,425 310,485 470,485 470,550" class="line"/>
+<polyline points="890,425 890,485 730,485 730,550" class="line"/>
+<rect x="300" y="550" width="600" height="165" rx="22" fill="#E6F1ED" stroke="#16796F" stroke-width="2"/>
+<text x="328" y="600" font-size="32" font-weight="700" fill="#16796F" text-anchor="start">资金账户 A2</text>
+<text x="328" y="651" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">当前同时供 C1、C2 使用</text>
+<rect x="60" y="810" width="1080" height="285" rx="22" fill="#FFFFFF" stroke="#2B5F9E" stroke-width="2"/>
+<text x="88" y="860" font-size="32" font-weight="700" fill="#2B5F9E" text-anchor="start">保留完整绑定历史</text>
+<text x="88" y="911" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">B1：C1 → A1，inactive</text>
+<text x="88" y="955" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">B2：C1 → A2，active</text>
+<text x="88" y="999" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">B3：C2 → A2，active</text>
+<text x="88" y="1043" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">C1 有两条历史绑定，当前只有一条有效绑定。</text>
+<rect x="60" y="1185" width="1080" height="150" rx="22" fill="#FBEDD9" stroke="#B56724" stroke-width="2"/>
+<text x="88" y="1235" font-size="31" font-weight="700" fill="#B56724" text-anchor="start">只对有效部分限制唯一</text>
+<text x="88" y="1286" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">UNIQUE(card_id, currency) WHERE status = &#x27;active&#x27;</text>
+<rect x="60" y="1390" width="1080" height="112" rx="22" fill="#E6F1ED"/>
+<text x="86" y="1433" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">唯一性只保护数量；归属、币种、账户资格与改绑权限仍需检查。</text>
+<text x="86" y="1473" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">历史不删除，不等于允许同时激活两个资金来源。</text>
+<text x="60" y="1562" font-size="22" font-weight="400" fill="#526773" text-anchor="start">支付与出入金建模｜教学示例，非真实资金记录</text>
+</svg>

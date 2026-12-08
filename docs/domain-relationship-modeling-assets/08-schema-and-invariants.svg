@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1480" viewBox="0 0 1200 1480" role="img">
+<title>四种约束，各自保护不同的问题</title>
+<desc>表里能存多条，只是第一步；合法金额还需要事务裁决</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#526773"/></marker></defs>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif} .line{fill:none;stroke:#526773;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;marker-end:url(#arrow)}</style>
+<rect width="1200" height="1480" fill="#F6F4EF"/>
+<rect x="60" y="48" width="70" height="52" rx="15" fill="#16796F"/>
+<text x="95" y="84" font-size="29" font-weight="700" fill="#FFFFFF" text-anchor="middle">08</text>
+<text x="150" y="84" font-size="26" font-weight="400" fill="#526773" text-anchor="start">关系建模 · 从用例到约束</text>
+<text x="60" y="151" font-size="40" font-weight="700" fill="#142E3B" text-anchor="start">四种约束，各自保护不同的问题</text>
+<text x="60" y="195" font-size="27" font-weight="400" fill="#526773" text-anchor="start">表里能存多条，只是第一步；合法金额还需要事务裁决</text>
+<rect x="60" y="255" width="520" height="250" rx="22" fill="#EAF0F8" stroke="#2B5F9E" stroke-width="2"/>
+<text x="88" y="305" font-size="32" font-weight="700" fill="#2B5F9E" text-anchor="start">payin_receipt</text>
+<text x="88" y="356" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">id、owner_id、currency</text>
+<text x="88" y="400" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">confirmed_minor</text>
+<text x="88" y="444" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">allocated_minor 净额投影</text>
+<rect x="620" y="255" width="520" height="250" rx="22" fill="#EAF0F8" stroke="#2B5F9E" stroke-width="2"/>
+<text x="648" y="305" font-size="32" font-weight="700" fill="#2B5F9E" text-anchor="start">receivable</text>
+<text x="648" y="356" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">id、owner_id、currency</text>
+<text x="648" y="400" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">due_minor</text>
+<text x="648" y="444" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">allocated_minor 净额投影</text>
+<polyline points="320,505 320,565 480,565 480,630" class="line"/>
+<polyline points="880,505 880,565 720,565 720,630" class="line"/>
+<text x="343" y="544" font-size="28" font-weight="400" fill="#526773" text-anchor="start">1</text>
+<text x="902" y="544" font-size="28" font-weight="400" fill="#526773" text-anchor="start">1</text>
+<text x="366" y="612" font-size="28" font-weight="400" fill="#526773" text-anchor="start">0..N</text>
+<text x="757" y="612" font-size="28" font-weight="400" fill="#526773" text-anchor="start">0..N</text>
+<rect x="60" y="630" width="1080" height="280" rx="22" fill="#E6F1ED" stroke="#16796F" stroke-width="2"/>
+<text x="88" y="680" font-size="32" font-weight="700" fill="#16796F" text-anchor="start">receipt_allocation</text>
+<text x="88" y="731" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">独立 ID、稳定请求键、两端 ID、归属与币种</text>
+<text x="88" y="775" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">原始 amount_minor；累计 reversed_minor</text>
+<text x="88" y="819" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">两端通过复合外键校验 ID + 归属 + 币种</text>
+<text x="88" y="863" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">原分配和撤销另留明细，可重新核对净额</text>
+<rect x="60" y="1030" width="255" height="160" rx="22" fill="#EAF0F8" stroke="#2B5F9E" stroke-width="2"/>
+<text x="88" y="1080" font-size="29" font-weight="700" fill="#2B5F9E" text-anchor="start">外键</text>
+<text x="88" y="1131" font-size="25" font-weight="400" fill="#142E3B" text-anchor="start">对象与范围</text>
+<rect x="335" y="1030" width="255" height="160" rx="22" fill="#E6F1ED" stroke="#16796F" stroke-width="2"/>
+<text x="363" y="1080" font-size="29" font-weight="700" fill="#16796F" text-anchor="start">唯一键</text>
+<text x="363" y="1131" font-size="25" font-weight="400" fill="#142E3B" text-anchor="start">事实／请求身份</text>
+<rect x="610" y="1030" width="255" height="160" rx="22" fill="#FBEDD9" stroke="#B56724" stroke-width="2"/>
+<text x="638" y="1080" font-size="29" font-weight="700" fill="#B56724" text-anchor="start">CHECK</text>
+<text x="638" y="1131" font-size="25" font-weight="400" fill="#142E3B" text-anchor="start">单行字段合法</text>
+<rect x="885" y="1030" width="255" height="160" rx="22" fill="#F8E8E4" stroke="#B34944" stroke-width="2"/>
+<text x="913" y="1080" font-size="29" font-weight="700" fill="#B34944" text-anchor="start">事务</text>
+<text x="913" y="1131" font-size="25" font-weight="400" fill="#142E3B" text-anchor="start">跨行累计额度</text>
+<rect x="60" y="1285" width="1080" height="112" rx="22" fill="#E6F1ED"/>
+<text x="86" y="1328" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">普通 CHECK 不会自动保证“其他所有行的金额之和”。</text>
+<text x="86" y="1368" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">一笔写入要同时维护分配明细与两端净额投影。</text>
+<text x="60" y="1462" font-size="22" font-weight="400" fill="#526773" text-anchor="start">支付与出入金建模｜教学示例，非真实资金记录</text>
+</svg>

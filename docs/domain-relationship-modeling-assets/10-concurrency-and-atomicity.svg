@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1470" viewBox="0 0 1200 1470" role="img">
+<title>两个请求各分 80，100 元不能变成 160</title>
+<desc>共享的是同一笔来款额度，不能只检查各自的关联行</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#526773"/></marker></defs>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif} .line{fill:none;stroke:#526773;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;marker-end:url(#arrow)}</style>
+<rect width="1200" height="1470" fill="#F6F4EF"/>
+<rect x="60" y="48" width="70" height="52" rx="15" fill="#16796F"/>
+<text x="95" y="84" font-size="29" font-weight="700" fill="#FFFFFF" text-anchor="middle">10</text>
+<text x="150" y="84" font-size="26" font-weight="400" fill="#526773" text-anchor="start">关系建模 · 从用例到约束</text>
+<text x="60" y="151" font-size="40" font-weight="700" fill="#142E3B" text-anchor="start">两个请求各分 80，100 元不能变成 160</text>
+<text x="60" y="195" font-size="27" font-weight="400" fill="#526773" text-anchor="start">共享的是同一笔来款额度，不能只检查各自的关联行</text>
+<rect x="60" y="255" width="520" height="225" rx="22" fill="#F8E8E4" stroke="#B34944" stroke-width="2"/>
+<text x="88" y="305" font-size="32" font-weight="700" fill="#B34944" text-anchor="start">错误路径：请求甲</text>
+<text x="88" y="356" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">先查剩余 100 元</text>
+<text x="88" y="400" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">判断足够，插入分配 80 元</text>
+<text x="88" y="444" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">自己的 ID、外键与金额都合法</text>
+<rect x="620" y="255" width="520" height="225" rx="22" fill="#F8E8E4" stroke="#B34944" stroke-width="2"/>
+<text x="648" y="305" font-size="32" font-weight="700" fill="#B34944" text-anchor="start">错误路径：请求乙</text>
+<text x="648" y="356" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">也查到剩余 100 元</text>
+<text x="648" y="400" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">也插入另一条分配 80 元</text>
+<text x="648" y="444" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">两条合计却用了 160 元</text>
+<polyline points="600,520 600,620" class="line"/>
+<rect x="60" y="620" width="1080" height="400" rx="22" fill="#E6F1ED" stroke="#16796F" stroke-width="2"/>
+<text x="88" y="670" font-size="32" font-weight="700" fill="#16796F" text-anchor="start">本例正确路径：同一个本地事务</text>
+<text x="88" y="721" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">按统一顺序锁来款与应收父行</text>
+<text x="88" y="765" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">核对稳定请求键与原请求内容</text>
+<text x="88" y="809" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">写入分配，条件更新来源额度与目标额度</text>
+<text x="88" y="853" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">任何一步失败，全部回滚</text>
+<text x="88" y="897" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">最终：一笔成功分出 80，另一笔等待后被拒绝</text>
+<rect x="60" y="1095" width="1080" height="140" rx="22" fill="#EAF0F8" stroke="#2B5F9E" stroke-width="2"/>
+<text x="88" y="1145" font-size="30" font-weight="700" fill="#2B5F9E" text-anchor="start">真实双连接实验：100 元来源，最终只分出 80 元</text>
+<text x="88" y="1196" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">不同应收目标，也不能绕过同一个来源额度的保护。</text>
+<rect x="60" y="1280" width="1080" height="112" rx="22" fill="#E6F1ED"/>
+<text x="86" y="1323" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">UPDATE 自己也会锁行；显式父行锁用于组织多步协作。</text>
+<text x="86" y="1363" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">跨库时需要重新设计原子性，不能复制这段本地事务。</text>
+<text x="60" y="1452" font-size="22" font-weight="400" fill="#526773" text-anchor="start">支付与出入金建模｜教学示例，非真实资金记录</text>
+</svg>

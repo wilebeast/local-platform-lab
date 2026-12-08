@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1420" viewBox="0 0 1200 1420" role="img">
+<title>每个非零格子，都要解释分了多少</title>
+<desc>同一归属、同币种；表中金额单位：元</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#526773"/></marker></defs>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif} .line{fill:none;stroke:#526773;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;marker-end:url(#arrow)}</style>
+<rect width="1200" height="1420" fill="#F6F4EF"/>
+<rect x="60" y="48" width="70" height="52" rx="15" fill="#16796F"/>
+<text x="95" y="84" font-size="29" font-weight="700" fill="#FFFFFF" text-anchor="middle">05</text>
+<text x="150" y="84" font-size="26" font-weight="400" fill="#526773" text-anchor="start">关系建模 · 从用例到约束</text>
+<text x="60" y="151" font-size="40" font-weight="700" fill="#142E3B" text-anchor="start">每个非零格子，都要解释分了多少</text>
+<text x="60" y="195" font-size="27" font-weight="400" fill="#526773" text-anchor="start">同一归属、同币种；表中金额单位：元</text>
+<rect x="60" y="270" width="293" height="115" rx="13" fill="#142E3B"/>
+<text x="80" y="316" font-size="27" font-weight="600" fill="#FFFFFF" text-anchor="start">已确认来款</text>
+<rect x="360" y="270" width="253" height="115" rx="13" fill="#142E3B"/>
+<text x="380" y="316" font-size="27" font-weight="600" fill="#FFFFFF" text-anchor="start">应收 A</text>
+<text x="380" y="355" font-size="27" font-weight="600" fill="#FFFFFF" text-anchor="start">10000 元</text>
+<rect x="620" y="270" width="253" height="115" rx="13" fill="#142E3B"/>
+<text x="640" y="316" font-size="27" font-weight="600" fill="#FFFFFF" text-anchor="start">应收 B</text>
+<text x="640" y="355" font-size="27" font-weight="600" fill="#FFFFFF" text-anchor="start">15000 元</text>
+<rect x="880" y="270" width="253" height="115" rx="13" fill="#142E3B"/>
+<text x="900" y="316" font-size="27" font-weight="600" fill="#FFFFFF" text-anchor="start">本笔合计</text>
+<rect x="60" y="400" width="293" height="135" rx="14" fill="#EAF0F8"/>
+<text x="80" y="448" font-size="28" font-weight="600" fill="#2B5F9E" text-anchor="start">R1</text>
+<text x="80" y="490" font-size="28" font-weight="600" fill="#2B5F9E" text-anchor="start">18000 元</text>
+<rect x="360" y="400" width="253" height="135" rx="14" fill="#E6F1ED"/>
+<text x="486" y="483" font-size="44" font-weight="700" fill="#16796F" text-anchor="middle">10000</text>
+<rect x="620" y="400" width="253" height="135" rx="14" fill="#E6F1ED"/>
+<text x="746" y="483" font-size="44" font-weight="700" fill="#16796F" text-anchor="middle">8000</text>
+<rect x="880" y="400" width="253" height="135" rx="14" fill="#E6F1ED"/>
+<text x="1006" y="483" font-size="44" font-weight="700" fill="#16796F" text-anchor="middle">18000</text>
+<rect x="60" y="550" width="293" height="135" rx="14" fill="#EAF0F8"/>
+<text x="80" y="598" font-size="28" font-weight="600" fill="#2B5F9E" text-anchor="start">R2</text>
+<text x="80" y="640" font-size="28" font-weight="600" fill="#2B5F9E" text-anchor="start">7000 元</text>
+<rect x="360" y="550" width="253" height="135" rx="14" fill="#FFFFFF"/>
+<text x="486" y="633" font-size="44" font-weight="700" fill="#526773" text-anchor="middle">0</text>
+<rect x="620" y="550" width="253" height="135" rx="14" fill="#E6F1ED"/>
+<text x="746" y="633" font-size="44" font-weight="700" fill="#16796F" text-anchor="middle">7000</text>
+<rect x="880" y="550" width="253" height="135" rx="14" fill="#E6F1ED"/>
+<text x="1006" y="633" font-size="44" font-weight="700" fill="#16796F" text-anchor="middle">7000</text>
+<rect x="60" y="700" width="293" height="110" rx="14" fill="#FBEDD9"/>
+<text x="206.0" y="769" font-size="31" font-weight="700" fill="#B56724" text-anchor="middle">应收累计</text>
+<rect x="360" y="700" width="253" height="110" rx="14" fill="#FBEDD9"/>
+<text x="486.0" y="769" font-size="31" font-weight="700" fill="#B56724" text-anchor="middle">10000</text>
+<rect x="620" y="700" width="253" height="110" rx="14" fill="#FBEDD9"/>
+<text x="746.0" y="769" font-size="31" font-weight="700" fill="#B56724" text-anchor="middle">15000</text>
+<rect x="880" y="700" width="253" height="110" rx="14" fill="#FBEDD9"/>
+<text x="1006.0" y="769" font-size="31" font-weight="700" fill="#B56724" text-anchor="middle">25000</text>
+<rect x="60" y="955" width="520" height="190" rx="22" fill="#E6F1ED" stroke="#16796F" stroke-width="2"/>
+<text x="88" y="1005" font-size="32" font-weight="700" fill="#16796F" text-anchor="start">从 R1 看去向</text>
+<text x="88" y="1056" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">一笔来款分给两张应收单</text>
+<text x="88" y="1100" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">来源侧允许拆分</text>
+<rect x="620" y="955" width="520" height="190" rx="22" fill="#EAF0F8" stroke="#2B5F9E" stroke-width="2"/>
+<text x="648" y="1005" font-size="32" font-weight="700" fill="#2B5F9E" text-anchor="start">从 B 看来源</text>
+<text x="648" y="1056" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">一张应收由两笔来款结清</text>
+<text x="648" y="1100" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">目标侧允许分次收齐</text>
+<rect x="60" y="1220" width="1080" height="112" rx="22" fill="#E6F1ED"/>
+<text x="86" y="1263" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">行净额合计不能超过来款，列净额合计不能超过应收。</text>
+<text x="86" y="1303" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">未分配来款、未收齐应收，都是需要保留的正常状态。</text>
+<text x="60" y="1402" font-size="22" font-weight="400" fill="#526773" text-anchor="start">支付与出入金建模｜教学示例，非真实资金记录</text>
+</svg>

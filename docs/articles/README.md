@@ -7,6 +7,7 @@
 
 ## 架构图与资金系统专题
 
+- [领域模型别只画 1:N：从支付和出入金，讲透关系背后的业务规则](<../wechat-domain-relationships-from-use-cases-to-data-design.md>)（含[14 张正文图、完整关系契约与 15 组 PostgreSQL 实验](<../domain-relationship-modeling-assets/README.md>)）
 - [支付系统到底该怎么画？12 张图，串起交易、资金与故障恢复](<../wechat-payment-architecture-diagram-atlas.md>)（含[原图、官方来源与用例检查表](<../payment-architecture-atlas-assets/README.md>)）
 - [架构图别再乱画：八类架构图，到底是什么关系？](<../payment-architecture/架构图别再乱画：八类架构图的关系与选图方法.md>)
 - [架构图别再乱画（进阶）：图画完了，怎么证明架构合理？](<../payment-architecture/架构图别再乱画-进阶-用五个问题审查架构.md>)

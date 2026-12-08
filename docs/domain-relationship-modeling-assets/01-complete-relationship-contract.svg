@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1440" viewBox="0 0 1200 1440" role="img">
+<title>完整的关系，不只是一组数量关系</title>
+<desc>先回答业务含义，再确定关联数量与运行约束</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#526773"/></marker></defs>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif} .line{fill:none;stroke:#526773;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;marker-end:url(#arrow)}</style>
+<rect width="1200" height="1440" fill="#F6F4EF"/>
+<rect x="60" y="48" width="70" height="52" rx="15" fill="#16796F"/>
+<text x="95" y="84" font-size="29" font-weight="700" fill="#FFFFFF" text-anchor="middle">01</text>
+<text x="150" y="84" font-size="26" font-weight="400" fill="#526773" text-anchor="start">关系建模 · 从用例到约束</text>
+<text x="60" y="151" font-size="40" font-weight="700" fill="#142E3B" text-anchor="start">完整的关系，不只是一组数量关系</text>
+<text x="60" y="195" font-size="27" font-weight="400" fill="#526773" text-anchor="start">先回答业务含义，再确定关联数量与运行约束</text>
+<rect x="60" y="255" width="520" height="195" rx="22" fill="#E6F1ED" stroke="#16796F" stroke-width="2"/>
+<text x="88" y="305" font-size="31" font-weight="700" fill="#16796F" text-anchor="start">01 对象</text>
+<text x="88" y="356" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">请求、义务、证据还是汇总？</text>
+<text x="88" y="400" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">两端必须有清楚的身份。</text>
+<rect x="620" y="255" width="520" height="195" rx="22" fill="#EAF0F8" stroke="#2B5F9E" stroke-width="2"/>
+<text x="648" y="305" font-size="31" font-weight="700" fill="#2B5F9E" text-anchor="start">02 含义</text>
+<text x="648" y="356" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">属于、承接、分配给、选择？</text>
+<text x="648" y="400" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">同一对对象可以有不同关系。</text>
+<rect x="60" y="485" width="520" height="195" rx="22" fill="#E6F1ED" stroke="#16796F" stroke-width="2"/>
+<text x="88" y="535" font-size="31" font-weight="700" fill="#16796F" text-anchor="start">03 范围与资格</text>
+<text x="88" y="586" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">归属、币种、权限与参与条件。</text>
+<text x="88" y="630" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">两个 ID 存在，不代表可以关联。</text>
+<rect x="620" y="485" width="520" height="195" rx="22" fill="#EAF0F8" stroke="#2B5F9E" stroke-width="2"/>
+<text x="648" y="535" font-size="31" font-weight="700" fill="#2B5F9E" text-anchor="start">04 数量</text>
+<text x="648" y="586" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">两端各自最少几个、最多几个？</text>
+<text x="648" y="630" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">0..1、1、0..N、1..N。</text>
+<rect x="60" y="715" width="520" height="195" rx="22" fill="#E6F1ED" stroke="#16796F" stroke-width="2"/>
+<text x="88" y="765" font-size="31" font-weight="700" fill="#16796F" text-anchor="start">05 金额与额度</text>
+<text x="88" y="816" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">本次承接多少？累计不能超过谁？</text>
+<text x="88" y="860" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">不是所有关系都需要金额。</text>
+<rect x="620" y="715" width="520" height="195" rx="22" fill="#EAF0F8" stroke="#2B5F9E" stroke-width="2"/>
+<text x="648" y="765" font-size="31" font-weight="700" fill="#2B5F9E" text-anchor="start">06 时间与状态</text>
+<text x="648" y="816" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">当前、历史？什么时候有效？</text>
+<text x="648" y="860" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">计划、占用和完成要分开。</text>
+<rect x="60" y="945" width="520" height="195" rx="22" fill="#E6F1ED" stroke="#16796F" stroke-width="2"/>
+<text x="88" y="995" font-size="31" font-weight="700" fill="#16796F" text-anchor="start">07 行为与历史</text>
+<text x="88" y="1046" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">谁能创建、替换、解除或纠正？</text>
+<text x="88" y="1090" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">哪些事实需要保留？</text>
+<rect x="620" y="945" width="520" height="195" rx="22" fill="#EAF0F8" stroke="#2B5F9E" stroke-width="2"/>
+<text x="648" y="995" font-size="31" font-weight="700" fill="#2B5F9E" text-anchor="start">08 一致性</text>
+<text x="648" y="1046" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">并发、重放与失败怎样收敛？</text>
+<text x="648" y="1090" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">数据库、事务与状态机各有职责。</text>
+<rect x="60" y="1250" width="1080" height="112" rx="22" fill="#E6F1ED"/>
+<text x="86" y="1293" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">基数只限制数量，不能单独推出生命周期、聚合或事务边界。</text>
+<text x="86" y="1333" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">完整模型要让合法操作能发生，让错误操作被拒绝。</text>
+<text x="60" y="1422" font-size="22" font-weight="400" fill="#526773" text-anchor="start">支付与出入金建模｜教学示例，非真实资金记录</text>
+</svg>

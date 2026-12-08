@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1440" viewBox="0 0 1200 1440" role="img">
+<title>Posting 不只是两个外键</title>
+<desc>一行代表一次分录；同一凭证、同一账户可以出现多条</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#526773"/></marker></defs>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif} .line{fill:none;stroke:#526773;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;marker-end:url(#arrow)}</style>
+<rect width="1200" height="1440" fill="#F6F4EF"/>
+<rect x="60" y="48" width="70" height="52" rx="15" fill="#16796F"/>
+<text x="95" y="84" font-size="29" font-weight="700" fill="#FFFFFF" text-anchor="middle">09</text>
+<text x="150" y="84" font-size="26" font-weight="400" fill="#526773" text-anchor="start">关系建模 · 从用例到约束</text>
+<text x="60" y="151" font-size="40" font-weight="700" fill="#142E3B" text-anchor="start">Posting 不只是两个外键</text>
+<text x="60" y="195" font-size="27" font-weight="400" fill="#526773" text-anchor="start">一行代表一次分录；同一凭证、同一账户可以出现多条</text>
+<rect x="230" y="255" width="740" height="145" rx="22" fill="#E6F1ED" stroke="#16796F" stroke-width="2"/>
+<text x="258" y="305" font-size="32" font-weight="700" fill="#16796F" text-anchor="start">Journal J1</text>
+<text x="258" y="356" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">本例保留两条具有不同来源的收入分录</text>
+<polyline points="600,400 600,475" class="line"/>
+<rect x="110" y="475" width="980" height="150" rx="22" fill="#EAF0F8" stroke="#2B5F9E" stroke-width="2"/>
+<text x="138" y="525" font-size="32" font-weight="700" fill="#2B5F9E" text-anchor="start">序号 1 · 现金资产</text>
+<text x="138" y="576" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">debit 100 元；账户 cash</text>
+<rect x="110" y="675" width="980" height="150" rx="22" fill="#E6F1ED" stroke="#16796F" stroke-width="2"/>
+<text x="138" y="725" font-size="32" font-weight="700" fill="#16796F" text-anchor="start">序号 2 · 平台收入</text>
+<text x="138" y="776" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">credit 30 元；账户 income；来源甲</text>
+<rect x="110" y="875" width="980" height="150" rx="22" fill="#E6F1ED" stroke="#16796F" stroke-width="2"/>
+<text x="138" y="925" font-size="32" font-weight="700" fill="#16796F" text-anchor="start">序号 3 · 同一平台收入账户</text>
+<text x="138" y="976" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">credit 70 元；账户 income；来源乙</text>
+<rect x="60" y="1090" width="1080" height="145" rx="22" fill="#FBEDD9" stroke="#B56724" stroke-width="2"/>
+<text x="88" y="1140" font-size="32" font-weight="700" fill="#B56724" text-anchor="start">借贷平衡：100 = 30 + 70</text>
+<text x="88" y="1191" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">本例分录身份用 (journal_id, sequence_no)，不限制每账户只一行。</text>
+<rect x="60" y="1260" width="1080" height="112" rx="22" fill="#E6F1ED"/>
+<text x="86" y="1303" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">UNIQUE(journal_id, account_id) 会禁止本例两条收入分录。</text>
+<text x="86" y="1343" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">是否合并同账户分录，是额外的行粒度规则，不是普遍定律。</text>
+<text x="60" y="1422" font-size="22" font-weight="400" fill="#526773" text-anchor="start">支付与出入金建模｜教学示例，非真实资金记录</text>
+</svg>

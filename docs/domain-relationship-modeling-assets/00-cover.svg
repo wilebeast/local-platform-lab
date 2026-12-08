@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="680" viewBox="0 0 1600 680" role="img">
+<title>领域模型里的关系</title>
+<desc>含义、基数、时间、规则与实现</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#526773"/></marker></defs>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif} .line{fill:none;stroke:#526773;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;marker-end:url(#arrow)}</style>
+<rect width="1600" height="680" fill="#F6F4EF"/>
+<rect x="0" y="0" width="1600" height="680" rx="0" fill="#142E3B"/>
+<rect x="85" y="65" width="400" height="56" rx="14" fill="#16796F"/>
+<text x="110" y="104" font-size="25" font-weight="600" fill="#FFFFFF" text-anchor="start">业务用例 · 关系基数 · 业务规则</text>
+<text x="85" y="265" font-size="94" font-weight="700" fill="#FFFFFF" text-anchor="start">领域模型</text>
+<text x="88" y="365" font-size="70" font-weight="700" fill="#D5E9E5" text-anchor="start">别只画 1:N</text>
+<text x="90" y="465" font-size="34" font-weight="400" fill="#D5E9E5" text-anchor="start">从账户、支付、卡到出入金</text>
+<text x="90" y="523" font-size="34" font-weight="400" fill="#D5E9E5" text-anchor="start">把关系背后的业务规则讲透</text>
+<rect x="1000" y="135" width="505" height="137" rx="22" fill="#FFFFFF"/>
+<text x="1032" y="187" font-size="35" font-weight="700" fill="#2B5F9E" text-anchor="start">含义</text>
+<text x="1032" y="236" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">连起来，究竟意味着什么？</text>
+<rect x="1000" y="300" width="505" height="137" rx="22" fill="#FFFFFF"/>
+<text x="1032" y="352" font-size="35" font-weight="700" fill="#16796F" text-anchor="start">数量与时间</text>
+<text x="1032" y="401" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">最少几个？最多几个？何时有效？</text>
+<rect x="1000" y="465" width="505" height="137" rx="22" fill="#FFFFFF"/>
+<text x="1032" y="517" font-size="35" font-weight="700" fill="#B56724" text-anchor="start">运行规则</text>
+<text x="1032" y="566" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">允许怎样操作？如何保证正确？</text>
+<text x="90" y="615" font-size="30" font-weight="400" fill="#D5E9E5" text-anchor="start">14 张图 · 15 组 PostgreSQL 实验</text>
+</svg>

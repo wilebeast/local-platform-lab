@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1410" viewBox="0 0 1200 1410" role="img">
+<title>判断基数，先补齐四个限定</title>
+<desc>写出一句完整业务规则，再把它压缩成关系图</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#526773"/></marker></defs>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif} .line{fill:none;stroke:#526773;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;marker-end:url(#arrow)}</style>
+<rect width="1200" height="1410" fill="#F6F4EF"/>
+<rect x="60" y="48" width="70" height="52" rx="15" fill="#16796F"/>
+<text x="95" y="84" font-size="29" font-weight="700" fill="#FFFFFF" text-anchor="middle">04</text>
+<text x="150" y="84" font-size="26" font-weight="400" fill="#526773" text-anchor="start">关系建模 · 从用例到约束</text>
+<text x="60" y="151" font-size="40" font-weight="700" fill="#142E3B" text-anchor="start">判断基数，先补齐四个限定</text>
+<text x="60" y="195" font-size="27" font-weight="400" fill="#526773" text-anchor="start">写出一句完整业务规则，再把它压缩成关系图</text>
+<rect x="60" y="270" width="520" height="300" rx="22" fill="#E6F1ED" stroke="#16796F" stroke-width="2"/>
+<text x="88" y="320" font-size="32" font-weight="700" fill="#16796F" text-anchor="start">① 动词</text>
+<text x="88" y="371" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">属于？分配给？由它执行？</text>
+<text x="88" y="415" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">不同动词可以有不同基数。</text>
+<rect x="620" y="270" width="520" height="300" rx="22" fill="#EAF0F8" stroke="#2B5F9E" stroke-width="2"/>
+<text x="648" y="320" font-size="32" font-weight="700" fill="#2B5F9E" text-anchor="start">② 两个方向</text>
+<text x="648" y="371" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">一个 A 能对应几个 B？</text>
+<text x="648" y="415" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">一个 B 又能对应几个 A？</text>
+<rect x="60" y="650" width="520" height="300" rx="22" fill="#EAF0F8" stroke="#2B5F9E" stroke-width="2"/>
+<text x="88" y="700" font-size="32" font-weight="700" fill="#2B5F9E" text-anchor="start">③ 最少与最多</text>
+<text x="88" y="751" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">允许尚未关联吗？</text>
+<text x="88" y="795" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">最多一个，还是允许多个？</text>
+<rect x="620" y="650" width="520" height="300" rx="22" fill="#E6F1ED" stroke="#16796F" stroke-width="2"/>
+<text x="648" y="700" font-size="32" font-weight="700" fill="#16796F" text-anchor="start">④ 时间范围</text>
+<text x="648" y="751" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">当前只能有一个，</text>
+<text x="648" y="795" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">历史是否可以保留多个？</text>
+<rect x="60" y="1060" width="1080" height="145" rx="22" fill="#FFFFFF" stroke="#16796F" stroke-width="2"/>
+<text x="88" y="1110" font-size="29" font-weight="700" fill="#16796F" text-anchor="start">基数限制关联数量，不替代参与资格与完成条件</text>
+<text x="88" y="1161" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">最多一个，不等于必须已经存在；当前与历史要分别定义。</text>
+<rect x="60" y="1240" width="1080" height="112" rx="22" fill="#E6F1ED"/>
+<text x="86" y="1283" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">先定事实身份与关系含义；重复请求、脏数据不是业务用例。</text>
+<text x="86" y="1323" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">从一个方向看到“多”，只能说明问题的一半。</text>
+<text x="60" y="1392" font-size="22" font-weight="400" fill="#526773" text-anchor="start">支付与出入金建模｜教学示例，非真实资金记录</text>
+</svg>
