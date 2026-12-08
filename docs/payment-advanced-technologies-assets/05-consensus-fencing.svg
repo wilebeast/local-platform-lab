@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1520" viewBox="0 0 1200 1520" role="img">
+<title>切换地域，还要切清执行权与操作身份</title>
+<desc>示意共识与旧执行者隔离，不代表某个产品的部署配置</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#526773"/></marker></defs>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif} .line{fill:none;stroke:#526773;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;marker-end:url(#arrow)}</style>
+<rect width="1200" height="1520" fill="#F6F4EF"/>
+<rect x="60" y="48" width="70" height="52" rx="15" fill="#16796F"/>
+<text x="95" y="84" font-size="29" font-weight="700" fill="#FFFFFF" text-anchor="middle">05</text>
+<text x="150" y="84" font-size="26" font-weight="400" fill="#526773" text-anchor="start">支付技术 · 从难题到机制</text>
+<text x="60" y="151" font-size="40" font-weight="700" fill="#142E3B" text-anchor="start">切换地域，还要切清执行权与操作身份</text>
+<text x="60" y="195" font-size="27" font-weight="400" fill="#526773" text-anchor="start">示意共识与旧执行者隔离，不代表某个产品的部署配置</text>
+<rect x="60" y="270" width="320" height="235" rx="22" fill="#EAF0F8" stroke="#2B5F9E" stroke-width="2"/>
+<text x="88" y="320" font-size="27" font-weight="700" fill="#2B5F9E" text-anchor="start">A：领导者</text>
+<text x="88" y="371" font-size="26" font-weight="400" fill="#142E3B" text-anchor="start">提出写入</text>
+<text x="88" y="415" font-size="26" font-weight="400" fill="#142E3B" text-anchor="start">等待必要确认</text>
+<rect x="440" y="270" width="320" height="235" rx="22" fill="#EAF0F8" stroke="#2B5F9E" stroke-width="2"/>
+<text x="468" y="320" font-size="27" font-weight="700" fill="#2B5F9E" text-anchor="start">B：投票副本</text>
+<text x="468" y="371" font-size="26" font-weight="400" fill="#142E3B" text-anchor="start">记录并投票</text>
+<text x="468" y="415" font-size="26" font-weight="400" fill="#142E3B" text-anchor="start">参与写入确认</text>
+<rect x="820" y="270" width="320" height="235" rx="22" fill="#EAF0F8" stroke="#2B5F9E" stroke-width="2"/>
+<text x="848" y="320" font-size="27" font-weight="700" fill="#2B5F9E" text-anchor="start">C：投票副本</text>
+<text x="848" y="371" font-size="26" font-weight="400" fill="#142E3B" text-anchor="start">记录并投票</text>
+<text x="848" y="415" font-size="26" font-weight="400" fill="#142E3B" text-anchor="start">参与写入确认</text>
+<rect x="60" y="600" width="1080" height="230" rx="22" fill="#E6F1ED" stroke="#16796F" stroke-width="2"/>
+<text x="88" y="650" font-size="32" font-weight="700" fill="#16796F" text-anchor="start">示意：3 个投票者，写入需要 2 个同意</text>
+<text x="88" y="701" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">网络隔离时，不能让双方继续独立批准同一份钱。</text>
+<text x="88" y="745" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">副本与法定人数的位置，会影响写入时延与可用性。</text>
+<rect x="60" y="930" width="1080" height="250" rx="22" fill="#FBEDD9" stroke="#B56724" stroke-width="2"/>
+<text x="88" y="980" font-size="32" font-weight="700" fill="#B56724" text-anchor="start">旧执行者恢复之后，谁拒绝它？</text>
+<text x="88" y="1031" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">任期 / fencing token 需要接受端真实校验。</text>
+<text x="88" y="1075" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">外部渠道不支持时，本地 token 不会自动阻止付款。</text>
+<text x="88" y="1119" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">恢复地域继续使用原操作身份，并查清未知结果。</text>
+<rect x="60" y="1355" width="1080" height="112" rx="22" fill="#E6F1ED"/>
+<text x="86" y="1398" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">RPO、RTO 必须注明覆盖哪些数据、操作和完成点。</text>
+<text x="86" y="1438" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">恢复流量，不等于已恢复所有外部资金事实。</text>
+<text x="60" y="1502" font-size="22" font-weight="400" fill="#526773" text-anchor="start">支付技术原理｜教学推演，非生产部署或性能实测</text>
+</svg>

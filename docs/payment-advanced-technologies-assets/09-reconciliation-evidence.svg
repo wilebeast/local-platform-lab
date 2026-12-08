@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1520" viewBox="0 0 1200 1520" role="img">
+<title>多份独立证据，按各自粒度核对</title>
+<desc>不能只让内部同源记录互相证明自己正确</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#526773"/></marker></defs>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif} .line{fill:none;stroke:#526773;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;marker-end:url(#arrow)}</style>
+<rect width="1200" height="1520" fill="#F6F4EF"/>
+<rect x="60" y="48" width="70" height="52" rx="15" fill="#16796F"/>
+<text x="95" y="84" font-size="29" font-weight="700" fill="#FFFFFF" text-anchor="middle">09</text>
+<text x="150" y="84" font-size="26" font-weight="400" fill="#526773" text-anchor="start">支付技术 · 从难题到机制</text>
+<text x="60" y="151" font-size="40" font-weight="700" fill="#142E3B" text-anchor="start">多份独立证据，按各自粒度核对</text>
+<text x="60" y="195" font-size="27" font-weight="400" fill="#526773" text-anchor="start">不能只让内部同源记录互相证明自己正确</text>
+<rect x="60" y="270" width="500" height="150" rx="22" fill="#EAF0F8" stroke="#2B5F9E" stroke-width="2"/>
+<text x="88" y="320" font-size="28" font-weight="700" fill="#2B5F9E" text-anchor="start">业务 Payment / Refund</text>
+<rect x="640" y="270" width="500" height="150" rx="22" fill="#E6F1ED" stroke="#16796F" stroke-width="2"/>
+<text x="668" y="320" font-size="28" font-weight="700" fill="#16796F" text-anchor="start">平台 ChannelOperation</text>
+<polyline points="560,345 640,345" class="line"/>
+<rect x="60" y="490" width="500" height="150" rx="22" fill="#EAF0F8" stroke="#2B5F9E" stroke-width="2"/>
+<text x="88" y="540" font-size="28" font-weight="700" fill="#2B5F9E" text-anchor="start">平台渠道操作</text>
+<rect x="640" y="490" width="500" height="150" rx="22" fill="#E6F1ED" stroke="#16796F" stroke-width="2"/>
+<text x="668" y="540" font-size="28" font-weight="700" fill="#16796F" text-anchor="start">渠道独立交易事实</text>
+<polyline points="560,565 640,565" class="line"/>
+<rect x="60" y="710" width="320" height="150" rx="22" fill="#E6F1ED" stroke="#16796F" stroke-width="2"/>
+<text x="88" y="760" font-size="26" font-weight="700" fill="#16796F" text-anchor="start">渠道回款单</text>
+<rect x="440" y="710" width="320" height="150" rx="22" fill="#E6F1ED" stroke="#16796F" stroke-width="2"/>
+<text x="468" y="760" font-size="26" font-weight="700" fill="#16796F" text-anchor="start">银行资金流水</text>
+<rect x="820" y="710" width="320" height="150" rx="22" fill="#E6F1ED" stroke="#16796F" stroke-width="2"/>
+<text x="848" y="760" font-size="26" font-weight="700" fill="#16796F" text-anchor="start">资金凭证与分录</text>
+<polyline points="380,785 440,785" class="line"/>
+<polyline points="760,785 820,785" class="line"/>
+<rect x="60" y="950" width="1080" height="250" rx="22" fill="#FBEDD9" stroke="#B56724" stroke-width="2"/>
+<text x="88" y="1000" font-size="32" font-weight="700" fill="#B56724" text-anchor="start">差异与修复，保留独立身份和依据</text>
+<text x="88" y="1051" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">原始证据 → 标准事实 → 匹配版本 → 差异 → 修复命令</text>
+<text x="88" y="1095" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">流式初核与离线终核，分别说明完整性和异步窗口</text>
+<text x="88" y="1139" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">哈希 / Merkle 可辅助核验，但不能证明业务事实真实。</text>
+<rect x="60" y="1355" width="1080" height="112" rx="22" fill="#E6F1ED"/>
+<text x="86" y="1398" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">箭头代表核对关系，不代表所有对象一一对应。</text>
+<text x="86" y="1438" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">对账发现问题，不能替代主链路的资金许可与防重约束。</text>
+<text x="60" y="1502" font-size="22" font-weight="400" fill="#526773" text-anchor="start">支付技术原理｜教学推演，非生产部署或性能实测</text>
+</svg>

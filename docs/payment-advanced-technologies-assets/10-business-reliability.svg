@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1530" viewBox="0 0 1200 1530" role="img">
+<title>服务还活着，资金是否已经说不清？</title>
+<desc>业务 SLO 与可复现故障验证，将技术表现连接完成点</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#526773"/></marker></defs>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif} .line{fill:none;stroke:#526773;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;marker-end:url(#arrow)}</style>
+<rect width="1200" height="1530" fill="#F6F4EF"/>
+<rect x="60" y="48" width="70" height="52" rx="15" fill="#16796F"/>
+<text x="95" y="84" font-size="29" font-weight="700" fill="#FFFFFF" text-anchor="middle">10</text>
+<text x="150" y="84" font-size="26" font-weight="400" fill="#526773" text-anchor="start">支付技术 · 从难题到机制</text>
+<text x="60" y="151" font-size="40" font-weight="700" fill="#142E3B" text-anchor="start">服务还活着，资金是否已经说不清？</text>
+<text x="60" y="195" font-size="27" font-weight="400" fill="#526773" text-anchor="start">业务 SLO 与可复现故障验证，将技术表现连接完成点</text>
+<rect x="60" y="270" width="520" height="290" rx="22" fill="#EAF0F8" stroke="#2B5F9E" stroke-width="2"/>
+<text x="88" y="320" font-size="32" font-weight="700" fill="#2B5F9E" text-anchor="start">技术表现</text>
+<text x="88" y="371" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">成功率、排队与 P99</text>
+<text x="88" y="415" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">队列、数据库、CPU / I/O</text>
+<text x="88" y="459" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">限流、背压、隔离与重试预算</text>
+<rect x="620" y="270" width="520" height="290" rx="22" fill="#E6F1ED" stroke="#16796F" stroke-width="2"/>
+<text x="648" y="320" font-size="32" font-weight="700" fill="#16796F" text-anchor="start">业务完成</text>
+<text x="648" y="371" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">未决数量、金额与账龄</text>
+<text x="648" y="415" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">待入账与对账差异</text>
+<text x="648" y="459" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">已有操作的恢复与查证能力</text>
+<rect x="60" y="660" width="1080" height="225" rx="22" fill="#FBEDD9" stroke="#B56724" stroke-width="2"/>
+<text x="88" y="710" font-size="32" font-weight="700" fill="#B56724" text-anchor="start">定义指标：数字代表什么？</text>
+<text x="88" y="761" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">受理成功与付款完成，使用不同完成点。</text>
+<text x="88" y="805" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">未决金额是调查口径，不直接等于已发生损失。</text>
+<rect x="60" y="980" width="1080" height="240" rx="22" fill="#EAF0F8" stroke="#2B5F9E" stroke-width="2"/>
+<text x="88" y="1030" font-size="32" font-weight="700" fill="#2B5F9E" text-anchor="start">故障验证：注入、断言、记录、重放</text>
+<text x="88" y="1081" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">控制时钟、网络、存储与调度，保存失败轨迹</text>
+<text x="88" y="1125" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">持续检查资金不变量，也验证故障后的推进与恢复</text>
+<text x="88" y="1169" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">模拟验证、真实压测与部署演练，互相补充。</text>
+<rect x="60" y="1365" width="1080" height="112" rx="22" fill="#E6F1ED"/>
+<text x="86" y="1408" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">一个高级组件的名称，不等于一份完整的系统保证。</text>
+<text x="86" y="1448" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">把保证范围、代价与验证证据说清，才有选型依据。</text>
+<text x="60" y="1512" font-size="22" font-weight="400" fill="#526773" text-anchor="start">支付技术原理｜教学推演，非生产部署或性能实测</text>
+</svg>

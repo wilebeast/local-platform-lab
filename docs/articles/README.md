@@ -7,6 +7,7 @@
 
 ## 架构图与资金系统专题
 
+- [支付系统里的“高精尖”技术，到底高在哪里？](<../wechat-payment-advanced-technologies-explained.md>)（含[10 张正文图、权威公开资料与 5 组原理演算](<../payment-advanced-technologies-assets/README.md>)）
 - [有了状态机，就可以高枕无忧了吗？](<../wechat-state-machine-business-invariants-and-fund-safety.md>)（含[8 张正文图、唯一名额与金额额度推演、11 组教学实验](<../state-machine-business-invariants-assets/README.md>)）
 - [领域模型别只画 1:N：从支付和出入金，讲透关系背后的业务规则](<../wechat-domain-relationships-from-use-cases-to-data-design.md>)（含[14 张正文图、完整关系契约与 15 组 PostgreSQL 实验](<../domain-relationship-modeling-assets/README.md>)）
 - [支付系统到底该怎么画？12 张图，串起交易、资金与故障恢复](<../wechat-payment-architecture-diagram-atlas.md>)（含[原图、官方来源与用例检查表](<../payment-architecture-atlas-assets/README.md>)）

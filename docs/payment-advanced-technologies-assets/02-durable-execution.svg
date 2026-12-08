@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1470" viewBox="0 0 1200 1470" role="img">
+<title>可以重复交接，不能盲目重复付款</title>
+<desc>稳定业务身份、持久化进度与外部契约共同构成恢复协议</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#526773"/></marker></defs>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif} .line{fill:none;stroke:#526773;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;marker-end:url(#arrow)}</style>
+<rect width="1200" height="1470" fill="#F6F4EF"/>
+<rect x="60" y="48" width="70" height="52" rx="15" fill="#16796F"/>
+<text x="95" y="84" font-size="29" font-weight="700" fill="#FFFFFF" text-anchor="middle">02</text>
+<text x="150" y="84" font-size="26" font-weight="400" fill="#526773" text-anchor="start">支付技术 · 从难题到机制</text>
+<text x="60" y="151" font-size="40" font-weight="700" fill="#142E3B" text-anchor="start">可以重复交接，不能盲目重复付款</text>
+<text x="60" y="195" font-size="27" font-weight="400" fill="#526773" text-anchor="start">稳定业务身份、持久化进度与外部契约共同构成恢复协议</text>
+<rect x="60" y="270" width="1080" height="190" rx="22" fill="#E6F1ED" stroke="#16796F" stroke-width="2"/>
+<text x="88" y="320" font-size="32" font-weight="700" fill="#16796F" text-anchor="start">本地提交：先保存工作与原身份</text>
+<text x="88" y="371" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">操作 ID、金额、参数、执行意图共同落库</text>
+<polyline points="310,460 310,560" class="line"/>
+<rect x="60" y="560" width="500" height="220" rx="22" fill="#EAF0F8" stroke="#2B5F9E" stroke-width="2"/>
+<text x="88" y="610" font-size="32" font-weight="700" fill="#2B5F9E" text-anchor="start">Worker</text>
+<text x="88" y="661" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">按原身份发送或查单</text>
+<text x="88" y="705" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">恢复后仍找到同一操作</text>
+<rect x="640" y="560" width="500" height="220" rx="22" fill="#FBEDD9" stroke="#B56724" stroke-width="2"/>
+<text x="668" y="610" font-size="32" font-weight="700" fill="#B56724" text-anchor="start">外部渠道</text>
+<text x="668" y="661" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">执行结果可能已经产生</text>
+<text x="668" y="705" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">响应可能丢失或延迟</text>
+<polyline points="560,640 640,640" class="line"/>
+<path d="M 640 725 L 617 725" stroke="#B34944" stroke-width="3" stroke-dasharray="6 5"/>
+<text x="600" y="737" font-size="32" font-weight="400" fill="#B34944" text-anchor="middle">×</text>
+<rect x="60" y="890" width="1080" height="235" rx="22" fill="#E6F1ED" stroke="#16796F" stroke-width="2"/>
+<text x="88" y="940" font-size="32" font-weight="700" fill="#16796F" text-anchor="start">结果未知时，围绕原操作恢复</text>
+<text x="88" y="991" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">查单、回调与对账；遵守渠道幂等身份和有效期</text>
+<text x="88" y="1035" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">取得可靠证据后，幂等确认本地资金动作</text>
+<text x="88" y="1079" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">Outbox 不会把外部银行纳入本地事务。</text>
+<rect x="60" y="1305" width="1080" height="112" rx="22" fill="#E6F1ED"/>
+<text x="86" y="1348" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">Exactly Once 必须说明保证对象、参与方和有效范围。</text>
+<text x="86" y="1388" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">消息重放、状态只受影响一次与银行付款一次，不可混同。</text>
+<text x="60" y="1452" font-size="22" font-weight="400" fill="#526773" text-anchor="start">支付技术原理｜教学推演，非生产部署或性能实测</text>
+</svg>

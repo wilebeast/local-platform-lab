@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1530" viewBox="0 0 1200 1530" role="img">
+<title>拆开消费权，不要复制同一份余额</title>
+<desc>收入分桶与可支出额度分配，是两类不同问题</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#526773"/></marker></defs>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif} .line{fill:none;stroke:#526773;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;marker-end:url(#arrow)}</style>
+<rect width="1200" height="1530" fill="#F6F4EF"/>
+<rect x="60" y="48" width="70" height="52" rx="15" fill="#16796F"/>
+<text x="95" y="84" font-size="29" font-weight="700" fill="#FFFFFF" text-anchor="middle">04</text>
+<text x="150" y="84" font-size="26" font-weight="400" fill="#526773" text-anchor="start">支付技术 · 从难题到机制</text>
+<text x="60" y="151" font-size="40" font-weight="700" fill="#142E3B" text-anchor="start">拆开消费权，不要复制同一份余额</text>
+<text x="60" y="195" font-size="27" font-weight="400" fill="#526773" text-anchor="start">收入分桶与可支出额度分配，是两类不同问题</text>
+<rect x="60" y="270" width="1080" height="180" rx="22" fill="#E6F1ED" stroke="#16796F" stroke-width="2"/>
+<text x="88" y="320" font-size="32" font-weight="700" fill="#16796F" text-anchor="start">可分配总额度：100</text>
+<text x="88" y="371" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">把使用许可分给不同执行者，总额不能凭空增加。</text>
+<polyline points="600,450 600,495 320,495 320,550" class="line"/>
+<polyline points="600,495 880,495 880,550" class="line"/>
+<rect x="60" y="550" width="520" height="300" rx="22" fill="#EAF0F8" stroke="#2B5F9E" stroke-width="2"/>
+<text x="88" y="600" font-size="32" font-weight="700" fill="#2B5F9E" text-anchor="start">A：权利 60</text>
+<text x="88" y="651" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">已消费 50</text>
+<text x="88" y="695" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">本地剩余 10</text>
+<text x="88" y="739" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">不能继续消费超过这 10。</text>
+<rect x="620" y="550" width="520" height="300" rx="22" fill="#FBEDD9" stroke="#B56724" stroke-width="2"/>
+<text x="648" y="600" font-size="32" font-weight="700" fill="#B56724" text-anchor="start">B：权利 40</text>
+<text x="648" y="651" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">已消费 30</text>
+<text x="648" y="695" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">本地剩余 10</text>
+<text x="648" y="739" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">想再用 20，需要转入权利。</text>
+<rect x="60" y="950" width="1080" height="250" rx="22" fill="#E6F1ED" stroke="#16796F" stroke-width="2"/>
+<text x="88" y="1000" font-size="32" font-weight="700" fill="#16796F" text-anchor="start">权利转移与恢复，也是资金协议</text>
+<text x="88" y="1051" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">转移不能让 A、B 同时获得同一份许可。</text>
+<text x="88" y="1095" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">重复转入、未决消费、旧节点恢复都要受控。</text>
+<text x="88" y="1139" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">总已消费 80 + 剩余权利 20 = 初始额度 100。</text>
+<rect x="60" y="1365" width="1080" height="112" rx="22" fill="#E6F1ED"/>
+<text x="86" y="1408" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">局部独立执行依赖先前获得的有限权利。</text>
+<text x="86" y="1448" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">代价是额度碎片、协调再平衡与更复杂的崩溃恢复。</text>
+<text x="60" y="1512" font-size="22" font-weight="400" fill="#526773" text-anchor="start">支付技术原理｜教学推演，非生产部署或性能实测</text>
+</svg>

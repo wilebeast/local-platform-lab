@@ -1,0 +1,31 @@
+{
+  "case_count": 5,
+  "cases": [
+    {
+      "case": "01_interleavings",
+      "result": "passed",
+      "evidence": "six read/write interleavings, four violate capacity; both atomic-operation orders reserve only 8000; bounded toy model, not TLA+"
+    },
+    {
+      "case": "02_journal_balance",
+      "result": "passed",
+      "evidence": "same-currency 10000 debit/credit balances; missing credit 100 is detected; no actual ledger mutation"
+    },
+    {
+      "case": "03_consumption_rights",
+      "result": "passed",
+      "evidence": "rights initially 6000/4000; a request exceeding local rights is rejected; coordinated toy transfer preserves total 10000"
+    },
+    {
+      "case": "04_routing_contribution",
+      "result": "passed",
+      "evidence": "synthetic comparable cohorts: route A=13600, B=16700, difference=3100; arithmetic only, not causal model validation"
+    },
+    {
+      "case": "05_historical_visibility",
+      "result": "passed",
+      "evidence": "at 12:10, a 12:03 snapshot available only at 12:11 is excluded; then-visible value=0.20, event-only reconstruction=0.95"
+    }
+  ],
+  "boundaries": "Pure Python teaching models; no deployment, database, payment provider, HSM, consensus or throughput benchmark."
+}

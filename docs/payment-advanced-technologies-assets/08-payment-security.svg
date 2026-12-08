@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1490" viewBox="0 0 1200 1490" role="img">
+<title>凭据安全，不等于付款请求必然合法</title>
+<desc>密码操作、持卡人认证与业务授权是不同职责</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#526773"/></marker></defs>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif} .line{fill:none;stroke:#526773;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;marker-end:url(#arrow)}</style>
+<rect width="1200" height="1490" fill="#F6F4EF"/>
+<rect x="60" y="48" width="70" height="52" rx="15" fill="#16796F"/>
+<text x="95" y="84" font-size="29" font-weight="700" fill="#FFFFFF" text-anchor="middle">08</text>
+<text x="150" y="84" font-size="26" font-weight="400" fill="#526773" text-anchor="start">支付技术 · 从难题到机制</text>
+<text x="60" y="151" font-size="40" font-weight="700" fill="#142E3B" text-anchor="start">凭据安全，不等于付款请求必然合法</text>
+<text x="60" y="195" font-size="27" font-weight="400" fill="#526773" text-anchor="start">密码操作、持卡人认证与业务授权是不同职责</text>
+<rect x="60" y="270" width="520" height="290" rx="22" fill="#EAF0F8" stroke="#2B5F9E" stroke-width="2"/>
+<text x="88" y="320" font-size="28" font-weight="700" fill="#2B5F9E" text-anchor="start">HSM / 支付密码服务</text>
+<text x="88" y="371" font-size="26" font-weight="400" fill="#142E3B" text-anchor="start">保护密钥与执行密码操作</text>
+<text x="88" y="415" font-size="26" font-weight="400" fill="#142E3B" text-anchor="start">用途、权限、轮换与审计</text>
+<rect x="620" y="270" width="520" height="290" rx="22" fill="#E6F1ED" stroke="#16796F" stroke-width="2"/>
+<text x="648" y="320" font-size="28" font-weight="700" fill="#16796F" text-anchor="start">Payment Tokenisation</text>
+<text x="648" y="371" font-size="26" font-weight="400" fill="#142E3B" text-anchor="start">用受约束凭据替代敏感数据</text>
+<text x="648" y="415" font-size="26" font-weight="400" fill="#142E3B" text-anchor="start">明确商户、设备等使用范围</text>
+<rect x="60" y="660" width="520" height="290" rx="22" fill="#FBEDD9" stroke="#B56724" stroke-width="2"/>
+<text x="88" y="710" font-size="28" font-weight="700" fill="#B56724" text-anchor="start">EMV 3DS</text>
+<text x="88" y="761" font-size="26" font-weight="400" fill="#142E3B" text-anchor="start">用于无卡交易消费者认证</text>
+<text x="88" y="805" font-size="26" font-weight="400" fill="#142E3B" text-anchor="start">通过后仍需支付授权与清算</text>
+<rect x="620" y="660" width="520" height="290" rx="22" fill="#EAF0F8" stroke="#2B5F9E" stroke-width="2"/>
+<text x="648" y="710" font-size="28" font-weight="700" fill="#2B5F9E" text-anchor="start">业务付款批准</text>
+<text x="648" y="761" font-size="26" font-weight="400" fill="#142E3B" text-anchor="start">金额、收款人、额度与权限</text>
+<text x="648" y="805" font-size="26" font-weight="400" fill="#142E3B" text-anchor="start">不能由“签名合法”替代</text>
+<rect x="60" y="1040" width="1080" height="180" rx="22" fill="#E6F1ED" stroke="#16796F" stroke-width="2"/>
+<text x="88" y="1090" font-size="32" font-weight="700" fill="#16796F" text-anchor="start">链上扩展：门限签名与最终性</text>
+<text x="88" y="1141" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">分布信任还要定义串谋门槛、恢复和链重组处理。</text>
+<rect x="60" y="1325" width="1080" height="112" rx="22" fill="#E6F1ED"/>
+<text x="86" y="1368" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">密钥没有泄露，也可能被有权限的错误请求调用。</text>
+<text x="86" y="1408" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">工具保护密码边界，业务仍需保护谁能批准什么资金操作。</text>
+<text x="60" y="1472" font-size="22" font-weight="400" fill="#526773" text-anchor="start">支付技术原理｜教学推演，非生产部署或性能实测</text>
+</svg>
