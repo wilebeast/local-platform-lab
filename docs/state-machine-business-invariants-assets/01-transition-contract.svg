@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1460" viewBox="0 0 1200 1460" role="img">
+<title>状态机，不只是一组状态名称</title>
+<desc>每次转换都要解释事件、前置条件、动作与完成点</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#526773"/></marker></defs>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif} .line{fill:none;stroke:#526773;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;marker-end:url(#arrow)}</style>
+<rect width="1200" height="1460" fill="#F6F4EF"/>
+<rect x="60" y="48" width="70" height="52" rx="15" fill="#16796F"/>
+<text x="95" y="84" font-size="29" font-weight="700" fill="#FFFFFF" text-anchor="middle">01</text>
+<text x="150" y="84" font-size="26" font-weight="400" fill="#526773" text-anchor="start">状态机 · 从阶段到业务不变量</text>
+<text x="60" y="151" font-size="40" font-weight="700" fill="#142E3B" text-anchor="start">状态机，不只是一组状态名称</text>
+<text x="60" y="195" font-size="27" font-weight="400" fill="#526773" text-anchor="start">每次转换都要解释事件、前置条件、动作与完成点</text>
+<rect x="60" y="270" width="500" height="180" rx="22" fill="#EAF0F8" stroke="#2B5F9E" stroke-width="2"/>
+<text x="88" y="320" font-size="32" font-weight="700" fill="#2B5F9E" text-anchor="start">当前阶段</text>
+<text x="88" y="371" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">processing：等待执行结果</text>
+<rect x="640" y="270" width="500" height="180" rx="22" fill="#E6F1ED" stroke="#16796F" stroke-width="2"/>
+<text x="668" y="320" font-size="32" font-weight="700" fill="#16796F" text-anchor="start">业务事件</text>
+<text x="668" y="371" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">已验证的渠道成功结果</text>
+<polyline points="310,450 310,550" class="line"/>
+<polyline points="890,450 890,550" class="line"/>
+<rect x="60" y="550" width="1080" height="225" rx="22" fill="#FBEDD9" stroke="#B56724" stroke-width="2"/>
+<text x="88" y="600" font-size="32" font-weight="700" fill="#B56724" text-anchor="start">转换条件：为什么这次可以完成？</text>
+<text x="88" y="651" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">操作身份、金额、币种与预期一致</text>
+<text x="88" y="695" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">尚未确认完成；具备本例约定的成功证据</text>
+<polyline points="600,775 600,825 320,825 320,875" class="line"/>
+<rect x="60" y="875" width="520" height="215" rx="22" fill="#E6F1ED" stroke="#16796F" stroke-width="2"/>
+<text x="88" y="925" font-size="32" font-weight="700" fill="#16796F" text-anchor="start">业务动作</text>
+<text x="88" y="976" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">原占用转为已完成</text>
+<text x="88" y="1020" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">本地动作幂等提交</text>
+<polyline points="580,980 620,980" class="line"/>
+<rect x="620" y="875" width="520" height="215" rx="22" fill="#EAF0F8" stroke="#2B5F9E" stroke-width="2"/>
+<text x="648" y="925" font-size="32" font-weight="700" fill="#2B5F9E" text-anchor="start">下一阶段</text>
+<text x="648" y="976" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">succeeded</text>
+<text x="648" y="1020" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">说明执行阶段已确认</text>
+<rect x="60" y="1295" width="1080" height="112" rx="22" fill="#E6F1ED"/>
+<text x="86" y="1338" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">有条件、有动作，才是在描述业务转换。</text>
+<text x="86" y="1378" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">这些条件如何在并发中成立，还需要执行机制。</text>
+<text x="60" y="1442" font-size="22" font-weight="400" fill="#526773" text-anchor="start">状态机与资金安全｜教学示例，非真实资金记录</text>
+</svg>

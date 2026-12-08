@@ -1,0 +1,75 @@
+{
+  "database": "PostgreSQL 18.4 (Homebrew)",
+  "case_count": 11,
+  "database_cases": 10,
+  "simulated_provider_cases": 1,
+  "cases": [
+    {
+      "case": "01_legal_states_excess_total",
+      "result": "passed",
+      "kind": "database",
+      "evidence": "two legal per-instruction paths total 16000 against a scenario budget of 10000; no aggregate guard"
+    },
+    {
+      "case": "02_wrong_composite_index",
+      "result": "passed",
+      "kind": "database",
+      "evidence": "succeeded and processing coexist; only the later status update conflicts; no provider call made"
+    },
+    {
+      "case": "03_one_non_failed_slot",
+      "result": "passed",
+      "kind": "database",
+      "evidence": "processing, unknown and succeeded each retain the unique request slot"
+    },
+    {
+      "case": "04_failed_retry",
+      "result": "passed",
+      "kind": "database",
+      "evidence": "one failed historical attempt and a new attempt coexist; failure evidence is assumed for this database-only fixture"
+    },
+    {
+      "case": "05_valid_split_blocked",
+      "result": "passed",
+      "kind": "database",
+      "evidence": "unique non-failed slot also blocks a legitimate second 4000 after a first 6000 success"
+    },
+    {
+      "case": "06_serial_still_exceeds",
+      "result": "passed",
+      "kind": "database",
+      "evidence": "only one active instruction at a time, yet sequential successes total 12000 against a scenario budget of 10000"
+    },
+    {
+      "case": "07_request_scope_not_account_scope",
+      "result": "passed",
+      "kind": "database",
+      "evidence": "distinct requests each satisfy uniqueness, but their scenario total 16000 exceeds the shared 10000 account"
+    },
+    {
+      "case": "08_real_concurrent_reservation",
+      "result": "passed",
+      "kind": "database",
+      "evidence": "observed second connection waiting for a lock, then zero rows qualified; only 8000 reserved"
+    },
+    {
+      "case": "09_repeated_confirmation",
+      "result": "passed",
+      "kind": "database",
+      "evidence": "completion replay does not add completed amount or release the reservation twice"
+    },
+    {
+      "case": "10_completion_rollback",
+      "result": "passed",
+      "kind": "database",
+      "evidence": "missing reservation rejects confirmation and rolls back the earlier status update"
+    },
+    {
+      "case": "11_false_failure_external_counterexample",
+      "result": "passed",
+      "kind": "database_and_simulated_provider",
+      "evidence": "simulated provider total 20000, local successful total 10000; unique index cannot repair a false failed classification"
+    }
+  ],
+  "boundaries": "Disposable private PostgreSQL only; no Kind, existing databases, real provider calls or production ledger."
+}

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1510" viewBox="0 0 1200 1510" role="img">
+<title>“我没收到结果”不等于“它没付款”</title>
+<desc>本地状态需要外部证据支持，不能自己制造成功或失败</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#526773"/></marker></defs>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif} .line{fill:none;stroke:#526773;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;marker-end:url(#arrow)}</style>
+<rect width="1200" height="1510" fill="#F6F4EF"/>
+<rect x="60" y="48" width="70" height="52" rx="15" fill="#16796F"/>
+<text x="95" y="84" font-size="29" font-weight="700" fill="#FFFFFF" text-anchor="middle">06</text>
+<text x="150" y="84" font-size="26" font-weight="400" fill="#526773" text-anchor="start">状态机 · 从阶段到业务不变量</text>
+<text x="60" y="151" font-size="40" font-weight="700" fill="#142E3B" text-anchor="start">“我没收到结果”不等于“它没付款”</text>
+<text x="60" y="195" font-size="27" font-weight="400" fill="#526773" text-anchor="start">本地状态需要外部证据支持，不能自己制造成功或失败</text>
+<rect x="60" y="270" width="480" height="235" rx="22" fill="#EAF0F8" stroke="#2B5F9E" stroke-width="2"/>
+<text x="88" y="320" font-size="32" font-weight="700" fill="#2B5F9E" text-anchor="start">平台</text>
+<text x="88" y="371" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">发送原指令 T1</text>
+<text x="88" y="415" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">等待结果后发生超时</text>
+<rect x="660" y="270" width="480" height="235" rx="22" fill="#FBEDD9" stroke="#B56724" stroke-width="2"/>
+<text x="688" y="320" font-size="32" font-weight="700" fill="#B56724" text-anchor="start">渠道</text>
+<text x="688" y="371" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">已执行付款</text>
+<text x="688" y="415" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">返回结果在网络中丢失</text>
+<polyline points="540,350 660,350" class="line"/>
+<path d="M 660 455 L 620 455" stroke="#B34944" stroke-width="3" stroke-dasharray="6 5"/>
+<text x="600" y="425" font-size="19" font-weight="400" fill="#B34944" text-anchor="middle">响应丢失</text>
+<text x="600" y="467" font-size="34" font-weight="400" fill="#B34944" text-anchor="middle">×</text>
+<rect x="60" y="610" width="1080" height="205" rx="22" fill="#E6F1ED" stroke="#16796F" stroke-width="2"/>
+<text x="88" y="660" font-size="32" font-weight="700" fill="#16796F" text-anchor="start">此时可以确认什么？</text>
+<text x="88" y="711" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">本地结果未知；外部可能已经成功。</text>
+<text x="88" y="755" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">占用仍然保留，不能凭超时判定可重新付款。</text>
+<rect x="60" y="910" width="520" height="255" rx="22" fill="#F8E8E4" stroke="#B34944" stroke-width="2"/>
+<text x="88" y="960" font-size="32" font-weight="700" fill="#B34944" text-anchor="start">错误：腾位置再付</text>
+<text x="88" y="1011" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">将 T1 改为 failed</text>
+<text x="88" y="1055" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">释放额度，创建新指令 T2</text>
+<text x="88" y="1099" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">约束通过，但可能实际付两次。</text>
+<rect x="620" y="910" width="520" height="255" rx="22" fill="#EAF0F8" stroke="#2B5F9E" stroke-width="2"/>
+<text x="648" y="960" font-size="32" font-weight="700" fill="#2B5F9E" text-anchor="start">恢复：围绕原操作取证</text>
+<text x="648" y="1011" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">查单、回调、对账</text>
+<text x="648" y="1055" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">遵守渠道重放契约</text>
+<text x="648" y="1099" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">可靠证据决定确认或释放。</text>
+<rect x="60" y="1345" width="1080" height="112" rx="22" fill="#E6F1ED"/>
+<text x="86" y="1388" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">任务租约到期，只改变本地处理资格。</text>
+<text x="86" y="1428" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">本地超时或 TTL 到期，不会让银行操作自动撤销。</text>
+<text x="60" y="1492" font-size="22" font-weight="400" fill="#526773" text-anchor="start">状态机与资金安全｜教学示例，非真实资金记录</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1580" viewBox="0 0 1200 1580" role="img">
+<title>记录了状态，还需要有人继续处理</title>
+<desc>安全约束防止做错；持久化工作与恢复机制推动收敛</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#526773"/></marker></defs>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif} .line{fill:none;stroke:#526773;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;marker-end:url(#arrow)}</style>
+<rect width="1200" height="1580" fill="#F6F4EF"/>
+<rect x="60" y="48" width="70" height="52" rx="15" fill="#16796F"/>
+<text x="95" y="84" font-size="29" font-weight="700" fill="#FFFFFF" text-anchor="middle">07</text>
+<text x="150" y="84" font-size="26" font-weight="400" fill="#526773" text-anchor="start">状态机 · 从阶段到业务不变量</text>
+<text x="60" y="151" font-size="40" font-weight="700" fill="#142E3B" text-anchor="start">记录了状态，还需要有人继续处理</text>
+<text x="60" y="195" font-size="27" font-weight="400" fill="#526773" text-anchor="start">安全约束防止做错；持久化工作与恢复机制推动收敛</text>
+<rect x="60" y="270" width="1080" height="220" rx="22" fill="#E6F1ED" stroke="#16796F" stroke-width="2"/>
+<text x="88" y="320" font-size="32" font-weight="700" fill="#16796F" text-anchor="start">本地事务 1：保存执行资格与工作</text>
+<text x="88" y="371" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">指令、资金许可、待执行意图共同落库</text>
+<text x="88" y="415" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">提交成功后，未完成工作可以被重新发现。</text>
+<polyline points="600,490 600,570" class="line"/>
+<rect x="60" y="570" width="1080" height="255" rx="22" fill="#EAF0F8" stroke="#2B5F9E" stroke-width="2"/>
+<text x="88" y="620" font-size="32" font-weight="700" fill="#2B5F9E" text-anchor="start">Worker：按原身份执行与恢复</text>
+<text x="88" y="671" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">领取任务；发送过的操作优先查清原结果</text>
+<text x="88" y="715" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">未知结果保留原身份；重复消息不能重复产生副作用</text>
+<text x="88" y="759" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">退避、告警与人工核验，共同处理长期未决。</text>
+<polyline points="600,825 600,905" class="line"/>
+<rect x="60" y="905" width="1080" height="245" rx="22" fill="#FBEDD9" stroke="#B56724" stroke-width="2"/>
+<text x="88" y="955" font-size="32" font-weight="700" fill="#B56724" text-anchor="start">本地事务 2：确认结果与后续意图</text>
+<text x="88" y="1006" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">状态转换与本地金额动作幂等提交</text>
+<text x="88" y="1050" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">需要消息交接时，后续意图可写入 Outbox</text>
+<text x="88" y="1094" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">通知有独立重试入口，不从付款起点重新执行。</text>
+<rect x="60" y="1415" width="1080" height="112" rx="22" fill="#E6F1ED"/>
+<text x="86" y="1458" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">Outbox 不会把外部渠道或两个数据库变成一个事务。</text>
+<text x="86" y="1498" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">工作流工具可以组织恢复，不能代替业务证据与金额规则。</text>
+<text x="60" y="1562" font-size="22" font-weight="400" fill="#526773" text-anchor="start">状态机与资金安全｜教学示例，非真实资金记录</text>
+</svg>

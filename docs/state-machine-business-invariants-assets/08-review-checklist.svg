@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1510" viewBox="0 0 1200 1510" role="img">
+<title>评审时先问规则，再检查状态箭头</title>
+<desc>每个问题都走一个正确用例，再走一个必须拒绝的反例</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#526773"/></marker></defs>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif} .line{fill:none;stroke:#526773;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;marker-end:url(#arrow)}</style>
+<rect width="1200" height="1510" fill="#F6F4EF"/>
+<rect x="60" y="48" width="70" height="52" rx="15" fill="#16796F"/>
+<text x="95" y="84" font-size="29" font-weight="700" fill="#FFFFFF" text-anchor="middle">08</text>
+<text x="150" y="84" font-size="26" font-weight="400" fill="#526773" text-anchor="start">状态机 · 从阶段到业务不变量</text>
+<text x="60" y="151" font-size="40" font-weight="700" fill="#142E3B" text-anchor="start">评审时先问规则，再检查状态箭头</text>
+<text x="60" y="195" font-size="27" font-weight="400" fill="#526773" text-anchor="start">每个问题都走一个正确用例，再走一个必须拒绝的反例</text>
+<rect x="60" y="270" width="520" height="250" rx="22" fill="#E6F1ED" stroke="#16796F" stroke-width="2"/>
+<text x="88" y="320" font-size="31" font-weight="700" fill="#16796F" text-anchor="start">01 谁的状态？</text>
+<text x="88" y="371" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">指令、申请、账户、通知？</text>
+<text x="88" y="415" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">谁负责这份事实？</text>
+<rect x="620" y="270" width="520" height="250" rx="22" fill="#EAF0F8" stroke="#2B5F9E" stroke-width="2"/>
+<text x="648" y="320" font-size="31" font-weight="700" fill="#2B5F9E" text-anchor="start">02 保护什么？</text>
+<text x="648" y="371" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">次数、金额、共享资金？</text>
+<text x="648" y="415" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">不变量能否写清？</text>
+<rect x="60" y="580" width="520" height="250" rx="22" fill="#E6F1ED" stroke="#16796F" stroke-width="2"/>
+<text x="88" y="630" font-size="31" font-weight="700" fill="#16796F" text-anchor="start">03 凭什么转换？</text>
+<text x="88" y="681" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">意图、受理还是最终证据？</text>
+<text x="88" y="725" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">超时能证明失败吗？</text>
+<rect x="620" y="580" width="520" height="250" rx="22" fill="#EAF0F8" stroke="#2B5F9E" stroke-width="2"/>
+<text x="648" y="630" font-size="31" font-weight="700" fill="#2B5F9E" text-anchor="start">04 并发时怎样成立？</text>
+<text x="648" y="681" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">检查与修改是否原子？</text>
+<text x="648" y="725" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">重复是否再次产生金额动作？</text>
+<rect x="60" y="890" width="520" height="250" rx="22" fill="#E6F1ED" stroke="#16796F" stroke-width="2"/>
+<text x="88" y="940" font-size="31" font-weight="700" fill="#16796F" text-anchor="start">05 未知怎样恢复？</text>
+<text x="88" y="991" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">查原单，还是安全重放？</text>
+<text x="88" y="1035" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">释放额度凭什么证据？</text>
+<rect x="620" y="890" width="520" height="250" rx="22" fill="#EAF0F8" stroke="#2B5F9E" stroke-width="2"/>
+<text x="648" y="940" font-size="31" font-weight="700" fill="#2B5F9E" text-anchor="start">06 崩溃后谁继续？</text>
+<text x="648" y="991" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">工作与原操作身份已持久化？</text>
+<text x="648" y="1035" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">长期未决由谁核验？</text>
+<rect x="60" y="1345" width="1080" height="112" rx="22" fill="#E6F1ED"/>
+<text x="86" y="1388" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">先确定绝不能发生的事，再决定状态、数据与约束。</text>
+<text x="86" y="1428" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">能走通成功流程，不等于并发、重复与失败时仍然安全。</text>
+<text x="60" y="1492" font-size="22" font-weight="400" fill="#526773" text-anchor="start">状态机与资金安全｜教学示例，非真实资金记录</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="680" viewBox="0 0 1600 680" role="img">
+<title>有了状态机，就可以高枕无忧了吗？</title>
+<desc>从付款用例理解状态、额度、并发与恢复</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#526773"/></marker></defs>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif} .line{fill:none;stroke:#526773;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;marker-end:url(#arrow)}</style>
+<rect width="1600" height="680" fill="#F6F4EF"/>
+<rect x="0" y="0" width="1600" height="680" rx="0" fill="#142E3B"/>
+<rect x="80" y="65" width="550" height="57" rx="22" fill="#16796F"/>
+<text x="105" y="104" font-size="29" font-weight="700" fill="#FFFFFF" text-anchor="start">付款用例 · 状态机 · 资金安全</text>
+<text x="80" y="260" font-size="88" font-weight="700" fill="#FFFFFF" text-anchor="start">有了状态机</text>
+<text x="80" y="370" font-size="78" font-weight="700" fill="#CFE7E2" text-anchor="start">就能高枕无忧？</text>
+<text x="85" y="485" font-size="31" font-weight="400" fill="#CFE7E2" text-anchor="start">每条指令都合法，为什么仍然多付了钱？</text>
+<text x="85" y="550" font-size="31" font-weight="400" fill="#CFE7E2" text-anchor="start">8 张图 · 11 组教学实验</text>
+<rect x="1010" y="150" width="510" height="125" rx="22" fill="#FFFFFF"/>
+<text x="1040" y="196" font-size="33" font-weight="700" fill="#2B5F9E" text-anchor="start">阶段</text>
+<text x="1040" y="243" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">哪些变化允许发生？</text>
+<rect x="1010" y="300" width="510" height="125" rx="22" fill="#FFFFFF"/>
+<text x="1040" y="346" font-size="33" font-weight="700" fill="#16796F" text-anchor="start">额度</text>
+<text x="1040" y="393" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">共享资源还能用多少？</text>
+<rect x="1010" y="450" width="510" height="125" rx="22" fill="#FFFFFF"/>
+<text x="1040" y="496" font-size="33" font-weight="700" fill="#B56724" text-anchor="start">证据与恢复</text>
+<text x="1040" y="543" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">不知道结果时怎么办？</text>
+<text x="60" y="662" font-size="22" font-weight="400" fill="#CFE7E2" text-anchor="start">状态机与资金安全｜教学示例，非真实资金记录</text>
+</svg>

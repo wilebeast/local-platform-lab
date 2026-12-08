@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500" role="img">
+<title>唯一的是“状态”，还是“执行名额”？</title>
+<desc>两种写法很相似，允许的业务事实却不同</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#526773"/></marker></defs>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif} .line{fill:none;stroke:#526773;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;marker-end:url(#arrow)}</style>
+<rect width="1200" height="1500" fill="#F6F4EF"/>
+<rect x="60" y="48" width="70" height="52" rx="15" fill="#16796F"/>
+<text x="95" y="84" font-size="29" font-weight="700" fill="#FFFFFF" text-anchor="middle">02</text>
+<text x="150" y="84" font-size="26" font-weight="400" fill="#526773" text-anchor="start">状态机 · 从阶段到业务不变量</text>
+<text x="60" y="151" font-size="40" font-weight="700" fill="#142E3B" text-anchor="start">唯一的是“状态”，还是“执行名额”？</text>
+<text x="60" y="195" font-size="27" font-weight="400" fill="#526773" text-anchor="start">两种写法很相似，允许的业务事实却不同</text>
+<rect x="60" y="270" width="1080" height="350" rx="22" fill="#F8E8E4" stroke="#B34944" stroke-width="2"/>
+<text x="88" y="320" font-size="32" font-weight="700" fill="#B34944" text-anchor="start">不足：每个状态各有一个位置</text>
+<text x="88" y="371" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">UNIQUE(request_id, status)</text>
+<text x="88" y="415" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">W1 / T1 / succeeded / 80</text>
+<text x="88" y="459" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">W1 / T2 / processing / 80</text>
+<text x="88" y="503" font-size="29" font-weight="400" fill="#142E3B" text-anchor="start">两条记录状态不同，可以同时存在。</text>
+<rect x="60" y="700" width="1080" height="405" rx="22" fill="#E6F1ED" stroke="#16796F" stroke-width="2"/>
+<text x="88" y="750" font-size="32" font-weight="700" fill="#16796F" text-anchor="start">整笔付款：非失败记录共享一个位置</text>
+<text x="88" y="801" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">UNIQUE(request_id) WHERE status &lt;&gt; &#x27;failed&#x27;</text>
+<text x="88" y="845" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">created / processing / unknown：持续占用</text>
+<text x="88" y="889" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">succeeded：已消费，继续保留唯一位置</text>
+<text x="88" y="933" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">failed：有可靠证据后，才允许下一次尝试</text>
+<text x="88" y="977" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">先提交本地指令，再调用渠道。</text>
+<rect x="60" y="1335" width="1080" height="112" rx="22" fill="#E6F1ED"/>
+<text x="86" y="1378" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">适用前提：每次全额付款，成功记录保留，失败含义可信。</text>
+<text x="86" y="1418" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">索引限制记录数量；同一指令的外部重放仍需受控。</text>
+<text x="60" y="1482" font-size="22" font-weight="400" fill="#526773" text-anchor="start">状态机与资金安全｜教学示例，非真实资金记录</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1530" viewBox="0 0 1200 1530" role="img">
+<title>检查条件与产生占用，必须原子完成</title>
+<desc>状态机表达规则，执行机制保证竞争时仍然成立</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#526773"/></marker></defs>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif} .line{fill:none;stroke:#526773;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;marker-end:url(#arrow)}</style>
+<rect width="1200" height="1530" fill="#F6F4EF"/>
+<rect x="60" y="48" width="70" height="52" rx="15" fill="#16796F"/>
+<text x="95" y="84" font-size="29" font-weight="700" fill="#FFFFFF" text-anchor="middle">05</text>
+<text x="150" y="84" font-size="26" font-weight="400" fill="#526773" text-anchor="start">状态机 · 从阶段到业务不变量</text>
+<text x="60" y="151" font-size="40" font-weight="700" fill="#142E3B" text-anchor="start">检查条件与产生占用，必须原子完成</text>
+<text x="60" y="195" font-size="27" font-weight="400" fill="#526773" text-anchor="start">状态机表达规则，执行机制保证竞争时仍然成立</text>
+<rect x="60" y="270" width="520" height="230" rx="22" fill="#F8E8E4" stroke="#B34944" stroke-width="2"/>
+<text x="88" y="320" font-size="32" font-weight="700" fill="#B34944" text-anchor="start">只在应用里先查</text>
+<text x="88" y="371" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">甲查到 100，准备占用 80</text>
+<text x="88" y="415" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">乙也查到 100，也准备占用 80</text>
+<text x="88" y="459" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">随后各写一次，就可能超额。</text>
+<rect x="620" y="270" width="520" height="230" rx="22" fill="#E6F1ED" stroke="#16796F" stroke-width="2"/>
+<text x="648" y="320" font-size="32" font-weight="700" fill="#16796F" text-anchor="start">共同额度上的条件修改</text>
+<text x="648" y="371" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">甲先占用 80</text>
+<text x="648" y="415" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">乙等待，按新余额重新检查</text>
+<text x="648" y="459" font-size="27" font-weight="400" fill="#142E3B" text-anchor="start">只剩 20，第二笔 80 被拒绝。</text>
+<rect x="60" y="600" width="1080" height="240" rx="22" fill="#EAF0F8" stroke="#2B5F9E" stroke-width="2"/>
+<text x="88" y="650" font-size="32" font-weight="700" fill="#2B5F9E" text-anchor="start">准入事务：条件与资源变化一起提交</text>
+<text x="88" y="701" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">核对请求 → 占用申请额度 → 占用账户资金</text>
+<text x="88" y="745" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">创建指令与待执行意图；失败全部回滚</text>
+<text x="88" y="789" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">提交之后才允许外部调用，不持锁等待渠道。</text>
+<rect x="60" y="930" width="1080" height="245" rx="22" fill="#FBEDD9" stroke="#B56724" stroke-width="2"/>
+<text x="88" y="980" font-size="32" font-weight="700" fill="#B56724" text-anchor="start">完成事务：转换资格与金额动作一起提交</text>
+<text x="88" y="1031" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">按预期状态争取转换资格，重复处理回查现状</text>
+<text x="88" y="1075" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">仅获胜者确认金额；动作失败则状态一起回滚</text>
+<text x="88" y="1119" font-size="28" font-weight="400" fill="#142E3B" text-anchor="start">独立账本服务需要可靠交接，不能假设共享事务。</text>
+<rect x="60" y="1365" width="1080" height="112" rx="22" fill="#E6F1ED"/>
+<text x="86" y="1408" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">行锁只属于短事务；业务预占可以跨越外部等待持续存在。</text>
+<text x="86" y="1448" font-size="28" font-weight="600" fill="#16796F" text-anchor="start">单独把最终状态写成相同值，不等于金额动作只发生一次。</text>
+<text x="60" y="1512" font-size="22" font-weight="400" fill="#526773" text-anchor="start">状态机与资金安全｜教学示例，非真实资金记录</text>
+</svg>
