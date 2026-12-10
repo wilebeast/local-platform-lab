@@ -55,6 +55,7 @@
 - [一笔支付之后，钱到底去了哪里：从渠道入金、商户出金到对账冲正的完整实战](<../wechat-acquiring-payin-payout-reconciliation-practice.md>)
 - [一张企业卡背后的系统：从申请、授权到清算退款的 Kind 实战](<../wechat-enterprise-card-principles-and-practice.md>)
 - [从 100000 入金开始：亲手搭建一套可审计的复式账本](<../wechat-operational-ledger-principles-and-practice.md>)
+- [为什么很多资金系统最后都选了复式记账？难道没有更好的办法吗？](<../wechat-why-double-entry-bookkeeping.md>)
 - [账本拆成两个库后 怎样避免重复入账和错误退款](<../wechat-cross-shard-ledger-fund-safety.md>)（含四张配图与[状态演算](<../cross-shard-ledger-assets/README.md>)）
 - [一次刷卡支付 为什么要保存四种不同的结果](<../wechat-3ds-authentication-authorization-state-design.md>)
 - [授权成功率从九成涨到九成五 支付系统真的变好了吗](<../wechat-payment-metrics-risk-outcomes-design.md>)（含[配图与指标演算](<../payment-decision-articles-assets/README.md>)）
