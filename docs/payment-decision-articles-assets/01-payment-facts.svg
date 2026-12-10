@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#f4f7fb" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#52667e" />
+    </marker>
+  </defs>
+  <text x="60" y="76" fill="#172d45" font-size="43" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">四种结果 不要共用一个 success</text>
+  <text x="60" y="127" fill="#52667e" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">线上卡收单示例；每类事实都有自己的来源与完成条件</text>
+  <rect x="60" y="180" width="1080" height="185" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="200" width="6" height="145" rx="3" fill="#285cbd" />
+  <text x="87" y="228" fill="#285cbd" font-size="32" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">平台风控</text>
+  <text x="87" y="274" fill="#172d45" font-size="31" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">按平台规则决定是否继续：pass / block</text>
+  <text x="87" y="319" fill="#172d45" font-size="31" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">放行不代表发卡行一定批准。</text>
+  <rect x="60" y="410" width="1080" height="185" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="430" width="6" height="145" rx="3" fill="#7553ab" />
+  <text x="87" y="458" fill="#7553ab" font-size="32" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">持卡人认证</text>
+  <text x="87" y="504" fill="#172d45" font-size="31" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">记录 3DS 等认证链路的结果</text>
+  <text x="87" y="549" fill="#172d45" font-size="31" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">认证通过不等于支付授权成功。</text>
+  <rect x="60" y="640" width="1080" height="185" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="660" width="6" height="145" rx="3" fill="#087b67" />
+  <text x="87" y="688" fill="#087b67" font-size="32" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">支付授权</text>
+  <text x="87" y="734" fill="#172d45" font-size="31" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">记录批准、拒绝，以及尚未确认的结果</text>
+  <text x="87" y="779" fill="#172d45" font-size="31" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">取得授权不等于平台现金已到账。</text>
+  <rect x="60" y="870" width="1080" height="185" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="890" width="6" height="145" rx="3" fill="#285cbd" />
+  <text x="87" y="918" fill="#285cbd" font-size="32" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">资金处理</text>
+  <text x="87" y="964" fill="#172d45" font-size="31" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">区分 Capture 与后续渠道结算进度</text>
+  <text x="87" y="1009" fill="#172d45" font-size="31" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">按对应资金事实与记账政策推进。</text>
+  <text x="60" y="1125" fill="#52667e" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">逻辑阶段可由渠道组合处理，不要求每笔都有四次独立调用。</text>
+</svg>

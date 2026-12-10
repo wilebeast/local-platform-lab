@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#f4f7fb" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#52667e" />
+    </marker>
+  </defs>
+  <text x="60" y="52" fill="#285cbd" font-size="23" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">支付对账 · 图 06</text>
+  <text x="60" y="108" fill="#172d45" font-size="40" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">关闭差异 需要新证据证明已解决</text>
+  <text x="60" y="154" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">发送了修复命令，不等于业务和账务已经恢复一致</text>
+  <rect x="60" y="210" width="1080" height="135" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="228" width="6" height="99" rx="3" fill="#285cbd" />
+  <text x="87" y="256" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">发现 / 等待证据</text>
+  <text x="87" y="301" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">记录范围、首次观察与下一次核查时间。</text>
+  <path d="M600 345 V375" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="387" width="1080" height="135" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="405" width="6" height="99" rx="3" fill="#7553ab" />
+  <text x="87" y="433" fill="#7553ab" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">调查 / 提出方案</text>
+  <text x="87" y="478" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">确认事实与责任，确定允许的业务修复。</text>
+  <path d="M600 522 V552" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="564" width="1080" height="135" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="582" width="6" height="99" rx="3" fill="#285cbd" />
+  <text x="87" y="610" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">授权 / 执行</text>
+  <text x="87" y="655" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">按风险控制授权，沿稳定命令身份恢复。</text>
+  <path d="M600 699 V729" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="741" width="1080" height="135" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="759" width="6" height="99" rx="3" fill="#087b67" />
+  <text x="87" y="787" fill="#087b67" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">再次核对</text>
+  <text x="87" y="832" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">检查原差异消失，且没有引入新的错误。</text>
+  <path d="M600 876 V906" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="918" width="1080" height="135" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="936" width="6" height="99" rx="3" fill="#087b67" />
+  <text x="87" y="964" fill="#087b67" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">已验证解决 / 其他明确结论</text>
+  <text x="87" y="1009" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">区分真实修复、误报与已解释的时间差。</text>
+  <text x="60" y="1150" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">正常迟到可按规则自动收敛；资金副作用要经过受控业务入口。</text>
+</svg>

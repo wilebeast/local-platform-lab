@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#f4f7fb" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#52667e" />
+    </marker>
+  </defs>
+  <text x="60" y="52" fill="#285cbd" font-size="23" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">支付路由 · 图 05</text>
+  <text x="60" y="108" fill="#172d45" font-size="40" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">未知结果先恢复 不能自动改走 B</text>
+  <text x="60" y="154" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">本文采用保守策略：旧操作仍可能收款时，不开启新收款</text>
+  <rect x="60" y="210" width="1080" height="150" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="228" width="6" height="114" rx="3" fill="#7553ab" />
+  <text x="87" y="256" fill="#7553ab" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">原操作 OP-A：pending / unknown</text>
+  <text x="87" y="301" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">保留原渠道、账户、请求键、金额币种与提交证据。</text>
+  <path d="M600 360 V400 H310 V445" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <path d="M600 400 H890 V445" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="455" width="500" height="220" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="473" width="6" height="184" rx="3" fill="#285cbd" />
+  <text x="87" y="501" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">恢复原操作</text>
+  <text x="87" y="546" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">原引用查询</text>
+  <text x="87" y="589" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">或契约允许的原键重放</text>
+  <text x="87" y="632" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">超期核查与对账</text>
+  <rect x="640" y="455" width="500" height="220" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="640" y="473" width="6" height="184" rx="3" fill="#b84347" />
+  <text x="667" y="501" fill="#b84347" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">这些不证明结束</text>
+  <text x="667" y="546" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">查单暂未找到</text>
+  <text x="667" y="589" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">HTTP 超时或协程取消</text>
+  <text x="667" y="632" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">本地 Worker 租约到期</text>
+  <path d="M310 675 V735 H600 V780" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="790" width="1080" height="190" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="808" width="6" height="154" rx="3" fill="#087b67" />
+  <text x="87" y="836" fill="#087b67" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">可信最终失败 / 可靠取消</text>
+  <text x="87" y="881" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">先证明旧操作按契约不会再收款。</text>
+  <text x="87" y="924" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">再检查失败原因、订单资格与新路径条件。</text>
+  <text x="60" y="1150" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">取消已受理仍可能在处理中；本地停止等待不会撤回远端业务。</text>
+</svg>

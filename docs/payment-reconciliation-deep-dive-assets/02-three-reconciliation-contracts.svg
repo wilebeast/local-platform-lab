@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#f4f7fb" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#52667e" />
+    </marker>
+  </defs>
+  <text x="60" y="52" fill="#285cbd" font-size="23" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">支付对账 · 图 02</text>
+  <text x="60" y="108" fill="#172d45" font-size="40" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">同一笔资金 不同阶段核对不同关系</text>
+  <text x="60" y="154" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">主案例以元计：收款 300，退款 20，渠道费用 9</text>
+  <rect x="60" y="220" width="1080" height="210" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="238" width="6" height="174" rx="3" fill="#285cbd" />
+  <text x="87" y="266" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">① 交易结果</text>
+  <text x="87" y="311" fill="#172d45" font-size="30" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">P1 收款 100；P2 收款 200。</text>
+  <text x="87" y="354" fill="#172d45" font-size="30" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">P1 两笔各退 10；收款、退款各自确认。</text>
+  <path d="M600 430 V487" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="500" width="1080" height="210" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="518" width="6" height="174" rx="3" fill="#7553ab" />
+  <text x="87" y="546" fill="#7553ab" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">② 渠道结算组成</text>
+  <text x="87" y="591" fill="#172d45" font-size="30" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">P1：100 - 20 - 3 = 77。</text>
+  <text x="87" y="634" fill="#172d45" font-size="30" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">P2：200 - 0 - 6 = 194；合计 271。</text>
+  <path d="M600 710 V767" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="780" width="1080" height="210" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="798" width="6" height="174" rx="3" fill="#087b67" />
+  <text x="87" y="826" fill="#087b67" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">③ 银行实际到账</text>
+  <text x="87" y="871" fill="#172d45" font-size="30" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">有独立费用证据时：269 入账 + 2 扣费 = 271。</text>
+  <text x="87" y="914" fill="#172d45" font-size="30" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">无费用证据时：2 元仍是待调查差异。</text>
+  <text x="60" y="1150" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">渠道处理费与平台向商户收取的服务费，是两种不同的费用。</text>
+</svg>

@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#f4f7fb" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#52667e" />
+    </marker>
+  </defs>
+  <text x="60" y="76" fill="#172d45" font-size="42" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">预占 与银行实际付款分别记录</text>
+  <text x="60" y="126" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">正常结算分支，不加入后面拒付案例的额外资本</text>
+  <rect x="60" y="190" width="1080" height="220" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="208" width="6" height="184" rx="3" fill="#285cbd" />
+  <text x="87" y="236" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">J4 取得付款许可</text>
+  <text x="87" y="281" fill="#172d45" font-size="30" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">商户可用 98 → 0；付款预占 0 → 98。</text>
+  <text x="87" y="324" fill="#172d45" font-size="30" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">平台现金仍为 100，尚未证明银行已经付出。</text>
+  <path d="M600 410 V465" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="475" width="1080" height="220" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="493" width="6" height="184" rx="3" fill="#7553ab" />
+  <text x="87" y="521" fill="#7553ab" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">J5 确认银行已经出账</text>
+  <text x="87" y="566" fill="#172d45" font-size="30" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">现金 100 → 2；付款在途资产 0 → 98。</text>
+  <text x="87" y="609" fill="#172d45" font-size="30" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">商户付款预占仍为 98，继续等待交付结果。</text>
+  <path d="M600 695 V750" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="760" width="1080" height="220" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="778" width="6" height="184" rx="3" fill="#087b67" />
+  <text x="87" y="806" fill="#087b67" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">J6 确认按本例契约完成付款</text>
+  <text x="87" y="851" fill="#172d45" font-size="30" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">付款预占 98 → 0；付款在途 98 → 0。</text>
+  <text x="87" y="894" fill="#172d45" font-size="30" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">商户已收到 98；平台本笔现金净留存 2。</text>
+  <text x="60" y="1130" fill="#52667e" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">受理、银行出账、最终交付各有证据；未知结果保留占用。</text>
+</svg>

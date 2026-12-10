@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#f4f7fb" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#52667e" />
+    </marker>
+  </defs>
+  <text x="60" y="76" fill="#172d45" font-size="42" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">退款与提现 不能同时花掉同一份钱</text>
+  <text x="60" y="126" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">商户可用 98；退款商户份额 39.20；另一笔提现申请 70</text>
+  <rect x="60" y="180" width="500" height="135" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="198" width="6" height="99" rx="3" fill="#285cbd" />
+  <text x="87" y="226" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">退款申请</text>
+  <text x="87" y="271" fill="#172d45" font-size="30" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">占用商户 39.20</text>
+  <rect x="640" y="180" width="500" height="135" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="640" y="198" width="6" height="99" rx="3" fill="#7553ab" />
+  <text x="667" y="226" fill="#7553ab" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">提现申请</text>
+  <text x="667" y="271" fill="#172d45" font-size="30" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">占用商户 70</text>
+  <path d="M310 315 V355 H510 V405" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <path d="M890 315 V355 H690 V405" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="415" width="1080" height="175" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="433" width="6" height="139" rx="3" fill="#087b67" />
+  <text x="87" y="461" fill="#087b67" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">同一权威资金许可入口</text>
+  <text x="87" y="506" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">可用 ≥ 申请金额，才允许原子预占。</text>
+  <text x="87" y="549" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">许可、预占身份、凭证与余额变化在本地事务一起提交。</text>
+  <path d="M600 590 V645 H310 V695" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <path d="M600 645 H890 V695" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="705" width="500" height="200" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="723" width="6" height="164" rx="3" fill="#285cbd" />
+  <text x="87" y="751" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">退款先占用</text>
+  <text x="87" y="796" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">剩余可用 58.80</text>
+  <text x="87" y="839" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">不足再提 70</text>
+  <text x="87" y="882" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">提现不能继续外部执行</text>
+  <rect x="640" y="705" width="500" height="200" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="640" y="723" width="6" height="164" rx="3" fill="#7553ab" />
+  <text x="667" y="751" fill="#7553ab" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">提现先占用</text>
+  <text x="667" y="796" fill="#172d45" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">剩余可用 28</text>
+  <text x="667" y="839" fill="#172d45" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">不足再占用 39.20</text>
+  <text x="667" y="882" fill="#172d45" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">退款进入待资金等受控流程</text>
+  <rect x="60" y="975" width="1080" height="130" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="993" width="6" height="94" rx="3" fill="#b84347" />
+  <text x="87" y="1021" fill="#b84347" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">39.20 + 70 = 109.20 &gt; 98</text>
+  <text x="87" y="1066" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">事前资金许可防止超用；事后对账负责发现差异。</text>
+</svg>

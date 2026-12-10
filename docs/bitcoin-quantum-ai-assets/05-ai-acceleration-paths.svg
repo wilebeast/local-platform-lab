@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#f5f7fb" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#52667e" />
+    </marker>
+  </defs>
+  <text x="60" y="52" fill="#b1681c" font-size="23" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">比特币 · 密码学 · 量子与 AI   /   05</text>
+  <text x="60" y="108" fill="#172d45" font-size="40" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">AI 加速的是一条研究与工程链路</text>
+  <text x="60" y="154" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">已有局部成果与潜在研究方向，应区分说明</text>
+  <rect x="60" y="220" width="1080" height="145" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="238" width="6" height="109" rx="3" fill="#b1681c" />
+  <text x="87" y="266" fill="#b1681c" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">AI 辅助探索、构造与检验</text>
+  <text x="87" y="311" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">候选思路、程序、反例与证明；输出仍需核查。</text>
+  <path d="M310 365 V420" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <path d="M890 365 V420" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="430" width="500" height="220" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="448" width="6" height="184" rx="3" fill="#285cbd" />
+  <text x="87" y="476" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">数学与密码分析</text>
+  <text x="87" y="521" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">搜索新算法与论证</text>
+  <text x="87" y="564" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">分析参数和适用条件</text>
+  <text x="87" y="607" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">形式化检查部分结果</text>
+  <rect x="640" y="430" width="500" height="220" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="640" y="448" width="6" height="184" rx="3" fill="#7553ab" />
+  <text x="667" y="476" fill="#7553ab" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">电路、纠错与实现</text>
+  <text x="667" y="521" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">研究更低成本的电路</text>
+  <text x="667" y="564" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">AI 纠错解码已有公开示例</text>
+  <text x="667" y="607" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">辅助审计普通软件漏洞</text>
+  <path d="M310 650 V695 H490 V735" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <path d="M890 650 V695 H710 V735" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="745" width="1080" height="145" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="763" width="6" height="109" rx="3" fill="#285cbd" />
+  <text x="87" y="791" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">共同门槛：证明、现实参数、资源与独立复核</text>
+  <text x="87" y="836" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">理论更优或形式化成立，不自动等于现实攻击可行。</text>
+  <rect x="60" y="960" width="500" height="120" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="978" width="6" height="84" rx="3" fill="#b1681c" />
+  <text x="87" y="1006" fill="#b1681c" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">攻击方</text>
+  <text x="87" y="1051" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">更快研究潜在攻击路线</text>
+  <rect x="640" y="960" width="500" height="120" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="640" y="978" width="6" height="84" rx="3" fill="#087b67" />
+  <text x="667" y="1006" fill="#087b67" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">防守方</text>
+  <text x="667" y="1051" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">更快审计、验证与迁移</text>
+  <text x="60" y="1150" fill="#52667e" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">大模型通常运行于经典计算设施；它不自动带来容错量子硬件。</text>
+</svg>

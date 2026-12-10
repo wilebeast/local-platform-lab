@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#f4f7fb" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#52667e" />
+    </marker>
+  </defs>
+  <text x="60" y="52" fill="#285cbd" font-size="23" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">支付对账 · 图 04</text>
+  <text x="60" y="108" fill="#172d45" font-size="40" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">业务发生时间 不是证据收到时间</text>
+  <text x="60" y="154" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">同一笔收款跨越午夜：按错误日期分组会制造两天的差异</text>
+  <rect x="60" y="220" width="1080" height="165" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="238" width="6" height="129" rx="3" fill="#285cbd" />
+  <text x="87" y="266" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">23:59:58 渠道收款成功</text>
+  <text x="87" y="311" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">业务发生时间落在前一天；渠道按其约定口径出账。</text>
+  <path d="M600 385 V440" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="450" width="1080" height="165" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="468" width="6" height="129" rx="3" fill="#7553ab" />
+  <text x="87" y="496" fill="#7553ab" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">00:00:04 平台收到回调</text>
+  <text x="87" y="541" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">证据次日才到达，不表示业务次日才发生。</text>
+  <path d="M600 615 V670" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="680" width="1080" height="210" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="698" width="6" height="174" rx="3" fill="#087b67" />
+  <text x="87" y="726" fill="#087b67" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">本轮 Run 同时固定两类边界</text>
+  <text x="87" y="771" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">业务范围：核对哪个期间、时区与业务日。</text>
+  <text x="87" y="814" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">观察范围：证据截至何时、包含哪些文件修订。</text>
+  <text x="87" y="857" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">输入不完整时，应报告不可判定。</text>
+  <text x="60" y="1150" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">半开区间避免重复边界；它不能自动消除双方业务日口径差异。</text>
+</svg>

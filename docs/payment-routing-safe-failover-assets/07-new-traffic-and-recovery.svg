@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#f4f7fb" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#52667e" />
+    </marker>
+  </defs>
+  <text x="60" y="52" fill="#285cbd" font-size="23" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">支付路由 · 图 07</text>
+  <text x="60" y="108" fill="#172d45" font-size="40" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">停止新流量 仍要处理存量资金</text>
+  <text x="60" y="154" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">渠道熔断与恢复预算必须说明限制的具体动作</text>
+  <rect x="60" y="210" width="1080" height="155" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="228" width="6" height="119" rx="3" fill="#b84347" />
+  <text x="87" y="256" fill="#b84347" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">A 异常：停止或限制新收款提交</text>
+  <text x="87" y="301" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">新请求只能选择仍合格的其他接入；不能搬走旧未知操作。</text>
+  <rect x="60" y="430" width="1080" height="145" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="448" width="6" height="109" rx="3" fill="#285cbd" />
+  <text x="87" y="476" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">原操作查询</text>
+  <text x="87" y="521" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">继续确认已提交请求的最终结果</text>
+  <rect x="60" y="615" width="1080" height="145" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="633" width="6" height="109" rx="3" fill="#7553ab" />
+  <text x="87" y="661" fill="#7553ab" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">Webhook 处理</text>
+  <text x="87" y="706" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">继续接收、验证、持久化与解释证据</text>
+  <rect x="60" y="800" width="1080" height="145" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="818" width="6" height="109" rx="3" fill="#087b67" />
+  <text x="87" y="846" fill="#087b67" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">退款与核查</text>
+  <text x="87" y="891" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">继续恢复多收款与其他未完成资金工作</text>
+  <text x="60" y="1150" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">各通道预算仍受渠道总配额约束；恢复采用限速、退避与重试预算。</text>
+</svg>

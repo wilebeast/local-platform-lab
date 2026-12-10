@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#f4f7fb" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#52667e" />
+    </marker>
+  </defs>
+  <text x="60" y="52" fill="#285cbd" font-size="23" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">支付对账 · 图 05</text>
+  <text x="60" y="108" fill="#172d45" font-size="40" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">实时与周期对账 覆盖不同盲区</text>
+  <text x="60" y="154" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">实时能更早发现问题，但不能证明外部账单已经完整</text>
+  <rect x="60" y="220" width="500" height="390" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="238" width="6" height="354" rx="3" fill="#285cbd" />
+  <text x="87" y="266" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">实时链路</text>
+  <text x="87" y="311" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">业务事件 / CDC</text>
+  <text x="87" y="354" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">关联身份、状态与金额</text>
+  <text x="87" y="397" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">计时器发现超期缺失</text>
+  <text x="87" y="440" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">尽早告警与控制风险</text>
+  <text x="87" y="483" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">迟到数据继续收敛</text>
+  <rect x="640" y="220" width="500" height="390" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="640" y="238" width="6" height="354" rx="3" fill="#7553ab" />
+  <text x="667" y="266" fill="#7553ab" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">周期核对</text>
+  <text x="667" y="311" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">独立渠道账单</text>
+  <text x="667" y="354" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">银行流水与期末余额</text>
+  <text x="667" y="397" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">验证文件范围与完整性</text>
+  <text x="667" y="440" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">检查实时链路漏掉什么</text>
+  <text x="667" y="483" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">固定输入可重复核算</text>
+  <path d="M310 610 V690 H600 V750" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <path d="M890 610 V690 H600" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="760" width="1080" height="200" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="778" width="6" height="164" rx="3" fill="#087b67" />
+  <text x="87" y="806" fill="#087b67" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">共同进入同一套差异调查</text>
+  <text x="87" y="851" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">保留每次观察；区分合理迟到、输入问题与真实错误。</text>
+  <text x="87" y="894" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">Watermark 是处理进度判断，不是银行最终确认。</text>
+  <text x="87" y="937" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">对账发现历史偏差，资金许可约束后续动作。</text>
+  <text x="60" y="1150" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">两侧都从同一份错误数据生成，可能一起错、一起对平。</text>
+</svg>

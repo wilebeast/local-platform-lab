@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#f5f7fb" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#52667e" />
+    </marker>
+  </defs>
+  <text x="60" y="52" fill="#b1681c" font-size="23" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">比特币 · 密码学 · 量子与 AI   /   01</text>
+  <text x="60" y="108" fill="#172d45" font-size="40" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">从数学发现到实际盗币 中间还有什么</text>
+  <text x="60" y="154" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">以下以从公钥恢复私钥的路线为例，不表示当前研究已完成这些步骤</text>
+  <rect x="60" y="200" width="1080" height="117" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="218" width="6" height="81" rx="3" fill="#285cbd" />
+  <text x="87" y="246" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">① 明确结果与适用条件</text>
+  <text x="87" y="291" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">对象、算法、参数、前提和证据边界。</text>
+  <path d="M600 317 V343" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="351" width="1080" height="117" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="369" width="6" height="81" rx="3" fill="#7553ab" />
+  <text x="87" y="397" fill="#7553ab" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">② 构成可验证攻击方法</text>
+  <text x="87" y="442" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">论证、程序或电路能解决目标问题。</text>
+  <path d="M600 468 V494" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="502" width="1080" height="117" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="520" width="6" height="81" rx="3" fill="#285cbd" />
+  <text x="87" y="548" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">③ 真实参数下成本可行</text>
+  <text x="87" y="593" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">算清空间、门数、深度与成功率。</text>
+  <path d="M600 619 V645" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="653" width="1080" height="117" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="671" width="6" height="81" rx="3" fill="#7553ab" />
+  <text x="87" y="699" fill="#7553ab" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">④ 可用机器完成运算</text>
+  <text x="87" y="744" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">硬件、纠错、运行时间与重试均满足要求。</text>
+  <path d="M600 770 V796" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="804" width="1080" height="117" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="822" width="6" height="81" rx="3" fill="#285cbd" />
+  <text x="87" y="850" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">⑤ 取得目标所需信息</text>
+  <text x="87" y="895" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">例如公钥暴露，且仍有相应可花费资金。</text>
+  <path d="M600 921 V947" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="955" width="1080" height="117" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="973" width="6" height="81" rx="3" fill="#b1681c" />
+  <text x="87" y="1001" fill="#b1681c" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">⑥ 满足花费授权条件</text>
+  <text x="87" y="1046" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">恢复所需密钥，并满足输出其余验证规则。</text>
+  <text x="60" y="1150" fill="#52667e" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">市场可以提前为风险定价；价格下跌不是这些环节已经完成的证明。</text>
+</svg>

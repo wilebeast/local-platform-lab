@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#f4f7fb" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#52667e" />
+    </marker>
+  </defs>
+  <text x="60" y="76" fill="#172d45" font-size="43" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">风险结果会迟到 报告需要观察截止点</text>
+  <text x="60" y="127" fill="#52667e" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">以下日期均为合成示例，不是统一的争议期限或样本成熟标准</text>
+  <line x1="170" y1="250" x2="1030" y2="250" stroke="#b5c6dd" stroke-width="4" />
+  <circle cx="170" cy="250" r="16" fill="#285cbd" />
+  <text x="170" y="215" fill="#285cbd" font-size="34" font-weight="600" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">12/04</text>
+  <text x="170" y="313" fill="#172d45" font-size="30" font-weight="400" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">付款发生</text>
+  <circle cx="455" cy="250" r="16" fill="#285cbd" />
+  <text x="455" y="215" fill="#285cbd" font-size="34" font-weight="600" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">12/18</text>
+  <text x="455" y="313" fill="#172d45" font-size="30" font-weight="400" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">争议发生</text>
+  <circle cx="745" cy="250" r="16" fill="#285cbd" />
+  <text x="745" y="215" fill="#285cbd" font-size="34" font-weight="600" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">12/19</text>
+  <text x="745" y="313" fill="#172d45" font-size="30" font-weight="400" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">平台获知</text>
+  <circle cx="1030" cy="250" r="16" fill="#285cbd" />
+  <text x="1030" y="215" fill="#285cbd" font-size="34" font-weight="600" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">12/20</text>
+  <text x="1030" y="313" fill="#172d45" font-size="30" font-weight="400" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">报告截止</text>
+  <rect x="60" y="405" width="1080" height="180" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="425" width="6" height="140" rx="3" fill="#7553ab" />
+  <text x="87" y="453" fill="#7553ab" font-size="32" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">截至 12/05 的报告</text>
+  <text x="87" y="499" fill="#172d45" font-size="30" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">尚未观察到争议，不等于已确认正常。</text>
+  <text x="87" y="544" fill="#172d45" font-size="30" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">不能拿未来获知的信息改写当时的决策输入。</text>
+  <rect x="60" y="645" width="1080" height="180" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="665" width="6" height="140" rx="3" fill="#087b67" />
+  <text x="87" y="693" fill="#087b67" font-size="32" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">截至 12/20 的报告</text>
+  <text x="87" y="739" fill="#172d45" font-size="30" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">已经获知争议；后续处理结果仍需独立记录。</text>
+  <text x="87" y="784" fill="#172d45" font-size="30" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">同一批交易可形成新报告，旧报告保留其观察范围。</text>
+  <rect x="60" y="885" width="1080" height="185" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="905" width="6" height="145" rx="3" fill="#285cbd" />
+  <text x="87" y="933" fill="#285cbd" font-size="32" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">比较策略 要对齐标签成熟程度</text>
+  <text x="87" y="979" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">交易发生时间、获知时间、观察截止时间分别保存。</text>
+  <text x="87" y="1024" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">欺诈报告与拒付明细分别留存，汇总时明确去重粒度。</text>
+  <text x="60" y="1140" fill="#52667e" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">早期没有坏标签，不应直接被解释成更低的最终风险。</text>
+</svg>

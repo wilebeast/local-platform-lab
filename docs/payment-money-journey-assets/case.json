@@ -1,0 +1,16 @@
+{
+  "synthetic": true,
+  "currency": "CNY",
+  "unit": "minor",
+  "payment_minor": 10000,
+  "service_fee_minor": 200,
+  "merchant_entitlement_minor": 9800,
+  "partial_refund_minor": 4000,
+  "refunded_fee_minor": 80,
+  "refund_merchant_share_minor": 3920,
+  "competing_payout_minor": 7000,
+  "dispute_branch_initial_capital_minor": 20000,
+  "chargeback_minor": 10000,
+  "merchant_recovery_received_minor": 3000,
+  "writeoff_minor": 7000
+}

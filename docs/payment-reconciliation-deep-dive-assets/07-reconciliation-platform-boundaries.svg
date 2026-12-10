@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#f4f7fb" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#52667e" />
+    </marker>
+  </defs>
+  <text x="60" y="52" fill="#285cbd" font-size="23" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">支付对账 · 图 07</text>
+  <text x="60" y="108" fill="#172d45" font-size="40" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">统一对账平台 不成为另一个余额写入者</text>
+  <text x="60" y="154" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">框为逻辑职责，不规定微服务数量或具体存储产品</text>
+  <rect x="60" y="215" width="1080" height="140" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="233" width="6" height="104" rx="3" fill="#285cbd" />
+  <text x="87" y="261" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">证据接入：原始文件 / 事件 / 本地快照</text>
+  <text x="87" y="306" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">可信来源、完整性与修订版本；保留可追溯原文。</text>
+  <path d="M600 355 V400" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="410" width="1080" height="140" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="428" width="6" height="104" rx="3" fill="#7553ab" />
+  <text x="87" y="456" fill="#7553ab" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">标准化与核对：身份 / 粒度 / 规则 / Run</text>
+  <text x="87" y="501" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">确定比较关系；保存输入、规则与结果。</text>
+  <path d="M600 550 V595" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="605" width="1080" height="140" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="623" width="6" height="104" rx="3" fill="#285cbd" />
+  <text x="87" y="651" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">差异调查：证据 / 责任 / 方案 / 授权</text>
+  <text x="87" y="696" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">判断问题原因与允许动作，不直接修改业务余额。</text>
+  <path d="M600 745 V790" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="800" width="1080" height="185" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="818" width="6" height="149" rx="3" fill="#087b67" />
+  <text x="87" y="846" fill="#087b67" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">业务与账本：受控执行 → 新证据复核</text>
+  <text x="87" y="891" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">业务模块拥有资金操作，账本拥有凭证与余额约束。</text>
+  <text x="87" y="934" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">稳定业务身份、可靠交接和幂等恢复分别落实。</text>
+  <text x="60" y="1150" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">发现问题、执行修复、验证解决，分别有自己的完成点。</text>
+</svg>

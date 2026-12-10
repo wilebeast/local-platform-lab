@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#f4f7fb" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#52667e" />
+    </marker>
+  </defs>
+  <text x="60" y="52" fill="#285cbd" font-size="23" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">支付路由 · 图 04</text>
+  <text x="60" y="108" fill="#172d45" font-size="40" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">同一个字符串 不提供跨渠道幂等</text>
+  <text x="60" y="154" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">幂等保证来自接收方契约，并有范围、参数与有效期</text>
+  <rect x="60" y="210" width="1080" height="130" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="228" width="6" height="94" rx="3" fill="#285cbd" />
+  <text x="87" y="256" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">原操作键 collect-op-a</text>
+  <text x="87" y="301" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">相同逻辑操作、相同参数，在约定范围内恢复。</text>
+  <path d="M600 340 V390 H310 V440" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <path d="M600 390 H890 V440" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="450" width="500" height="250" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="468" width="6" height="214" rx="3" fill="#087b67" />
+  <text x="87" y="496" fill="#087b67" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">渠道 A 的幂等域</text>
+  <text x="87" y="541" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">第一次：产生收款 P-A</text>
+  <text x="87" y="584" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">第二次：恢复 P-A</text>
+  <text x="87" y="627" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">A 共收 200 元</text>
+  <text x="87" y="670" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">前提：契约仍然有效</text>
+  <rect x="640" y="450" width="500" height="250" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="640" y="468" width="6" height="214" rx="3" fill="#b84347" />
+  <text x="667" y="496" fill="#b84347" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">渠道 B 的幂等域</text>
+  <text x="667" y="541" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">同字符串是 B 的首次请求</text>
+  <text x="667" y="584" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">产生另一笔收款 P-B</text>
+  <text x="667" y="627" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">B 也收 200 元</text>
+  <text x="667" y="670" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">B 不知道 A 执行过什么</text>
+  <rect x="60" y="785" width="1080" height="200" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="803" width="6" height="164" rx="3" fill="#7553ab" />
+  <text x="87" y="831" fill="#7553ab" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">平台还要有不同层次的约束</text>
+  <text x="87" y="876" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">事件键去重投递；交易键去重收款事实。</text>
+  <text x="87" y="919" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">订单原子归属防止重复履约；退款额度防止超退。</text>
+  <text x="87" y="962" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">这些保护不能互相替代。</text>
+  <text x="60" y="1150" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">示意为两个独立服务商；真实幂等范围以各渠道操作契约为准。</text>
+</svg>

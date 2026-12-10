@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#f5f7fb" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#52667e" />
+    </marker>
+  </defs>
+  <text x="60" y="52" fill="#b1681c" font-size="23" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">比特币 · 密码学 · 量子与 AI   /   06</text>
+  <text x="60" y="108" fill="#172d45" font-size="40" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">抗量子迁移 需要整个系统跟上</text>
+  <text x="60" y="154" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">不是在服务器配置里替换一个算法名就完成</text>
+  <rect x="60" y="210" width="1080" height="135" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="228" width="6" height="99" rx="3" fill="#285cbd" />
+  <text x="87" y="256" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">① 验证新签名机制</text>
+  <text x="87" y="301" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">算法用途、参数、成本与独立分析。</text>
+  <path d="M600 345 V375" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="387" width="1080" height="135" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="405" width="6" height="99" rx="3" fill="#7553ab" />
+  <text x="87" y="433" fill="#7553ab" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">② 定义网络验证规则</text>
+  <text x="87" y="478" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">节点能够识别与验证新的花费条件。</text>
+  <path d="M600 522 V552" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="564" width="1080" height="135" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="582" width="6" height="99" rx="3" fill="#285cbd" />
+  <text x="87" y="610" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">③ 钱包与服务适配</text>
+  <text x="87" y="655" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">交易构造、托管、设备与费用处理。</text>
+  <path d="M600 699 V729" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="741" width="1080" height="135" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="759" width="6" height="99" rx="3" fill="#b1681c" />
+  <text x="87" y="787" fill="#b1681c" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">④ 迁移已有资金</text>
+  <text x="87" y="832" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">旧公钥暴露、遗失密钥与兼容性。</text>
+  <path d="M600 876 V906" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="918" width="1080" height="135" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="936" width="6" height="99" rx="3" fill="#087b67" />
+  <text x="87" y="964" fill="#087b67" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">⑤ 持续审计与升级</text>
+  <text x="87" y="1009" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">监测风险，并保留密码机制调整能力。</text>
+  <text x="60" y="1150" fill="#52667e" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">草案、实现、部署和存量迁移，是不同完成点；PQC 可在普通电脑运行。</text>
+</svg>

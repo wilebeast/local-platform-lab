@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#f4f7fb" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#52667e" />
+    </marker>
+  </defs>
+  <text x="60" y="76" fill="#172d45" font-size="42" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">用户付款 平台到账 商户可用 并不同步</text>
+  <text x="60" y="126" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">同一笔 100 元订单的不同完成点；非统一渠道时序规范</text>
+  <rect x="60" y="180" width="1080" height="185" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="198" width="6" height="149" rx="3" fill="#285cbd" />
+  <text x="87" y="226" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">付款已按本例契约确认</text>
+  <text x="87" y="271" fill="#172d45" font-size="30" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">渠道应收 100；商户待结算 98；平台收入 2。</text>
+  <text x="87" y="314" fill="#172d45" font-size="30" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">这一步仍不证明平台现金账户已经到账。</text>
+  <path d="M600 365 V400" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="410" width="1080" height="185" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="428" width="6" height="149" rx="3" fill="#7553ab" />
+  <text x="87" y="456" fill="#7553ab" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">渠道款实际到账</text>
+  <text x="87" y="501" fill="#172d45" font-size="30" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">平台现金 100，渠道应收结清。</text>
+  <text x="87" y="544" fill="#172d45" font-size="30" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">商户仍可能需要等待到期和资格条件。</text>
+  <path d="M600 595 V630" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="640" width="1080" height="185" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="658" width="6" height="149" rx="3" fill="#087b67" />
+  <text x="87" y="686" fill="#087b67" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">商户取得使用许可</text>
+  <text x="87" y="731" fill="#172d45" font-size="30" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">本例到期且满足条件后，商户可用变为 98。</text>
+  <text x="87" y="774" fill="#172d45" font-size="30" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">预占、限制和真实付款资金来源仍需检查。</text>
+  <path d="M600 825 V860" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="870" width="1080" height="185" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="888" width="6" height="149" rx="3" fill="#285cbd" />
+  <text x="87" y="916" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">商户付款完成</text>
+  <text x="87" y="961" fill="#172d45" font-size="30" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">按本例付款契约确认交付 98，相关在途结清。</text>
+  <text x="87" y="1004" fill="#172d45" font-size="30" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">后续仍可能发生退款、争议与追偿。</text>
+  <text x="60" y="1135" fill="#52667e" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">每个成功都要说明对象、事实来源和允许推进的下一步。</text>
+</svg>

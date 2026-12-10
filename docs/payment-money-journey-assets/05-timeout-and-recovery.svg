@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#f4f7fb" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#52667e" />
+    </marker>
+  </defs>
+  <text x="60" y="76" fill="#172d45" font-size="42" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">超时之后 先确认原操作的结果</text>
+  <text x="60" y="126" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">银行可能已经执行，只是响应没有回到平台</text>
+  <rect x="60" y="180" width="1080" height="160" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="198" width="6" height="124" rx="3" fill="#285cbd" />
+  <text x="87" y="226" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">先持久化 ChannelOperation</text>
+  <text x="87" y="271" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">付款单、渠道、接入账户、原请求 ID、金额与币种。</text>
+  <path d="M600 340 V385" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="395" width="500" height="210" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="413" width="6" height="174" rx="3" fill="#7553ab" />
+  <text x="87" y="441" fill="#7553ab" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">平台发起付款 98</text>
+  <text x="87" y="486" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">请求已发出</text>
+  <text x="87" y="529" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">等待响应超时</text>
+  <text x="87" y="572" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">本地 outcome = unknown</text>
+  <rect x="640" y="395" width="500" height="210" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="640" y="413" width="6" height="174" rx="3" fill="#b84347" />
+  <text x="667" y="441" fill="#b84347" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">渠道可能已执行</text>
+  <text x="667" y="486" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">银行已处理原请求</text>
+  <text x="667" y="529" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">响应丢失或回调延迟</text>
+  <text x="667" y="572" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">超时不会自动撤回付款</text>
+  <path d="M560 460 H640" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="695" width="1080" height="185" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="713" width="6" height="149" rx="3" fill="#087b67" />
+  <text x="87" y="741" fill="#087b67" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">围绕原操作恢复</text>
+  <text x="87" y="786" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">原引用查询；或在渠道明确允许时使用原键幂等重放。</text>
+  <text x="87" y="829" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">没有安全查询和重放契约时，保留未知并核查。</text>
+  <rect x="60" y="945" width="1080" height="155" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="963" width="6" height="119" rx="3" fill="#b84347" />
+  <text x="87" y="991" fill="#b84347" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">不能换新 ID 或换渠道 再付一次</text>
+  <text x="87" y="1036" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">本地锁、租约到期和重试次数，都不能证明旧请求没执行。</text>
+  <text x="60" y="1160" fill="#52667e" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">成功只确认一次；失败或可靠取消的证据决定能否释放许可。</text>
+</svg>

@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#f4f7fb" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#52667e" />
+    </marker>
+  </defs>
+  <text x="60" y="52" fill="#285cbd" font-size="23" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">支付对账 · 图 08</text>
+  <text x="60" y="108" fill="#172d45" font-size="40" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">六个实验 从算对总额到安全修复</text>
+  <text x="60" y="154" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">只用 CSV、JSON、Python 标准库和临时 SQLite 数据库</text>
+  <rect x="60" y="230" width="500" height="205" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="248" width="6" height="169" rx="3" fill="#285cbd" />
+  <text x="87" y="276" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">① 合计相等</text>
+  <text x="87" y="321" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">两边都是 500 元</text>
+  <text x="87" y="364" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">仍找到两处金额错配</text>
+  <rect x="640" y="230" width="500" height="205" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="640" y="248" width="6" height="169" rx="3" fill="#b84347" />
+  <text x="667" y="276" fill="#b84347" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">② 联表放大</text>
+  <text x="667" y="321" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">错误结果 354 元</text>
+  <text x="667" y="364" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">正确结果 77 元</text>
+  <rect x="60" y="485" width="500" height="205" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="503" width="6" height="169" rx="3" fill="#7553ab" />
+  <text x="87" y="531" fill="#7553ab" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">③ 输入门禁</text>
+  <text x="87" y="576" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">账单未到齐</text>
+  <text x="87" y="619" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">阻断正常核对结论</text>
+  <rect x="640" y="485" width="500" height="205" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="640" y="503" width="6" height="169" rx="3" fill="#285cbd" />
+  <text x="667" y="531" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">④ 差额证据</text>
+  <text x="667" y="576" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">269 + 2 = 271</text>
+  <text x="667" y="619" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">费用无证据不通过</text>
+  <rect x="60" y="740" width="500" height="205" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="758" width="6" height="169" rx="3" fill="#7553ab" />
+  <text x="87" y="786" fill="#7553ab" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">⑤ 固定运行</text>
+  <text x="87" y="831" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">原 Run 幂等恢复</text>
+  <text x="87" y="874" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">换输入或规则会冲突</text>
+  <rect x="640" y="740" width="500" height="205" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="640" y="758" width="6" height="169" rx="3" fill="#087b67" />
+  <text x="667" y="786" fill="#087b67" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">⑥ 修复重试</text>
+  <text x="667" y="831" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">本地提交后结果丢失</text>
+  <text x="667" y="874" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">重连后只有一次效果</text>
+  <text x="60" y="1150" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">教学演算与本地持久化验证，不代表真实渠道或分布式并发已验收。</text>
+</svg>

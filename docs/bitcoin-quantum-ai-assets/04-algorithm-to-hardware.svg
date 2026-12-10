@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#f5f7fb" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#52667e" />
+    </marker>
+  </defs>
+  <text x="60" y="52" fill="#b1681c" font-size="23" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">比特币 · 密码学 · 量子与 AI   /   04</text>
+  <text x="60" y="108" fill="#172d45" font-size="40" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">有攻击算法 还要有机器跑得完</text>
+  <text x="60" y="154" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">物理量子比特数量，不能直接与逻辑电路所需数量相比</text>
+  <rect x="60" y="220" width="1080" height="145" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="238" width="6" height="109" rx="3" fill="#285cbd" />
+  <text x="87" y="266" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">逻辑计算空间</text>
+  <text x="87" y="311" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">需要多少可靠的逻辑量子比特。</text>
+  <path d="M600 365 V410" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="420" width="1080" height="145" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="438" width="6" height="109" rx="3" fill="#7553ab" />
+  <text x="87" y="466" fill="#7553ab" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">逻辑电路工作</text>
+  <text x="87" y="511" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">门类型、门数、串行深度与重试成功率。</text>
+  <path d="M600 565 V610" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="620" width="1080" height="145" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="638" width="6" height="109" rx="3" fill="#285cbd" />
+  <text x="87" y="666" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">物理实现与纠错</text>
+  <text x="87" y="711" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">噪声、辅助资源、互连、控制和纠错开销。</text>
+  <path d="M600 765 V810" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="820" width="1080" height="145" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="838" width="6" height="109" rx="3" fill="#b1681c" />
+  <text x="87" y="866" fill="#b1681c" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">端到端攻击时间</text>
+  <text x="87" y="911" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">在目标暴露窗口内完成，并输出可验证结果。</text>
+  <text x="60" y="1060" fill="#b1681c" font-size="29" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">资源估算 → 实验演示 → 真实参数攻击，各自需要证据。</text>
+  <text x="60" y="1150" fill="#52667e" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">进展值得重视；不能仅凭论文或设备宣传推算固定的“破解日期”。</text>
+</svg>

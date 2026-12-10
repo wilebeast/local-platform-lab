@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#f4f7fb" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#52667e" />
+    </marker>
+  </defs>
+  <text x="60" y="76" fill="#172d45" font-size="42" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">对账检查什么 事前又要守住什么</text>
+  <text x="60" y="126" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">核对外部事实、业务事实、凭证、实际资金与结算来源</text>
+  <rect x="60" y="180" width="1080" height="180" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="198" width="6" height="144" rx="3" fill="#285cbd" />
+  <text x="87" y="226" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">渠道 ↔ 业务</text>
+  <text x="87" y="271" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">哪个渠道单真的成功、失败或仍未知？</text>
+  <text x="87" y="314" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">检查遗漏、重复与迟到结果。</text>
+  <rect x="60" y="405" width="1080" height="180" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="423" width="6" height="144" rx="3" fill="#7553ab" />
+  <text x="87" y="451" fill="#7553ab" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">业务 ↔ 账本</text>
+  <text x="87" y="496" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">同一经济事件是否正确且唯一入账？</text>
+  <text x="87" y="539" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">检查未入账、金额与资金归属错误。</text>
+  <rect x="60" y="630" width="1080" height="180" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="648" width="6" height="144" rx="3" fill="#087b67" />
+  <text x="87" y="676" fill="#087b67" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">账本现金 ↔ 银行或服务商流水</text>
+  <text x="87" y="721" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">实际收支、在途、费用、退汇能否解释？</text>
+  <text x="87" y="764" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">不同资金账户分开匹配，不提前制造到账。</text>
+  <rect x="60" y="855" width="1080" height="180" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="873" width="6" height="144" rx="3" fill="#285cbd" />
+  <text x="87" y="901" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">应付来源 ↔ 结算与付款</text>
+  <text x="87" y="946" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">哪些来源已纳入、已付出、还待确认？</text>
+  <text x="87" y="989" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">防止重复结出，发现进度与事实不一致。</text>
+  <text x="60" y="1140" fill="#52667e" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">预占防止资金竞争；对账发现差异并推动可审计恢复。</text>
+</svg>

@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#f4f7fb" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#52667e" />
+    </marker>
+  </defs>
+  <text x="60" y="76" fill="#172d45" font-size="43" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">成功率变好 订单转化却可能下降</text>
+  <text x="60" y="127" fill="#52667e" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">两组独立合成样本，各 10000 个有效订单；不代表真实实验</text>
+  <rect x="60" y="195" width="500" height="440" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="215" width="6" height="400" rx="3" fill="#285cbd" />
+  <text x="87" y="243" fill="#285cbd" font-size="32" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">方案 A</text>
+  <text x="87" y="289" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">有效订单 10000</text>
+  <text x="87" y="334" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">提交授权 9000</text>
+  <text x="87" y="379" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">授权成功 8100</text>
+  <text x="87" y="424" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">付款订单 8000</text>
+  <text x="87" y="469" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">尝试级授权成功率 90%</text>
+  <text x="87" y="514" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">订单级付款转化率 80%</text>
+  <rect x="640" y="195" width="500" height="440" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="640" y="215" width="6" height="400" rx="3" fill="#7553ab" />
+  <text x="667" y="243" fill="#7553ab" font-size="32" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">方案 B</text>
+  <text x="667" y="289" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">有效订单 10000</text>
+  <text x="667" y="334" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">提交授权 8000</text>
+  <text x="667" y="379" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">授权成功 7600</text>
+  <text x="667" y="424" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">付款订单 7500</text>
+  <text x="667" y="469" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">尝试级授权成功率 95%</text>
+  <text x="667" y="514" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">订单级付款转化率 75%</text>
+  <rect x="60" y="715" width="1080" height="180" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="735" width="6" height="140" rx="3" fill="#087b67" />
+  <text x="87" y="763" fill="#087b67" font-size="32" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">先看分子 分母与统计粒度</text>
+  <text x="87" y="809" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">授权成功尝试 / 实际提交的授权尝试：90% → 95%</text>
+  <text x="87" y="854" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">完成付款的订单 / 进入流程的有效订单：80% → 75%</text>
+  <rect x="60" y="955" width="1080" height="140" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="975" width="6" height="100" rx="3" fill="#b84347" />
+  <text x="87" y="1003" fill="#b84347" font-size="32" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">减少送审交易 也可能提高授权通过比例</text>
+  <text x="87" y="1049" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">数据说明两种现象可以共存，因果归因仍需有效实验。</text>
+  <text x="60" y="1160" fill="#52667e" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">还要联合观察风险净损失、支付成本与客群结构变化。</text>
+</svg>

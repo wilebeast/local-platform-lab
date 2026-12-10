@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#f4f7fb" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#52667e" />
+    </marker>
+  </defs>
+  <text x="60" y="52" fill="#285cbd" font-size="23" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">支付路由 · 图 01</text>
+  <text x="60" y="108" fill="#172d45" font-size="40" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">一次超时 怎样变成两笔收款</text>
+  <text x="60" y="154" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">教学订单 O1：应收 200 元；不代表真实渠道处理时延</text>
+  <circle cx="83" cy="257" r="11" fill="#285cbd" />
+  <path d="M83 269 V402" stroke="#c9d6e6" stroke-width="3" />
+  <rect x="125" y="208" width="1015" height="126" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="125" y="226" width="6" height="90" rx="3" fill="#285cbd" />
+  <text x="152" y="254" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">10:00:00  提交 A</text>
+  <text x="152" y="299" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">A 开始处理原请求</text>
+  <circle cx="83" cy="413" r="11" fill="#7553ab" />
+  <path d="M83 425 V558" stroke="#c9d6e6" stroke-width="3" />
+  <rect x="125" y="364" width="1015" height="126" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="125" y="382" width="6" height="90" rx="3" fill="#7553ab" />
+  <text x="152" y="410" fill="#7553ab" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">10:00:03  等待超时</text>
+  <text x="152" y="455" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">平台未知 ≠ A 没有执行</text>
+  <circle cx="83" cy="569" r="11" fill="#b84347" />
+  <path d="M83 581 V714" stroke="#c9d6e6" stroke-width="3" />
+  <rect x="125" y="520" width="1015" height="126" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="125" y="538" width="6" height="90" rx="3" fill="#b84347" />
+  <text x="152" y="566" fill="#b84347" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">10:00:04  错误切到 B</text>
+  <text x="152" y="611" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">另一条收款指令已发出</text>
+  <circle cx="83" cy="725" r="11" fill="#087b67" />
+  <path d="M83 737 V870" stroke="#c9d6e6" stroke-width="3" />
+  <rect x="125" y="676" width="1015" height="126" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="125" y="694" width="6" height="90" rx="3" fill="#087b67" />
+  <text x="152" y="722" fill="#087b67" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">10:00:05  B 成功</text>
+  <text x="152" y="767" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">O1 用 B 的 200 元履约</text>
+  <circle cx="83" cy="881" r="11" fill="#b84347" />
+  <rect x="125" y="832" width="1015" height="126" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="125" y="850" width="6" height="90" rx="3" fill="#b84347" />
+  <text x="152" y="878" fill="#b84347" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">10:00:08  A 迟到成功</text>
+  <text x="152" y="923" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">仍需保留 A 的 200 元事实</text>
+  <text x="60" y="1150" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">外部共收 400 元；订单只履约一次，仍需退回多收的 200 元。</text>
+</svg>

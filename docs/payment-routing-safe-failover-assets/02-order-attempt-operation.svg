@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#f4f7fb" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#52667e" />
+    </marker>
+  </defs>
+  <text x="60" y="52" fill="#285cbd" font-size="23" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">支付路由 · 图 02</text>
+  <text x="60" y="108" fill="#172d45" font-size="40" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">一张订单 可以对应两笔真实收款</text>
+  <text x="60" y="154" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">不同对象分别解释订单意图、执行身份与资金事实</text>
+  <rect x="230" y="210" width="740" height="140" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="230" y="228" width="6" height="104" rx="3" fill="#285cbd" />
+  <text x="257" y="256" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">PaymentOrder O1</text>
+  <text x="257" y="301" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">应收 200；effective_payment_id = P-B</text>
+  <path d="M600 350 V390 H310 V430" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <path d="M600 390 H890 V430" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="440" width="500" height="230" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="458" width="6" height="194" rx="3" fill="#7553ab" />
+  <text x="87" y="486" fill="#7553ab" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">尝试 AT-A → 操作 OP-A</text>
+  <text x="87" y="531" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">原渠道 A，稳定请求身份</text>
+  <text x="87" y="574" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">重复网络提交仍是 OP-A</text>
+  <text x="87" y="617" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">迟到确认 Payment P-A</text>
+  <rect x="640" y="440" width="500" height="230" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="640" y="458" width="6" height="194" rx="3" fill="#285cbd" />
+  <text x="667" y="486" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">尝试 AT-B → 操作 OP-B</text>
+  <text x="667" y="531" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">新渠道 B，新的收款意图</text>
+  <text x="667" y="574" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">与 A 无跨渠道幂等保证</text>
+  <text x="667" y="617" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">确认 Payment P-B</text>
+  <path d="M310 670 V740" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <path d="M890 670 V740" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="750" width="500" height="210" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="768" width="6" height="174" rx="3" fill="#b84347" />
+  <text x="87" y="796" fill="#b84347" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">P-A：多收款 200</text>
+  <text x="87" y="841" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">保留收款事实</text>
+  <text x="87" y="884" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">不转为商户可用</text>
+  <text x="87" y="927" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">关联退款 R-A</text>
+  <rect x="640" y="750" width="500" height="210" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="640" y="768" width="6" height="174" rx="3" fill="#087b67" />
+  <text x="667" y="796" fill="#087b67" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">P-B：订单归属 200</text>
+  <text x="667" y="841" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">通过订单原子裁决</text>
+  <text x="667" y="884" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">用于一次履约</text>
+  <text x="667" y="927" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">记录相应资金归属</text>
+  <text x="60" y="1150" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">一次归属不能抹掉第二次收款；模型数量不等于微服务数量。</text>
+</svg>

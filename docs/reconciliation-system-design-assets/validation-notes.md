@@ -39,3 +39,22 @@
 - [Adyen Settlement details report](https://docs.adyen.com/reporting/settlement-reconciliation/transaction-level/settlement-details-report/)：结算明细的交易范围与费用组成。
 
 上述文档用于支持特定事实。本文模型、接口、表结构和配图属于教学方案，不声称与这些厂商内部实现相同。
+
+## 精简正文修订：分层、模型与流批选型
+
+按读者反馈，将原工程展开移入 `implementation-details.md`，正文改为五层资金事实、六组核对关系、来源标准化、跨层等式、离线与实时方案选择。新增三张正文图，原六张图继续服务工程附件。
+
+本轮保留 Go、SQL DDL 与数据库验证脚本原样，未新增或部署对账服务。概念模型与附件收款子模型的范围已在正文和 README 区分，不将新写的实时方案称为已经验收的功能。
+
+修订核查重点：
+
+- 业务订单、支付处理、账务、渠道结算与银行到账，不因金额不同就直接判错。
+- C2 按同类事实比较；C3 核验业务事件对应的账户角色与分录；C4/C5 先明确组成、汇款关系与粒度。
+- 来源未提供的字段不能从另一侧反填后声称验证通过。
+- 平台支付服务、平台渠道服务与外部支付机构保留三份独立证据；C2a 检查内部交接，C2b 检查外部事实。同模型不代表合并记录，操作单 sent 不代表收款成功。
+- ChannelOperation 明确是平台自产记录，C2b 需独立采集外部渠道出具的数据。原始回调与单笔查单的覆盖范围有限，不能替代可枚举的渠道范围明细，也不能以数据存储位置判断原始出具方。
+- 按当前用例合并支付尝试与收款结果，正文统一使用 Payment，一条流水保存一次实际支付尝试的过程和确认结果。PaymentOrder、平台渠道操作单与外部证据仍分别保留；本轮没有修改业务代码或执行数据迁移。
+- 批量固定输入；实时保留状态、源版本、等待期限与迟到处理，外部输出仍需幂等。
+- PostgreSQL JOIN、Spark SQL JOIN、Flink 时间与容错能力按官方文档核对，没有给出未经压测的吞吐和时延承诺。
+
+新增参考：[PostgreSQL 表表达式与 JOIN](https://www.postgresql.org/docs/17/queries-table-expressions.html)、[Spark SQL JOIN](https://spark.apache.org/docs/latest/sql-ref-syntax-qry-select-join.html)、[Flink 时间语义](https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/time/)、[Flink 容错](https://nightlies.apache.org/flink/flink-docs-stable/docs/learn-flink/fault_tolerance/)。

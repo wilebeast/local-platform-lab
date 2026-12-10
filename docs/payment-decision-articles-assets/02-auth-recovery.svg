@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#f4f7fb" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#52667e" />
+    </marker>
+  </defs>
+  <text x="60" y="76" fill="#172d45" font-size="43" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">用户回跳后 服务端仍要确认结果</text>
+  <text x="60" y="127" fill="#52667e" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">回跳不证明银行已经批准，也不授权额外发起一次付款</text>
+  <rect x="60" y="180" width="1080" height="130" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="200" width="6" height="90" rx="3" fill="#7553ab" />
+  <text x="87" y="228" fill="#7553ab" font-size="32" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">前端完成认证交互</text>
+  <text x="87" y="274" fill="#172d45" font-size="30" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">用本平台流程引用回到页面，刷新本次订单进度。</text>
+  <path d="M600 310 V365" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="375" width="1080" height="175" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="395" width="6" height="135" rx="3" fill="#087b67" />
+  <text x="87" y="423" fill="#087b67" font-size="32" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">服务端核对绑定 查询可信结果</text>
+  <text x="87" y="469" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">核对订单、尝试与认证上下文，关联原渠道操作。</text>
+  <text x="87" y="514" fill="#172d45" font-size="29" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">用可信响应、验签通知或原操作查询确认结果。</text>
+  <path d="M600 550 V590 H310 V635" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <path d="M600 590 H890 V635" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="645" width="500" height="190" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="665" width="6" height="150" rx="3" fill="#b84347" />
+  <text x="87" y="693" fill="#b84347" font-size="32" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">授权明确拒绝</text>
+  <text x="87" y="739" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">认证历史继续保留</text>
+  <text x="87" y="784" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">付款未完成，不能因此发货</text>
+  <rect x="640" y="645" width="500" height="190" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="640" y="665" width="6" height="150" rx="3" fill="#285cbd" />
+  <text x="667" y="693" fill="#285cbd" font-size="32" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">授权批准 Capture 待处理</text>
+  <text x="667" y="739" fill="#172d45" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">按产品契约显示授权或处理中</text>
+  <text x="667" y="784" fill="#172d45" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">继续原流程，不能提前当作结算</text>
+  <rect x="60" y="925" width="1080" height="175" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="945" width="6" height="135" rx="3" fill="#7553ab" />
+  <text x="87" y="973" fill="#7553ab" font-size="32" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">结果未知 单独进入恢复</text>
+  <text x="87" y="1019" fill="#172d45" font-size="30" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">按原操作查单或依据渠道契约幂等重试。</text>
+  <text x="87" y="1064" fill="#172d45" font-size="30" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">不能因超时换新 ID，再付一次。</text>
+  <text x="60" y="1160" fill="#52667e" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">渠道若自动继续授权，回跳处理就不应额外再发起授权。</text>
+</svg>

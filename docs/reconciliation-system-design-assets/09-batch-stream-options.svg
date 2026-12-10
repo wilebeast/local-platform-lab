@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#f4f7fb" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#52667e" />
+    </marker>
+  </defs>
+  <text x="60" y="52" fill="#285cbd" font-size="23" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">对账系统设计 · 图 09</text>
+  <text x="60" y="108" fill="#172d45" font-size="40" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">离线固定输入 实时持续关联</text>
+  <text x="60" y="154" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">看图目标：按数据规模、发现时效与运维成本选择实现</text>
+  <rect x="60" y="220" width="500" height="380" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="238" width="6" height="344" rx="3" fill="#285cbd" />
+  <text x="87" y="266" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">离线批量</text>
+  <text x="87" y="311" fill="#172d45" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">账单 / 流水 / 一致性抽取</text>
+  <text x="87" y="354" fill="#172d45" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">标准化 → 完整性检查</text>
+  <text x="87" y="397" fill="#172d45" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">固定 Snapshot 与规则</text>
+  <text x="87" y="440" fill="#172d45" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">Go + SQL / 有序文件归并</text>
+  <text x="87" y="483" fill="#172d45" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">大规模历史：评估 Spark SQL</text>
+  <text x="87" y="526" fill="#172d45" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">逐笔关联、组成归并、余额校验</text>
+  <rect x="640" y="220" width="500" height="380" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="640" y="238" width="6" height="344" rx="3" fill="#7553ab" />
+  <text x="667" y="266" fill="#7553ab" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">实时持续</text>
+  <text x="667" y="311" fill="#172d45" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">事件 / CDC → Kafka</text>
+  <text x="667" y="354" fill="#172d45" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">按稳定业务身份关联</text>
+  <text x="667" y="397" fill="#172d45" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">简单：Go + PostgreSQL 状态</text>
+  <text x="667" y="440" fill="#172d45" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">复杂：Flink State + Timer</text>
+  <text x="667" y="483" fill="#172d45" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">处理重复、乱序、超期与迟到</text>
+  <text x="667" y="526" fill="#172d45" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">持久化恢复 + 外部输出幂等</text>
+  <path d="M310 600 V650 H490 V700" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <path d="M890 600 V650 H710 V700" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="710" width="1080" height="180" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="728" width="6" height="144" rx="3" fill="#087b67" />
+  <text x="87" y="756" fill="#087b67" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">共用：模型语义、核对规则、证据与差异入口</text>
+  <text x="87" y="801" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">同层比较字段；跨层按业务关系归并或推导预期。</text>
+  <text x="87" y="844" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">计算完成、业务修复完成、差异复核通过分别记录。</text>
+  <path d="M600 890 V945" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="955" width="1080" height="125" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="973" width="6" height="89" rx="3" fill="#285cbd" />
+  <text x="87" y="1001" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">实时尽早发现，离线补充完整覆盖</text>
+  <text x="87" y="1046" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">银行日终事实与独立渠道账单，仍需要周期核对。</text>
+  <text x="60" y="1150" fill="#52667e" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">Checkpoint 恢复流处理状态，不替代证据完整性和业务输出幂等。</text>
+</svg>

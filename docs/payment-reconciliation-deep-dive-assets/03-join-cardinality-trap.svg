@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#f4f7fb" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#52667e" />
+    </marker>
+  </defs>
+  <text x="60" y="52" fill="#285cbd" font-size="23" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">支付对账 · 图 03</text>
+  <text x="60" y="108" fill="#172d45" font-size="40" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">一个 JOIN 为什么把 77 算成 354</text>
+  <text x="60" y="154" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">P1 一笔收款 100；两笔退款各 10；两项费用分别为 1、2</text>
+  <text x="115" y="250" fill="#285cbd" font-size="30" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">收款</text>
+  <text x="455" y="250" fill="#285cbd" font-size="30" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">退款</text>
+  <text x="810" y="250" fill="#285cbd" font-size="30" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">费用</text>
+  <rect x="60" y="290" width="1080" height="82" rx="12" fill="white" stroke="#d8e2ef" />
+  <text x="115" y="342" fill="#172d45" font-size="33" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">100</text>
+  <text x="455" y="342" fill="#172d45" font-size="33" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">10</text>
+  <text x="810" y="342" fill="#172d45" font-size="33" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">1</text>
+  <rect x="60" y="396" width="1080" height="82" rx="12" fill="white" stroke="#d8e2ef" />
+  <text x="115" y="448" fill="#172d45" font-size="33" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">100</text>
+  <text x="455" y="448" fill="#172d45" font-size="33" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">10</text>
+  <text x="810" y="448" fill="#172d45" font-size="33" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">2</text>
+  <rect x="60" y="502" width="1080" height="82" rx="12" fill="white" stroke="#d8e2ef" />
+  <text x="115" y="554" fill="#172d45" font-size="33" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">100</text>
+  <text x="455" y="554" fill="#172d45" font-size="33" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">10</text>
+  <text x="810" y="554" fill="#172d45" font-size="33" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">1</text>
+  <rect x="60" y="608" width="1080" height="82" rx="12" fill="white" stroke="#d8e2ef" />
+  <text x="115" y="660" fill="#172d45" font-size="33" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">100</text>
+  <text x="455" y="660" fill="#172d45" font-size="33" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">10</text>
+  <text x="810" y="660" fill="#172d45" font-size="33" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">2</text>
+  <rect x="60" y="760" width="500" height="205" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="778" width="6" height="169" rx="3" fill="#b84347" />
+  <text x="87" y="806" fill="#b84347" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">直接联表求和</text>
+  <text x="87" y="851" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">收款 400；退款 40</text>
+  <text x="87" y="894" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">费用 6</text>
+  <text x="87" y="937" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">错误净额：354</text>
+  <rect x="640" y="760" width="500" height="205" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="640" y="778" width="6" height="169" rx="3" fill="#087b67" />
+  <text x="667" y="806" fill="#087b67" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">先按粒度归并</text>
+  <text x="667" y="851" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">收款 100；退款 20</text>
+  <text x="667" y="894" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">费用 3</text>
+  <text x="667" y="937" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">正确净额：77</text>
+  <text x="60" y="1150" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">先检查重复与孤立明细，再按身份、币种和业务关系聚合。</text>
+</svg>

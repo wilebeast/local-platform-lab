@@ -1,0 +1,34 @@
+{
+  "synthetic": true,
+  "currency": "CNY",
+  "unit": "minor",
+  "base_contribution_per_paid_order_minor": 300,
+  "cohorts": [
+    {
+      "name": "A",
+      "eligible_orders": 10000,
+      "submitted_authorization_attempts": 9000,
+      "approved_authorization_attempts": 8100,
+      "paid_orders": 8000,
+      "confirmed_risk_net_loss_minor": 900000,
+      "separate_payment_cost_minor": 300000
+    },
+    {
+      "name": "B",
+      "eligible_orders": 10000,
+      "submitted_authorization_attempts": 8000,
+      "approved_authorization_attempts": 7600,
+      "paid_orders": 7500,
+      "confirmed_risk_net_loss_minor": 400000,
+      "separate_payment_cost_minor": 350000
+    }
+  ],
+  "label_example": {
+    "order_id": "order-demo-label",
+    "paid_at": "2026-12-04T10:00:00+00:00",
+    "dispute_occurred_at": "2026-12-18T09:00:00+00:00",
+    "dispute_known_at": "2026-12-19T09:00:00+00:00",
+    "early_cutoff": "2026-12-05T00:00:00+00:00",
+    "later_cutoff": "2026-12-20T00:00:00+00:00"
+  }
+}

@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#f4f7fb" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#52667e" />
+    </marker>
+  </defs>
+  <text x="60" y="52" fill="#285cbd" font-size="23" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">支付路由 · 图 06</text>
+  <text x="60" y="108" fill="#172d45" font-size="40" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">两笔真实收款 只能一次用于履约</text>
+  <text x="60" y="154" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">假设 B 先在本地事务中取得有效归属；手续费暂忽略</text>
+  <rect x="60" y="210" width="500" height="150" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="228" width="6" height="114" rx="3" fill="#285cbd" />
+  <text x="87" y="256" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">P-B 确认 200</text>
+  <text x="87" y="301" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">先竞争订单有效归属</text>
+  <rect x="640" y="210" width="500" height="150" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="640" y="228" width="6" height="114" rx="3" fill="#7553ab" />
+  <text x="667" y="256" fill="#7553ab" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">P-A 确认 200</text>
+  <text x="667" y="301" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">迟到也必须登记事实</text>
+  <path d="M310 360 V410 H600 V450" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <path d="M890 360 V410 H600" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="460" width="1080" height="160" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="478" width="6" height="124" rx="3" fill="#087b67" />
+  <text x="87" y="506" fill="#087b67" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">订单条件更新 / 原子裁决</text>
+  <text x="87" y="551" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">仅在未支付、订单开放且金额币种相符时取得归属。</text>
+  <path d="M600 620 V660 H310 V705" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <path d="M600 660 H890 V705" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="715" width="500" height="235" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="733" width="6" height="199" rx="3" fill="#087b67" />
+  <text x="87" y="761" fill="#087b67" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">B 取得归属</text>
+  <text x="87" y="806" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">O1 paid，使用 P-B</text>
+  <text x="87" y="849" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">一次履约</text>
+  <text x="87" y="892" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">商户应得 200</text>
+  <rect x="640" y="715" width="500" height="235" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="640" y="733" width="6" height="199" rx="3" fill="#b84347" />
+  <text x="667" y="761" fill="#b84347" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">A 未取得归属</text>
+  <text x="667" y="806" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">P-A 保留，多收款 200</text>
+  <text x="667" y="849" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">不加入商户可用</text>
+  <text x="667" y="892" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">稳定引用创建 R-A</text>
+  <text x="60" y="1150" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">总收款 400 = 订单归属 200 + 多收待退 200；退款另有额度约束。</text>
+</svg>

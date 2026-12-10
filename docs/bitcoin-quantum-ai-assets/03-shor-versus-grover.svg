@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#f5f7fb" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#52667e" />
+    </marker>
+  </defs>
+  <text x="60" y="52" fill="#b1681c" font-size="23" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">比特币 · 密码学 · 量子与 AI   /   03</text>
+  <text x="60" y="108" fill="#172d45" font-size="40" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">Shor 与 Grover 快在不同的地方</text>
+  <text x="60" y="154" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">算法能力依赖问题结构；量子计算不是所有难题的万能加速器</text>
+  <rect x="60" y="220" width="500" height="395" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="238" width="6" height="359" rx="3" fill="#b1681c" />
+  <text x="87" y="266" fill="#b1681c" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">Shor 算法家族</text>
+  <text x="87" y="311" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">利用代数与周期结构</text>
+  <text x="87" y="354" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">整数分解 / 离散对数</text>
+  <text x="87" y="397" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">可能恢复暴露公钥的私钥</text>
+  <text x="87" y="440" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">需要足够强的量子机器</text>
+  <text x="87" y="483" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">并非更快执行朴素枚举</text>
+  <rect x="640" y="220" width="500" height="395" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="640" y="238" width="6" height="359" rx="3" fill="#285cbd" />
+  <text x="667" y="266" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">Grover 搜索</text>
+  <text x="667" y="311" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">利用可逆判定与振幅放大</text>
+  <text x="667" y="354" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">无结构查询：N → 约 √N</text>
+  <text x="667" y="397" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">对哈希搜索等问题有意义</text>
+  <text x="667" y="440" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">判定电路与纠错同样有成本</text>
+  <text x="667" y="483" fill="#172d45" font-size="27" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">迭代过多，成功率会回落</text>
+  <path d="M310 615 V685 H490 V735" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <path d="M890 615 V685 H710 V735" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="745" width="1080" height="195" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="763" width="6" height="159" rx="3" fill="#7553ab" />
+  <text x="87" y="791" fill="#7553ab" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">签名、哈希与挖矿 分别计算安全余量</text>
+  <text x="87" y="836" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">比特币签名重点关注椭圆曲线离散对数。</text>
+  <text x="87" y="879" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">理想 SHA-256 原像搜索，不等于现实挖矿任务。</text>
+  <text x="87" y="922" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">小参数演示，不是实际 256 位密钥攻击。</text>
+  <text x="60" y="1150" fill="#52667e" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">量子态可以干涉，但测量不会一次返回所有候选答案。</text>
+</svg>

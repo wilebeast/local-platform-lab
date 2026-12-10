@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#f4f7fb" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#52667e" />
+    </marker>
+  </defs>
+  <text x="60" y="52" fill="#285cbd" font-size="23" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">支付路由 · 图 08</text>
+  <text x="60" y="108" fill="#172d45" font-size="40" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">从选路到恢复 每一步都有负责人</text>
+  <text x="60" y="154" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">逻辑职责图：框不代表必须独立部署的微服务</text>
+  <rect x="60" y="210" width="1080" height="155" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="228" width="6" height="119" rx="3" fill="#285cbd" />
+  <text x="87" y="256" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">支付：订单资格 / 尝试 / 收款归属</text>
+  <text x="87" y="301" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">决定业务允许什么，以及哪笔收款用于履约。</text>
+  <path d="M600 365 V415" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="426" width="1080" height="155" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="444" width="6" height="119" rx="3" fill="#7553ab" />
+  <text x="87" y="472" fill="#7553ab" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">渠道域：路由 → 操作编排 → 协议适配</text>
+  <text x="87" y="517" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">选择合格接入，持久化身份，按渠道契约提交与恢复。</text>
+  <path d="M600 581 V631" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="642" width="1080" height="155" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="660" width="6" height="119" rx="3" fill="#285cbd" />
+  <text x="87" y="688" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">可信结果：响应 / 回调 / 查单 / 对账</text>
+  <text x="87" y="733" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">保留证据；按渠道交易身份幂等登记真实收款。</text>
+  <path d="M600 797 V847" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="60" y="858" width="1080" height="155" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="876" width="6" height="119" rx="3" fill="#087b67" />
+  <text x="87" y="904" fill="#087b67" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">资金归属 / 退款 / 账本 / 通知</text>
+  <text x="87" y="949" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">各自持久化与恢复；局部失败不重跑整条收款。</text>
+  <text x="60" y="1150" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">路由规则可回滚；已经发出的资金请求必须沿原身份继续收敛。</text>
+</svg>

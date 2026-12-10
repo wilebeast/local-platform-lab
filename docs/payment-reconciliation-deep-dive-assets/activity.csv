@@ -1,0 +1,8 @@
+source_namespace,source_record_id,payment_id,event_type,currency,amount_minor,payout_id
+production.provider-demo.account-1,C1,P1,payment,CNY,10000,PAYOUT-1
+production.provider-demo.account-1,C2,P2,payment,CNY,20000,PAYOUT-1
+production.provider-demo.account-1,R1,P1,refund,CNY,1000,PAYOUT-1
+production.provider-demo.account-1,R2,P1,refund,CNY,1000,PAYOUT-1
+production.provider-demo.account-1,F1,P1,fee,CNY,100,PAYOUT-1
+production.provider-demo.account-1,F2,P1,fee,CNY,200,PAYOUT-1
+production.provider-demo.account-1,F3,P2,fee,CNY,600,PAYOUT-1

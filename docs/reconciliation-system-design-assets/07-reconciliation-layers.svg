@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#f4f7fb" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#52667e" />
+    </marker>
+  </defs>
+  <text x="60" y="52" fill="#285cbd" font-size="23" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">对账系统设计 · 图 07</text>
+  <text x="60" y="108" fill="#172d45" font-size="40" font-weight="650" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">对账按资金事实分层</text>
+  <text x="60" y="154" fill="#52667e" font-size="26" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">看图目标：找到比较双方，区分同层比较与跨层勾稽</text>
+  <rect x="60" y="215" width="1080" height="110" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="233" width="6" height="74" rx="3" fill="#285cbd" />
+  <text x="87" y="261" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">① 业务订单</text>
+  <text x="87" y="306" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">订单应收 100；接受哪些有效收款由业务规则决定。</text>
+  <path d="M310 325 V350" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <text x="350" y="350" fill="#52667e" font-size="24" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">C1 订单 ↔ 有效收款</text>
+  <rect x="60" y="365" width="330" height="145" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="383" width="6" height="109" rx="3" fill="#285cbd" />
+  <text x="87" y="411" fill="#285cbd" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">② 支付服务</text>
+  <text x="87" y="456" fill="#172d45" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">Payment / Refund</text>
+  <text x="87" y="499" fill="#172d45" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">过程与确认结果</text>
+  <rect x="435" y="365" width="330" height="145" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="435" y="383" width="6" height="109" rx="3" fill="#7553ab" />
+  <text x="462" y="411" fill="#7553ab" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">② 平台内部渠道</text>
+  <text x="462" y="456" fill="#172d45" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">ChannelOperation</text>
+  <text x="462" y="499" fill="#172d45" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">本地自产操作记录</text>
+  <rect x="810" y="365" width="330" height="145" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="810" y="383" width="6" height="109" rx="3" fill="#7553ab" />
+  <text x="837" y="411" fill="#7553ab" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">② 外部渠道证据</text>
+  <text x="837" y="456" fill="#172d45" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">渠道出具账单 / 明细</text>
+  <text x="837" y="499" fill="#172d45" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">查单 / 回调补充证据</text>
+  <path d="M390 450 H425" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <text x="412" y="425" fill="#52667e" font-size="20" font-weight="400" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">C2a</text>
+  <path d="M765 450 H800" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <text x="787" y="425" fill="#52667e" font-size="20" font-weight="400" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">C2b</text>
+  <path d="M310 510 V555" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <text x="350" y="545" fill="#52667e" font-size="24" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">C3 资金事件 ↔ 记账结果</text>
+  <rect x="60" y="565" width="1080" height="120" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="583" width="6" height="84" rx="3" fill="#087b67" />
+  <text x="87" y="611" fill="#087b67" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">③ 资金账务：清分归属、费用、凭证与余额</text>
+  <text x="87" y="656" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">按账户角色核验分录；C6 再核验分录与余额投影。</text>
+  <path d="M600 685 V735" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <text x="640" y="720" fill="#52667e" font-size="24" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">C4 预期应结 ↔ 渠道结算</text>
+  <rect x="60" y="745" width="1080" height="120" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="763" width="6" height="84" rx="3" fill="#7553ab" />
+  <text x="87" y="791" fill="#7553ab" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">④ 渠道结算</text>
+  <text x="87" y="836" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">收款 100 - 退款 20 - 渠道费 1 = 应结净额 79。</text>
+  <path d="M600 865 V915" fill="none" stroke="#52667e" stroke-width="3" marker-end="url(#arrow)" />
+  <text x="640" y="900" fill="#52667e" font-size="24" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">C5 应到账款 ↔ 银行入账</text>
+  <rect x="60" y="925" width="1080" height="120" rx="20" fill="white" stroke="#d8e2ef" stroke-width="2" />
+  <rect x="60" y="943" width="6" height="84" rx="3" fill="#087b67" />
+  <text x="87" y="971" fill="#087b67" font-size="31" font-weight="600" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">⑤ 银行资金</text>
+  <text x="87" y="1016" fill="#172d45" font-size="28" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">银行实际入账 79；再核对本地现金记账是否完整。</text>
+  <text x="60" y="1150" fill="#52667e" font-size="25" font-weight="400" text-anchor="start" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">箭头表示核对关系，不表示服务调用或资金划转；C1—C6 详见正文。</text>
+</svg>

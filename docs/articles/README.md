@@ -32,6 +32,7 @@
 
 ## 认证、权限与通知
 
+- [比特币真的会被破解吗？从这轮恐慌，讲透密码学、量子计算与 AI](<../wechat-bitcoin-quantum-ai-cryptography-panic.md>)（含[6 张配图与 3 组密码学演算](<../bitcoin-quantum-ai-assets/README.md>)）
 - [从一次登录开始，讲清 JWT、Cookie、Refresh Token 与 API 网关安全（配图版）](<../wechat-authentication-security-with-images.md>)
 - [从一次登录开始，讲清 JWT、Cookie、Refresh Token 与 API 网关安全（文字版）](<../wechat-authentication-security.md>)
 - [从 JWT 到可撤销会话：我们在本地 Kubernetes 集群落地 BFF 认证治理](<../wechat-bff-auth-session-governance-practice.md>)
@@ -47,11 +48,16 @@
 
 ## 卡、账本与资金流
 
-- [对账系统怎么设计？从业务用例到模块、库表与故障恢复](<../wechat-reconciliation-system-design.md>)（含[6 张设计图、PostgreSQL 库表稿与 Go 核对内核](<../reconciliation-system-design-assets/README.md>)）
+- [对账系统怎么设计？先讲清对哪几层，再谈离线与实时](<../wechat-reconciliation-system-design.md>)（含[分层模型图、流批选型与 Go 核对示例](<../reconciliation-system-design-assets/README.md>)）
+- [对账都平了，钱怎么还是少了？一文讲透支付对账系统](<../wechat-payment-reconciliation-deep-dive.md>)（万字图文，含[8张原创图与6组对账实验](<../payment-reconciliation-deep-dive-assets/README.md>)）
+- [支付失败后自动换渠道，为什么反而可能重复扣款？](<../wechat-payment-routing-safe-failover-deep-dive.md>)（万字长文，含[8 张图与 720 种观察顺序演算](<../payment-routing-safe-failover-assets/README.md>)）
+- [支付成功了 钱为什么还不能提](<../wechat-payment-success-money-availability-deep-dive.md>)（万字长文，含[8 张图与资金演算](<../payment-money-journey-assets/README.md>)）
 - [一笔支付之后，钱到底去了哪里：从渠道入金、商户出金到对账冲正的完整实战](<../wechat-acquiring-payin-payout-reconciliation-practice.md>)
 - [一张企业卡背后的系统：从申请、授权到清算退款的 Kind 实战](<../wechat-enterprise-card-principles-and-practice.md>)
 - [从 100000 入金开始：亲手搭建一套可审计的复式账本](<../wechat-operational-ledger-principles-and-practice.md>)
 - [账本拆成两个库后 怎样避免重复入账和错误退款](<../wechat-cross-shard-ledger-fund-safety.md>)（含四张配图与[状态演算](<../cross-shard-ledger-assets/README.md>)）
+- [一次刷卡支付 为什么要保存四种不同的结果](<../wechat-3ds-authentication-authorization-state-design.md>)
+- [授权成功率从九成涨到九成五 支付系统真的变好了吗](<../wechat-payment-metrics-risk-outcomes-design.md>)（含[配图与指标演算](<../payment-decision-articles-assets/README.md>)）
 - [别把虚拟账户当成一串银行卡号：从异步开户到可信入账的完整实战](<../wechat-virtual-account-principles-and-practice.md>)
 
 ## 风控与数据平台

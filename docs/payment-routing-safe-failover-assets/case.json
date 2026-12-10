@@ -1,0 +1,13 @@
+{
+  "currency": "CNY",
+  "order_amount_minor": 20000,
+  "order_id": "O1",
+  "providers": ["A", "B"],
+  "unsafe_cross_provider_receipts_minor": 40000,
+  "effective_allocation_minor": 20000,
+  "surplus_refund_minor": 20000,
+  "metric_orders": 100,
+  "metric_successful_orders": 95,
+  "metric_attempts": 110,
+  "metric_successful_attempts": 95
+}

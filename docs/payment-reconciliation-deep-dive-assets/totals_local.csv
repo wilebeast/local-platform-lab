@@ -1,0 +1,3 @@
+source_namespace,payment_id,merchant_id,currency,amount_minor,status
+production.provider-demo.account-1,P-A,merchant-alpha,CNY,20000,succeeded
+production.provider-demo.account-1,P-B,merchant-beta,CNY,30000,succeeded
