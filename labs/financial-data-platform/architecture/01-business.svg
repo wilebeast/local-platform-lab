@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="710" viewBox="0 0 1200 710" role="img">
+<title>业务架构｜一笔提现服务三类使用者</title><desc>试点目标 · 谁提供事实，谁对业务结果负责</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#617589"/></marker></defs>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}</style>
+<rect x="0" y="0" width="1200" height="710" rx="0" fill="#f8fafc" stroke="none" stroke-width="2"/>
+<rect x="44" y="32" width="52" height="38" rx="9" fill="#176858" stroke="none" stroke-width="2"/>
+<text x="70" y="59" text-anchor="middle" font-size="20" fill="#fff" font-weight="650">01</text>
+<text x="111" y="59" text-anchor="start" font-size="21" fill="#40576b" font-weight="400">金融数据平台  /  提现试点</text>
+<text x="44" y="114" text-anchor="start" font-size="39" fill="#172c40" font-weight="650">业务架构｜一笔提现服务三类使用者</text>
+<text x="44" y="153" text-anchor="start" font-size="22" fill="#40576b" font-weight="400">试点目标 · 谁提供事实，谁对业务结果负责</text>
+<rect x="44" y="191" width="346" height="122" rx="15" fill="#eaf2fe" stroke="#275f9c" stroke-width="2"/>
+<text x="62" y="227" text-anchor="start" font-size="25" fill="#275f9c" font-weight="650">提现运营</text>
+<text x="62" y="261" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">确认申请与外部执行结果</text>
+<text x="62" y="289" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">拥有提现单状态</text>
+<rect x="427" y="191" width="346" height="122" rx="15" fill="#e5f4ed" stroke="#176858" stroke-width="2"/>
+<text x="445" y="227" text-anchor="start" font-size="25" fill="#176858" font-weight="650">资金与财务</text>
+<text x="445" y="261" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">确认账户动账与差异处理</text>
+<text x="445" y="289" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">拥有账务及核对结论</text>
+<rect x="810" y="191" width="346" height="122" rx="15" fill="#fff3dc" stroke="#8a5817" stroke-width="2"/>
+<text x="828" y="227" text-anchor="start" font-size="25" fill="#8a5817" font-weight="650">外部托管方</text>
+<text x="828" y="261" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">执行并出具独立交易记录</text>
+<text x="828" y="289" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">拥有渠道执行事实</text>
+<polyline points="217,313 217,355" fill="none" stroke="#617589" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="600,313 600,355" fill="none" stroke="#617589" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="983,313 983,355" fill="none" stroke="#617589" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="44" y="355" width="1112" height="100" rx="15" fill="#f0f3f7" stroke="#43566c" stroke-width="2"/>
+<text x="62" y="391" text-anchor="start" font-size="25" fill="#43566c" font-weight="650">共享能力｜查询提现、核对来源、说明资金差异</text>
+<text x="62" y="425" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">以同一笔交易为线索，保留三份可核验的业务证据</text>
+<polyline points="217,455 217,500" fill="none" stroke="#617589" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="600,455 600,500" fill="none" stroke="#617589" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="983,455 983,500" fill="none" stroke="#617589" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="44" y="500" width="346" height="115" rx="15" fill="#e5f4ed" stroke="#176858" stroke-width="2"/>
+<text x="62" y="536" text-anchor="start" font-size="25" fill="#176858" font-weight="650">资金运营与财务</text>
+<text x="62" y="570" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">查看逐笔证据与日切差异</text>
+<rect x="427" y="500" width="346" height="115" rx="15" fill="#eaf2fe" stroke="#275f9c" stroke-width="2"/>
+<text x="445" y="536" text-anchor="start" font-size="25" fill="#275f9c" font-weight="650">经营运营</text>
+<text x="445" y="570" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">查看实付笔数、金额及明细</text>
+<rect x="810" y="500" width="346" height="115" rx="15" fill="#eaf2fe" stroke="#275f9c" stroke-width="2"/>
+<text x="828" y="536" text-anchor="start" font-size="25" fill="#275f9c" font-weight="650">风控</text>
+<text x="828" y="570" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">按本次业务请求评估历史活动</text>
+<rect x="44" y="640" width="1112" height="46" rx="10" fill="#f0f3f7" stroke="none" stroke-width="2"/>
+<text x="61" y="670" text-anchor="start" font-size="20" fill="#43566c" font-weight="650">责任边界：提现、过账及风险决定仍各由其业务系统裁决。</text>
+</svg>

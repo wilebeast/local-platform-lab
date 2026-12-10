@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="776" viewBox="0 0 1200 776" role="img">
+<title>关键时序｜写完结果，发布之前宕机</title><desc>S1 正确性切片 · 时间从上到下，发布点决定读者可见什么</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#617589"/></marker></defs>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}</style>
+<rect x="0" y="0" width="1200" height="776" rx="0" fill="#f8fafc" stroke="none" stroke-width="2"/>
+<rect x="44" y="32" width="52" height="38" rx="9" fill="#176858" stroke="none" stroke-width="2"/>
+<text x="70" y="59" text-anchor="middle" font-size="20" fill="#fff" font-weight="650">05</text>
+<text x="111" y="59" text-anchor="start" font-size="21" fill="#40576b" font-weight="400">金融数据平台  /  提现试点</text>
+<text x="44" y="114" text-anchor="start" font-size="39" fill="#172c40" font-weight="650">关键时序｜写完结果，发布之前宕机</text>
+<text x="44" y="153" text-anchor="start" font-size="22" fill="#40576b" font-weight="400">S1 正确性切片 · 时间从上到下，发布点决定读者可见什么</text>
+<rect x="52" y="200" width="216" height="62" rx="15" fill="#eaf2fe" stroke="none" stroke-width="2"/>
+<text x="160" y="239" text-anchor="middle" font-size="23" fill="#172c40" font-weight="650">Worker A</text>
+<polyline points="160,263 160,670" fill="none" stroke="#617589" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="8 7"/>
+<rect x="332" y="200" width="216" height="62" rx="15" fill="#eaf2fe" stroke="none" stroke-width="2"/>
+<text x="440" y="239" text-anchor="middle" font-size="23" fill="#172c40" font-weight="650">结果存储</text>
+<polyline points="440,263 440,670" fill="none" stroke="#617589" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="8 7"/>
+<rect x="612" y="200" width="216" height="62" rx="15" fill="#eaf2fe" stroke="none" stroke-width="2"/>
+<text x="720" y="239" text-anchor="middle" font-size="23" fill="#172c40" font-weight="650">PG 发布指针</text>
+<polyline points="720,263 720,670" fill="none" stroke="#617589" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="8 7"/>
+<rect x="892" y="200" width="216" height="62" rx="15" fill="#eaf2fe" stroke="none" stroke-width="2"/>
+<text x="1000" y="239" text-anchor="middle" font-size="23" fill="#172c40" font-weight="650">Worker B / 查询方</text>
+<polyline points="1000,263 1000,670" fill="none" stroke="#617589" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="8 7"/>
+<text x="300" y="305" text-anchor="middle" font-size="19" fill="#40576b" font-weight="400">写入 Run B 的结果</text>
+<polyline points="160,318 440,318" fill="none" stroke="#617589" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="860" y="390" text-anchor="middle" font-size="19" fill="#40576b" font-weight="400">查询仍返回 Run A</text>
+<polyline points="1000,403 720,403" fill="none" stroke="#617589" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="720" y="462" text-anchor="middle" font-size="19" fill="#40576b" font-weight="400">按指纹核验并接管</text>
+<polyline points="1000,475 440,475" fill="none" stroke="#617589" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="860" y="535" text-anchor="middle" font-size="19" fill="#40576b" font-weight="400">校验通过，以新令牌提交</text>
+<polyline points="1000,548 720,548" fill="none" stroke="#617589" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="440" y="607" text-anchor="middle" font-size="19" fill="#40576b" font-weight="400">旧进程恢复，旧令牌拒绝</text>
+<polyline points="160,620 720,620" fill="none" stroke="#617589" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="160" y="368" text-anchor="middle" font-size="18" fill="#9d4639" font-weight="650">发布前退出</text>
+<rect x="44" y="705" width="1112" height="46" rx="10" fill="#e5f4ed" stroke="none" stroke-width="2"/>
+<text x="61" y="735" text-anchor="start" font-size="20" fill="#176858" font-weight="650">暂存结果可重读或重建。发布成功后，读者才切换到 Run B。</text>
+</svg>

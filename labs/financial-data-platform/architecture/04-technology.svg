@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="788" viewBox="0 0 1200 788" role="img">
+<title>技术架构｜数据怎样安全地进入可查询状态</title><desc>首期部署目标 · 实线为数据写入或查询，虚线为后续增量计算</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#617589"/></marker></defs>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}</style>
+<rect x="0" y="0" width="1200" height="788" rx="0" fill="#f8fafc" stroke="none" stroke-width="2"/>
+<rect x="44" y="32" width="52" height="38" rx="9" fill="#176858" stroke="none" stroke-width="2"/>
+<text x="70" y="59" text-anchor="middle" font-size="20" fill="#fff" font-weight="650">04</text>
+<text x="111" y="59" text-anchor="start" font-size="21" fill="#40576b" font-weight="400">金融数据平台  /  提现试点</text>
+<text x="44" y="114" text-anchor="start" font-size="39" fill="#172c40" font-weight="650">技术架构｜数据怎样安全地进入可查询状态</text>
+<text x="44" y="153" text-anchor="start" font-size="22" fill="#40576b" font-weight="400">首期部署目标 · 实线为数据写入或查询，虚线为后续增量计算</text>
+<rect x="44" y="194" width="346" height="120" rx="15" fill="#fff3dc" stroke="#8a5817" stroke-width="2"/>
+<text x="62" y="230" text-anchor="start" font-size="25" fill="#8a5817" font-weight="650">源数据库 / 渠道</text>
+<text x="62" y="264" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">受控快照 + 增量 / 只读采集</text>
+<text x="62" y="292" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">保留各自的截止位置</text>
+<rect x="427" y="194" width="346" height="120" rx="15" fill="#eaf2fe" stroke="#275f9c" stroke-width="2"/>
+<text x="445" y="230" text-anchor="start" font-size="25" fill="#275f9c" font-weight="650">Kafka / Go Collector</text>
+<text x="445" y="264" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">内部事件流与外部原始证据</text>
+<text x="445" y="292" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">传输失败可重投</text>
+<rect x="810" y="194" width="346" height="120" rx="15" fill="#e5f4ed" stroke="#176858" stroke-width="2"/>
+<text x="828" y="230" text-anchor="start" font-size="25" fill="#176858" font-weight="650">对象存储</text>
+<text x="828" y="264" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">原文、版本和内容指纹</text>
+<text x="828" y="292" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">按清单冻结重放输入</text>
+<polyline points="390,254 427,254" fill="none" stroke="#617589" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="773,254 810,254" fill="none" stroke="#617589" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="983,314 983,348 600,348 600,398" fill="none" stroke="#617589" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="44" y="398" width="346" height="122" rx="15" fill="#e5f4ed" stroke="#176858" stroke-width="2"/>
+<text x="62" y="434" text-anchor="start" font-size="25" fill="#176858" font-weight="650">ClickHouse</text>
+<text x="62" y="468" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">DWD、批计算和历史结果</text>
+<text x="62" y="496" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">读已发布范围</text>
+<rect x="427" y="398" width="346" height="122" rx="15" fill="#eaf2fe" stroke="#275f9c" stroke-width="2"/>
+<text x="445" y="434" text-anchor="start" font-size="25" fill="#275f9c" font-weight="650">Go Worker</text>
+<text x="445" y="468" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">从固定输入装载和校验</text>
+<text x="445" y="496" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">仅合格 Run 可发起发布</text>
+<rect x="810" y="398" width="346" height="122" rx="15" fill="#e5f4ed" stroke="#176858" stroke-width="2"/>
+<text x="828" y="434" text-anchor="start" font-size="25" fill="#176858" font-weight="650">PostgreSQL</text>
+<text x="828" y="468" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">Run、输入指纹和发布代数</text>
+<text x="828" y="496" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">提交时切换可见指针</text>
+<polyline points="427,458 390,458" fill="none" stroke="#617589" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="773,458 810,458" fill="none" stroke="#617589" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="44" y="581" width="346" height="111" rx="15" fill="#f0f3f7" stroke="#43566c" stroke-width="2"/>
+<text x="62" y="617" text-anchor="start" font-size="25" fill="#43566c" font-weight="650">Flink Shadow · S4</text>
+<text x="62" y="651" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">有时延需求再引入</text>
+<polyline points="600,520 600,552 217,552 217,581" fill="none" stroke="#617589" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="8 7" marker-end="url(#arrow)"/>
+<rect x="427" y="581" width="729" height="111" rx="15" fill="#eaf2fe" stroke="#275f9c" stroke-width="2"/>
+<text x="445" y="617" text-anchor="start" font-size="25" fill="#275f9c" font-weight="650">Go 查询入口</text>
+<text x="445" y="651" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">按 PG 发布指针读取历史结果或已发布的小结果</text>
+<polyline points="983,520 983,581" fill="none" stroke="#617589" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="158,520 158,543 455,543 455,581" fill="none" stroke="#617589" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="44" y="726" width="1112" height="46" rx="10" fill="#f0f3f7" stroke="none" stroke-width="2"/>
+<text x="61" y="756" text-anchor="start" font-size="20" fill="#43566c" font-weight="650">Kafka 位点、文件覆盖、结果发布各有提交边界。基础设施故障进入重试或停止发布。</text>
+</svg>

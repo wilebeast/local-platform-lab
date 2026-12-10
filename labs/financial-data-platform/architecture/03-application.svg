@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="765" viewBox="0 0 1200 765" role="img">
+<title>应用架构｜接入、核对和决策如何协作</title><desc>逻辑目标 · 实线为数据交付，虚线为业务评估触发</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#617589"/></marker></defs>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}</style>
+<rect x="0" y="0" width="1200" height="765" rx="0" fill="#f8fafc" stroke="none" stroke-width="2"/>
+<rect x="44" y="32" width="52" height="38" rx="9" fill="#176858" stroke="none" stroke-width="2"/>
+<text x="70" y="59" text-anchor="middle" font-size="20" fill="#fff" font-weight="650">03</text>
+<text x="111" y="59" text-anchor="start" font-size="21" fill="#40576b" font-weight="400">金融数据平台  /  提现试点</text>
+<text x="44" y="114" text-anchor="start" font-size="39" fill="#172c40" font-weight="650">应用架构｜接入、核对和决策如何协作</text>
+<text x="44" y="153" text-anchor="start" font-size="22" fill="#40576b" font-weight="400">逻辑目标 · 实线为数据交付，虚线为业务评估触发</text>
+<rect x="44" y="192" width="346" height="122" rx="15" fill="#eaf2fe" stroke="#275f9c" stroke-width="2"/>
+<text x="62" y="228" text-anchor="start" font-size="25" fill="#275f9c" font-weight="650">源业务系统</text>
+<text x="62" y="262" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">提现服务 + 账务系统</text>
+<text x="62" y="290" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">发已提交的事实投影</text>
+<rect x="810" y="192" width="346" height="122" rx="15" fill="#fff3dc" stroke="#8a5817" stroke-width="2"/>
+<text x="828" y="228" text-anchor="start" font-size="25" fill="#8a5817" font-weight="650">外部托管方</text>
+<text x="828" y="262" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">按账期提供独立文件／列表</text>
+<text x="828" y="290" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">采集凭据仅有读取权限</text>
+<polyline points="217,314 217,362 427,362" fill="none" stroke="#617589" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="983,314 983,362 773,362" fill="none" stroke="#617589" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="427" y="327" width="346" height="122" rx="15" fill="#e5f4ed" stroke="#176858" stroke-width="2"/>
+<text x="445" y="363" text-anchor="start" font-size="25" fill="#176858" font-weight="650">数据服务</text>
+<text x="445" y="397" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">采集、规范化、验证、发布</text>
+<text x="445" y="425" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">提供可追溯的数据入口</text>
+<polyline points="600,449 600,488 217,488 217,530" fill="none" stroke="#617589" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="600,488 600,530" fill="none" stroke="#617589" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="600,488 983,488 983,530" fill="none" stroke="#617589" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="44,269 24,269 24,688 1022,688 1022,659" fill="none" stroke="#617589" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="8 7" marker-end="url(#arrow)"/>
+<rect x="44" y="530" width="346" height="129" rx="15" fill="#fff3dc" stroke="#8a5817" stroke-width="2"/>
+<text x="62" y="566" text-anchor="start" font-size="25" fill="#8a5817" font-weight="650">对账应用</text>
+<text x="62" y="600" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">比较两侧冻结证据</text>
+<text x="62" y="628" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">持有对账 Run 和差异工单</text>
+<rect x="427" y="530" width="346" height="129" rx="15" fill="#eaf2fe" stroke="#275f9c" stroke-width="2"/>
+<text x="445" y="566" text-anchor="start" font-size="25" fill="#275f9c" font-weight="650">运营查询</text>
+<text x="445" y="600" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">使用指定版本的指标</text>
+<text x="445" y="628" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">从汇总追溯到明细</text>
+<rect x="810" y="530" width="346" height="129" rx="15" fill="#eaf2fe" stroke="#275f9c" stroke-width="2"/>
+<text x="828" y="566" text-anchor="start" font-size="25" fill="#275f9c" font-weight="650">风控引擎</text>
+<text x="828" y="600" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">Feature Factor 查询特征</text>
+<text x="828" y="628" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">策略持有 Decision 与证据</text>
+<rect x="44" y="708" width="1112" height="46" rx="10" fill="#f0f3f7" stroke="none" stroke-width="2"/>
+<text x="61" y="738" text-anchor="start" font-size="20" fill="#43566c" font-weight="650">业务请求触发风控评估。特征发布只更新可读数据。</text>
+</svg>

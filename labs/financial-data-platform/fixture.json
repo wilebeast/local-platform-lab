@@ -1,0 +1,113 @@
+{
+  "scope": {"withdrawal": "business-demo", "ledger": "ledger-demo", "custody": "custody-a"},
+  "period": {"start": "2026-01-12T00:00:00Z", "end": "2026-01-13T00:00:00Z"},
+  "knowledge_as_of": "2026-01-13T00:10:00Z",
+  "external_control": {
+    "scope": "custody-a",
+    "start": "2026-01-12T00:00:00Z",
+    "end": "2026-01-13T00:00:00Z",
+    "observed_at": "2026-01-13T00:05:00Z",
+    "terminal_page_seen": true,
+    "expected_provider_tx_keys": ["tx-001"],
+    "row_count": 1,
+    "asset_totals_minor": {"USDX": 100000001}
+  },
+  "events": [
+    {
+      "kind": "withdrawal", "source_scope": "business-demo", "entity_id": "W1",
+      "event_id": "W1-v2", "revision": 2,
+      "occurred_at": "2026-01-12T12:00:00Z", "observed_at": "2026-01-12T12:03:00Z",
+      "data": {"status": "internal_finalized", "account_id": "A1", "request_id": "RQ1",
+        "provider_scope": "custody-a", "provider_tx_key": "tx-001", "asset": "USDX",
+        "payout_amount": "100.000001", "expected_debit": "102.000001"}
+    },
+    {
+      "kind": "withdrawal", "source_scope": "business-demo", "entity_id": "W1",
+      "event_id": "W1-v1", "revision": 1,
+      "occurred_at": "2026-01-12T12:00:00Z", "observed_at": "2026-01-12T12:01:00Z",
+      "data": {"status": "provider_confirmed", "account_id": "A1", "request_id": "RQ1",
+        "provider_scope": "custody-a", "provider_tx_key": "tx-001", "asset": "USDX",
+        "payout_amount": "100.000001", "expected_debit": "102.000001"}
+    },
+    {
+      "kind": "withdrawal", "source_scope": "business-demo", "entity_id": "W1",
+      "event_id": "W1-v1", "revision": 1,
+      "occurred_at": "2026-01-12T12:00:00Z", "observed_at": "2026-01-12T12:01:00Z",
+      "delivery_attempt": 2,
+      "data": {"status": "provider_confirmed", "account_id": "A1", "request_id": "RQ1",
+        "provider_scope": "custody-a", "provider_tx_key": "tx-001", "asset": "USDX",
+        "payout_amount": "100.000001", "expected_debit": "102.000001"}
+    },
+    {
+      "kind": "custody", "source_scope": "custody-a", "entity_id": "tx-001",
+      "event_id": "tx-001-v1", "revision": 1,
+      "occurred_at": "2026-01-12T12:00:00Z", "observed_at": "2026-01-12T12:00:30Z",
+      "data": {"status": "completed", "direction": "outflow", "request_id": "RQ1",
+        "asset": "USDX", "paid_amount": "100.000001"}
+    },
+    {
+      "kind": "custody", "source_scope": "custody-b", "entity_id": "tx-001",
+      "event_id": "tx-001-v1", "revision": 1,
+      "occurred_at": "2026-01-12T12:00:00Z", "observed_at": "2026-01-12T12:00:30Z",
+      "data": {"status": "completed", "direction": "outflow", "request_id": "OTHER",
+        "asset": "USDX", "paid_amount": "999.000001"}
+    },
+    {
+      "kind": "ledger", "source_scope": "ledger-demo", "entity_id": "J1-principal",
+      "event_id": "J1-principal-v1", "revision": 1,
+      "occurred_at": "2026-01-12T12:02:58Z", "observed_at": "2026-01-12T12:03:00Z",
+      "data": {"status": "booked", "role": "principal_debit", "signed_delta": "-100.000001",
+        "asset": "USDX", "account_id": "A1", "request_id": "RQ1"}
+    },
+    {
+      "kind": "ledger", "source_scope": "ledger-demo", "entity_id": "J1-fee",
+      "event_id": "J1-fee-v1", "revision": 1,
+      "occurred_at": "2026-01-12T12:02:58Z", "observed_at": "2026-01-12T12:03:00Z",
+      "data": {"status": "booked", "role": "customer_fee_debit", "signed_delta": "-2.00",
+        "asset": "USDX", "account_id": "A1", "request_id": "RQ1"}
+    },
+    {
+      "kind": "ledger", "source_scope": "ledger-demo", "entity_id": "J1-release",
+      "event_id": "J1-release-v1", "revision": 1,
+      "occurred_at": "2026-01-12T12:02:58Z", "observed_at": "2026-01-12T12:03:00Z",
+      "data": {"status": "booked", "role": "in_transit_release", "signed_delta": "-100.000001",
+        "asset": "USDX", "account_id": "A1", "request_id": "RQ1"}
+    },
+    {
+      "kind": "withdrawal", "source_scope": "business-demo", "entity_id": "W2",
+      "event_id": "W2-v1", "revision": 1,
+      "occurred_at": "2026-01-12T12:04:00Z", "observed_at": "2026-01-12T12:04:01Z",
+      "data": {"status": "failed", "account_id": "A2", "request_id": "RQ2",
+        "provider_scope": "custody-a", "provider_tx_key": "tx-002", "asset": "USDX",
+        "payout_amount": "48.00", "expected_debit": "50.00"}
+    },
+    {
+      "kind": "ledger", "source_scope": "ledger-demo", "entity_id": "J2-principal",
+      "event_id": "J2-principal-v1", "revision": 1,
+      "occurred_at": "2026-01-12T12:04:00Z", "observed_at": "2026-01-12T12:04:01Z",
+      "data": {"status": "booked", "role": "principal_debit", "signed_delta": "-48.00",
+        "asset": "USDX", "account_id": "A2", "request_id": "RQ2"}
+    },
+    {
+      "kind": "ledger", "source_scope": "ledger-demo", "entity_id": "J2-fee",
+      "event_id": "J2-fee-v1", "revision": 1,
+      "occurred_at": "2026-01-12T12:04:00Z", "observed_at": "2026-01-12T12:04:01Z",
+      "data": {"status": "booked", "role": "customer_fee_debit", "signed_delta": "-2.00",
+        "asset": "USDX", "account_id": "A2", "request_id": "RQ2"}
+    },
+    {
+      "kind": "ledger", "source_scope": "ledger-demo", "entity_id": "J2-principal-refund",
+      "event_id": "J2-principal-refund-v1", "revision": 1,
+      "occurred_at": "2026-01-12T12:05:00Z", "observed_at": "2026-01-12T12:05:01Z",
+      "data": {"status": "booked", "role": "refund", "signed_delta": "48.00",
+        "asset": "USDX", "account_id": "A2", "request_id": "RQ2", "reversal_of": "J2-principal"}
+    },
+    {
+      "kind": "ledger", "source_scope": "ledger-demo", "entity_id": "J2-fee-refund",
+      "event_id": "J2-fee-refund-v1", "revision": 1,
+      "occurred_at": "2026-01-12T12:05:00Z", "observed_at": "2026-01-12T12:05:01Z",
+      "data": {"status": "booked", "role": "refund", "signed_delta": "2.00",
+        "asset": "USDX", "account_id": "A2", "request_id": "RQ2", "reversal_of": "J2-fee"}
+    }
+  ]
+}

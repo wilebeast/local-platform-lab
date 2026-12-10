@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="846" viewBox="0 0 1200 846" role="img">
+<title>数据架构｜同一笔资金的三份证据</title><desc>逻辑目标 · 自上而下表示证据的加工与消费</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#617589"/></marker></defs>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}</style>
+<rect x="0" y="0" width="1200" height="846" rx="0" fill="#f8fafc" stroke="none" stroke-width="2"/>
+<rect x="44" y="32" width="52" height="38" rx="9" fill="#176858" stroke="none" stroke-width="2"/>
+<text x="70" y="59" text-anchor="middle" font-size="20" fill="#fff" font-weight="650">02</text>
+<text x="111" y="59" text-anchor="start" font-size="21" fill="#40576b" font-weight="400">金融数据平台  /  提现试点</text>
+<text x="44" y="114" text-anchor="start" font-size="39" fill="#172c40" font-weight="650">数据架构｜同一笔资金的三份证据</text>
+<text x="44" y="153" text-anchor="start" font-size="22" fill="#40576b" font-weight="400">逻辑目标 · 自上而下表示证据的加工与消费</text>
+<rect x="44" y="190" width="346" height="121" rx="15" fill="#eaf2fe" stroke="#275f9c" stroke-width="2"/>
+<text x="62" y="226" text-anchor="start" font-size="25" fill="#275f9c" font-weight="650">提现服务｜订单</text>
+<text x="62" y="260" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">source_scope + withdrawal_id</text>
+<text x="62" y="288" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">预期实付、确认时间</text>
+<polyline points="217,311 217,355" fill="none" stroke="#617589" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="427" y="190" width="346" height="121" rx="15" fill="#e5f4ed" stroke="#176858" stroke-width="2"/>
+<text x="445" y="226" text-anchor="start" font-size="25" fill="#176858" font-weight="650">资金系统｜动账</text>
+<text x="445" y="260" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">ledger_scope + movement_id</text>
+<text x="445" y="288" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">实际扣账、预占与冲正</text>
+<polyline points="600,311 600,355" fill="none" stroke="#617589" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="810" y="190" width="346" height="121" rx="15" fill="#fff3dc" stroke="#8a5817" stroke-width="2"/>
+<text x="828" y="226" text-anchor="start" font-size="25" fill="#8a5817" font-weight="650">渠道｜独立清单</text>
+<text x="828" y="260" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">provider_scope + tx_key</text>
+<text x="828" y="288" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">实付、费用、渠道完成时间</text>
+<polyline points="983,311 983,355" fill="none" stroke="#617589" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="44" y="355" width="1112" height="99" rx="15" fill="#f0f3f7" stroke="#43566c" stroke-width="2"/>
+<text x="62" y="391" text-anchor="start" font-size="25" fill="#43566c" font-weight="650">ODS｜原始证据、来源位点、校验与覆盖清单</text>
+<text x="62" y="425" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">三侧独立冻结输入。每条引用可追溯到对象版本与来源位置。</text>
+<polyline points="217,454 217,495" fill="none" stroke="#617589" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="44" y="495" width="346" height="100" rx="15" fill="#e5f4ed" stroke="#176858" stroke-width="2"/>
+<text x="62" y="531" text-anchor="start" font-size="25" fill="#176858" font-weight="650">DWD 提现历史</text>
+<text x="62" y="565" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">保留稳定身份与来源修订</text>
+<polyline points="600,454 600,495" fill="none" stroke="#617589" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="427" y="495" width="346" height="100" rx="15" fill="#e5f4ed" stroke="#176858" stroke-width="2"/>
+<text x="445" y="531" text-anchor="start" font-size="25" fill="#176858" font-weight="650">DWD 动账历史</text>
+<text x="445" y="565" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">保留稳定身份与来源修订</text>
+<polyline points="983,454 983,495" fill="none" stroke="#617589" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="810" y="495" width="346" height="100" rx="15" fill="#e5f4ed" stroke="#176858" stroke-width="2"/>
+<text x="828" y="531" text-anchor="start" font-size="25" fill="#176858" font-weight="650">DWD 托管执行历史</text>
+<text x="828" y="565" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">保留稳定身份与来源修订</text>
+<polyline points="217,595 217,623 983,623" fill="none" stroke="#617589" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="600,595 600,623" fill="none" stroke="#617589" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="983,595 983,623" fill="none" stroke="#617589" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="217,623 217,663" fill="none" stroke="#617589" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="600,623 600,663" fill="none" stroke="#617589" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="983,623 983,663" fill="none" stroke="#617589" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="44" y="663" width="346" height="105" rx="15" fill="#fff3dc" stroke="#8a5817" stroke-width="2"/>
+<text x="62" y="699" text-anchor="start" font-size="25" fill="#8a5817" font-weight="650">对账证据</text>
+<text x="62" y="733" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">R01 订单↔渠道 / R02 订单↔账务</text>
+<rect x="427" y="663" width="346" height="105" rx="15" fill="#eaf2fe" stroke="#275f9c" stroke-width="2"/>
+<text x="445" y="699" text-anchor="start" font-size="25" fill="#275f9c" font-weight="650">DWS 运营指标</text>
+<text x="445" y="733" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">订单实付 × 日期 × 资产 × 版本</text>
+<rect x="810" y="663" width="346" height="105" rx="15" fill="#eaf2fe" stroke="#275f9c" stroke-width="2"/>
+<text x="828" y="699" text-anchor="start" font-size="25" fill="#275f9c" font-weight="650">特征 History / Current</text>
+<text x="828" y="733" text-anchor="start" font-size="20" fill="#172c40" font-weight="400">已确认订单 × 账户 × 资产 × 窗口</text>
+<rect x="44" y="789" width="1112" height="46" rx="10" fill="#f0f3f7" stroke="none" stroke-width="2"/>
+<text x="61" y="819" text-anchor="start" font-size="20" fill="#43566c" font-weight="650">各使用者按自己的事实口径取数。订单、扣账与渠道实付分别计量。</text>
+</svg>
