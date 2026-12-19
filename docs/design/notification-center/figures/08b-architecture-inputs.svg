@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="969" viewBox="0 0 1440 969" role="img"><title>同样的四张表，为什么可以有不同的运行方案？</title><desc>实线表示约束来源，虚线表示验证结果反馈。先确定业务能承诺什么，再比较满足约束的方案。</desc><defs>
+<marker id="a102e41" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#102e41"/></marker>
+<marker id="a455e70" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#455e70"/></marker>
+<marker id="a00685f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#00685f"/></marker>
+<marker id="a224f99" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#224f99"/></marker>
+<marker id="a994013" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#994013"/></marker>
+<marker id="a6a4598" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#6a4598"/></marker>
+<marker id="acbd9df" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#cbd9df"/></marker>
+</defs>
+<rect x="0" y="0" width="1440" height="969" rx="0" fill="white" stroke="none" stroke-width="1.5"/>
+<rect x="42" y="34" width="56" height="36" rx="8" fill="#102e41" stroke="none" stroke-width="1.5"/>
+<text x="70" y="60" fill="white" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="700" text-anchor="middle">08B</text>
+<text x="116" y="60" fill="#00685f" font-size="23" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="start">跨视图决策  /  业务、应用、数据与运行条件</text>
+<text x="1394" y="59" fill="#455e70" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="550" text-anchor="end">方案评审  ·  U1 验证码与 U2 通知邮件</text>
+<text x="44" y="123" fill="#102e41" font-size="37" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="700" text-anchor="start">同样的四张表，为什么可以有不同的运行方案？</text>
+<path d="M44,898 L1396,898" stroke="#cbd9df" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+<text x="46" y="941" fill="#455e70" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="start">实线表示约束来源，虚线表示验证结果反馈。先确定业务能承诺什么，再比较满足约束的方案。</text>
+<rect x="44" y="165" width="326" height="180" rx="16" fill="white" stroke="#224f99" stroke-width="2"/>
+<text x="64" y="199" fill="#224f99" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="start">业务与产品</text>
+<text x="350" y="198" fill="#455e70" font-size="16" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="560" text-anchor="end">图 01、03</text>
+<path d="M64,220 L350,220" stroke="#cbd9df" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+<text x="207" y="264" fill="#102e41" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">返回编号后须能追查</text>
+<text x="207" y="306" fill="#455e70" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="560" text-anchor="middle">验证码有时效</text>
+<path d="M207,345 L207,404" stroke="#224f99" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#a224f99)"/>
+<rect x="386" y="165" width="326" height="180" rx="16" fill="white" stroke="#00685f" stroke-width="2"/>
+<text x="406" y="199" fill="#00685f" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="start">应用架构</text>
+<text x="692" y="198" fill="#455e70" font-size="16" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="560" text-anchor="end">图 04、05</text>
+<path d="M406,220 L692,220" stroke="#cbd9df" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+<text x="549" y="264" fill="#102e41" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">A2 管结论，A4 管任务</text>
+<text x="549" y="306" fill="#455e70" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="560" text-anchor="middle">A5 核实通道尝试</text>
+<path d="M549,345 L549,404" stroke="#00685f" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#a00685f)"/>
+<rect x="728" y="165" width="326" height="180" rx="16" fill="white" stroke="#6a4598" stroke-width="2"/>
+<text x="748" y="199" fill="#6a4598" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="start">数据架构</text>
+<text x="1034" y="198" fill="#455e70" font-size="16" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="560" text-anchor="end">图 06A、07</text>
+<path d="M748,220 L1034,220" stroke="#cbd9df" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+<text x="891" y="264" fill="#102e41" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">T01–T03 一同受理</text>
+<text x="891" y="306" fill="#455e70" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="560" text-anchor="middle">T04 逐轮留证</text>
+<path d="M891,345 L891,404" stroke="#6a4598" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#a6a4598)"/>
+<rect x="1070" y="165" width="326" height="180" rx="16" fill="white" stroke="#994013" stroke-width="2"/>
+<text x="1090" y="199" fill="#994013" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="start">运行条件</text>
+<text x="1376" y="198" fill="#455e70" font-size="16" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="560" text-anchor="end">压力和故障场景</text>
+<path d="M1090,220 L1376,220" stroke="#cbd9df" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+<text x="1233" y="264" fill="#102e41" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">积压、限额、人员成本</text>
+<text x="1233" y="306" fill="#455e70" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="560" text-anchor="middle">服务商能否查询与去重</text>
+<path d="M1233,345 L1233,404" stroke="#994013" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#a994013)"/>
+<rect x="44" y="407" width="1352" height="120" rx="12" fill="#e9eff3" stroke="none" stroke-width="1.5"/>
+<text x="720.0" y="460.34" fill="#102e41" font-size="26" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">技术架构必须同时满足这些条件</text>
+<text x="720.0" y="491.34" fill="#102e41" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">如何交给后台执行？  哪些写入必须一起完成？  资源怎样隔离？  谁发现并接管未完任务？</text>
+<path d="M264,527 L264,585" stroke="#00685f" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#a00685f)"/>
+<rect x="44" y="586" width="440" height="152" rx="12" fill="#e0f4ed" stroke="none" stroke-width="1.5"/>
+<text x="264.0" y="639.82" fill="#00685f" font-size="23" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">进程退出</text>
+<text x="264.0" y="669.82" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">提交后、交给队列前退出</text>
+<text x="264.0" y="699.82" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">检查 A4 能否找回 T03</text>
+<path d="M264,738 L264,794" stroke="#994013" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#a994013)"/>
+<path d="M720,527 L720,585" stroke="#224f99" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#a224f99)"/>
+<rect x="500" y="586" width="440" height="152" rx="12" fill="#e7effe" stroke="none" stroke-width="1.5"/>
+<text x="720.0" y="639.82" fill="#224f99" font-size="23" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">普通通知积压</text>
+<text x="720.0" y="669.82" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">验证码也在排队等服务商</text>
+<text x="720.0" y="699.82" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">调整并发与通道配额</text>
+<path d="M720,738 L720,794" stroke="#994013" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#a994013)"/>
+<path d="M1176,527 L1176,585" stroke="#6a4598" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#a6a4598)"/>
+<rect x="956" y="586" width="440" height="152" rx="12" fill="#f1ebfc" stroke="none" stroke-width="1.5"/>
+<text x="1176.0" y="639.82" fill="#6a4598" font-size="23" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">响应丢失</text>
+<text x="1176.0" y="669.82" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">T04 有尝试，外部结果未知</text>
+<text x="1176.0" y="699.82" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">重新界定可重试条件</text>
+<path d="M1176,738 L1176,794" stroke="#994013" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#a994013)"/>
+<rect x="44" y="795" width="1352" height="71" rx="12" fill="#fff0e0" stroke="none" stroke-width="1.5"/>
+<text x="720.0" y="837.98" fill="#994013" font-size="22" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">验收不过时，可能要改资源配置、模块协作、记录字段，甚至改掉对用户的承诺。</text>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="919" viewBox="0 0 1440 919" role="img"><title>切换一个业务场景时，谁来完成昨天的邮件？</title><desc>箭头表示发送责任。灰度分界、原路排空和回退规则为本文建议。图中不假设存在统一路由网关，业务方也可自行分流。</desc><defs>
+<marker id="a102e41" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#102e41"/></marker>
+<marker id="a455e70" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#455e70"/></marker>
+<marker id="a00685f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#00685f"/></marker>
+<marker id="a224f99" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#224f99"/></marker>
+<marker id="a994013" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#994013"/></marker>
+<marker id="a6a4598" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#6a4598"/></marker>
+<marker id="acbd9df" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#cbd9df"/></marker>
+</defs>
+<rect x="0" y="0" width="1440" height="919" rx="0" fill="white" stroke="none" stroke-width="1.5"/>
+<rect x="42" y="34" width="56" height="36" rx="8" fill="#102e41" stroke="none" stroke-width="1.5"/>
+<text x="70" y="60" fill="white" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="700" text-anchor="middle">12</text>
+<text x="116" y="60" fill="#00685f" font-size="23" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="start">过渡架构  /  邮件迁移</text>
+<text x="1394" y="59" fill="#455e70" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="550" text-anchor="end">一期邮件  ·  渐进切换建议</text>
+<text x="44" y="123" fill="#102e41" font-size="37" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="700" text-anchor="start">切换一个业务场景时，谁来完成昨天的邮件？</text>
+<path d="M44,848 L1396,848" stroke="#cbd9df" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+<text x="46" y="891" fill="#455e70" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="start">箭头表示发送责任。灰度分界、原路排空和回退规则为本文建议。图中不假设存在统一路由网关，业务方也可自行分流。</text>
+<rect x="44" y="177" width="436" height="561" rx="16" fill="white" stroke="#00685f" stroke-width="2"/>
+<text x="64" y="211" fill="#00685f" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="start">01   准备</text>
+<rect x="69" y="248" width="386" height="93" rx="12" fill="#e7effe" stroke="none" stroke-width="1.5"/>
+<text x="262.0" y="301.64" fill="#224f99" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">业务方仍用原链路</text>
+<rect x="106" y="408" width="350" height="98" rx="12" fill="#e9eff3" stroke="none" stroke-width="1.5"/>
+<text x="281.0" y="450.48" fill="#102e41" font-size="22" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">原邮件系统</text>
+<text x="281.0" y="478.48" fill="#102e41" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">原系统负责全部真实邮件</text>
+<rect x="106" y="559" width="350" height="100" rx="12" fill="#e0f4ed" stroke="none" stroke-width="1.5"/>
+<text x="281.0" y="602.48" fill="#00685f" font-size="22" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">新通知中心</text>
+<text x="281.0" y="630.48" fill="#102e41" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">新中心只用隔离测试数据</text>
+<path d="M83,341 L83,457 L103,457" stroke="#224f99" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#a224f99)"/>
+<text x="264" y="704" fill="#455e70" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="580" text-anchor="middle">验证配置、事件同步与失败恢复</text>
+<rect x="501" y="177" width="436" height="561" rx="16" fill="white" stroke="#00685f" stroke-width="2"/>
+<text x="521" y="211" fill="#00685f" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="start">02   灰度</text>
+<rect x="526" y="248" width="386" height="93" rx="12" fill="#e7effe" stroke="none" stroke-width="1.5"/>
+<text x="719.0" y="301.64" fill="#224f99" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">按场景分配新增业务键</text>
+<rect x="563" y="408" width="350" height="98" rx="12" fill="#e9eff3" stroke="none" stroke-width="1.5"/>
+<text x="738.0" y="450.48" fill="#102e41" font-size="22" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">原邮件系统</text>
+<text x="738.0" y="478.48" fill="#102e41" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">未切场景和原系统存量</text>
+<rect x="563" y="559" width="350" height="100" rx="12" fill="#e0f4ed" stroke="none" stroke-width="1.5"/>
+<text x="738.0" y="602.48" fill="#00685f" font-size="22" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">新通知中心</text>
+<text x="738.0" y="630.48" fill="#102e41" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">已切场景的新邮件与重试</text>
+<path d="M540,341 L540,457 L560,457" stroke="#224f99" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#a224f99)"/>
+<path d="M540,457 L540,609 L560,609" stroke="#224f99" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#a224f99)"/>
+<text x="721" y="704" fill="#455e70" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="580" text-anchor="middle">查单、重试按首次受理方定位</text>
+<rect x="958" y="177" width="436" height="561" rx="16" fill="white" stroke="#00685f" stroke-width="2"/>
+<text x="978" y="211" fill="#00685f" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="start">03   回退</text>
+<rect x="983" y="248" width="386" height="93" rx="12" fill="#e7effe" stroke="none" stroke-width="1.5"/>
+<text x="1176.0" y="301.64" fill="#224f99" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">停止向新中心分配新键</text>
+<rect x="1020" y="408" width="350" height="98" rx="12" fill="#e9eff3" stroke="none" stroke-width="1.5"/>
+<text x="1195.0" y="450.48" fill="#102e41" font-size="22" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">原邮件系统</text>
+<text x="1195.0" y="478.48" fill="#102e41" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">恢复接收后续新委托</text>
+<rect x="1020" y="559" width="350" height="100" rx="12" fill="#e0f4ed" stroke="none" stroke-width="1.5"/>
+<text x="1195.0" y="602.48" fill="#00685f" font-size="22" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">新通知中心</text>
+<text x="1195.0" y="630.48" fill="#102e41" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">保留已受理邮件的处理权</text>
+<path d="M997,341 L997,457 L1017,457" stroke="#224f99" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#a224f99)"/>
+<text x="1178" y="704" fill="#455e70" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="580" text-anchor="middle">核实未决邮件，禁止整体重放</text>
+<rect x="44" y="763" width="1351" height="62" rx="12" fill="#fff0e0" stroke="none" stroke-width="1.5"/>
+<text x="720" y="803" fill="#994013" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="650" text-anchor="middle">同一业务键只允许一个系统对外发送。切换前先确定由谁保存归属，以及超时后如何查回原委托。</text>
+</svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1050" viewBox="0 0 1440 1050" role="img"><title>把信箱拆出去，为什么还要把一部分偏好交给它？</title><desc>实线是直接请求，虚线是版本化分发或成员事件。两边各自写库，不跨库读表。回看旧信只依赖当前授权与信箱自身的数据。</desc><defs>
+<marker id="a102e41" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#102e41"/></marker>
+<marker id="a455e70" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#455e70"/></marker>
+<marker id="a00685f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#00685f"/></marker>
+<marker id="a224f99" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#224f99"/></marker>
+<marker id="a994013" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#994013"/></marker>
+<marker id="a6a4598" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#6a4598"/></marker>
+<marker id="acbd9df" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#cbd9df"/></marker>
+</defs>
+<rect x="0" y="0" width="1440" height="1050" rx="0" fill="white" stroke="none" stroke-width="1.5"/>
+<rect x="42" y="34" width="56" height="36" rx="8" fill="#102e41" stroke="none" stroke-width="1.5"/>
+<text x="70" y="60" fill="white" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="700" text-anchor="middle">05B</text>
+<text x="116" y="60" fill="#00685f" font-size="23" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="start">应用架构  /  独立信箱的候选边界</text>
+<text x="1394" y="59" fill="#455e70" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="550" text-anchor="end">条件方案  ·  U3、U4、U5</text>
+<text x="44" y="123" fill="#102e41" font-size="37" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="700" text-anchor="start">把信箱拆出去，为什么还要把一部分偏好交给它？</text>
+<path d="M44,979 L1396,979" stroke="#cbd9df" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+<text x="46" y="1022" fill="#455e70" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="start">实线是直接请求，虚线是版本化分发或成员事件。两边各自写库，不跨库读表。回看旧信只依赖当前授权与信箱自身的数据。</text>
+<rect x="44" y="165" width="558" height="108" rx="12" fill="#e7effe" stroke="none" stroke-width="1.5"/>
+<text x="323.0" y="212.32" fill="#224f99" font-size="23" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">业务方、运营与 BFF</text>
+<text x="323.0" y="241.32" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">邮件、推送、设备与外发偏好</text>
+<rect x="837" y="165" width="333" height="108" rx="12" fill="#e7effe" stroke="none" stroke-width="1.5"/>
+<text x="1003.5" y="212.48" fill="#224f99" font-size="22" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">业务方与 BFF</text>
+<text x="1003.5" y="240.48" fill="#102e41" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">写信、查信、已读、设置</text>
+<rect x="1191" y="165" width="205" height="108" rx="12" fill="#e7effe" stroke="none" stroke-width="1.5"/>
+<text x="1293.5" y="212.48" fill="#224f99" font-size="22" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">UC</text>
+<text x="1293.5" y="240.48" fill="#102e41" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">账户成员变化</text>
+<path d="M323,273 L323,347" stroke="#224f99" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#a224f99)"/>
+<rect x="244.0" y="296" width="158" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="323" y="316" fill="#224f99" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">委托与设置</text>
+<path d="M1003,273 L1003,347" stroke="#224f99" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#a224f99)"/>
+<rect x="933.5" y="296" width="139" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="1003" y="316" fill="#224f99" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">直达信箱</text>
+<path d="M1293,273 L1293,347" stroke="#224f99" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#a224f99)"/>
+<rect x="1233.0" y="296" width="120" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="1293" y="316" fill="#224f99" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">成员事件</text>
+<rect x="44" y="350" width="558" height="486" rx="16" fill="white" stroke="#00685f" stroke-width="2"/>
+<text x="64" y="384" fill="#00685f" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="start">notification-service     /     通知外发</text>
+<rect x="837" y="350" width="559" height="486" rx="16" fill="white" stroke="#6a4598" stroke-width="2"/>
+<text x="857" y="384" fill="#6a4598" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="start">inbox-service     /     站内信箱</text>
+<rect x="64" y="411" width="518" height="109" rx="12" fill="#e0f4ed" stroke="none" stroke-width="1.5"/>
+<text x="323.0" y="458.48" fill="#00685f" font-size="22" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">A1 外发入口  ·  A2 / A4 / A5</text>
+<text x="323.0" y="487.48" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">受理、调度、通道尝试与结果</text>
+<rect x="857" y="411" width="519" height="109" rx="12" fill="#f1ebfc" stroke="none" stroke-width="1.5"/>
+<text x="1116.5" y="458.48" fill="#6a4598" font-size="22" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">信箱入口  ·  A3 站内信箱</text>
+<text x="1116.5" y="487.48" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">个人信、全局公告、补入、已读</text>
+<rect x="64" y="540" width="518" height="123" rx="12" fill="#e0f4ed" stroke="none" stroke-width="1.5"/>
+<text x="323.0" y="579.64" fill="#00685f" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">A6 设备与外发偏好</text>
+<text x="323.0" y="608.64" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">A7 维护分类与限制，执行外发判断</text>
+<text x="323.0" y="637.64" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">A8 发布内容版本、处理邮件附件</text>
+<rect x="857" y="540" width="519" height="123" rx="12" fill="#f1ebfc" stroke="none" stroke-width="1.5"/>
+<text x="1116.5" y="579.64" fill="#6a4598" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">A6 的成员接入和信箱偏好</text>
+<text x="1116.5" y="608.64" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">A7 在本地复核入箱条件</text>
+<text x="1116.5" y="637.64" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">按 A8 已发布内容生成并保存快照</text>
+<path d="M602,599 L834,599" stroke="#6a4598" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#a6a4598)"/>
+<rect x="622.0" y="563" width="194" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="719" y="583" fill="#6a4598" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">模板与规则版本</text>
+<text x="719" y="638" fill="#455e70" font-size="17" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="550" text-anchor="middle">须约定生效时限</text>
+<rect x="64" y="684" width="518" height="128" rx="12" fill="#e9eff3" stroke="none" stroke-width="1.5"/>
+<text x="323.0" y="726.8" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">通知库   /   T01–T17 中的外发与共享数据</text>
+<text x="323.0" y="754.8" fill="#102e41" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">T10 只写 EMAIL、PUSH 设置</text>
+<text x="323.0" y="782.8" fill="#102e41" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">保留原委托、设备、通道任务与历史</text>
+<rect x="857" y="684" width="519" height="128" rx="12" fill="#e9eff3" stroke="none" stroke-width="1.5"/>
+<text x="1116.5" y="727.14" fill="#102e41" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">信箱库   /   T18–T21 与信箱偏好</text>
+<text x="1116.5" y="755.14" fill="#102e41" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">T10 的 INBOX 设置只有这里能改</text>
+<text x="1116.5" y="783.14" fill="#102e41" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">偏好、收件、游标在本地协调提交</text>
+<rect x="44" y="870" width="1352" height="79" rx="12" fill="#fff0e0" stroke="none" stroke-width="1.5"/>
+<text x="720.0" y="916.64" fill="#994013" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">检验边界    /    外发服务停机仍能授权读信、标已读。信箱停机仍能受理并投递邮件 701。</text>
+</svg>

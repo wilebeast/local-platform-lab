@@ -1,0 +1,35 @@
+<section id="servicemap" aria-label="从模块追到服务边界" hidden>
+  <style>
+    #servicemap{border:1px solid var(--line);border-radius:12px;padding:clamp(12px,2vw,23px);background:#f6f9fa;font-size:15px;line-height:1.65}
+    #servicemap h4{margin:0 0 13px;font-size:17px}
+    #servicemap .modules,#servicemap .allocation{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+    #servicemap .modules button{font-size:14px;line-height:1.45;font-weight:610;text-align:left;padding:9px 10px}
+    #servicemap [aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+    #servicemap .allocation{margin:17px 0;grid-template-columns:repeat(2,minmax(0,1fr))}
+    #servicemap .allocation div{padding:13px;border-radius:8px;background:#e0f4ed}
+    #servicemap .allocation div:first-child{grid-column:1/-1;background:#e7effe}
+    #servicemap .allocation div:last-child{background:#f1ebfc}
+    #servicemap strong{display:block;margin-bottom:5px;color:var(--ink)}
+    #servicemap footer{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;font-size:14px}
+    @media(max-width:780px){
+      #servicemap .modules{grid-template-columns:repeat(2,minmax(0,1fr))}
+      #servicemap .modules button{font-size:13px;padding:8px 5px}
+      #servicemap .allocation{grid-template-columns:minmax(0,1fr)}
+    }
+    @media screen{#servicemap.folded + .tbl{display:none}}
+    @media print{#servicemap{display:none}}
+  </style>
+  <h4>选一个模块，看独立信箱前后谁负责什么</h4>
+  <div class="modules" role="group" aria-label="八个应用模块"></div>
+  <div class="allocation" aria-live="polite" aria-atomic="true">
+    <div><strong>邮件一期 · 通知服务</strong><span></span></div>
+    <div><strong>拆分后 · 通知服务</strong><span></span></div>
+    <div><strong>拆分后 · 信箱服务</strong><span></span></div>
+  </div>
+  <footer>
+    <button type="button" aria-expanded="false" aria-controls="all-services">展开八模块对照表</button>
+    <a href="#fig05A">邮件一期</a>
+    <a href="#fig05B">独立信箱</a>
+    <a href="#fig08C">对比三种事务边界</a>
+  </footer>
+</section>

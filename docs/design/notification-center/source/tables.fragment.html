@@ -1,0 +1,49 @@
+<section id="tablemap" aria-label="按上线范围和写入责任筛选数据表" hidden>
+  <style>
+    #tablemap{background:#f6f9fa;border:1px solid var(--line);border-radius:12px;padding:clamp(12px,2vw,24px);font-size:15px;line-height:1.65}
+    #tablemap h4{margin:0 0 12px;font-size:17px}
+    #tablemap .scopes{display:flex;flex-wrap:wrap;gap:7px}
+    #tablemap button{font-size:14px;font-weight:600;padding:8px 11px}
+    #tablemap [aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+    #tablemap p{margin:14px 0}
+    #tablemap .filter{display:flex;align-items:center;flex-wrap:wrap;gap:10px;border-top:1px solid var(--line);padding-top:16px}
+    #tablemap select{background:white;border:1px solid #94aaba;border-radius:7px;padding:8px;max-width:100%}
+    #tablemap output{display:block;font-weight:660;color:var(--accent);margin-top:14px}
+    @media screen{
+      #tablemap + .tbl tr.omit,#tablemap.empty + .tbl{display:none}
+      #tablemap + .tbl td:nth-child(2),#tablemap + .tbl th:nth-child(2){min-width:58px;width:7%}
+      #tablemap + .tbl td:first-child{width:24%}
+      #tablemap + .tbl td:first-child code{display:block;margin-top:6px}
+    }
+    @media screen and (max-width:1070px){
+      #tablemap + .tbl{overflow:visible;border:none}
+      #tablemap + .tbl::before,#tablemap + .tbl thead{display:none}
+      #tablemap + .tbl table,#tablemap + .tbl tbody{display:block;min-width:0}
+      #tablemap + .tbl tr:not(.omit){display:grid;grid-template-columns:minmax(0,1fr) auto;border:1px solid var(--line);border-radius:10px;margin-bottom:14px;background:white}
+      #tablemap + .tbl tr td{min-width:0;padding:10px 12px}
+      #tablemap + .tbl td:first-child{width:auto}
+      #tablemap + .tbl td:nth-child(-n+2){border:0;color:var(--accent);font-weight:670}
+      #tablemap + .tbl td:nth-child(n+3){grid-column:1/-1}
+      #tablemap + .tbl td:nth-child(n+3)::before{content:attr(data-field);display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
+    }
+    @media print{#tablemap{display:none}}
+  </style>
+  <h4>切换上线范围，再看每个模块要维护哪些表</h4>
+  <div class="scopes" role="group" aria-label="上线范围">
+    <button data-plan="all">全部 21 张</button>
+    <button data-plan="mail">邮件 13 张</button>
+    <button data-plan="merge">合并状态 12 张</button>
+    <button data-plan="cursor">提前建游标 14 张</button>
+    <button data-plan="both">合并并建游标 13 张</button>
+    <button data-plan="later">可后建 8 张</button>
+  </div>
+  <p class="scope-note"></p>
+  <div class="filter">
+    <label for="owner">主责模块</label>
+    <select id="owner"><option value="">全部模块</option></select>
+    <button class="reset" type="button">重置</button>
+    <a href="#fig06A">模块全景</a>
+    <a href="#fig08A">一期取舍</a>
+  </div>
+  <output aria-live="polite" aria-atomic="true"></output>
+</section>

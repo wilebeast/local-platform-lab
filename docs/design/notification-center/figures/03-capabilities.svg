@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1010" viewBox="0 0 1440 1010" role="img"><title>两种交付承诺，共用三项能力，由运营统一核查异常</title><desc>框内是通知中心的责任。实线表示核心能力对共享能力的依赖，虚线表示运营支持。编号和位置均不表示执行顺序。</desc><defs>
+<marker id="a102e41" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#102e41"/></marker>
+<marker id="a455e70" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#455e70"/></marker>
+<marker id="a00685f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#00685f"/></marker>
+<marker id="a224f99" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#224f99"/></marker>
+<marker id="a994013" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#994013"/></marker>
+<marker id="a6a4598" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#6a4598"/></marker>
+<marker id="acbd9df" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#cbd9df"/></marker>
+</defs>
+<rect x="0" y="0" width="1440" height="1010" rx="0" fill="white" stroke="none" stroke-width="1.5"/>
+<rect x="42" y="34" width="56" height="36" rx="8" fill="#102e41" stroke="none" stroke-width="1.5"/>
+<text x="70" y="60" fill="white" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="700" text-anchor="middle">03</text>
+<text x="116" y="60" fill="#00685f" font-size="23" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="start">业务架构  /  能力与责任</text>
+<text x="1394" y="59" fill="#455e70" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="550" text-anchor="end">目标范围  ·  能力分组为推导</text>
+<text x="44" y="123" fill="#102e41" font-size="37" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="700" text-anchor="start">两种交付承诺，共用三项能力，由运营统一核查异常</text>
+<path d="M44,939 L1396,939" stroke="#cbd9df" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+<text x="46" y="982" fill="#455e70" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="start">框内是通知中心的责任。实线表示核心能力对共享能力的依赖，虚线表示运营支持。编号和位置均不表示执行顺序。</text>
+<rect x="42" y="157" width="330" height="128" rx="12" fill="#e9eff3" stroke="none" stroke-width="1.5"/>
+<text x="207.0" y="199.82" fill="#102e41" font-size="23" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">业务方与 UC</text>
+<text x="207.0" y="228.82" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">确定业务事实和通知对象</text>
+<text x="207.0" y="257.82" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">UC 管理验证码和成员资格</text>
+<rect x="384" y="157" width="330" height="128" rx="12" fill="#e9eff3" stroke="none" stroke-width="1.5"/>
+<text x="549.0" y="199.82" fill="#102e41" font-size="23" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">用户与账户成员</text>
+<text x="549.0" y="228.82" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">管理设备和可选通知偏好</text>
+<text x="549.0" y="257.82" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">在选定账户下查信</text>
+<rect x="726" y="157" width="330" height="128" rx="12" fill="#e9eff3" stroke="none" stroke-width="1.5"/>
+<text x="891.0" y="199.82" fill="#102e41" font-size="23" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">外部服务商</text>
+<text x="891.0" y="228.82" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">接收邮件或设备推送</text>
+<text x="891.0" y="257.82" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">提供通道侧处理结果</text>
+<rect x="1068" y="157" width="330" height="128" rx="12" fill="#e9eff3" stroke="none" stroke-width="1.5"/>
+<text x="1233.0" y="199.82" fill="#102e41" font-size="23" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">客服与运营</text>
+<text x="1233.0" y="228.82" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">核实投诉和异常</text>
+<text x="1233.0" y="257.82" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">在授权范围内申请处置</text>
+<rect x="42" y="310" width="1356" height="593" rx="16" fill="white" stroke="#102e41" stroke-width="2"/>
+<text x="62" y="344" fill="#102e41" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="start">通知中心   /   业务通知，不含营销活动</text>
+<rect x="66" y="370" width="884" height="198" rx="16" fill="white" stroke="#00685f" stroke-width="2"/>
+<text x="86" y="404" fill="#00685f" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="start">核心业务能力   /   对业务方承诺什么</text>
+<rect x="85" y="424" width="412" height="124" rx="12" fill="#e0f4ed" stroke="none" stroke-width="1.5"/>
+<text x="291.0" y="464.16" fill="#00685f" font-size="24" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">C4  对外投递</text>
+<text x="291.0" y="494.16" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">交付邮件与逐设备推送</text>
+<text x="291.0" y="524.1600000000001" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">按目标确认服务商是否接收</text>
+<rect x="515" y="424" width="416" height="124" rx="12" fill="#e0f4ed" stroke="none" stroke-width="1.5"/>
+<text x="723.0" y="464.16" fill="#00685f" font-size="24" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">C5  站内信箱</text>
+<text x="723.0" y="494.16" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">个人信直接入箱，公告查询时补入</text>
+<text x="723.0" y="524.1600000000001" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">按用户与账户管理历史和已读</text>
+<rect x="66" y="653" width="884" height="224" rx="16" fill="white" stroke="#224f99" stroke-width="2"/>
+<text x="86" y="687" fill="#224f99" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="start">共享业务能力   /   两种交付都需要什么</text>
+<rect x="85" y="706" width="271" height="153" rx="12" fill="#e7effe" stroke="none" stroke-width="1.5"/>
+<text x="220.5" y="746.48" fill="#224f99" font-size="22" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">C1  通知准入</text>
+<text x="220.5" y="775.48" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">识别同一委托</text>
+<text x="220.5" y="804.48" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">按频次、限制和偏好</text>
+<text x="220.5" y="833.48" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">判断这一次能否发</text>
+<rect x="372" y="706" width="271" height="153" rx="12" fill="#e7effe" stroke="none" stroke-width="1.5"/>
+<text x="507.5" y="746.48" fill="#224f99" font-size="22" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">C2  内容供给</text>
+<text x="507.5" y="775.48" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">管理模板、语言和布局</text>
+<text x="507.5" y="804.48" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">根据业务事实生成内容</text>
+<text x="507.5" y="833.48" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">保护敏感参数与附件</text>
+<rect x="659" y="706" width="271" height="153" rx="12" fill="#e7effe" stroke="none" stroke-width="1.5"/>
+<text x="794.5" y="746.48" fill="#224f99" font-size="22" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">C3  收件目标管理</text>
+<text x="794.5" y="775.48" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">维护设备与偏好</text>
+<text x="794.5" y="804.48" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">依据成员关系确定资格</text>
+<text x="794.5" y="833.48" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">提供当前收件事实</text>
+<path d="M291,568 L291,650" stroke="#224f99" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#a224f99)"/>
+<path d="M723,568 L723,650" stroke="#224f99" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#a224f99)"/>
+<rect x="365.5" y="596" width="283" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="507" y="616" fill="#224f99" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">两种交付按需使用 C1–C3</text>
+<rect x="1072" y="370" width="302" height="507" rx="16" fill="white" stroke="#994013" stroke-width="2"/>
+<text x="1092" y="404" fill="#994013" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="start">运营保障能力</text>
+<rect x="1087" y="425" width="272" height="435" rx="12" fill="#fff0e0" stroke="none" stroke-width="1.5"/>
+<text x="1223" y="469" fill="#994013" font-size="24" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">C6  通知运营</text>
+<text x="1223" y="503" fill="#994013" font-size="24" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">与异常处置</text>
+<path d="M1110,539 L1336,539" stroke="#cbd9df" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+<text x="1223" y="578" fill="#994013" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">追溯</text>
+<text x="1223" y="612" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">核对委托和处理记录</text>
+<path d="M1110,642 L1336,642" stroke="#cbd9df" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+<text x="1223" y="681" fill="#994013" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">判断</text>
+<text x="1223" y="715" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">区分拒收、失败与未知</text>
+<path d="M1110,745 L1336,745" stroke="#cbd9df" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+<text x="1223" y="784" fill="#994013" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">处置</text>
+<text x="1223" y="818" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">授权恢复或停止重发</text>
+<path d="M1072,488 L953,488" stroke="#994013" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#a994013)"/>
+<rect x="958.0" y="451" width="106" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="1011" y="471" fill="#994013" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">核查交付</text>
+<path d="M1072,760 L953,760" stroke="#994013" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#a994013)"/>
+<rect x="958.0" y="723" width="106" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="1011" y="743" fill="#994013" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">复核条件</text>
+</svg>

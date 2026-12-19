@@ -1,0 +1,234 @@
+<section id="replay" aria-label="一封资金通知邮件的投递推演" lang="zh-CN">
+<style>
+#replay,#replay *{all:revert;box-sizing:border-box}
+#replay{display:block;container-type:inline-size;container-name:mailreplay;margin:20px 0;background:#fff;color:#1d3441;border:1px solid #ccdeda;border-radius:14px;font:400 15px/1.65 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:0;text-align:left;overflow-wrap:anywhere}
+#replay [hidden]{display:none!important}
+#replay .rp-body{padding:clamp(12px,3cqi,24px)}
+#replay .rp-name{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;font-size:18px;font-weight:700}
+#replay .rp-label{font-size:13px;color:#086b63;background:#e6f5f1;border-radius:4px;padding:2px 7px}
+#replay .rp-meta{margin-top:6px;color:#536572;font-size:13px}
+#replay .rp-mono,#replay .rp-value,#replay .rp-time{font:500 13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}
+#replay .rp-pick,#replay .rp-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px}
+#replay button{display:inline-flex;align-items:center;justify-content:center;font-family:inherit;font-size:14px;font-weight:600;line-height:1.4;padding:9px 12px;border:1px solid #c9d7dd;border-radius:8px;background:#fff;color:#2857a3;min-height:42px;cursor:pointer;touch-action:manipulation}
+#replay button:focus-visible{outline:3px solid #2857a3;outline-offset:3px}
+#replay button:hover:enabled{border-color:#086b63;color:#086b63;background:#f2faf8}
+#replay button[aria-pressed=true],#replay .rp-next:enabled{color:white;background:#086b63;border-color:#086b63}
+#replay button:disabled{color:#667580;background:#f4f6f7;border-color:#e0e6e9;cursor:default}
+#replay .rp-nav{justify-content:space-between;color:#526573;font-size:14px;font-variant-numeric:tabular-nums}
+#replay .rp-step{border-top:1px solid #dae6e3;margin-top:16px;padding-top:15px;display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap}
+#replay .rp-time{color:#2857a3;font-size:16px;font-weight:700}
+#replay .rp-title{font-weight:700;font-size:17px}
+#replay .rp-why{margin:6px 0 14px}
+#replay .rp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #dbe5e7;border-radius:9px;overflow:hidden}
+#replay .rp-panel{padding:12px;min-width:0}
+#replay .rp-panel+.rp-panel{border-left:1px solid #dbe5e7}
+#replay .rp-key{font-weight:650;color:#086b63}
+#replay .rp-db{display:block;color:#526573;font-size:12px;margin-bottom:6px}
+#replay .rp-pair{display:flex;gap:2px 8px;flex-wrap:wrap;align-items:baseline;justify-content:space-between;font-size:13px}
+#replay .rp-value{font-weight:650;color:#2857a3}
+#replay [data-tone=warn]{color:#a04d22}
+#replay [data-tone=ok]{color:#086b63}
+#replay .rp-note{font-size:13px;color:#526573;margin-top:6px}
+#replay .rp-outcome{margin-top:12px;padding:9px 12px;border-left:3px solid currentColor;background:#f2f6fc;color:#2857a3;font-size:14px}
+#replay .rp-outcome[data-tone=warn]{background:#fff5ee}
+#replay .rp-outcome[data-tone=ok]{background:#edf8f5}
+@container mailreplay (max-width:770px){
+ #replay .rp-grid{grid-template-columns:1fr}
+ #replay .rp-panel+.rp-panel{border:0;border-top:1px solid #dbe5e7}
+ #replay .rp-db{display:inline-block;margin-left:6px}
+}
+@container mailreplay (max-width:520px){
+ #replay .rp-pick{display:grid;gap:6px;grid-template-columns:1fr}
+ #replay .rp-pick button{justify-content:flex-start}
+ #replay button{padding:8px 10px}
+ #replay .rp-step{display:grid}
+ #replay .rp-db{display:block;margin-left:0}
+}
+@media print{#replay{display:none!important}}
+</style>
+<div class="rp-body">
+  <div class="rp-name"><span class="rp-label">离线推演</span>U17 的普通资金通知邮件</div>
+  <div class="rp-meta"><span class="rp-mono">EMAIL = 1 · message_id = 701 · task_id = 901</span><br>设 max_retry = 1，首次发布后可再发布一次。间隔 n = 30 秒，假设每逢整 10 秒扫描。时间按时分秒展示，库内使用 Unix 毫秒。</div>
+  <div class="rp-pick" role="group" aria-label="选择推演情景" hidden>
+    <button type="button" aria-pressed="true">临时失败后重试成功</button>
+    <button type="button" aria-pressed="false">结果未知且通道不支持幂等</button>
+    <button type="button" aria-pressed="false">受理后关闭接收</button>
+    <button type="button" aria-pressed="false">发布两次，通道零调用</button>
+  </div>
+  <div class="rp-nav" hidden>
+    <button type="button" class="rp-prev" disabled>上一步</button>
+    <span class="rp-count"></span>
+    <button type="button" class="rp-next">下一步</button>
+  </div>
+  <div aria-live="polite" aria-atomic="true">
+    <div class="rp-step"><span class="rp-time">12:00:01</span><span class="rp-title">受理邮件，提交本地事务</span></div>
+    <div class="rp-why">U17 允许接收。校验通过后，同一事务写入邮件、发送状态和投递任务。事务提交后才向 Kafka 发布。</div>
+    <div class="rp-grid">
+      <div class="rp-panel">
+        <div class="rp-key">邮件与业务状态</div>
+        <span class="rp-db rp-mono">notify_mail_record.id = 701</span>
+        <span class="rp-db rp-mono">notify_mail_send_state</span>
+        <div class="rp-pair"><span class="rp-mono">record_id</span><span class="rp-value">701</span></div>
+        <div class="rp-pair"><span class="rp-mono">send_status</span><span class="rp-value rp-status">SENDING</span></div>
+        <div class="rp-pair"><span class="rp-mono">retry_count</span><span class="rp-value rp-retries">0</span></div>
+        <div class="rp-note">这里统计实际通道重试次数。</div>
+      </div>
+      <div class="rp-panel">
+        <div class="rp-key">本地投递任务</div>
+        <span class="rp-db rp-mono">notify_message_kafka</span>
+        <div class="rp-active">
+          <div class="rp-pair"><span class="rp-mono">id</span><span class="rp-value">901</span></div>
+          <div class="rp-pair"><span class="rp-mono">kafka_status</span><span class="rp-value">PENDING_RETRY</span></div>
+          <div class="rp-pair"><span class="rp-mono">publish_no</span><span class="rp-value rp-round">0</span></div>
+          <div class="rp-pair"><span class="rp-mono">retry_count</span><span class="rp-value rp-left">2</span></div>
+          <div class="rp-pair"><span class="rp-mono">send_time</span><span class="rp-value rp-due">12:00:01</span></div>
+          <div class="rp-note">这里统计剩余 Kafka 写入机会。</div>
+        </div>
+        <div class="rp-removed" hidden>任务 901 已随终态更新在同一事务内删除，邮件记录保留。</div>
+      </div>
+      <div class="rp-panel">
+        <div class="rp-key">邮件通道调用</div>
+        <span class="rp-db rp-mono">notify_mail_send_log</span>
+        <div class="rp-calls">累计调用 0 次</div>
+        <div class="rp-logs"><div class="rp-note">暂无通道日志。</div></div>
+      </div>
+    </div>
+    <div class="rp-outcome">初始剩余 2 次。此时 Kafka 尚未确认写入，邮件通道也未被调用。</div>
+  </div>
+  <noscript>当前展示受理后的初始记录。启用 JavaScript 可逐步查看四个情景。</noscript>
+</div>
+<script>
+(function(){
+  'use strict';
+  const root = document.getElementById('replay');
+  const get = cls => root.querySelector('.rp-' + cls);
+  const choices = Array.from(get('pick').querySelectorAll('button'));
+  const first = {
+    time:get('time').textContent, title:get('title').textContent,
+    why:get('why').textContent, outcome:get('outcome').textContent,
+    round:0, due:'12:00:01', logs:[]
+  };
+  const sent = {
+    time:'12:00:01', title:'Kafka 确认首次写入',
+    why:'假设确认与受理发生在同一秒。生产者收到确认后将轮次从 0 改为 1，剩余次数减 1，按确认时间加 30 秒计算下次调度时间。',
+    outcome:'Kafka 已接收第 1 轮事件。业务仍为 SENDING，任务仍为 PENDING_RETRY。',
+    round:1, due:'12:00:31', logs:[]
+  };
+  const call = {
+    ...sent, time:'12:00:03', title:'消费者首次调用邮件通道',
+    why:'加锁核对任务 901、邮件 701 和第 1 轮。有效期、目标、标签和接收规则均通过。先提交本轮 SENDING 日志，再在事务外调用通道。',
+    outcome:'同一组 (task_id, publish_no) 只能创建一条日志。重复消费这一轮不会再调用通道。',
+    logs:['SENDING']
+  };
+  const failed = {
+    ...call, time:'12:00:04', title:'通道明确未接收，允许重试',
+    why:'消费者把第 1 轮日志改为 FAIL，保存脱敏错误，更新实际调用时间、重试统计和通道。业务仍在等待投递。',
+    outcome:'本次调用失败。消费者保留任务，既不再扣次数，也不改调度时间。', tone:'warn', logs:['FAIL']
+  };
+  const retry = [first,sent,call,failed,{
+    ...failed, time:'12:00:30', title:'扫描时还差 1 秒',
+    why:'12:00:10、12:00:20、12:00:30 三次扫描都早于 12:00:31。查询要求 send_time 严格小于当前时间。',
+    outcome:'任务到期后要等下一次扫描。12:00:31 没有扫描，通道也没有新调用。',tone:''
+  },{
+    ...failed, time:'12:00:40', title:'首次扫到到期任务，第 2 轮写入成功',
+    why:'Temporal 触发的扫描程序找到任务 901。加锁复核后，消息仍有效且剩 1 次发布机会。假设 Kafka 在本秒确认，轮次增为 2，下次调度时间改为 12:01:10。',
+    outcome:'剩余 0 次表示无法再发布。消费者仍可处理已确认的第 2 轮。',tone:'',round:2,due:'12:01:10'
+  },{
+    time:'12:00:41', title:'第 2 轮调用成功，通道已接收',
+    why:'消费者再次复核接收规则，先提交第 2 轮日志，再调用通道。通道接收后，同一事务更新业务状态和本轮日志，记录通道消息 ID 并删除任务。',
+    outcome:'SUCCESS 表示通道已接收。是否到达 U17 的收件箱仍需另行确认。',tone:'ok',
+    status:'SUCCESS',logs:['FAIL','SUCCESS']
+  }];
+  const unknown = [first,sent,call,{
+    ...call, time:'12:00:08', title:'尚未拿到通道结果',
+    why:'假设此刻调用尚未超时。重复消费时发现本轮已有 SENDING 日志，不能重复发送，也不能提前判为失败。',
+    outcome:'等待原调用结果。调用超时后应先核实通道是否已经接收。'
+  },{
+    time:'12:00:25', title:'超时后仍无法核实，停止发送并告警',
+    why:'假设此刻已完成超时核查，具体时间仅作示例。原通道无法按同一业务幂等键去重，再发可能导致用户收到两封邮件。',
+    outcome:'记录 20105 并告警。业务最终失败，原调用是否已被通道接收仍未知。',tone:'warn',
+    status:'FAIL',logs:['FAIL']
+  }];
+  const closed = [first,sent,{
+    ...sent, time:'12:00:02', title:'U17 关闭此类邮件的接收偏好',
+    why:'偏好变更发生在服务受理之后、消费发送之前。此时第 1 轮事件已写入 Kafka，消费者还没有调用邮件通道。',
+    outcome:'受理时通过了检查。真正发送前，消费者还要读取最新规则。'
+  },{
+    time:'12:00:03', title:'发送前复核发现用户拒收',
+    why:'消费者在创建本轮日志之前查到最新偏好。同一事务将业务状态改为 FAIL，保存拒收原因并删除任务 901。',
+    outcome:'失败原因是“用户设置为不接收”。没有调用通道，也没有生成通道日志。',tone:'warn',
+    status:'FAIL',logs:[]
+  }];
+  const backlog = [first,sent,{
+    ...sent, time:'12:00:40', title:'消费者暂停，扫描程序仍能发布第 2 轮',
+    why:'从受理起就没有消费者处理通知邮件。第 1 轮到期且没有通道尝试，扫描程序复核后发布第 2 轮，Kafka 再次确认。',
+    outcome:'两次发布已用完，实际通道调用仍为 0。当前轮次仍有消费机会。',tone:'warn',
+    round:2, due:'12:01:10'
+  },{
+    time:'12:01:10', title:'时间刚好相等，本次扫描跳过',
+    why:'扫描条件为 send_time < 当前时刻。任务仍然有效，若此刻恢复消费，可在复核通过后处理第 2 轮。',
+    outcome:'剩余次数限制再次发布，不能用来拦截当前轮消费。',tone:'warn',
+    round:2, due:'12:01:10',logs:[]
+  },{
+    time:'12:01:20', title:'到期复核，发布机会耗尽',
+    why:'消费者仍暂停，任务已到期且没有待核实的通道尝试。按原案记录 20106，并在同一事务删除任务 901。',
+    outcome:'没有调用服务商，也没有通道失败日志。失败原因是发布机会耗尽。',tone:'warn',
+    status:'FAIL',logs:[]
+  },{
+    time:'12:01:25', title:'消费者恢复，两个旧事件都跳过',
+    why:'任务已经删除，不能再用旧事件触发发送。若产品要求保留独立的调用机会，应在耗尽之前调整调度和记录方式。',
+    outcome:'第 1、2 轮都得到队列确认，服务商实际收到 0 次请求。两种承诺的差异见图 11A。',tone:'warn',
+    status:'FAIL',logs:[]
+  }];
+  const paths = [retry,unknown,closed,backlog];
+  let selected = 0, position = 0;
+  function render(){
+    const path = paths[selected], step = path[position];
+    choices.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===selected)));
+    get('count').textContent = '第 ' + (position+1) + ' / ' + path.length + ' 步';
+    get('prev').disabled = position===0;
+    get('next').disabled = position===path.length-1;
+    for(const key of ['time','title','why','outcome']) get(key).textContent = step[key];
+    get('status').textContent = step.status || 'SENDING';
+    get('status').dataset.tone = step.status ? step.tone : '';
+    get('outcome').dataset.tone = step.tone || '';
+    get('retries').textContent = Math.max(0,step.logs.length-1);
+    get('active').hidden = !!step.status;
+    get('removed').hidden = !step.status;
+    if(!step.status){
+      get('round').textContent = step.round;
+      get('left').textContent = 2-step.round;
+      get('due').textContent = step.due;
+    }
+    get('calls').textContent = '累计调用 ' + step.logs.length + ' 次';
+    const logs = get('logs');
+    logs.textContent = '';
+    if(!step.logs.length){
+      const note = document.createElement('div');
+      note.className = 'rp-note';
+      note.textContent = '暂无通道日志。';
+      logs.appendChild(note);
+    }
+    step.logs.forEach((status,i)=>{
+      const line = document.createElement('div');
+      line.className = 'rp-pair';
+      line.textContent = '第 ' + (i+1) + ' 轮 · send_status';
+      const result = document.createElement('span');
+      result.className = 'rp-value';
+      result.textContent = status;
+      result.dataset.tone = status==='FAIL' ? 'warn' : status==='SUCCESS' ? 'ok' : '';
+      line.appendChild(result);
+      logs.appendChild(line);
+    });
+  }
+  choices.forEach((button,index)=>button.addEventListener('click',()=>{
+    selected=index; position=0; render();
+  }));
+  get('prev').addEventListener('click',()=>{if(position>0){position--;render();}});
+  get('next').addEventListener('click',()=>{if(position<paths[selected].length-1){position++;render();}});
+  render();
+  get('pick').hidden = false;
+  get('nav').hidden = false;
+})();
+</script>
+</section>

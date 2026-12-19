@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000" role="img"><title>邮件 701 的内容和发送资格，各由什么数据决定？</title><desc>左侧实线表示按键引用，右侧虚线表示按条件匹配。图中只列出本例需要的选择条件，账户级偏好仍待 D1 确认。</desc><defs>
+<marker id="a102e41" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#102e41"/></marker>
+<marker id="a455e70" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#455e70"/></marker>
+<marker id="a00685f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#00685f"/></marker>
+<marker id="a224f99" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#224f99"/></marker>
+<marker id="a994013" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#994013"/></marker>
+<marker id="a6a4598" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#6a4598"/></marker>
+<marker id="acbd9df" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#cbd9df"/></marker>
+</defs>
+<rect x="0" y="0" width="1440" height="1000" rx="0" fill="white" stroke="none" stroke-width="1.5"/>
+<rect x="42" y="34" width="56" height="36" rx="8" fill="#102e41" stroke="none" stroke-width="1.5"/>
+<text x="70" y="60" fill="white" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="700" text-anchor="middle">07A</text>
+<text x="116" y="60" fill="#00685f" font-size="23" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="start">数据架构  /  内容与准入</text>
+<text x="1394" y="59" fill="#455e70" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="550" text-anchor="end">用例推导  ·  T05–T13</text>
+<text x="44" y="123" fill="#102e41" font-size="37" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="700" text-anchor="start">邮件 701 的内容和发送资格，各由什么数据决定？</text>
+<path d="M44,929 L1396,929" stroke="#cbd9df" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+<text x="46" y="972" fill="#455e70" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="start">左侧实线表示按键引用，右侧虚线表示按条件匹配。图中只列出本例需要的选择条件，账户级偏好仍待 D1 确认。</text>
+<rect x="44" y="165" width="650" height="730" rx="16" fill="white" stroke="#224f99" stroke-width="2"/>
+<text x="64" y="199" fill="#224f99" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="start">A8    取哪份正文和页脚？</text>
+<rect x="716" y="165" width="680" height="730" rx="16" fill="white" stroke="#00685f" stroke-width="2"/>
+<text x="736" y="199" fill="#00685f" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="start">A6 提供选择，A7 判断这次能否发送</text>
+<rect x="66" y="228" width="293" height="115" rx="12" fill="#e7effe" stroke="none" stroke-width="1.5"/>
+<text x="212.5" y="263.98" fill="#224f99" font-size="22" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">T05   模板</text>
+<text x="212.5" y="292.98" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">提现成功 · 第 3 版</text>
+<text x="212.5" y="321.98" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">item_id = 301</text>
+<rect x="379" y="228" width="293" height="115" rx="12" fill="#e7effe" stroke="none" stroke-width="1.5"/>
+<text x="525.5" y="263.98" fill="#224f99" font-size="22" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">T06   布局</text>
+<text x="525.5" y="292.98" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">按账户类型选布局</text>
+<text x="525.5" y="321.98" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">item_id = 401</text>
+<path d="M212,343 L212,414" stroke="#224f99" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#a224f99)"/>
+<rect x="119.5" y="365" width="185" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="212" y="385" fill="#224f99" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">item_id → id</text>
+<path d="M525,343 L525,414" stroke="#224f99" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#a224f99)"/>
+<rect x="432.5" y="365" width="185" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="525" y="385" fill="#224f99" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">item_id → id</text>
+<rect x="66" y="415" width="606" height="100" rx="12" fill="#e7effe" stroke="none" stroke-width="1.5"/>
+<text x="369" y="454" fill="#224f99" font-size="23" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="660" text-anchor="middle">T07   多语言条目</text>
+<text x="212" y="490" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">条目 301 · 正文</text>
+<text x="525" y="490" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">条目 401 · 布局</text>
+<path d="M212,515 L212,583" stroke="#224f99" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#a224f99)"/>
+<rect x="107.0" y="535" width="210" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="212" y="555" fill="#224f99" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">1 项可有多种语言</text>
+<path d="M525,515 L525,583" stroke="#224f99" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#a224f99)"/>
+<rect x="420.0" y="535" width="210" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="525" y="555" fill="#224f99" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">1 项可有多种语言</text>
+<rect x="66" y="584" width="606" height="133" rx="12" fill="#e7effe" stroke="none" stroke-width="1.5"/>
+<text x="369" y="622" fill="#224f99" font-size="22" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="660" text-anchor="middle">T08   译文   (item_id, locale)</text>
+<text x="212" y="661" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">301 / zh-CN  ·  中文正文</text>
+<text x="212" y="693" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">301 / en-US  ·  英文正文</text>
+<text x="525" y="661" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">401 / zh-CN  ·  中文页脚</text>
+<text x="525" y="693" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">401 / en-US  ·  英文页脚</text>
+<rect x="66" y="748" width="606" height="120" rx="12" fill="#fff0e0" stroke="none" stroke-width="1.5"/>
+<text x="369.0" y="786.14" fill="#994013" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">本次选择 301 中文正文和 401 中文页脚</text>
+<text x="369.0" y="815.14" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">若原地更新译文，原 ID 将读到新内容。</text>
+<text x="369.0" y="844.14" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">要稳定重试，须固定完整快照或不可变版本。</text>
+<rect x="738" y="228" width="266" height="104" rx="12" fill="#e0f4ed" stroke="none" stroke-width="1.5"/>
+<text x="871.0" y="273.14" fill="#00685f" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">T09   业务分类</text>
+<text x="871.0" y="301.14" fill="#102e41" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">二级分类 ID</text>
+<rect x="1110" y="228" width="265" height="104" rx="12" fill="#edf2f6" stroke="none" stroke-width="1.5"/>
+<text x="1242.5" y="272.46" fill="#455e70" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">资金提醒</text>
+<text x="1242.5" y="300.46" fill="#102e41" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">它属于哪类通知？</text>
+<path d="M1004,280 L1110,280" stroke="#00685f" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<rect x="1025.0" y="266" width="64" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="1057" y="286" fill="#00685f" font-size="17" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">匹配</text>
+<rect x="738" y="360" width="266" height="104" rx="12" fill="#e0f4ed" stroke="none" stroke-width="1.5"/>
+<text x="871.0" y="405.14" fill="#00685f" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">T10   个人偏好 · A6</text>
+<text x="871.0" y="433.14" fill="#102e41" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">用户、分类、消息类型</text>
+<rect x="1110" y="360" width="265" height="104" rx="12" fill="#edf2f6" stroke="none" stroke-width="1.5"/>
+<text x="1242.5" y="404.46" fill="#455e70" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">U17 × 资金提醒 × 邮件</text>
+<text x="1242.5" y="432.46" fill="#102e41" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">允许、拒收或读取异常</text>
+<path d="M1004,412 L1110,412" stroke="#00685f" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<rect x="1025.0" y="398" width="64" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="1057" y="418" fill="#00685f" font-size="17" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">匹配</text>
+<rect x="738" y="492" width="266" height="104" rx="12" fill="#e0f4ed" stroke="none" stroke-width="1.5"/>
+<text x="871.0" y="537.14" fill="#00685f" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">T11   限流配置</text>
+<text x="871.0" y="565.14" fill="#102e41" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">范围、窗口秒数、上限</text>
+<rect x="1110" y="492" width="265" height="104" rx="12" fill="#edf2f6" stroke="none" stroke-width="1.5"/>
+<text x="1242.5" y="536.46" fill="#455e70" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">本窗口的实际次数</text>
+<text x="1242.5" y="564.46" fill="#102e41" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">按配置与邮箱查 Redis</text>
+<path d="M1004,544 L1110,544" stroke="#00685f" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<rect x="1025.0" y="530" width="64" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="1057" y="550" fill="#00685f" font-size="17" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">匹配</text>
+<rect x="738" y="624" width="266" height="104" rx="12" fill="#e0f4ed" stroke="none" stroke-width="1.5"/>
+<text x="871.0" y="669.14" fill="#00685f" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">T12   目标标签</text>
+<text x="871.0" y="697.14" fill="#102e41" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">目标类型、目标、标签集</text>
+<rect x="1110" y="624" width="265" height="104" rx="12" fill="#edf2f6" stroke="none" stroke-width="1.5"/>
+<text x="1242.5" y="668.46" fill="#455e70" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">本次邮箱与域名</text>
+<text x="1242.5" y="696.46" fill="#102e41" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">查当前限制</text>
+<path d="M1004,676 L1110,676" stroke="#00685f" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<rect x="1025.0" y="662" width="64" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="1057" y="682" fill="#00685f" font-size="17" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">匹配</text>
+<path d="M871,728 L871,773" stroke="#00685f" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<rect x="738" y="774" width="637" height="94" rx="12" fill="#f1ebfc" stroke="none" stroke-width="1.5"/>
+<text x="1056.5" y="814.14" fill="#6a4598" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">T13   标签变更历史</text>
+<text x="1056.5" y="842.14" fill="#102e41" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">按同一目标查添加与移除。仅凭当前值无法解释昨天的限制。</text>
+</svg>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="930" viewBox="0 0 1440 930" role="img"><title>一笔已受理的请求可以拆出多条消息，每条只有一个当前状态</title><desc>连线标明基数。虚线表示历史标识，不要求任务行永久存在。邮件与推送使用各自的物理主表、状态表和日志表。</desc><defs>
+<marker id="a102e41" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#102e41"/></marker>
+<marker id="a455e70" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#455e70"/></marker>
+<marker id="a00685f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#00685f"/></marker>
+<marker id="a224f99" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#224f99"/></marker>
+<marker id="a994013" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#994013"/></marker>
+<marker id="a6a4598" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#6a4598"/></marker>
+<marker id="acbd9df" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#cbd9df"/></marker>
+</defs>
+<rect x="0" y="0" width="1440" height="930" rx="0" fill="white" stroke="none" stroke-width="1.5"/>
+<rect x="42" y="34" width="56" height="36" rx="8" fill="#102e41" stroke="none" stroke-width="1.5"/>
+<text x="70" y="60" fill="white" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="700" text-anchor="middle">07</text>
+<text x="116" y="60" fill="#00685f" font-size="23" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="start">数据架构  /  投递实体关系</text>
+<text x="1394" y="59" fill="#455e70" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="550" text-anchor="end">目标模型  ·  按原表约束还原</text>
+<text x="44" y="123" fill="#102e41" font-size="37" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="700" text-anchor="start">一笔已受理的请求可以拆出多条消息，每条只有一个当前状态</text>
+<path d="M44,859 L1396,859" stroke="#cbd9df" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+<text x="46" y="902" fill="#455e70" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="start">连线标明基数。虚线表示历史标识，不要求任务行永久存在。邮件与推送使用各自的物理主表、状态表和日志表。</text>
+<rect x="42" y="175" width="348" height="125" rx="12" fill="#e7effe" stroke="none" stroke-width="1.5"/>
+<text x="216.0" y="216.66" fill="#224f99" font-size="24" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">邮件请求</text>
+<text x="216.0" y="245.66" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">biz_name + biz_id</text>
+<text x="216.0" y="274.65999999999997" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">一封邮件</text>
+<rect x="42" y="372" width="348" height="126" rx="12" fill="#e7effe" stroke="none" stroke-width="1.5"/>
+<text x="216.0" y="414.16" fill="#224f99" font-size="24" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">推送请求</text>
+<text x="216.0" y="443.16" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">同一业务键，按绑定记录拆分</text>
+<text x="216.0" y="472.16" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">目标集合在受理时确定</text>
+<rect x="42" y="573" width="348" height="129" rx="12" fill="#e7effe" stroke="none" stroke-width="1.5"/>
+<text x="216.0" y="616.32" fill="#224f99" font-size="23" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">设备绑定</text>
+<text x="216.0" y="645.32" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">push_device_id 指向绑定行</text>
+<text x="216.0" y="674.32" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">多次推送可引用同一行</text>
+<rect x="529" y="190" width="369" height="519" rx="16" fill="white" stroke="#00685f" stroke-width="2"/>
+<text x="549" y="224" fill="#00685f" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="start">消息主记录   /   二选一</text>
+<rect x="552" y="262" width="323" height="139" rx="12" fill="#e0f4ed" stroke="none" stroke-width="1.5"/>
+<text x="713.5" y="309.32" fill="#00685f" font-size="23" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">邮件主记录</text>
+<text x="713.5" y="339.32" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">notify_mail_record.id</text>
+<text x="713.5" y="369.32" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">例  EMAIL / 701</text>
+<rect x="552" y="447" width="323" height="147" rx="12" fill="#e0f4ed" stroke="none" stroke-width="1.5"/>
+<text x="713.5" y="498.32" fill="#00685f" font-size="23" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">推送主记录</text>
+<text x="713.5" y="528.3199999999999" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">notify_push_record.id</text>
+<text x="713.5" y="558.3199999999999" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">例  PUSH / 801、802</text>
+<text x="713" y="652" fill="#00685f" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="650" text-anchor="middle">类型与 ID 共同定位消息</text>
+<path d="M390,239 L455,239 L455,333 L549,333" stroke="#224f99" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#a224f99)"/>
+<rect x="406.5" y="262" width="97" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="455" y="282" fill="#224f99" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">1 ∶ 1</text>
+<path d="M390,435 L452,435 L452,490 L549,490" stroke="#224f99" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#a224f99)"/>
+<rect x="401.0" y="435" width="100" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="451" y="455" fill="#224f99" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">1 ∶ N</text>
+<path d="M390,640 L450,640 L450,551 L548,551" stroke="#224f99" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#a224f99)"/>
+<rect x="398.5" y="574" width="101" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="449" y="594" fill="#224f99" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">1 ∶ 0..N</text>
+<rect x="1043" y="170" width="354" height="141" rx="12" fill="#e0f4ed" stroke="none" stroke-width="1.5"/>
+<text x="1220.0" y="220.66" fill="#00685f" font-size="24" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">当前状态</text>
+<text x="1220.0" y="248.66" fill="#102e41" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">record_id 唯一</text>
+<text x="1220.0" y="276.65999999999997" fill="#102e41" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">send_status、实际重试数</text>
+<path d="M898,240 L1040,240" stroke="#00685f" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+<rect x="912.5" y="209" width="115" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="970" y="229" fill="#00685f" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">1 ∶ 1</text>
+<rect x="1043" y="375" width="354" height="141" rx="12" fill="#f1ebfc" stroke="none" stroke-width="1.5"/>
+<text x="1220.0" y="425.66" fill="#6a4598" font-size="24" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">活动任务</text>
+<text x="1220.0" y="453.66" fill="#102e41" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">message_type + message_id 唯一</text>
+<text x="1220.0" y="481.66" fill="#102e41" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">task_id、publish_no、剩余次数</text>
+<path d="M898,445 L1040,445" stroke="#6a4598" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+<rect x="912.5" y="414" width="115" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="970" y="434" fill="#6a4598" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">1 ∶ 0..1</text>
+<rect x="1043" y="586" width="354" height="141" rx="12" fill="#e9eff3" stroke="none" stroke-width="1.5"/>
+<text x="1220.0" y="636.66" fill="#102e41" font-size="24" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">通道调用日志</text>
+<text x="1220.0" y="664.66" fill="#102e41" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">按 record_id 关联消息</text>
+<text x="1220.0" y="692.66" fill="#102e41" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">task_id + publish_no 唯一</text>
+<path d="M898,656 L1040,656" stroke="#102e41" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+<rect x="912.5" y="625" width="115" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="970" y="645" fill="#102e41" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">1 ∶ 0..N</text>
+<path d="M1220,516 L1220,586" stroke="#455e70" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<rect x="1117.5" y="537" width="207" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="1221" y="557" fill="#455e70" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">历史任务号与轮次</text>
+<rect x="42" y="767" width="1355" height="72" rx="12" fill="#fff0e0" stroke="none" stroke-width="1.5"/>
+<text x="720" y="812" fill="#994013" font-size="22" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="640" text-anchor="middle">成功后保留消息、状态与日志，删除活动任务。人工重试沿用消息 ID，创建新的任务 ID。</text>
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1040" viewBox="0 0 1440 1040" role="img"><title>回执丢在哪一段，决定了恢复时可以重做什么</title><desc>A—D 是各自独立的本地事务。实线表示请求，虚线表示结果。第 1 轮仅演示正常顺序，消息先于 B 到达时要让出锁。</desc><defs>
+<marker id="a102e41" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#102e41"/></marker>
+<marker id="a455e70" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#455e70"/></marker>
+<marker id="a00685f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#00685f"/></marker>
+<marker id="a224f99" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#224f99"/></marker>
+<marker id="a994013" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#994013"/></marker>
+<marker id="a6a4598" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#6a4598"/></marker>
+<marker id="acbd9df" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#cbd9df"/></marker>
+</defs>
+<rect x="0" y="0" width="1440" height="1040" rx="0" fill="white" stroke="none" stroke-width="1.5"/>
+<rect x="42" y="34" width="56" height="36" rx="8" fill="#102e41" stroke="none" stroke-width="1.5"/>
+<text x="70" y="60" fill="white" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="700" text-anchor="middle">10</text>
+<text x="116" y="60" fill="#00685f" font-size="23" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="start">技术时序  /  一封邮件的提交点</text>
+<text x="1394" y="59" fill="#455e70" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="550" text-anchor="end">邮件与推送共用  ·  以单封邮件为例</text>
+<text x="44" y="123" fill="#102e41" font-size="37" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="700" text-anchor="start">回执丢在哪一段，决定了恢复时可以重做什么</text>
+<path d="M44,969 L1396,969" stroke="#cbd9df" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+<text x="46" y="1012" fill="#455e70" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="start">A—D 是各自独立的本地事务。实线表示请求，虚线表示结果。第 1 轮仅演示正常顺序，消息先于 B 到达时要让出锁。</text>
+<rect x="41" y="167" width="250" height="60" rx="12" fill="#e7effe" stroke="none" stroke-width="1.5"/>
+<text x="166" y="206" fill="#224f99" font-size="23" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="660" text-anchor="middle">接入与发布</text>
+<path d="M166,227 L166,944" stroke="#cbd9df" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<rect x="319" y="167" width="250" height="60" rx="12" fill="#e9eff3" stroke="none" stroke-width="1.5"/>
+<text x="444" y="206" fill="#102e41" font-size="23" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="660" text-anchor="middle">关系数据库</text>
+<path d="M444,227 L444,944" stroke="#cbd9df" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<rect x="597" y="167" width="250" height="60" rx="12" fill="#f1ebfc" stroke="none" stroke-width="1.5"/>
+<text x="722" y="206" fill="#6a4598" font-size="23" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="660" text-anchor="middle">Kafka</text>
+<path d="M722,227 L722,944" stroke="#cbd9df" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<rect x="875" y="167" width="250" height="60" rx="12" fill="#e0f4ed" stroke="none" stroke-width="1.5"/>
+<text x="1000" y="206" fill="#00685f" font-size="23" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="660" text-anchor="middle">消费执行</text>
+<path d="M1000,227 L1000,944" stroke="#cbd9df" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<rect x="1153" y="167" width="250" height="60" rx="12" fill="#fff0e0" stroke="none" stroke-width="1.5"/>
+<text x="1278" y="206" fill="#994013" font-size="23" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="660" text-anchor="middle">通道</text>
+<path d="M1278,227 L1278,944" stroke="#cbd9df" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<path d="M166,285 L444,285" stroke="#224f99" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#a224f99)"/>
+<rect x="186.5" y="255" width="237" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="305" y="275" fill="#224f99" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">A   邮件、状态、任务</text>
+<path d="M444,342 L166,342" stroke="#102e41" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#a102e41)"/>
+<rect x="193.0" y="312" width="224" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="305" y="332" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">已提交，可返回受理</text>
+<path d="M166,405 L722,405" stroke="#224f99" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#a224f99)"/>
+<rect x="285.5" y="375" width="317" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="444" y="395" fill="#224f99" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">发布任务 901 的第 1 轮事件</text>
+<path d="M722,464 L166,464" stroke="#6a4598" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#a6a4598)"/>
+<rect x="323.5" y="434" width="241" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="444" y="454" fill="#6a4598" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">Broker 确认已写入</text>
+<path d="M166,526 L444,526" stroke="#224f99" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#a224f99)"/>
+<rect x="177.0" y="496" width="256" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="305" y="516" fill="#224f99" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">B   校验旧轮次，推进至 1</text>
+<path d="M722,582 L1000,582" stroke="#6a4598" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#a6a4598)"/>
+<rect x="783.0" y="552" width="156" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="861" y="572" fill="#6a4598" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">交付事件</text>
+<path d="M1000,642 L444,642" stroke="#00685f" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#a00685f)"/>
+<rect x="539.0" y="612" width="366" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="722" y="632" fill="#00685f" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">C   复核任务与偏好，登记本轮调用</text>
+<path d="M444,690 L1000,690" stroke="#102e41" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#a102e41)"/>
+<rect x="545.0" y="660" width="354" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="722" y="680" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">日志提交成功，取得本轮调用权</text>
+<path d="M1000,747 L1278,747" stroke="#00685f" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#a00685f)"/>
+<rect x="1034.5" y="717" width="209" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="1139" y="737" fill="#00685f" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">事务外发送邮件</text>
+<path d="M1278,802 L1000,802" stroke="#994013" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#a994013)"/>
+<rect x="1024.0" y="772" width="230" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="1139" y="792" fill="#994013" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">已接收及通道消息号</text>
+<path d="M1000,865 L444,865" stroke="#00685f" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#a00685f)"/>
+<rect x="549.5" y="835" width="345" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="722" y="855" fill="#00685f" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">D   更新日志与状态，删除任务</text>
+<path d="M1000,926 L722,926" stroke="#6a4598" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#a6a4598)"/>
+<rect x="770.5" y="896" width="181" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="861" y="916" fill="#6a4598" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">提交消费位点</text>
+<rect x="815" y="270" width="549" height="114" rx="12" fill="#e7effe" stroke="none" stroke-width="1.5"/>
+<text x="1089.5" y="319.98" fill="#224f99" font-size="22" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">A 提交后进程退出</text>
+<text x="1089.5" y="348.98" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">扫描任务可以恢复首发</text>
+<rect x="789" y="410" width="575" height="111" rx="12" fill="#f1ebfc" stroke="none" stroke-width="1.5"/>
+<text x="1076.5" y="458.48" fill="#6a4598" font-size="22" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">Kafka 确认与 B 无法一起提交</text>
+<text x="1076.5" y="487.48" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">B 失败允许同一轮重复出现</text>
+<rect x="51" y="715" width="544" height="118" rx="12" fill="#fff0e0" stroke="none" stroke-width="1.5"/>
+<text x="323.0" y="766.98" fill="#994013" font-size="22" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">C 已提交但 D 没有结果</text>
+<text x="323.0" y="795.98" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">先核实原通道，禁止直接重发</text>
+</svg>

@@ -1,0 +1,40 @@
+<section id="capmap" aria-label="按业务能力查应用模块" hidden>
+  <style>
+    #capmap{padding:clamp(14px,2.3vw,26px);border:1px solid var(--line);border-radius:12px;background:#f6f9fa;font-size:15px;line-height:1.7}
+    #capmap h4{margin:0 0 12px;font-size:17px}
+    #capmap .choices,#capmap .owners{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+    #capmap .choices button{text-align:left;min-height:46px;font-weight:600;line-height:1.4;padding:8px 10px}
+    #capmap .choices button[aria-pressed=true]{color:#fff;background:var(--ink);border-color:var(--ink)}
+    #capmap .owners{grid-template-columns:repeat(4,minmax(0,1fr));margin:20px 0 12px}
+    #capmap .owners div{background:#eaf0f2;border-radius:8px;padding:10px 11px;color:#526877;font-weight:600}
+    #capmap .owners small{display:block;font-size:12px;font-weight:500}
+    #capmap .owners [data-role=primary]{background:#d6f1e5;color:#00594e}
+    #capmap .owners [data-role=support]{background:#e1ebff;color:#214d91}
+    #capmap p{margin:8px 0}
+    #capmap b{margin-right:12px}
+    #capmap .example{padding:11px 14px;background:#fff;border-left:3px solid var(--accent)}
+    #capmap footer{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:14px;margin-top:16px}
+    #capmap footer button{padding:5px 10px}
+    @media(max-width:760px){
+      #capmap .choices,#capmap .owners{grid-template-columns:repeat(2,minmax(0,1fr));font-size:14px}
+      #capmap .choices button{padding:8px;text-wrap:balance}
+      #capmap .owners div{padding:8px}
+    }
+    @media screen{#capmap.folded + .tbl{display:none}}
+    @media print{#capmap{display:none}}
+    @media(max-width:360px){#capmap .choices button{font-size:13px;padding:5px}#capmap footer{gap:6px 10px;font-size:13px}}
+  </style>
+  <h4>选择一项业务能力，查看八个模块如何分工</h4>
+  <div class="choices" role="group" aria-label="业务能力"></div>
+  <div aria-live="polite" aria-atomic="true">
+    <div class="owners"></div>
+    <p><b>主责</b><span class="primary"></span></p>
+    <p><b>协作</b><span class="support"></span></p>
+    <p class="example"></p>
+  </div>
+  <footer>
+    <button type="button" aria-controls="all-capabilities" aria-expanded="false">展开完整对照表</button>
+    <a href="#fig03">回看图 03</a>
+    <a href="#fig05">回看图 05</a>
+  </footer>
+</section>

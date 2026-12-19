@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="960" viewBox="0 0 1440 960" role="img"><title>发送状态只有三种，结果未知需要单独解释</title><desc>实线为状态转换，虚线为核查说明。20105 仅表示停止自动投递，仍不确定通道是否接收。人工重试须排除重复风险。</desc><defs>
+<marker id="a102e41" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#102e41"/></marker>
+<marker id="a455e70" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#455e70"/></marker>
+<marker id="a00685f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#00685f"/></marker>
+<marker id="a224f99" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#224f99"/></marker>
+<marker id="a994013" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#994013"/></marker>
+<marker id="a6a4598" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#6a4598"/></marker>
+<marker id="acbd9df" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#cbd9df"/></marker>
+</defs>
+<rect x="0" y="0" width="1440" height="960" rx="0" fill="white" stroke="none" stroke-width="1.5"/>
+<rect x="42" y="34" width="56" height="36" rx="8" fill="#102e41" stroke="none" stroke-width="1.5"/>
+<text x="70" y="60" fill="white" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="700" text-anchor="middle">11</text>
+<text x="116" y="60" fill="#00685f" font-size="23" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="start">技术架构  /  消息状态与任务生命周期</text>
+<text x="1394" y="59" fill="#455e70" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="550" text-anchor="end">原文状态  ·  核查与重试条件</text>
+<text x="44" y="123" fill="#102e41" font-size="37" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="700" text-anchor="start">发送状态只有三种，结果未知需要单独解释</text>
+<path d="M44,889 L1396,889" stroke="#cbd9df" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+<text x="46" y="932" fill="#455e70" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="start">实线为状态转换，虚线为核查说明。20105 仅表示停止自动投递，仍不确定通道是否接收。人工重试须排除重复风险。</text>
+<rect x="57" y="337" width="264" height="134" rx="12" fill="#e7effe" stroke="none" stroke-width="1.5"/>
+<text x="189.0" y="397.16" fill="#224f99" font-size="24" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">新委托</text>
+<text x="189.0" y="427.16" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">校验通过</text>
+<path d="M321,405 L510,405" stroke="#224f99" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#a224f99)"/>
+<rect x="332.5" y="371" width="163" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="414" y="391" fill="#224f99" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">受理并建任务</text>
+<rect x="515" y="320" width="397" height="166" rx="12" fill="#e0f4ed" stroke="none" stroke-width="1.5"/>
+<text x="713.5" y="381.52" fill="#00685f" font-size="28" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">SENDING</text>
+<text x="713.5" y="412.52" fill="#102e41" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">消息已受理，仍需处理</text>
+<text x="713.5" y="443.52" fill="#102e41" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">有且仅有 1 个活动任务</text>
+<path d="M574,320 L574,195 L855,195 L855,316" stroke="#00685f" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#a00685f)"/>
+<rect x="590.0" y="178" width="246" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="713" y="198" fill="#00685f" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">通道明确可重试</text>
+<text x="714" y="244" fill="#455e70" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">记录本轮失败，保留任务</text>
+<text x="714" y="277" fill="#455e70" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">到期且有余量再发布</text>
+<rect x="1103" y="178" width="290" height="136" rx="12" fill="#e0f4ed" stroke="none" stroke-width="1.5"/>
+<text x="1248.0" y="224.84" fill="#00685f" font-size="26" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">SUCCESS</text>
+<text x="1248.0" y="254.84" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">通道已接收</text>
+<text x="1248.0" y="284.84000000000003" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">删除当前任务</text>
+<path d="M912,365 L978,365 L978,246 L1099,246" stroke="#00685f" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#a00685f)"/>
+<rect x="900.5" y="280" width="171" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="986" y="300" fill="#00685f" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">接收证据确立</text>
+<rect x="1103" y="502" width="290" height="137" rx="12" fill="#fff0e0" stroke="none" stroke-width="1.5"/>
+<text x="1248.0" y="549.34" fill="#994013" font-size="26" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">FAIL</text>
+<text x="1248.0" y="579.34" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">本次投递已终止</text>
+<text x="1248.0" y="609.34" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">记录原因并删任务</text>
+<path d="M912,446 L987,446 L987,570 L1099,570" stroke="#994013" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#a994013)"/>
+<rect x="892.5" y="484" width="181" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="983" y="504" fill="#994013" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">拒收、过期等</text>
+<path d="M1246,639 L1246,705 L770,705 L770,490" stroke="#224f99" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#a224f99)"/>
+<rect x="796.5" y="690" width="421" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="1007" y="710" fill="#224f99" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">符合条件且获授权，原消息另建新任务</text>
+<rect x="55" y="547" width="584" height="152" rx="12" fill="#f1ebfc" stroke="none" stroke-width="1.5"/>
+<text x="347.0" y="600.82" fill="#6a4598" font-size="23" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">遇到调用结果未知</text>
+<text x="347.0" y="630.82" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">未到超时先等，超时后核实原通道</text>
+<text x="347.0" y="660.82" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">若已确认，回到对应的接收或失败分支</text>
+<path d="M601,486 L601,544" stroke="#6a4598" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#a6a4598)"/>
+<rect x="53" y="760" width="664" height="100" rx="12" fill="#f1ebfc" stroke="none" stroke-width="1.5"/>
+<text x="385.0" y="802.98" fill="#6a4598" font-size="22" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">仍未知，有有效幂等保证</text>
+<text x="385.0" y="831.98" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">仅可在有效期内且有余量时以原键重试原通道</text>
+<rect x="741" y="760" width="653" height="100" rx="12" fill="#fff0e0" stroke="none" stroke-width="1.5"/>
+<text x="1067.5" y="802.98" fill="#994013" font-size="22" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">仍未知，无安全重试条件</text>
+<text x="1067.5" y="831.98" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">无原通道幂等保护时按 20105 终止并告警</text>
+</svg>

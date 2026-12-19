@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="890" viewBox="0 0 1440 890" role="img"><title>用户点了「发送验证码」，哪一步才算注册成功？</title><desc>实线为业务动作，虚线为反馈。示例只画通道接收后的正常路径，收件人为注册前用户。</desc><defs>
+<marker id="a102e41" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#102e41"/></marker>
+<marker id="a455e70" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#455e70"/></marker>
+<marker id="a00685f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#00685f"/></marker>
+<marker id="a224f99" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#224f99"/></marker>
+<marker id="a994013" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#994013"/></marker>
+<marker id="a6a4598" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#6a4598"/></marker>
+<marker id="acbd9df" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#cbd9df"/></marker>
+</defs>
+<rect x="0" y="0" width="1440" height="890" rx="0" fill="white" stroke="none" stroke-width="1.5"/>
+<rect x="42" y="34" width="56" height="36" rx="8" fill="#102e41" stroke="none" stroke-width="1.5"/>
+<text x="70" y="60" fill="white" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="700" text-anchor="middle">01</text>
+<text x="116" y="60" fill="#00685f" font-size="23" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="start">业务流程  /  注册验证码</text>
+<text x="1394" y="59" fill="#455e70" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="550" text-anchor="end">一期邮件  ·  注册场景</text>
+<text x="44" y="123" fill="#102e41" font-size="37" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="700" text-anchor="start">用户点了「发送验证码」，哪一步才算注册成功？</text>
+<path d="M44,819 L1396,819" stroke="#cbd9df" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+<text x="46" y="862" fill="#455e70" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="start">实线为业务动作，虚线为反馈。示例只画通道接收后的正常路径，收件人为注册前用户。</text>
+<rect x="51" y="167" width="250" height="60" rx="12" fill="#e9eff3" stroke="none" stroke-width="1.5"/>
+<text x="176" y="206" fill="#102e41" font-size="23" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="660" text-anchor="middle">注册用户</text>
+<path d="M176,227 L176,795" stroke="#cbd9df" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<rect x="408" y="167" width="250" height="60" rx="12" fill="#e7effe" stroke="none" stroke-width="1.5"/>
+<text x="533" y="206" fill="#224f99" font-size="23" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="660" text-anchor="middle">用户中心 UC</text>
+<path d="M533,227 L533,795" stroke="#cbd9df" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<rect x="774" y="167" width="250" height="60" rx="12" fill="#e0f4ed" stroke="none" stroke-width="1.5"/>
+<text x="899" y="206" fill="#00685f" font-size="23" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="660" text-anchor="middle">通知中心</text>
+<path d="M899,227 L899,795" stroke="#cbd9df" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<rect x="1135" y="167" width="250" height="60" rx="12" fill="#f1ebfc" stroke="none" stroke-width="1.5"/>
+<text x="1260" y="206" fill="#6a4598" font-size="23" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="660" text-anchor="middle">邮件服务商</text>
+<path d="M1260,227 L1260,795" stroke="#cbd9df" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<path d="M176,290 L533,290" stroke="#102e41" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#a102e41)"/>
+<rect x="252.0" y="260" width="204" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="354" y="280" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">① 提交注册邮箱</text>
+<path d="M533,360 L899,360" stroke="#224f99" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#a224f99)"/>
+<rect x="579.0" y="330" width="274" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="716" y="350" fill="#224f99" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">② 生成验证码，委托发送</text>
+<path d="M899,426 L533,426" stroke="#00685f" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#a00685f)"/>
+<rect x="570.0" y="396" width="292" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="716" y="416" fill="#00685f" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">③ 返回受理结果与邮件编号</text>
+<path d="M899,501 L1260,501" stroke="#00685f" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#a00685f)"/>
+<rect x="970.0" y="471" width="218" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="1079" y="491" fill="#00685f" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">④ 交给邮件服务商</text>
+<path d="M1260,569 L899,569" stroke="#6a4598" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#a6a4598)"/>
+<rect x="974.0" y="539" width="210" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="1079" y="559" fill="#6a4598" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">⑤ 确认接收邮件</text>
+<path d="M1260,637 L176,637" stroke="#6a4598" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#a6a4598)"/>
+<rect x="470.5" y="607" width="495" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="718" y="627" fill="#6a4598" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">⑥ 邮件到达收件箱，用户读到验证码（示例）</text>
+<path d="M176,713 L533,713" stroke="#102e41" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#a102e41)"/>
+<rect x="251.5" y="683" width="205" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="354" y="703" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">⑦ 用户提交验证码</text>
+<path d="M533,780 L176,780" stroke="#224f99" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#a224f99)"/>
+<rect x="189.0" y="750" width="330" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="354" y="770" fill="#224f99" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">⑧ 验码并满足注册条件后返回结果</text>
+<rect x="53" y="407" width="353" height="119" rx="12" fill="#e0f4ed" stroke="none" stroke-width="1.5"/>
+<text x="229.5" y="459.48" fill="#00685f" font-size="22" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">受理只证明接单</text>
+<text x="229.5" y="488.48" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">邮件可能尚未发出</text>
+<rect x="761" y="680" width="594" height="99" rx="12" fill="#fff0e0" stroke="none" stroke-width="1.5"/>
+<text x="1058.0" y="722.48" fill="#994013" font-size="22" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">边界检查</text>
+<text x="1058.0" y="751.48" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">通知中心没有用户读信或注册成功的证据</text>
+</svg>

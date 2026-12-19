@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="970" viewBox="0 0 1440 970" role="img"><title>只开邮件，哪些表现在要用，哪些可以后建？</title><desc>只数原案里的 21 张表。若本地还要存用户资料或人工操作审计，应另行设计。信箱游标只表达成员状态和处理进度。</desc><defs>
+<marker id="a102e41" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#102e41"/></marker>
+<marker id="a455e70" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#455e70"/></marker>
+<marker id="a00685f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#00685f"/></marker>
+<marker id="a224f99" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#224f99"/></marker>
+<marker id="a994013" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#994013"/></marker>
+<marker id="a6a4598" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#6a4598"/></marker>
+<marker id="acbd9df" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#cbd9df"/></marker>
+</defs>
+<rect x="0" y="0" width="1440" height="970" rx="0" fill="white" stroke="none" stroke-width="1.5"/>
+<rect x="42" y="34" width="56" height="36" rx="8" fill="#102e41" stroke="none" stroke-width="1.5"/>
+<text x="70" y="60" fill="white" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="700" text-anchor="middle">08A</text>
+<text x="116" y="60" fill="#00685f" font-size="23" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="start">数据架构  /  上线范围</text>
+<text x="1394" y="59" fill="#455e70" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="550" text-anchor="end">评审建议  ·  一期</text>
+<text x="44" y="123" fill="#102e41" font-size="37" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="700" text-anchor="start">只开邮件，哪些表现在要用，哪些可以后建？</text>
+<path d="M44,899 L1396,899" stroke="#cbd9df" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+<text x="46" y="942" fill="#455e70" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="start">只数原案里的 21 张表。若本地还要存用户资料或人工操作审计，应另行设计。信箱游标只表达成员状态和处理进度。</text>
+<rect x="44" y="170" width="300" height="135" rx="12" fill="#e0f4ed" stroke="none" stroke-width="1.5"/>
+<text x="194.0" y="213.98" fill="#00685f" font-size="22" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">T01–04</text>
+<text x="194.0" y="244.98" fill="#102e41" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">邮件与任务</text>
+<text x="194.0" y="275.98" fill="#102e41" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">4 张</text>
+<rect x="354" y="170" width="268" height="135" rx="12" fill="#e0f4ed" stroke="none" stroke-width="1.5"/>
+<text x="488.0" y="213.98" fill="#00685f" font-size="22" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">T05–08</text>
+<text x="488.0" y="244.98" fill="#102e41" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">模板与语言</text>
+<text x="488.0" y="275.98" fill="#102e41" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">4 张</text>
+<rect x="632" y="170" width="288" height="135" rx="12" fill="#e0f4ed" stroke="none" stroke-width="1.5"/>
+<text x="776.0" y="213.98" fill="#00685f" font-size="22" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">T09–13</text>
+<text x="776.0" y="244.98" fill="#102e41" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">规则、偏好与标签</text>
+<text x="776.0" y="275.98" fill="#102e41" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">5 张</text>
+<rect x="930" y="170" width="216" height="135" rx="12" fill="#edf2f6" stroke="none" stroke-width="1.5"/>
+<text x="1038.0" y="213.98" fill="#455e70" font-size="22" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">T14–17</text>
+<text x="1038.0" y="244.98" fill="#102e41" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">推送与设备</text>
+<text x="1038.0" y="275.98" fill="#102e41" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">4 张</text>
+<rect x="1156" y="170" width="240" height="135" rx="12" fill="#edf2f6" stroke="none" stroke-width="1.5"/>
+<text x="1276.0" y="213.98" fill="#455e70" font-size="22" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">T18–21</text>
+<text x="1276.0" y="244.98" fill="#102e41" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">信箱与公告</text>
+<text x="1276.0" y="275.98" fill="#102e41" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">4 张</text>
+<path d="M54,328 L910,328" stroke="#00685f" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<text x="482.0" y="371" fill="#00685f" font-size="25" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="690" text-anchor="middle">建议起点   13 张</text>
+<text x="482.0" y="407" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="520" text-anchor="middle">保留原案邮件投递、内容配置与接收控制</text>
+<path d="M940,328 L1386,328" stroke="#455e70" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<text x="1163.0" y="371" fill="#455e70" font-size="25" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="690" text-anchor="middle">可后建   8 张</text>
+<text x="1163.0" y="407" fill="#102e41" font-size="19" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="520" text-anchor="middle">暂不推送，成员进度可在以后重建</text>
+<rect x="44" y="442" width="1352" height="58" rx="12" fill="#102e41" stroke="none" stroke-width="1.5"/>
+<text x="720" y="480" fill="white" font-size="23" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="670" text-anchor="middle">从同一份 13 张清单出发，分别检验两个独立条件</text>
+<rect x="44" y="539" width="666" height="229" rx="16" fill="white" stroke="#224f99" stroke-width="2"/>
+<text x="64" y="573" fill="#224f99" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="start">状态要单独存吗？</text>
+<text x="683" y="577" fill="#224f99" font-size="27" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="700" text-anchor="end">12 张</text>
+<text x="64" y="627" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="520" text-anchor="start">T02 的列合入 T01，保留任务和日志。</text>
+<text x="64" y="673" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="520" text-anchor="start">仍能查当前结论、逐轮追溯、按版本重开。</text>
+<text x="64" y="719" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="520" text-anchor="start">合表前验证大行更新、权限和并发成本。</text>
+<rect x="730" y="539" width="666" height="229" rx="16" fill="white" stroke="#6a4598" stroke-width="2"/>
+<text x="750" y="573" fill="#6a4598" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="start">成员进度现在就要积累吗？</text>
+<text x="1369" y="577" fill="#6a4598" font-size="27" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="700" text-anchor="end">14 张</text>
+<text x="750" y="627" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="520" text-anchor="start">若一期必须接成员事件并保存信箱进度，提前建 T21。</text>
+<text x="750" y="673" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="520" text-anchor="start">由 A6 接入成员变化，A3 维护用户和账户游标。</text>
+<text x="750" y="719" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="520" text-anchor="start">核实初始导入、退出重入和增量乱序。</text>
+<rect x="44" y="796" width="1352" height="68" rx="12" fill="#fff0e0" stroke="none" stroke-width="1.5"/>
+<text x="720.0" y="837.14" fill="#994013" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">若两项都选，仍为 13 张。少了状态表 T02，多了游标 T21。数量相同，业务承诺已经不同。</text>
+</svg>

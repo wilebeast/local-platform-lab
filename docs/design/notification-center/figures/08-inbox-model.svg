@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="898" viewBox="0 0 1440 898" role="img"><title>内容可以共享，阅读状态和公告处理进度必须按账户隔离</title><desc>实线为数据关系，虚线为时间比较或一致性约束。每对用户与账户的 global_at 表示已处理到哪里。未读数是原文要求、表定义待补。</desc><defs>
+<marker id="a102e41" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#102e41"/></marker>
+<marker id="a455e70" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#455e70"/></marker>
+<marker id="a00685f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#00685f"/></marker>
+<marker id="a224f99" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#224f99"/></marker>
+<marker id="a994013" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#994013"/></marker>
+<marker id="a6a4598" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#6a4598"/></marker>
+<marker id="acbd9df" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#cbd9df"/></marker>
+</defs>
+<rect x="0" y="0" width="1440" height="898" rx="0" fill="white" stroke="none" stroke-width="1.5"/>
+<rect x="42" y="34" width="56" height="36" rx="8" fill="#102e41" stroke="none" stroke-width="1.5"/>
+<text x="70" y="60" fill="white" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="700" text-anchor="middle">08</text>
+<text x="116" y="60" fill="#00685f" font-size="23" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="start">数据架构  /  信箱与公告</text>
+<text x="1394" y="59" fill="#455e70" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="550" text-anchor="end">目标模型  ·  关系与时间示例</text>
+<text x="44" y="123" fill="#102e41" font-size="37" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="700" text-anchor="start">内容可以共享，阅读状态和公告处理进度必须按账户隔离</text>
+<path d="M44,827 L1396,827" stroke="#cbd9df" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+<text x="46" y="870" fill="#455e70" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="start">实线为数据关系，虚线为时间比较或一致性约束。每对用户与账户的 global_at 表示已处理到哪里。未读数是原文要求、表定义待补。</text>
+<rect x="45" y="171" width="382" height="139" rx="12" fill="#e0f4ed" stroke="none" stroke-width="1.5"/>
+<text x="236.0" y="219.0" fill="#00685f" font-size="25" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">内容详情 D51</text>
+<text x="236.0" y="249.0" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">标题、正文、多语言内容</text>
+<text x="236.0" y="279.0" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">唯一业务键，模板变更不改历史</text>
+<rect x="45" y="471" width="382" height="135" rx="12" fill="#e7effe" stroke="none" stroke-width="1.5"/>
+<text x="236.0" y="517.0" fill="#224f99" font-size="25" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">全局发布 G51</text>
+<text x="236.0" y="547.0" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">detail_id = D51</text>
+<text x="236.0" y="577.0" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">send_at 唯一，另有有效状态</text>
+<path d="M235,471 L235,314" stroke="#224f99" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#a224f99)"/>
+<rect x="143.0" y="374" width="184" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="235" y="394" fill="#224f99" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">每条引用 1 份内容</text>
+<rect x="578" y="171" width="358" height="139" rx="12" fill="#e0f4ed" stroke="none" stroke-width="1.5"/>
+<text x="757.0" y="219.0" fill="#00685f" font-size="25" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">用户收件记录</text>
+<text x="757.0" y="249.0" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">用户 + 账户 + 详情 唯一</text>
+<text x="757.0" y="279.0" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">read_status、语言、发送时间</text>
+<path d="M427,241 L578,241" stroke="#00685f" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+<rect x="447.0" y="207" width="110" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="502" y="227" fill="#00685f" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">1 ∶ 0..N</text>
+<rect x="1050" y="171" width="345" height="139" rx="12" fill="#fff0e0" stroke="none" stroke-width="1.5"/>
+<text x="1222.5" y="218.66" fill="#994013" font-size="24" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">未读数投影</text>
+<text x="1222.5" y="248.66" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">unread_count 待补</text>
+<text x="1222.5" y="278.65999999999997" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">缓存失效后可从库恢复</text>
+<path d="M936,241 L1046,241" stroke="#994013" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#a994013)"/>
+<rect x="945.5" y="209" width="99" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="995" y="229" fill="#994013" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">变更量</text>
+<rect x="578" y="471" width="358" height="135" rx="12" fill="#f1ebfc" stroke="none" stroke-width="1.5"/>
+<text x="757.0" y="516.66" fill="#6a4598" font-size="24" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">用户账户游标</text>
+<text x="757.0" y="546.66" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">用户 + 账户 唯一</text>
+<text x="757.0" y="576.66" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">join_at、global_at、成员状态</text>
+<path d="M755,310 L755,471" stroke="#6a4598" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+<rect x="654.5" y="374" width="201" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="755" y="394" fill="#6a4598" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">0..N 条归入 1 个账户</text>
+<path d="M427,538 L578,538" stroke="#224f99" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<rect x="443.0" y="507" width="120" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="503" y="527" fill="#224f99" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">时间比较</text>
+<rect x="1050" y="471" width="345" height="135" rx="12" fill="#e7effe" stroke="none" stroke-width="1.5"/>
+<text x="1222.5" y="516.32" fill="#224f99" font-size="23" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">UC 成员事件</text>
+<text x="1222.5" y="546.32" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">加入、退出、再次加入</text>
+<text x="1222.5" y="576.32" fill="#102e41" font-size="20" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">维护账户资格，不产生已读</text>
+<path d="M1050,538 L940,538" stroke="#224f99" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#a224f99)"/>
+<rect x="942.0" y="505" width="104" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="994" y="525" fill="#224f99" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">更新</text>
+<path d="M1222,310 L1222,383 L879,383 L879,468" stroke="#994013" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<rect x="978.5" y="369" width="223" height="28" rx="6" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="1090" y="389" fill="#994013" font-size="18" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle">与游标同事务维护</text>
+<rect x="45" y="654" width="1350" height="139" rx="12" fill="#e9eff3" stroke="none" stroke-width="1.5"/>
+<text x="207" y="710" fill="#102e41" font-size="23" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">09:00 加入</text>
+<text x="207" y="754" fill="#102e41" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">global_at = 09:00</text>
+<path d="M378,681 L378,769" stroke="#cbd9df" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+<text x="548" y="710" fill="#00685f" font-size="23" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">09:10 公告 A</text>
+<text x="548" y="754" fill="#102e41" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">查询时允许，入箱</text>
+<path d="M719,681 L719,769" stroke="#cbd9df" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+<text x="889" y="710" fill="#994013" font-size="23" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">09:20 公告 B</text>
+<text x="889" y="754" fill="#102e41" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">查询时拒收，跳过</text>
+<path d="M1060,681 L1060,769" stroke="#cbd9df" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+<text x="1230" y="710" fill="#6a4598" font-size="23" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="680" text-anchor="middle">09:30 查询后</text>
+<text x="1230" y="754" fill="#102e41" font-size="21" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="500" text-anchor="middle">游标 09:20，未读 +1</text>
+</svg>
