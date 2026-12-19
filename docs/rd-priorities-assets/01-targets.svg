@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1168" viewBox="0 0 960 1168" role="img" aria-labelledby="title desc">
+<title id="title">三句话放在一起，难度变了</title><desc id="desc">订单去重，创建后24小时内计成功，欺诈净损失按支付满60天比较。</desc>
+<defs><marker id="head" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#486578"/></marker></defs>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="0" y="0" width="960" height="1168" rx="0" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<rect x="36" y="26" width="10" height="30" rx="3" fill="#006f63" stroke="none" stroke-width="2.5" />
+<text x="61" y="51" fill="#006f63" font-size="27" font-weight="700" text-anchor="start" data-fit="0">图 01   /   经营目标</text>
+<text x="924" y="51" fill="#446073" font-size="25" font-weight="550" text-anchor="end" data-fit="0">架构师的商业思维   ·   01</text>
+<text x="36" y="116" fill="#102e43" font-size="46" font-weight="720" text-anchor="start" data-fit="888">三句话放在一起，难度变了</text>
+<text x="37" y="165" fill="#446073" font-size="28" font-weight="500" text-anchor="start" data-fit="886">同一业务范围  ·  今年第四季度与明年第四季度  ·  教学假设</text>
+<rect x="36" y="207" width="888" height="196" rx="18" fill="#f3f6f8" stroke="none" stroke-width="2.5" />
+<text x="61" y="255" fill="#16539a" font-size="29" font-weight="700" text-anchor="start" data-fit="0">01</text>
+<text x="125" y="255" fill="#102e43" font-size="34" font-weight="660" text-anchor="start" data-fit="0">成功收款笔数</text>
+<text x="61" y="322" fill="#102e43" font-size="48" font-weight="735" text-anchor="start" data-fit="0">9 万笔</text>
+<path d="M326 307H433" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<text x="500" y="322" fill="#006f63" font-size="48" font-weight="735" text-anchor="start" data-fit="0">18 万笔</text>
+<text x="61" y="375" fill="#446073" font-size="29" font-weight="515" text-anchor="start" data-fit="837">按创建季度归组，24 小时内成功的订单只计一次。</text>
+<rect x="36" y="426" width="888" height="196" rx="18" fill="#edf4ff" stroke="none" stroke-width="2.5" />
+<text x="61" y="474" fill="#16539a" font-size="29" font-weight="700" text-anchor="start" data-fit="0">02</text>
+<text x="125" y="474" fill="#102e43" font-size="34" font-weight="660" text-anchor="start" data-fit="0">支付成功率</text>
+<text x="61" y="541" fill="#102e43" font-size="48" font-weight="735" text-anchor="start" data-fit="0">90%</text>
+<path d="M326 526H433" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<text x="500" y="541" fill="#006f63" font-size="48" font-weight="735" text-anchor="start" data-fit="0">93%</text>
+<text x="61" y="594" fill="#446073" font-size="29" font-weight="515" text-anchor="start" data-fit="837">成功订单 ÷ 有效业务订单。同单重试不增加分母。</text>
+<rect x="36" y="645" width="888" height="196" rx="18" fill="#f3f6f8" stroke="none" stroke-width="2.5" />
+<text x="61" y="693" fill="#16539a" font-size="29" font-weight="700" text-anchor="start" data-fit="0">03</text>
+<text x="125" y="693" fill="#102e43" font-size="34" font-weight="660" text-anchor="start" data-fit="0">已确认欺诈净损失</text>
+<text x="61" y="760" fill="#102e43" font-size="48" font-weight="735" text-anchor="start" data-fit="0">9 万元</text>
+<path d="M326 745H433" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<text x="500" y="760" fill="#006f63" font-size="48" font-weight="735" text-anchor="start" data-fit="0">6.3 万元</text>
+<text x="61" y="813" fill="#446073" font-size="29" font-weight="515" text-anchor="start" data-fit="837">同批成功订单满 60 天，确认损失扣除已追回金额。</text>
+<rect x="36" y="870" width="432" height="168" rx="16" fill="#e3f6ef" stroke="none" stroke-width="2.5" />
+<rect x="489" y="870" width="435" height="168" rx="16" fill="#e3f6ef" stroke="none" stroke-width="2.5" />
+<text x="252" y="931" fill="#006f63" font-size="31" font-weight="600" text-anchor="middle" data-fit="0">按 93% 倒推订单量</text>
+<text x="252" y="1000" fill="#102e43" font-size="43" font-weight="720" text-anchor="middle" data-fit="0">约 19.35 万单</text>
+<text x="706" y="931" fill="#006f63" font-size="29" font-weight="600" text-anchor="middle" data-fit="0">每笔成功订单平均净损失</text>
+<text x="706" y="1000" fill="#102e43" font-size="40" font-weight="720" text-anchor="middle" data-fit="0">1 元 → 0.35 元</text>
+<rect x="36" y="1066" width="888" height="78" rx="14" fill="#11364a" stroke="none" stroke-width="2.5" />
+<text x="480" y="1117" fill="#ffffff" font-size="32" font-weight="620" text-anchor="middle" data-fit="854">笔数翻倍、总损失降三成，每笔就要少损失 65%。</text>
+</g></svg>

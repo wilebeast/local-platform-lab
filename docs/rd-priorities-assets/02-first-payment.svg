@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1138" viewBox="0 0 960 1138" role="img" aria-labelledby="title desc">
+<title id="title">签约到首收，15 天花在哪儿？</title><desc id="desc">橙色为等待资料，依次是开发、联调和开通到首收。对比平台理想上限、流程优化、模板复用。</desc>
+<defs><marker id="head" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#486578"/></marker></defs>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="0" y="0" width="960" height="1138" rx="0" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<rect x="36" y="26" width="10" height="30" rx="3" fill="#006f63" stroke="none" stroke-width="2.5" />
+<text x="61" y="51" fill="#006f63" font-size="27" font-weight="700" text-anchor="start" data-fit="0">图 02   /   价值流</text>
+<text x="924" y="51" fill="#446073" font-size="25" font-weight="550" text-anchor="end" data-fit="0">架构师的商业思维   ·   01</text>
+<text x="36" y="116" fill="#102e43" font-size="46" font-weight="720" text-anchor="start" data-fit="888">签约到首收，15 天花在哪儿？</text>
+<text x="37" y="165" fill="#446073" font-size="28" font-weight="500" text-anchor="start" data-fit="886">同一商户，按顺序经过四段时间。每格数字为自然日，长度等比。</text>
+<rect x="40" y="211" width="28" height="28" rx="5" fill="#ac5525" stroke="none" stroke-width="2.5" />
+<text x="81" y="236" fill="#102e43" font-size="29" font-weight="600" text-anchor="start" data-fit="0">等待资料</text>
+<rect x="256" y="211" width="28" height="28" rx="5" fill="#275d99" stroke="none" stroke-width="2.5" />
+<text x="297" y="236" fill="#102e43" font-size="29" font-weight="600" text-anchor="start" data-fit="0">开发配置</text>
+<rect x="472" y="211" width="28" height="28" rx="5" fill="#007c6d" stroke="none" stroke-width="2.5" />
+<text x="513" y="236" fill="#102e43" font-size="29" font-weight="600" text-anchor="start" data-fit="0">双方联调</text>
+<rect x="688" y="211" width="28" height="28" rx="5" fill="#5e6d82" stroke="none" stroke-width="2.5" />
+<text x="729" y="236" fill="#102e43" font-size="29" font-weight="600" text-anchor="start" data-fit="0">开通至首收</text>
+<text x="40" y="310" fill="#102e43" font-size="34" font-weight="680" text-anchor="start" data-fit="0">当前工单</text>
+<text x="920" y="310" fill="#984115" font-size="39" font-weight="720" text-anchor="end" data-fit="0">15 天</text>
+<rect x="40" y="334" width="583.6666666666666" height="54" rx="6" fill="#ac5525" stroke="none" stroke-width="2.5" />
+<text x="331.8333333333333" y="372" fill="#ffffff" font-size="31" font-weight="700" text-anchor="middle" data-fit="0">10</text>
+<rect x="626.6666666666666" y="334" width="114.33333333333333" height="54" rx="6" fill="#275d99" stroke="none" stroke-width="2.5" />
+<text x="683.8333333333333" y="372" fill="#ffffff" font-size="31" font-weight="700" text-anchor="middle" data-fit="0">2</text>
+<rect x="744" y="334" width="114.33333333333333" height="54" rx="6" fill="#007c6d" stroke="none" stroke-width="2.5" />
+<text x="801.1666666666666" y="372" fill="#ffffff" font-size="31" font-weight="700" text-anchor="middle" data-fit="0">2</text>
+<rect x="861.3333333333334" y="334" width="55.666666666666664" height="54" rx="6" fill="#5e6d82" stroke="none" stroke-width="2.5" />
+<text x="889.1666666666667" y="372" fill="#ffffff" font-size="31" font-weight="700" text-anchor="middle" data-fit="0">1</text>
+<text x="40" y="435" fill="#446073" font-size="29" font-weight="530" text-anchor="start" data-fit="879">商户分两轮补材料，资料收齐后才开始配置。</text>
+<text x="40" y="501" fill="#102e43" font-size="34" font-weight="680" text-anchor="start" data-fit="0">假设开发和联调全部消失</text>
+<text x="920" y="501" fill="#984115" font-size="39" font-weight="720" text-anchor="end" data-fit="0">11 天</text>
+<rect x="40" y="525" width="583.6666666666666" height="54" rx="6" fill="#ac5525" stroke="none" stroke-width="2.5" />
+<text x="331.8333333333333" y="563" fill="#ffffff" font-size="31" font-weight="700" text-anchor="middle" data-fit="0">10</text>
+<rect x="626.6666666666666" y="525" width="55.666666666666664" height="54" rx="6" fill="#5e6d82" stroke="none" stroke-width="2.5" />
+<text x="654.5" y="563" fill="#ffffff" font-size="31" font-weight="700" text-anchor="middle" data-fit="0">1</text>
+<text x="40" y="626" fill="#446073" font-size="29" font-weight="530" text-anchor="start" data-fit="879">仍要等资料和第一位顾客付款，离 3 天很远。</text>
+<text x="40" y="692" fill="#102e43" font-size="34" font-weight="680" text-anchor="start" data-fit="0">只改流程，资料等 1 天</text>
+<text x="920" y="692" fill="#006f63" font-size="39" font-weight="720" text-anchor="end" data-fit="0">6 天</text>
+<rect x="40" y="716" width="55.666666666666664" height="54" rx="6" fill="#ac5525" stroke="none" stroke-width="2.5" />
+<text x="67.83333333333333" y="754" fill="#ffffff" font-size="31" font-weight="700" text-anchor="middle" data-fit="0">1</text>
+<rect x="98.66666666666666" y="716" width="114.33333333333333" height="54" rx="6" fill="#275d99" stroke="none" stroke-width="2.5" />
+<text x="155.83333333333331" y="754" fill="#ffffff" font-size="31" font-weight="700" text-anchor="middle" data-fit="0">2</text>
+<rect x="216" y="716" width="114.33333333333333" height="54" rx="6" fill="#007c6d" stroke="none" stroke-width="2.5" />
+<text x="273.1666666666667" y="754" fill="#ffffff" font-size="31" font-weight="700" text-anchor="middle" data-fit="0">2</text>
+<rect x="333.3333333333333" y="716" width="55.666666666666664" height="54" rx="6" fill="#5e6d82" stroke="none" stroke-width="2.5" />
+<text x="361.16666666666663" y="754" fill="#ffffff" font-size="31" font-weight="700" text-anchor="middle" data-fit="0">1</text>
+<text x="40" y="817" fill="#446073" font-size="29" font-weight="530" text-anchor="start" data-fit="879">这时开发与联调占 4 天，开始值得投入。</text>
+<text x="40" y="883" fill="#102e43" font-size="34" font-weight="680" text-anchor="start" data-fit="0">再复用模板，取较乐观值</text>
+<text x="920" y="883" fill="#006f63" font-size="39" font-weight="720" text-anchor="end" data-fit="0">4 天</text>
+<rect x="40" y="907" width="55.666666666666664" height="54" rx="6" fill="#ac5525" stroke="none" stroke-width="2.5" />
+<text x="67.83333333333333" y="945" fill="#ffffff" font-size="31" font-weight="700" text-anchor="middle" data-fit="0">1</text>
+<rect x="98.66666666666666" y="907" width="55.666666666666664" height="54" rx="6" fill="#275d99" stroke="none" stroke-width="2.5" />
+<text x="126.49999999999999" y="945" fill="#ffffff" font-size="31" font-weight="700" text-anchor="middle" data-fit="0">1</text>
+<rect x="157.33333333333331" y="907" width="55.666666666666664" height="54" rx="6" fill="#007c6d" stroke="none" stroke-width="2.5" />
+<text x="185.16666666666666" y="945" fill="#ffffff" font-size="31" font-weight="700" text-anchor="middle" data-fit="0">1</text>
+<rect x="215.99999999999997" y="907" width="55.666666666666664" height="54" rx="6" fill="#5e6d82" stroke="none" stroke-width="2.5" />
+<text x="243.83333333333331" y="945" fill="#ffffff" font-size="31" font-weight="700" text-anchor="middle" data-fit="0">1</text>
+<text x="40" y="1008" fill="#446073" font-size="29" font-weight="530" text-anchor="start" data-fit="879">假设两段各省 1 天，仍要留 1 天等首单。</text>
+<rect x="36" y="1036" width="888" height="78" rx="14" fill="#11364a" stroke="none" stroke-width="2.5" />
+<text x="480" y="1087" fill="#ffffff" font-size="32" font-weight="620" text-anchor="middle" data-fit="854">先找最长的等待，再看提案能改变其中哪几天。</text>
+</g></svg>

@@ -5,6 +5,10 @@
 
 后续新增正文直接写入本仓库 `docs/` 的相应主题目录，并在此添加索引。配图、生成脚本和随文实验一并纳入仓库，作为后续编辑与版本管理的主版本。外部临时目录只保留迁移入口。
 
+## 架构师的商业思维与工程实践
+
+- 01　[10 个研发、50 个需求，架构师怎么决定哪些系统不做？](../wechat-10-engineers-50-requests.md)（[50 条需求、取舍表与 7 张配图](../rd-priorities-assets/README.md)）
+
 ## 架构图与资金系统专题
 
 - [支付系统里的“高精尖”技术，到底高在哪里？](<../wechat-payment-advanced-technologies-explained.md>)（含[10 张正文图、权威公开资料与 5 组原理演算](<../payment-advanced-technologies-assets/README.md>)）
