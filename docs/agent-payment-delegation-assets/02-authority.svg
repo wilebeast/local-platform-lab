@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1267" viewBox="0 0 960 1267" role="img" aria-labelledby="title desc">
+<title id="title">谁可以提议，谁有权付款？</title><desc id="desc">委托预算和实际资金分别核对。</desc>
+<defs><marker id="head" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#486578"/></marker></defs>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="0" y="0" width="960" height="1267" rx="0" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<rect x="36" y="26" width="10" height="30" rx="3" fill="#006f63" stroke="none" stroke-width="2.5" />
+<text x="61" y="51" fill="#006f63" font-size="27" font-weight="700" text-anchor="start" data-fit="0">图 02   /   关系图</text>
+<text x="924" y="51" fill="#446073" font-size="25" font-weight="550" text-anchor="end" data-fit="0">架构师的商业思维与工程实践</text>
+<text x="36" y="116" fill="#102e43" font-size="46" font-weight="720" text-anchor="start" data-fit="888">谁可以提议，谁有权付款？</text>
+<text x="37" y="165" fill="#446073" font-size="28" font-weight="500" text-anchor="start" data-fit="886">一笔受控付款 · 箭头表示执行依据和结果的传递</text>
+<rect x="36" y="210" width="284" height="147" rx="17" fill="#edf4ff" stroke="#88b4e3" stroke-width="2.5" />
+<text x="178" y="273.74" fill="#103e75" font-size="36" font-weight="700" text-anchor="middle" data-fit="270">负责人</text>
+<text x="178" y="320.5" fill="#16539a" font-size="30" font-weight="550" text-anchor="middle" data-fit="268">确认 D17 的范围</text>
+<rect x="338" y="210" width="284" height="147" rx="17" fill="#edf4ff" stroke="#88b4e3" stroke-width="2.5" />
+<text x="480" y="273.74" fill="#103e75" font-size="36" font-weight="700" text-anchor="middle" data-fit="270">差旅代理</text>
+<text x="480" y="320.5" fill="#16539a" font-size="30" font-weight="550" text-anchor="middle" data-fit="268">提交候选方案</text>
+<rect x="640" y="210" width="284" height="147" rx="17" fill="#edf4ff" stroke="#88b4e3" stroke-width="2.5" />
+<text x="782" y="273.74" fill="#103e75" font-size="36" font-weight="700" text-anchor="middle" data-fit="270">预订系统</text>
+<text x="782" y="320.5" fill="#16539a" font-size="30" font-weight="550" text-anchor="middle" data-fit="268">提供可信报价</text>
+<path d="M178 357 v17 H480" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" />
+<path d="M480 357 v17 H480" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" />
+<path d="M782 357 v17 H480" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" />
+<path d="M480 374 V444" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" />
+<path d="M480 444 H480 V464" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<rect x="258.5" y="387.5" width="443" height="43" rx="9" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<text x="480" y="419.5" fill="#102e43" font-size="29" font-weight="550" text-anchor="middle" data-fit="439">委托版本、购买项、报价编号</text>
+<rect x="36" y="466" width="888" height="147" rx="17" fill="#f3f6f8" stroke="#cddbe3" stroke-width="2.5" />
+<text x="480" y="529.74" fill="#102e43" font-size="36" font-weight="700" text-anchor="middle" data-fit="874">委托与预算模块</text>
+<text x="480" y="576.5" fill="#446073" font-size="30" font-weight="550" text-anchor="middle" data-fit="872">校验范围、占用预算、核准提交</text>
+<path d="M480 613 v17 H480" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" />
+<path d="M480 630 V700" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" />
+<path d="M480 700 H480 V720" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<rect x="274" y="643.5" width="412" height="43" rx="9" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<text x="480" y="675.5" fill="#102e43" font-size="29" font-weight="550" text-anchor="middle" data-fit="408">已批准的付款意图与占用号</text>
+<rect x="36" y="722" width="888" height="147" rx="17" fill="#edf4ff" stroke="#88b4e3" stroke-width="2.5" />
+<text x="480" y="785.74" fill="#103e75" font-size="36" font-weight="700" text-anchor="middle" data-fit="874">支付系统</text>
+<text x="480" y="832.5" fill="#16539a" font-size="30" font-weight="550" text-anchor="middle" data-fit="872">按获准的订单、商户、金额发起渠道操作</text>
+<path d="M480 869 v17 H480" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" />
+<path d="M480 886 V956" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" />
+<path d="M480 956 H253.5 V976" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<path d="M480 956 H706.5 V976" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<rect x="305" y="899.5" width="350" height="43" rx="9" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<text x="480" y="931.5" fill="#102e43" font-size="29" font-weight="550" text-anchor="middle" data-fit="346">按操作号关联执行结果</text>
+<rect x="36" y="978" width="435" height="147" rx="17" fill="#e3f6ef" stroke="#006f63" stroke-width="2.5" />
+<text x="253.5" y="1041.74" fill="#064d46" font-size="36" font-weight="700" text-anchor="middle" data-fit="421">资金账本</text>
+<text x="253.5" y="1088.5" fill="#006f63" font-size="30" font-weight="550" text-anchor="middle" data-fit="419">记录真实资金变动</text>
+<rect x="489" y="978" width="435" height="147" rx="17" fill="#e3f6ef" stroke="#006f63" stroke-width="2.5" />
+<text x="706.5" y="1041.74" fill="#064d46" font-size="36" font-weight="700" text-anchor="middle" data-fit="421">审计记录</text>
+<text x="706.5" y="1088.5" fill="#006f63" font-size="30" font-weight="550" text-anchor="middle" data-fit="419">关联委托、报价与凭证</text>
+<rect x="36" y="1165" width="888" height="78" rx="14" fill="#11364a" stroke="none" stroke-width="2.5" />
+<text x="480" y="1216" fill="#ffffff" font-size="32" font-weight="620" text-anchor="middle" data-fit="854">委托预算和实际资金分别核对。</text>
+</g></svg>

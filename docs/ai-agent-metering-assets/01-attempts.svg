@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1316" viewBox="0 0 960 1316" role="img" aria-labelledby="title desc">
+<title id="title">一份报告，六笔供应商用量</title><desc id="desc">首次 3.00 元，重试再花 1.50 元</desc>
+<defs><marker id="head" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#486578"/></marker></defs>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="0" y="0" width="960" height="1316" rx="0" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<rect x="36" y="26" width="10" height="30" rx="3" fill="#006f63" stroke="none" stroke-width="2.5" />
+<text x="61" y="51" fill="#006f63" font-size="27" font-weight="700" text-anchor="start" data-fit="0">图 01   /   逐步核对</text>
+<text x="924" y="51" fill="#446073" font-size="25" font-weight="550" text-anchor="end" data-fit="0">架构师的商业思维与工程实践</text>
+<text x="36" y="116" fill="#102e43" font-size="46" font-weight="720" text-anchor="start" data-fit="888">一份报告，六笔供应商用量</text>
+<text x="37" y="165" fill="#446073" font-size="28" font-weight="500" text-anchor="start" data-fit="886">任务 T57｜重试复用了检索和换算结果</text>
+<path d="M138 326 v64" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<rect x="36" y="231" width="204" height="97" rx="15" fill="#11364a" stroke="none" stroke-width="2.5" />
+<text x="138" y="292" fill="#ffffff" font-size="34" font-weight="670" text-anchor="middle" data-fit="184">E1</text>
+<rect x="257" y="213" width="667" height="134" rx="17" fill="#f3f6f8" stroke="none" stroke-width="2.5" />
+<text x="278" y="267" fill="#102e43" font-size="35" font-weight="680" text-anchor="start" data-fit="627">首次 · 检索年报</text>
+<text x="278" y="315" fill="#446073" font-size="30" font-weight="530" text-anchor="start" data-fit="627">取回两家公司年报，成本 0.80 元</text>
+<path d="M138 487 v64" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<rect x="36" y="392" width="204" height="97" rx="15" fill="#11364a" stroke="none" stroke-width="2.5" />
+<text x="138" y="453" fill="#ffffff" font-size="34" font-weight="670" text-anchor="middle" data-fit="184">E2</text>
+<rect x="257" y="374" width="667" height="134" rx="17" fill="#f3f6f8" stroke="none" stroke-width="2.5" />
+<text x="278" y="428" fill="#102e43" font-size="35" font-weight="680" text-anchor="start" data-fit="627">首次 · 调用换算工具</text>
+<text x="278" y="476" fill="#446073" font-size="30" font-weight="530" text-anchor="start" data-fit="627">把营收换成同一币种，成本 0.20 元</text>
+<path d="M138 648 v64" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<rect x="36" y="553" width="204" height="97" rx="15" fill="#11364a" stroke="none" stroke-width="2.5" />
+<text x="138" y="614" fill="#ffffff" font-size="34" font-weight="670" text-anchor="middle" data-fit="184">E3</text>
+<rect x="257" y="535" width="667" height="134" rx="17" fill="#f3f6f8" stroke="none" stroke-width="2.5" />
+<text x="278" y="589" fill="#102e43" font-size="35" font-weight="680" text-anchor="start" data-fit="627">首次 · 模型起草报告</text>
+<text x="278" y="637" fill="#446073" font-size="30" font-weight="530" text-anchor="start" data-fit="627">输出三千词元，成本 1.50 元</text>
+<path d="M138 809 v64" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<rect x="36" y="714" width="204" height="97" rx="15" fill="#11364a" stroke="none" stroke-width="2.5" />
+<text x="138" y="775" fill="#ffffff" font-size="34" font-weight="670" text-anchor="middle" data-fit="184">E4</text>
+<rect x="257" y="696" width="667" height="134" rx="17" fill="#f3f6f8" stroke="none" stroke-width="2.5" />
+<text x="278" y="750" fill="#102e43" font-size="35" font-weight="680" text-anchor="start" data-fit="627">首次 · 渲染失败</text>
+<text x="278" y="798" fill="#446073" font-size="30" font-weight="530" text-anchor="start" data-fit="627">图表超宽，仍发生 0.50 元成本</text>
+<path d="M138 970 v64" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<rect x="36" y="875" width="204" height="97" rx="15" fill="#11364a" stroke="none" stroke-width="2.5" />
+<text x="138" y="936" fill="#ffffff" font-size="34" font-weight="670" text-anchor="middle" data-fit="184">E5</text>
+<rect x="257" y="857" width="667" height="134" rx="17" fill="#f3f6f8" stroke="none" stroke-width="2.5" />
+<text x="278" y="911" fill="#102e43" font-size="35" font-weight="680" text-anchor="start" data-fit="627">重试 · 模型重排图表</text>
+<text x="278" y="959" fill="#446073" font-size="30" font-weight="530" text-anchor="start" data-fit="627">输出两千词元，成本 1.00 元</text>
+<rect x="36" y="1036" width="204" height="97" rx="15" fill="#006f63" stroke="none" stroke-width="2.5" />
+<text x="138" y="1097" fill="#ffffff" font-size="34" font-weight="670" text-anchor="middle" data-fit="184">E6</text>
+<rect x="257" y="1018" width="667" height="134" rx="17" fill="#e3f6ef" stroke="none" stroke-width="2.5" />
+<text x="278" y="1072" fill="#102e43" font-size="35" font-weight="680" text-anchor="start" data-fit="627">重试 · 渲染成功</text>
+<text x="278" y="1120" fill="#446073" font-size="30" font-weight="530" text-anchor="start" data-fit="627">生成可下载文件，成本 0.50 元</text>
+<rect x="36" y="1214" width="888" height="78" rx="14" fill="#11364a" stroke="none" stroke-width="2.5" />
+<text x="480" y="1265" fill="#ffffff" font-size="32" font-weight="620" text-anchor="middle" data-fit="854">首次 3.00 元，重试再花 1.50 元</text>
+</g></svg>

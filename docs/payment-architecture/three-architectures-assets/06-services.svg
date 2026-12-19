@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1248" viewBox="0 0 960 1248" role="img" aria-labelledby="title desc">
+<title id="title">两边各管自己的写入</title><desc id="desc">两个服务，各有本地事务。先存 701 与待发事件，交接后才会有 901。</desc>
+<defs><marker id="head" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#486578"/></marker></defs>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="0" y="0" width="960" height="1248" rx="0" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<rect x="36" y="26" width="10" height="30" rx="3" fill="#006f63" stroke="none" stroke-width="2.5" />
+<text x="61" y="51" fill="#006f63" font-size="27" font-weight="700" text-anchor="start" data-fit="0">图 06   /   丙  /  部署候选</text>
+<text x="924" y="51" fill="#446073" font-size="25" font-weight="550" text-anchor="end" data-fit="0">架构图别再乱画   ·   通知中心</text>
+<text x="36" y="116" fill="#102e43" font-size="46" font-weight="720" text-anchor="start" data-fit="888">两边各管自己的写入</text>
+<text x="37" y="165" fill="#446073" font-size="28" font-weight="500" text-anchor="start" data-fit="886">虚线框圈出一个进程。底部箭头表示对数据库的读写。</text>
+<rect x="36" y="211" width="349" height="108" rx="17" fill="#f3f6f8" stroke="#cddbe3" stroke-width="2.5" />
+<text x="210.5" y="275.88" fill="#102e43" font-size="32" font-weight="700" text-anchor="middle" data-fit="335">资金系统、工作台</text>
+<rect x="575" y="211" width="349" height="108" rx="17" fill="#f3f6f8" stroke="#cddbe3" stroke-width="2.5" />
+<text x="749.5" y="275.88" fill="#102e43" font-size="32" font-weight="700" text-anchor="middle" data-fit="335">邮件服务商</text>
+<path d="M210 319 V420" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<path d="M749 420 V319" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<rect x="111.5" y="348" width="197" height="43" rx="9" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<text x="210" y="380" fill="#102e43" font-size="29" font-weight="550" text-anchor="middle" data-fit="193">委托或查询</text>
+<rect x="665.5" y="348" width="167" height="43" rx="9" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<text x="749" y="380" fill="#102e43" font-size="29" font-weight="550" text-anchor="middle" data-fit="163">提交邮件</text>
+<rect x="36" y="423" width="320" height="309" rx="21" fill="#f6f9fb" stroke="#8ca8b7" stroke-width="2.5" stroke-dasharray="12 8"/>
+<text x="196" y="466" fill="#446073" font-size="29" font-weight="650" text-anchor="middle" data-fit="310">独立发布</text>
+<rect x="604" y="423" width="320" height="309" rx="21" fill="#f6f9fb" stroke="#8ca8b7" stroke-width="2.5" stroke-dasharray="12 8"/>
+<text x="764" y="466" fill="#446073" font-size="29" font-weight="650" text-anchor="middle" data-fit="310">独立发布</text>
+<rect x="52" y="494" width="288" height="208" rx="17" fill="#e3f6ef" stroke="#006f63" stroke-width="2.5" />
+<text x="196" y="565.9" fill="#064d46" font-size="35" font-weight="700" text-anchor="middle" data-fit="274">委托服务</text>
+<text x="196" y="613" fill="#006f63" font-size="30" font-weight="550" text-anchor="middle" data-fit="272">生成邮件号</text>
+<text x="196" y="655" fill="#006f63" font-size="30" font-weight="550" text-anchor="middle" data-fit="272">同步投递结果</text>
+<rect x="620" y="494" width="288" height="208" rx="17" fill="#edf4ff" stroke="#88b4e3" stroke-width="2.5" />
+<text x="764" y="565.9" fill="#103e75" font-size="35" font-weight="700" text-anchor="middle" data-fit="274">投递服务</text>
+<text x="764" y="613" fill="#16539a" font-size="30" font-weight="550" text-anchor="middle" data-fit="272">建立待办</text>
+<text x="764" y="655" fill="#16539a" font-size="30" font-weight="550" text-anchor="middle" data-fit="272">调用服务商</text>
+<text x="480" y="529" fill="#446073" font-size="29" font-weight="570" text-anchor="middle" data-fit="226">投递请求</text>
+<path d="M356 555 H604" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<text x="480" y="625" fill="#446073" font-size="29" font-weight="570" text-anchor="middle" data-fit="226">每轮结果</text>
+<path d="M604 651 H356" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<text x="480" y="703" fill="#984115" font-size="28" font-weight="650" text-anchor="middle" data-fit="220">异步交接</text>
+<path d="M195 732 V853" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<path d="M765 732 V853" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<rect x="56.5" y="770" width="277" height="43" rx="9" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<text x="195" y="802" fill="#102e43" font-size="29" font-weight="550" text-anchor="middle" data-fit="273">写邮件及进度</text>
+<rect x="626" y="770" width="278" height="43" rx="9" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<text x="765" y="802" fill="#102e43" font-size="29" font-weight="550" text-anchor="middle" data-fit="274">写任务与尝试</text>
+<rect x="36" y="856" width="428" height="140" rx="17" fill="#e3f6ef" stroke="#006f63" stroke-width="2.5" />
+<text x="250" y="915.9" fill="#064d46" font-size="35" font-weight="700" text-anchor="middle" data-fit="414">委托库</text>
+<text x="250" y="962.4" fill="#006f63" font-size="28" font-weight="550" text-anchor="middle" data-fit="412">邮件、进度、待交接事件</text>
+<rect x="496" y="856" width="428" height="140" rx="17" fill="#edf4ff" stroke="#88b4e3" stroke-width="2.5" />
+<text x="710" y="915.9" fill="#103e75" font-size="35" font-weight="700" text-anchor="middle" data-fit="414">投递库</text>
+<text x="710" y="962.4" fill="#16539a" font-size="28" font-weight="550" text-anchor="middle" data-fit="412">待办、尝试、待发结果</text>
+<text x="480" y="1079" fill="#102e43" font-size="32" font-weight="610" text-anchor="middle" data-fit="880">先存 701 与待发事件，交接后才会有 901。</text>
+<rect x="36" y="1146" width="888" height="78" rx="14" fill="#11364a" stroke="none" stroke-width="2.5" />
+<text x="480" y="1197" fill="#ffffff" font-size="32" font-weight="620" text-anchor="middle" data-fit="854">执行暂停时可以受理，发信时效另行验证。</text>
+</g></svg>

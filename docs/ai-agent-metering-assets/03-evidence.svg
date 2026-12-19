@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1342" viewBox="0 0 960 1342" role="img" aria-labelledby="title desc">
+<title id="title">财务凭什么收这笔钱？</title><desc id="desc">供应商成本留在内部，客户费用另有依据</desc>
+<defs><marker id="head" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#486578"/></marker></defs>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="0" y="0" width="960" height="1342" rx="0" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<rect x="36" y="26" width="10" height="30" rx="3" fill="#006f63" stroke="none" stroke-width="2.5" />
+<text x="61" y="51" fill="#006f63" font-size="27" font-weight="700" text-anchor="start" data-fit="0">图 03   /   关系图</text>
+<text x="924" y="51" fill="#446073" font-size="25" font-weight="550" text-anchor="end" data-fit="0">架构师的商业思维与工程实践</text>
+<text x="36" y="116" fill="#102e43" font-size="46" font-weight="720" text-anchor="start" data-fit="888">财务凭什么收这笔钱？</text>
+<text x="37" y="165" fill="#446073" font-size="28" font-weight="500" text-anchor="start" data-fit="886">同一个任务号，可以向上追到两类凭证</text>
+<rect x="36" y="210" width="435" height="126" rx="17" fill="#edf4ff" stroke="#88b4e3" stroke-width="2.5" />
+<text x="253.5" y="263.24" fill="#103e75" font-size="36" font-weight="700" text-anchor="middle" data-fit="421">执行系统</text>
+<text x="253.5" y="310" fill="#16539a" font-size="30" font-weight="550" text-anchor="middle" data-fit="419">记尝试和供应商调用号</text>
+<rect x="489" y="210" width="435" height="126" rx="17" fill="#edf4ff" stroke="#88b4e3" stroke-width="2.5" />
+<text x="706.5" y="263.24" fill="#103e75" font-size="36" font-weight="700" text-anchor="middle" data-fit="421">交付系统</text>
+<text x="706.5" y="310" fill="#16539a" font-size="30" font-weight="550" text-anchor="middle" data-fit="419">记可下载凭证 D1</text>
+<path d="M253.5 336 v17 H480" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" />
+<path d="M706.5 336 v17 H480" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" />
+<path d="M480 353 V404" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" />
+<path d="M480 404 H480 V424" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<rect x="274" y="357" width="412" height="43" rx="9" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<text x="480" y="389" fill="#102e43" font-size="29" font-weight="550" text-anchor="middle" data-fit="408">供应商用量回执与交付记录</text>
+<rect x="36" y="426" width="888" height="126" rx="17" fill="#f3f6f8" stroke="#cddbe3" stroke-width="2.5" />
+<text x="480" y="479.24" fill="#102e43" font-size="36" font-weight="700" text-anchor="middle" data-fit="874">计量模块</text>
+<text x="480" y="526" fill="#446073" font-size="30" font-weight="550" text-anchor="middle" data-fit="872">按原始用量编号去重，保留每笔数量与时间</text>
+<path d="M480 552 v17 H480" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" />
+<path d="M480 569 V620" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" />
+<path d="M480 620 H253.5 V640" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<path d="M480 620 H706.5 V640" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<rect x="320.5" y="573" width="319" height="43" rx="9" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<text x="480" y="605" fill="#102e43" font-size="29" font-weight="550" text-anchor="middle" data-fit="315">汇总后保留逐笔来源</text>
+<rect x="36" y="642" width="435" height="126" rx="17" fill="#edf4ff" stroke="#88b4e3" stroke-width="2.5" />
+<text x="253.5" y="695.24" fill="#103e75" font-size="36" font-weight="700" text-anchor="middle" data-fit="421">成本核算</text>
+<text x="253.5" y="742" fill="#16539a" font-size="30" font-weight="550" text-anchor="middle" data-fit="419">套供应商价格 S1</text>
+<rect x="489" y="642" width="435" height="126" rx="17" fill="#edf4ff" stroke="#88b4e3" stroke-width="2.5" />
+<text x="706.5" y="695.24" fill="#103e75" font-size="36" font-weight="700" text-anchor="middle" data-fit="421">客户计价</text>
+<text x="706.5" y="742" fill="#16539a" font-size="30" font-weight="550" text-anchor="middle" data-fit="419">套客户合同和价格版本</text>
+<path d="M706.5 768 v17 H480" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" />
+<path d="M480 785 V836" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" />
+<path d="M480 836 H480 V856" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<rect x="289.5" y="789" width="381" height="43" rx="9" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<text x="480" y="821" fill="#102e43" font-size="29" font-weight="550" text-anchor="middle" data-fit="377">只有客户费用行进入账单</text>
+<rect x="36" y="858" width="888" height="126" rx="17" fill="#f3f6f8" stroke="#cddbe3" stroke-width="2.5" />
+<text x="480" y="911.24" fill="#102e43" font-size="36" font-weight="700" text-anchor="middle" data-fit="874">账单模块</text>
+<text x="480" y="958" fill="#446073" font-size="30" font-weight="550" text-anchor="middle" data-fit="872">将客户费用行编入原账单或调整单</text>
+<path d="M480 984 v17 H480" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" />
+<path d="M480 1001 V1052" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" />
+<path d="M480 1052 H480 V1072" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<rect x="320.5" y="1005" width="319" height="43" rx="9" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<text x="480" y="1037" fill="#102e43" font-size="29" font-weight="550" text-anchor="middle" data-fit="315">单据号、客户和金额</text>
+<rect x="36" y="1074" width="888" height="126" rx="17" fill="#e3f6ef" stroke="#006f63" stroke-width="2.5" />
+<text x="480" y="1127.24" fill="#064d46" font-size="36" font-weight="700" text-anchor="middle" data-fit="874">收款与账务</text>
+<text x="480" y="1174" fill="#006f63" font-size="30" font-weight="550" text-anchor="middle" data-fit="872">按到账流水匹配单据，记收款并冲减应收</text>
+<rect x="36" y="1240" width="888" height="78" rx="14" fill="#11364a" stroke="none" stroke-width="2.5" />
+<text x="480" y="1291" fill="#ffffff" font-size="32" font-weight="620" text-anchor="middle" data-fit="854">供应商成本留在内部，客户费用另有依据</text>
+</g></svg>

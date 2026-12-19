@@ -8,6 +8,14 @@
 ## 架构师的商业思维与工程实践
 
 - 01　[10 个研发、50 个需求，架构师怎么决定哪些系统不做？](../wechat-10-engineers-50-requests.md)（[50 条需求、取舍表与 7 张配图](../rd-priorities-assets/README.md)）
+- 02　[架构图别再乱画｜同一份需求，为什么三个架构师画出了三套架构？](../payment-architecture/wechat-one-requirement-three-architectures.md)（[7 张图、评审表与测算器](../payment-architecture/three-architectures-assets/README.md)）
+- 03　[当 AI Agent 开始花你的钱，支付系统要重新设计了吗？](../wechat-agent-payment-delegation.md)（[委托授权单与付款判定表](../agent-payment-delegation-assets/review.md)）
+- 04　[风控拦截了 100 万，怎么证明这些钱原本会损失？](../wechat-risk-incremental-value.md)（[单条规则的增量收益测算表](../risk-incremental-value-assets/README.md)）
+- 05　[一家公司、100 张企业卡、100 万余额，账户模型怎么设计？](../wechat-corporate-card-shared-balance.md)（[账户关系图与并发授权验算表](../corporate-card-shared-balance-assets/checks.md)）
+- 06　[AI 公司是怎么收钱的？从一次失败的 Agent 调用拆解实时计费](../wechat-ai-agent-metering.md)（[从用量到收款的逐笔核对表](../ai-agent-metering-assets/reconciliation.csv)）
+- 07　[支付系统怎么设计，取决于你到底在做什么生意](../wechat-payment-business-roles.md)（[三种商业角色的责任矩阵与架构差异图](../payment-business-roles-assets/review.md)）
+
+第 03 至 07 篇共用[绘图脚本](draw-series.cjs)，每篇的素材目录保留了图中文字与布局（`figures.json`）、SVG 源图和公众号用 PNG。在本目录运行 `node draw-series.cjs ../agent-payment-delegation-assets --png` 可重新生成第 03 篇的配图。导出 PNG 需要 Playwright、Chromium 和中文字体。
 
 ## 架构图与资金系统专题
 

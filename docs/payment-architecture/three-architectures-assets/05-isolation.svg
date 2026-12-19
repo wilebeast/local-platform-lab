@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1180" viewBox="0 0 960 1180" role="img" aria-labelledby="title desc">
+<title id="title">同样每秒发 80 封，谁多等了？</title><desc id="desc">混排时两类都是 30 秒。分配 70 和 10 的额度之后，普通邮件约 42.9 秒，验证码不积压。</desc>
+<defs><marker id="head" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#486578"/></marker></defs>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="0" y="0" width="960" height="1180" rx="0" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<rect x="36" y="26" width="10" height="30" rx="3" fill="#006f63" stroke="none" stroke-width="2.5" />
+<text x="61" y="51" fill="#006f63" font-size="27" font-weight="700" text-anchor="start" data-fit="0">图 05   /   容量对照</text>
+<text x="924" y="51" fill="#446073" font-size="25" font-weight="550" text-anchor="end" data-fit="0">架构图别再乱画   ·   通知中心</text>
+<text x="36" y="116" fill="#102e43" font-size="46" font-weight="720" text-anchor="start" data-fit="888">同样每秒发 80 封，谁多等了？</text>
+<text x="37" y="165" fill="#446073" font-size="28" font-weight="500" text-anchor="start" data-fit="886">两分钟内每秒来 95 封提醒、5 封验证码。估算队尾等待。</text>
+<rect x="36" y="216" width="888" height="352" rx="22" fill="#f3f6f8" stroke="none" stroke-width="2.5" />
+<text x="60" y="275" fill="#102e43" font-size="36" font-weight="700" text-anchor="start" data-fit="0">登录验证码</text>
+<text x="898" y="275" fill="#446073" font-size="32" font-weight="620" text-anchor="end" data-fit="0">预算 10 秒</text>
+<text x="62" y="351" fill="#446073" font-size="32" font-weight="600" text-anchor="start" data-fit="0">混排</text>
+<rect x="242" y="312" width="546" height="50" rx="7" fill="#ffffff" stroke="#cddbe3" stroke-width="2.5" />
+<rect x="242" y="312" width="273" height="50" rx="6" fill="#984115" stroke="none" stroke-width="2.5" />
+<text x="529" y="349" fill="#984115" font-size="32" font-weight="710" text-anchor="start" data-fit="0">30 秒</text>
+<text x="62" y="433" fill="#446073" font-size="32" font-weight="600" text-anchor="start" data-fit="0">分开排</text>
+<rect x="242" y="394" width="546" height="50" rx="7" fill="#ffffff" stroke="#cddbe3" stroke-width="2.5" />
+<rect x="242" y="394" width="5" height="50" rx="6" fill="#006f63" stroke="none" stroke-width="2.5" />
+<text x="256" y="431" fill="#006f63" font-size="32" font-weight="710" text-anchor="start" data-fit="0">0 秒</text>
+<path d="M333 298 v164" stroke="#11364a" stroke-width="4" stroke-dasharray="9 6"/>
+<text x="62" y="527" fill="#102e43" font-size="31" font-weight="570" text-anchor="start" data-fit="835">每秒预留 10 次，匀速到达时没有持续排队。</text>
+<rect x="36" y="599" width="888" height="352" rx="22" fill="#f3f6f8" stroke="none" stroke-width="2.5" />
+<text x="60" y="658" fill="#102e43" font-size="36" font-weight="700" text-anchor="start" data-fit="0">普通资金提醒</text>
+<text x="898" y="658" fill="#446073" font-size="32" font-weight="620" text-anchor="end" data-fit="0">预算 60 秒</text>
+<text x="62" y="734" fill="#446073" font-size="32" font-weight="600" text-anchor="start" data-fit="0">混排</text>
+<rect x="242" y="695" width="546" height="50" rx="7" fill="#ffffff" stroke="#cddbe3" stroke-width="2.5" />
+<rect x="242" y="695" width="273" height="50" rx="6" fill="#006f63" stroke="none" stroke-width="2.5" />
+<text x="529" y="732" fill="#006f63" font-size="32" font-weight="710" text-anchor="start" data-fit="0">30 秒</text>
+<text x="62" y="816" fill="#446073" font-size="32" font-weight="600" text-anchor="start" data-fit="0">分开排</text>
+<rect x="242" y="777" width="546" height="50" rx="7" fill="#ffffff" stroke="#cddbe3" stroke-width="2.5" />
+<rect x="242" y="777" width="389.99999999999994" height="50" rx="6" fill="#006f63" stroke="none" stroke-width="2.5" />
+<text x="646" y="814" fill="#006f63" font-size="32" font-weight="710" text-anchor="start" data-fit="0">42.9 秒</text>
+<path d="M788 681 v164" stroke="#11364a" stroke-width="4" stroke-dasharray="9 6"/>
+<text x="62" y="910" fill="#102e43" font-size="31" font-weight="570" text-anchor="start" data-fit="835">每秒还剩 70 次，峰末积压从共用的 2,400 变为 3,000。</text>
+<text x="480" y="1023" fill="#446073" font-size="30" font-weight="550" text-anchor="middle" data-fit="892">虚线标出各自的等待预算。只计算首次调用前的排队。</text>
+<rect x="36" y="1078" width="888" height="78" rx="14" fill="#11364a" stroke="none" stroke-width="2.5" />
+<text x="480" y="1129" fill="#ffffff" font-size="32" font-weight="620" text-anchor="middle" data-fit="854">验证码等得更短，普通提醒多等了约 13 秒。</text>
+</g></svg>

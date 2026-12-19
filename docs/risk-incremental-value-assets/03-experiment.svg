@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1267" viewBox="0 0 960 1267" role="img" aria-labelledby="title desc">
+<title id="title">比较两套策略，分母里要留下谁？</title><desc id="desc">只看成交客户，就会排除被策略影响的人</desc>
+<defs><marker id="head" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#486578"/></marker></defs>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="0" y="0" width="960" height="1267" rx="0" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<rect x="36" y="26" width="10" height="30" rx="3" fill="#006f63" stroke="none" stroke-width="2.5" />
+<text x="61" y="51" fill="#006f63" font-size="27" font-weight="700" text-anchor="start" data-fit="0">图 03   /   关系图</text>
+<text x="924" y="51" fill="#446073" font-size="25" font-weight="550" text-anchor="end" data-fit="0">架构师的商业思维与工程实践</text>
+<text x="36" y="116" fill="#102e43" font-size="46" font-weight="720" text-anchor="start" data-fit="888">比较两套策略，分母里要留下谁？</text>
+<text x="37" y="165" fill="#446073" font-size="28" font-weight="500" text-anchor="start" data-fit="886">另一批历史样本，仅包含可试验的边界申请</text>
+<rect x="36" y="210" width="888" height="147" rx="17" fill="#edf4ff" stroke="#88b4e3" stroke-width="2.5" />
+<text x="480" y="273.74" fill="#103e75" font-size="36" font-weight="700" text-anchor="middle" data-fit="874">先选客户，再定策略</text>
+<text x="480" y="320.5" fill="#16539a" font-size="30" font-weight="550" text-anchor="middle" data-fit="872">首笔申请只命中 B，共 2 万人</text>
+<path d="M480 357 v17 H480" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" />
+<path d="M480 374 V444" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" />
+<path d="M480 444 H253.5 V464" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<path d="M480 444 H706.5 V464" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<rect x="305" y="387.5" width="350" height="43" rx="9" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<text x="480" y="419.5" fill="#102e43" font-size="29" font-weight="550" text-anchor="middle" data-fit="346">新老客各自随机对半分</text>
+<rect x="36" y="466" width="435" height="147" rx="17" fill="#f3f6f8" stroke="#cddbe3" stroke-width="2.5" />
+<text x="253.5" y="529.74" fill="#102e43" font-size="36" font-weight="700" text-anchor="middle" data-fit="421">基线组</text>
+<text x="253.5" y="576.5" fill="#446073" font-size="30" font-weight="550" text-anchor="middle" data-fit="419">按原策略处理</text>
+<rect x="489" y="466" width="435" height="147" rx="17" fill="#f3f6f8" stroke="#cddbe3" stroke-width="2.5" />
+<text x="706.5" y="529.74" fill="#102e43" font-size="36" font-weight="700" text-anchor="middle" data-fit="421">新增 B 组</text>
+<text x="706.5" y="576.5" fill="#446073" font-size="30" font-weight="550" text-anchor="middle" data-fit="419">首笔多一道拦截</text>
+<path d="M253.5 613 v17 H480" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" />
+<path d="M706.5 613 v17 H480" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" />
+<path d="M480 630 V700" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" />
+<path d="M480 700 H480 V720" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<rect x="289.5" y="643.5" width="381" height="43" rx="9" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<text x="480" y="675.5" fill="#102e43" font-size="29" font-weight="550" text-anchor="middle" data-fit="377">追踪七天内的原单与重试</text>
+<rect x="36" y="722" width="888" height="147" rx="17" fill="#edf4ff" stroke="#88b4e3" stroke-width="2.5" />
+<text x="480" y="785.74" fill="#103e75" font-size="36" font-weight="700" text-anchor="middle" data-fit="874">各组都保留全部入组客户</text>
+<text x="480" y="832.5" fill="#16539a" font-size="30" font-weight="550" text-anchor="middle" data-fit="872">没成交的、重试的、申诉的都算</text>
+<path d="M480 869 v17 H480" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" />
+<path d="M480 886 V956" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" />
+<path d="M480 956 H178 V976" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<path d="M480 956 H480 V976" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<path d="M480 956 H782 V976" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<rect x="289.5" y="899.5" width="381" height="43" rx="9" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<text x="480" y="931.5" fill="#102e43" font-size="29" font-weight="550" text-anchor="middle" data-fit="377">再等同样长的结果观察期</text>
+<rect x="36" y="978" width="284" height="147" rx="17" fill="#e3f6ef" stroke="#006f63" stroke-width="2.5" />
+<text x="178" y="1041.74" fill="#064d46" font-size="36" font-weight="700" text-anchor="middle" data-fit="270">欺诈净损失</text>
+<text x="178" y="1088.5" fill="#006f63" font-size="30" font-weight="550" text-anchor="middle" data-fit="268">按实际承担</text>
+<rect x="338" y="978" width="284" height="147" rx="17" fill="#e3f6ef" stroke="#006f63" stroke-width="2.5" />
+<text x="480" y="1041.74" fill="#064d46" font-size="36" font-weight="700" text-anchor="middle" data-fit="270">正常毛利</text>
+<text x="480" y="1088.5" fill="#006f63" font-size="30" font-weight="550" text-anchor="middle" data-fit="268">扣变动成本</text>
+<rect x="640" y="978" width="284" height="147" rx="17" fill="#e3f6ef" stroke="#006f63" stroke-width="2.5" />
+<text x="782" y="1041.74" fill="#064d46" font-size="36" font-weight="700" text-anchor="middle" data-fit="270">复核费用</text>
+<text x="782" y="1088.5" fill="#006f63" font-size="30" font-weight="550" text-anchor="middle" data-fit="268">单独计费</text>
+<rect x="36" y="1165" width="888" height="78" rx="14" fill="#11364a" stroke="none" stroke-width="2.5" />
+<text x="480" y="1216" fill="#ffffff" font-size="32" font-weight="620" text-anchor="middle" data-fit="854">只看成交客户，就会排除被策略影响的人</text>
+</g></svg>

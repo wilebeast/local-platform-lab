@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="994" viewBox="0 0 960 994" role="img" aria-labelledby="title desc">
+<title id="title">同一批申请，拿掉哪条会改判？</title><desc id="desc">回放能数出改判，算不出原本会损失多少钱</desc>
+<defs><marker id="head" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#486578"/></marker></defs>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="0" y="0" width="960" height="994" rx="0" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<rect x="36" y="26" width="10" height="30" rx="3" fill="#006f63" stroke="none" stroke-width="2.5" />
+<text x="61" y="51" fill="#006f63" font-size="27" font-weight="700" text-anchor="start" data-fit="0">图 02   /   分别核对</text>
+<text x="924" y="51" fill="#446073" font-size="25" font-weight="550" text-anchor="end" data-fit="0">架构师的商业思维与工程实践</text>
+<text x="36" y="116" fill="#102e43" font-size="46" font-weight="720" text-anchor="start" data-fit="888">同一批申请，拿掉哪条会改判？</text>
+<text x="37" y="165" fill="#446073" font-size="28" font-weight="500" text-anchor="start" data-fit="886">固定原始输入，三次都从完整的策略出发</text>
+<rect x="36" y="231" width="204" height="97" rx="15" fill="#11364a" stroke="none" stroke-width="2.5" />
+<text x="138" y="292" fill="#ffffff" font-size="34" font-weight="670" text-anchor="middle" data-fit="184">原策略</text>
+<rect x="257" y="213" width="667" height="134" rx="17" fill="#f3f6f8" stroke="none" stroke-width="2.5" />
+<text x="278" y="267" fill="#102e43" font-size="35" font-weight="680" text-anchor="start" data-fit="627">拦下 2,000 笔</text>
+<text x="278" y="315" fill="#446073" font-size="30" font-weight="530" text-anchor="start" data-fit="627">A、B、C 和其余规则都参与判断</text>
+<rect x="36" y="392" width="204" height="97" rx="15" fill="#11364a" stroke="none" stroke-width="2.5" />
+<text x="138" y="453" fill="#ffffff" font-size="34" font-weight="670" text-anchor="middle" data-fit="184">去掉 C</text>
+<rect x="257" y="374" width="667" height="134" rx="17" fill="#f3f6f8" stroke="none" stroke-width="2.5" />
+<text x="278" y="428" fill="#102e43" font-size="35" font-weight="680" text-anchor="start" data-fit="627">改判 0 笔</text>
+<text x="278" y="476" fill="#446073" font-size="30" font-weight="530" text-anchor="start" data-fit="627">命中 C 的 800 笔照样被拦</text>
+<rect x="36" y="553" width="204" height="97" rx="15" fill="#11364a" stroke="none" stroke-width="2.5" />
+<text x="138" y="614" fill="#ffffff" font-size="34" font-weight="670" text-anchor="middle" data-fit="184">去掉 B</text>
+<rect x="257" y="535" width="667" height="134" rx="17" fill="#f3f6f8" stroke="none" stroke-width="2.5" />
+<text x="278" y="589" fill="#102e43" font-size="35" font-weight="680" text-anchor="start" data-fit="627">改判 400 笔，共 20 万元</text>
+<text x="278" y="637" fill="#446073" font-size="30" font-weight="530" text-anchor="start" data-fit="627">只有单独命中 B 的申请改判</text>
+<rect x="36" y="714" width="204" height="97" rx="15" fill="#006f63" stroke="none" stroke-width="2.5" />
+<text x="138" y="775" fill="#ffffff" font-size="34" font-weight="670" text-anchor="middle" data-fit="184">去掉B、C</text>
+<rect x="257" y="696" width="667" height="134" rx="17" fill="#e3f6ef" stroke="none" stroke-width="2.5" />
+<text x="278" y="750" fill="#102e43" font-size="35" font-weight="680" text-anchor="start" data-fit="627">改判 600 笔，共 30 万元</text>
+<text x="278" y="798" fill="#446073" font-size="30" font-weight="530" text-anchor="start" data-fit="627">两者共同拦下的 200 笔也改判</text>
+<rect x="36" y="892" width="888" height="78" rx="14" fill="#11364a" stroke="none" stroke-width="2.5" />
+<text x="480" y="943" fill="#ffffff" font-size="32" font-weight="620" text-anchor="middle" data-fit="854">回放能数出改判，算不出原本会损失多少钱</text>
+</g></svg>

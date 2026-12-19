@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>高峰过去，邮件还要等多久？｜架构图别再乱画</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#142e49;--teal:#006e65;--orange:#a7470c;--ink:#17334e;--sub:#455f74;--edge:#d7e2e8;--pale:#e4f6f1}
+body{margin:0;background:#f2f6f8;color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:720px;margin:auto;padding:26px 14px 42px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(21px,5.8vw,32px);line-height:1.35;margin:6px 0 8px;letter-spacing:-.03em}
+h2{font-size:18px}
+.kicker{font-size:13px;letter-spacing:.08em;font-weight:700;color:var(--teal)}
+.hint{font-size:14px;color:var(--sub)}
+.presets{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:17px 0 10px}
+button,input{font:inherit;color:inherit;border:1px solid #bccdd8;border-radius:10px;background:#fff}
+button{font-size:14px;font-weight:600;line-height:1.55;padding:7px 1px;cursor:pointer}
+button span{display:block;font-size:16px}
+button[aria-pressed=true]{background:var(--navy);color:white;border-color:var(--navy)}
+button:focus-visible,input:focus-visible{outline:3px solid #d9873d;outline-offset:2px}
+section,.box{background:white;border:1px solid var(--edge);border-radius:15px;margin-bottom:14px;padding:17px}
+.box{padding:0;overflow:hidden}
+.summary{padding:15px 17px;background:var(--navy);color:#fff;font-size:15px}
+.summary small{display:block;color:#bde8e2;font-size:14px}
+.summary strong{display:block;font-size:clamp(17px,4.3vw,22px);padding:4px 0}
+table{border-collapse:collapse;table-layout:fixed;width:100%;font-size:15px}
+th,td{text-align:center;padding:9px 3px;line-height:1.45;border-bottom:1px solid var(--edge);overflow-wrap:anywhere}
+th{font-weight:600}
+th:first-child{width:30%;text-align:left;padding-left:16px}
+thead th{font-size:14px;background:#f3f7fa}
+th em{display:block;font-size:12px;font-style:normal;color:var(--sub);font-weight:400}
+td{font-weight:600}
+table[data-focus=mixed] tr>:nth-child(2),table[data-focus=split] tr>:nth-child(n+3){background:var(--pale)}
+.ok{color:var(--teal)}.bad{color:var(--orange)}
+td small{font-size:13px;display:block}
+.under{padding:12px 16px}
+#alert{padding:14px 16px;border-radius:12px;background:#fff0dd;color:#8c3c09;border:1px solid #f4ca9a;margin-bottom:12px}
+.matrix,.pairs{display:grid;align-items:center;gap:9px 12px;margin-top:12px}
+.matrix{grid-template-columns:1fr 1fr 1fr}
+.matrix small{text-align:center;font-size:14px;color:var(--sub)}
+.pairs{grid-template-columns:1fr 1fr;border-top:1px solid var(--edge);padding-top:12px}
+input{width:100%;min-width:0;padding:8px;text-align:center;background:#f8fafb;line-height:1.5}
+input[aria-invalid=true]{border-color:var(--orange);background:#fff2e6}
+label{font-size:15px;min-width:0}
+label input{display:block;margin-top:4px}
+.pairs+.hint{margin-top:10px}
+ol{padding-left:1.4em;font-size:15px;margin:8px 0 12px}
+li+li{margin-top:5px}
+@media(max-width:410px){
+  main{padding:20px 10px 27px}section,.summary,.under{padding:13px}
+  th:first-child{padding-left:10px;width:29%}table,thead th{font-size:14px}
+  .matrix,.pairs{gap:9px}label{font-size:14px}input{font-size:16px}
+}
+@media(max-width:350px){button{font-size:13px}.presets{gap:4px}th:first-child{padding-left:6px}td small{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">架构图别再乱画　/　邮件排队测算</p>
+  <h1>高峰过去，邮件还要等多久？</h1>
+  <p class="hint">从系统受理到首次开始提交通道，资金邮件最多等 60 秒，验证码最多等 10 秒。点选场景，比较同一批邮件的两种排法。</p>
+  <noscript>请用支持 JavaScript 的浏览器打开此文件。</noscript>
+  <div class="presets" role="group" aria-label="选择示例场景，重置下方参数">
+    <button data-preset="mixed40">单池<span>40</span></button>
+    <button data-preset="mixed80">单池<span>80</span></button>
+    <button data-preset="split80">分流<span>80</span></button>
+    <button data-preset="limit50">通道上限<span>50</span></button>
+  </div>
+  <div class="box" id="results" hidden>
+    <div class="summary" aria-live="polite">
+      <small id="capacity"></small>
+      <strong id="verdict"></strong>
+      <p id="insight"></p>
+    </div>
+    <table id="comparison" aria-label="同样的总能力，比较混排和硬隔离两种方案">
+      <thead>
+        <tr><th scope="col">方案</th><th scope="col">混排<em>两类共用</em></th><th scope="col">分流<em>资金邮件</em></th><th scope="col">分流<em>验证码</em></th></tr>
+      </thead>
+      <tbody>
+        <tr id="rates"><th scope="row">执行能力<em>封 / 秒</em></th><td></td><td></td><td></td></tr>
+        <tr id="queues"><th scope="row">峰末积压<em>封</em></th><td></td><td></td><td></td></tr>
+        <tr id="waits"><th scope="row">最长排队<em>秒 · 峰内</em></th><td></td><td></td><td></td></tr>
+        <tr id="drains"><th scope="row">退峰清空<em>秒 · 从峰末算</em></th><td></td><td></td><td></td></tr>
+        <tr id="states"><th scope="row">排队目标</th><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+    <p id="notes" class="hint under"></p>
+  </div>
+  <div id="alert" role="alert" hidden></div>
+  <section>
+    <h2>改一项，看看结果怎么变</h2>
+    <p class="hint">除时长外，单位都是封 / 秒。上方按钮会恢复示例参数。</p>
+    <div class="matrix">
+      <small>到达量</small><small>平时</small><small>高峰</small>
+      <label for="baseFund">资金邮件</label>
+      <input type="number" inputmode="numeric" id="baseFund" aria-label="平时资金邮件" value="15" min="0" max="10000" required>
+      <input type="number" inputmode="numeric" id="peakFund" aria-label="高峰资金邮件" value="95" min="0" max="10000" required>
+      <label for="baseCode">验证码</label>
+      <input type="number" inputmode="numeric" id="baseCode" aria-label="平时验证码" value="5" min="0" max="10000" required>
+      <input type="number" inputmode="numeric" id="peakCode" aria-label="高峰验证码" value="5" min="0" max="10000" required>
+    </div>
+    <div class="pairs">
+      <label>高峰持续（秒）<input type="number" inputmode="numeric" id="duration" value="120" min="1" max="86400" required></label>
+      <label>执行池总能力<input type="number" inputmode="numeric" id="workers" value="40" min="2" max="10000" required></label>
+      <label>服务商共用上限<input type="number" inputmode="numeric" id="provider" value="100" min="2" max="10000" required></label>
+      <label>分流时验证码预留<input type="number" inputmode="numeric" id="reserve" value="10" min="1" max="9999" required></label>
+    </div>
+    <p class="hint">分流时同时预留执行槽位和通道配额。两类邮件各用各的，空闲时也不互借。混排时不预留。</p>
+  </section>
+  <section>
+    <h2>为什么清空队列需要更久？</h2>
+    <ol>
+      <li>峰末积压 =（高峰每秒到达量 − 有效能力）× 高峰秒数，负数按 0 算。</li>
+      <li>峰内最长排队 = 峰末积压 ÷ 有效能力。新来的一封只等排在它前面的邮件。</li>
+      <li>退峰清空 = 峰末积压 ÷（有效能力 − 平时每秒到达量）。高峰结束后仍有新邮件，只能靠剩余能力消化积压。</li>
+    </ol>
+    <p class="hint">每个队列都从空开始，按先到先服务计算，两个时段内均匀到达、匀速处理。平时到达量等于能力时没有余量清除已有积压，超过能力时队列会继续增长。模型忽略调度、重试、网络耗时及通道回执，只用于估算排队，不预测实际送达时间。</p>
+  </section>
+</main>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const inputs = Array.from(document.querySelectorAll('input'));
+const buttons = Array.from(document.querySelectorAll('[data-preset]'));
+const presets = {
+  mixed40: {workers:40, provider:100, focus:'mixed'},
+  mixed80: {workers:80, provider:100, focus:'mixed'},
+  split80: {workers:80, provider:100, focus:'split'},
+  limit50: {workers:80, provider:50, focus:'mixed'}
+};
+let focusMode = 'mixed';
+function queue(peak, base, rate, duration) {
+  const backlog = Math.max(0, peak - rate) * duration;
+  const spare = rate - base;
+  return {backlog, spare, rate, wait:backlog/rate,
+    drain:spare > 0 ? backlog/spare : spare === 0 && backlog === 0 ? 0 : Infinity};
+}
+function seconds(n) {
+  if (n > 0 && n < 0.1) return '<0.1';
+  for (const limit of [10,60]) {
+    if (n > limit && Number(n.toFixed(1)) === limit) return '>' + limit;
+  }
+  return String(Number(n.toFixed(1)));
+}
+function judge(q, bound) {
+  if (q.spare < 0) return '持续增长';
+  if (q.spare === 0) return '无余量';
+  return q.backlog <= q.rate * bound ? '达标' : '超标';
+}
+function report(id, values) {
+  byId(id).querySelectorAll('td').forEach((cell,i) => {cell.textContent = values[i]});
+}
+function render() {
+  const values = {};
+  const error = byId('alert');
+  error.hidden = true;
+  for (const field of inputs) field.removeAttribute('aria-invalid');
+  function invalid(field, message) {
+    field.setAttribute('aria-invalid','true');
+    byId('results').hidden = true;
+    error.textContent = message;
+    error.hidden = false;
+  }
+  for (const field of inputs) {
+    const value = field.valueAsNumber;
+    if (!Number.isInteger(value) || value < +field.min || value > +field.max) {
+      const name = field.getAttribute('aria-label') || field.parentElement.textContent.trim();
+      return invalid(field, name + '请填 ' + field.min + ' 到 ' + field.max + ' 之间的整数。');
+    }
+    values[field.id] = value;
+  }
+  const {peakFund, peakCode, baseFund, baseCode, duration, workers, provider, reserve} = values;
+  const cap = Math.min(workers,provider);
+  if (reserve >= cap) {
+    return invalid(byId('reserve'), '总有效能力只有 ' + cap + ' 封/秒。分流时验证码预留应在 1 到 ' + (cap-1) + ' 之间，给资金邮件留出能力。');
+  }
+  const mixed = queue(peakFund+peakCode,baseFund+baseCode,cap,duration);
+  const fund = queue(peakFund,baseFund,cap-reserve,duration);
+  const code = queue(peakCode,baseCode,reserve,duration);
+  const rows = [mixed,fund,code];
+  const split = focusMode === 'split';
+  byId('comparison').dataset.focus = focusMode;
+  byId('capacity').textContent = '执行 ' + workers + '，通道上限 ' + provider + '，有效能力 ' + cap + ' 封/秒';
+  byId('verdict').textContent = (split?'分流':'混排') + ' · 资金邮件' + judge(split?fund:mixed,60) + '，验证码' + judge(split?code:mixed,10);
+  byId('insight').textContent = split
+    ? '资金邮件最长等 ' + seconds(fund.wait) + ' 秒，验证码最长等 ' + seconds(code.wait) + ' 秒。'
+    : '峰末排着 ' + mixed.backlog + ' 封。此时新来一封邮件，预计要等 ' + seconds(mixed.wait) + ' 秒。';
+  report('rates',rows.map(q=>q.rate));
+  report('queues',rows.map(q=>q.backlog));
+  report('waits',rows.map(q=>seconds(q.wait)));
+  report('drains',rows.map(q=>q.spare<0?'持续增长':Number.isFinite(q.drain)?seconds(q.drain):'无法清空'));
+  const decisions = [
+    mixed.spare > 0 ? [['资金',judge(mixed,60)],['验证码',judge(mixed,10)]] : [['',judge(mixed,60)]],
+    [['',judge(fund,60)]], [['',judge(code,10)]]
+  ];
+  byId('states').querySelectorAll('td').forEach((cell,i) => {
+    cell.replaceChildren();
+    for (const [name,value] of decisions[i]) {
+      const line = document.createElement('small');
+      line.className = value === '达标' ? 'ok' : 'bad';
+      line.textContent = name + value;
+      cell.append(line);
+    }
+  });
+  const notes = [];
+  if (rows.some(q=>q.spare<=0)) notes.push('有队列平时已用尽能力。峰内按空队列起算，无法保证下一轮也从空开始。');
+  if (provider < workers) notes.push('服务商限额更低，单独增加执行能力无法提高总吞吐。');
+  if (!notes.length) notes.push('混排与分流是两种备选方案。分流的两条队列并行工作，全部清空取两者较长时间。');
+  byId('notes').textContent = notes.join(' ');
+  byId('results').hidden = false;
+}
+function selectPreset(key) {
+  const preset = presets[key];
+  focusMode = preset.focus;
+  for (const field of inputs) field.value = preset[field.id] ?? field.defaultValue;
+  for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.preset===key));
+  render();
+}
+for (const button of buttons) button.addEventListener('click',()=>selectPreset(button.dataset.preset));
+for (const field of inputs) field.addEventListener('input',()=>{
+  for (const button of buttons) button.setAttribute('aria-pressed','false');
+  render();
+});
+selectPreset('mixed40');
+</script>
+</body>
+</html>

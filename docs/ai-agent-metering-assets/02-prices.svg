@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="802" viewBox="0 0 960 802" role="img" aria-labelledby="title desc">
+<title id="title">同一次重试，谁来买单？</title><desc id="desc">订阅月费 40 元已付，交付占最后一份额度</desc>
+<defs><marker id="head" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#486578"/></marker></defs>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="0" y="0" width="960" height="802" rx="0" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<rect x="36" y="26" width="10" height="30" rx="3" fill="#006f63" stroke="none" stroke-width="2.5" />
+<text x="61" y="51" fill="#006f63" font-size="27" font-weight="700" text-anchor="start" data-fit="0">图 02   /   对照表</text>
+<text x="924" y="51" fill="#446073" font-size="25" font-weight="550" text-anchor="end" data-fit="0">架构师的商业思维与工程实践</text>
+<text x="36" y="116" fill="#102e43" font-size="46" font-weight="720" text-anchor="start" data-fit="888">同一次重试，谁来买单？</text>
+<text x="37" y="165" fill="#446073" font-size="28" font-weight="500" text-anchor="start" data-fit="886">只看本任务新增应付金额，单位为元</text>
+<rect x="36" y="209" width="888" height="83" rx="12" fill="#11364a" stroke="none" stroke-width="2.5" />
+<text x="147" y="263" fill="#ffffff" font-size="33" font-weight="670" text-anchor="middle" data-fit="210">合同</text>
+<text x="369" y="263" fill="#ffffff" font-size="33" font-weight="670" text-anchor="middle" data-fit="210">首次</text>
+<text x="591" y="263" fill="#ffffff" font-size="33" font-weight="670" text-anchor="middle" data-fit="210">重试新增</text>
+<text x="813" y="263" fill="#ffffff" font-size="33" font-weight="670" text-anchor="middle" data-fit="210">累计</text>
+<rect x="36" y="303" width="888" height="115" rx="10" fill="#f8fafc" stroke="none" stroke-width="2.5" />
+<rect x="36" y="303" width="217" height="115" rx="10" fill="#edf4ff" stroke="none" stroke-width="2.5" />
+<text x="147" y="372.5" fill="#16539a" font-size="34" font-weight="680" text-anchor="middle" data-fit="204">按调用</text>
+<text x="369" y="372.5" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="204">3.90</text>
+<text x="591" y="372.5" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="204">2.20</text>
+<text x="813" y="372.5" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="204">6.10</text>
+<rect x="36" y="426" width="888" height="115" rx="10" fill="#f3f6f8" stroke="none" stroke-width="2.5" />
+<rect x="36" y="426" width="217" height="115" rx="10" fill="#e3f6ef" stroke="none" stroke-width="2.5" />
+<text x="147" y="495.5" fill="#006f63" font-size="34" font-weight="680" text-anchor="middle" data-fit="204">按交付</text>
+<text x="369" y="495.5" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="204">0.00</text>
+<text x="591" y="495.5" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="204">5.00</text>
+<text x="813" y="495.5" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="204">5.00</text>
+<rect x="36" y="549" width="888" height="115" rx="10" fill="#f8fafc" stroke="none" stroke-width="2.5" />
+<rect x="36" y="549" width="217" height="115" rx="10" fill="#edf4ff" stroke="none" stroke-width="2.5" />
+<text x="147" y="618.5" fill="#16539a" font-size="34" font-weight="680" text-anchor="middle" data-fit="204">订阅内</text>
+<text x="369" y="618.5" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="204">0.00</text>
+<text x="591" y="618.5" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="204">0.00</text>
+<text x="813" y="618.5" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="204">0.00</text>
+<rect x="36" y="700" width="888" height="78" rx="14" fill="#11364a" stroke="none" stroke-width="2.5" />
+<text x="480" y="751" fill="#ffffff" font-size="32" font-weight="620" text-anchor="middle" data-fit="854">订阅月费 40 元已付，交付占最后一份额度</text>
+</g></svg>

@@ -1,0 +1,5 @@
+segment,arm,customers,good_sales,fraud_cases,appeal_only
+new,base,3000,2400,18,0
+new,plus_b,3000,2100,6,60
+returning,base,7000,6300,7,0
+returning,plus_b,7000,5600,5,160

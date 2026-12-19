@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1180" viewBox="0 0 960 1180" role="img" aria-labelledby="title desc">
+<title id="title">退款 40 元，谁同意，谁出钱？</title><desc id="desc">谁办理退款，谁最终分担，分别看合同。</desc>
+<defs><marker id="head" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#486578"/></marker></defs>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="0" y="0" width="960" height="1180" rx="0" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<rect x="36" y="26" width="10" height="30" rx="3" fill="#006f63" stroke="none" stroke-width="2.5" />
+<text x="61" y="51" fill="#006f63" font-size="27" font-weight="700" text-anchor="start" data-fit="0">图 03   /   责任边界</text>
+<text x="924" y="51" fill="#446073" font-size="25" font-weight="550" text-anchor="end" data-fit="0">架构师的商业思维与工程实践</text>
+<text x="36" y="116" fill="#102e43" font-size="46" font-weight="720" text-anchor="start" data-fit="888">退款 40 元，谁同意，谁出钱？</text>
+<text x="37" y="165" fill="#446073" font-size="28" font-weight="500" text-anchor="start" data-fit="886">三张责任边界图 · 从消费者申请到最终损失分担。</text>
+<rect x="36" y="215" width="284" height="825" rx="20" fill="#f3f6f8" stroke="#cddbe3" stroke-width="2.5" />
+<rect x="36" y="215" width="284" height="83" rx="16" fill="#11364a" stroke="none" stroke-width="2.5" />
+<text x="178" y="269" fill="#ffffff" font-size="35" font-weight="680" text-anchor="middle" data-fit="260">甲 · 软件</text>
+<rect x="48" y="334" width="260" height="152" rx="17" fill="#edf4ff" stroke="#88b4e3" stroke-width="2.5" />
+<text x="178" y="398.88" fill="#103e75" font-size="32" font-weight="700" text-anchor="middle" data-fit="246">转交售后申请</text>
+<text x="178" y="446.7" fill="#16539a" font-size="29" font-weight="550" text-anchor="middle" data-fit="244">工作室批准</text>
+<path d="M178 486 v74" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<rect x="48" y="562" width="260" height="151" rx="17" fill="#ffffff" stroke="#cddbe3" stroke-width="2.5" />
+<text x="178" y="626.38" fill="#102e43" font-size="32" font-weight="700" text-anchor="middle" data-fit="246">工作室安排</text>
+<text x="178" y="674.2" fill="#446073" font-size="29" font-weight="550" text-anchor="middle" data-fit="244">退 40 元</text>
+<path d="M178 713 v81" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<rect x="48" y="796" width="260" height="175" rx="17" fill="#e3f6ef" stroke="#006f63" stroke-width="2.5" />
+<text x="178" y="872.38" fill="#064d46" font-size="32" font-weight="700" text-anchor="middle" data-fit="246">平台承担 0</text>
+<text x="178" y="920.2" fill="#006f63" font-size="29" font-weight="550" text-anchor="middle" data-fit="244">工作室承担 40</text>
+<rect x="338" y="215" width="284" height="825" rx="20" fill="#f3f6f8" stroke="#cddbe3" stroke-width="2.5" />
+<rect x="338" y="215" width="284" height="83" rx="16" fill="#11364a" stroke="none" stroke-width="2.5" />
+<text x="480" y="269" fill="#ffffff" font-size="35" font-weight="680" text-anchor="middle" data-fit="260">乙 · 收款</text>
+<rect x="350" y="334" width="260" height="152" rx="17" fill="#edf4ff" stroke="#88b4e3" stroke-width="2.5" />
+<text x="480" y="398.88" fill="#103e75" font-size="32" font-weight="700" text-anchor="middle" data-fit="246">受理并核对授权</text>
+<text x="480" y="446.7" fill="#16539a" font-size="29" font-weight="550" text-anchor="middle" data-fit="244">工作室批准</text>
+<path d="M480 486 v74" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<rect x="350" y="562" width="260" height="151" rx="17" fill="#ffffff" stroke="#cddbe3" stroke-width="2.5" />
+<text x="480" y="626.38" fill="#102e43" font-size="32" font-weight="700" text-anchor="middle" data-fit="246">平台依约安排</text>
+<text x="480" y="674.2" fill="#446073" font-size="29" font-weight="550" text-anchor="middle" data-fit="244">退 40 元</text>
+<path d="M480 713 v81" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<rect x="350" y="796" width="260" height="175" rx="17" fill="#e3f6ef" stroke="#006f63" stroke-width="2.5" />
+<text x="480" y="872.38" fill="#064d46" font-size="32" font-weight="700" text-anchor="middle" data-fit="246">平台承担 0</text>
+<text x="480" y="920.2" fill="#006f63" font-size="29" font-weight="550" text-anchor="middle" data-fit="244">工作室承担 40</text>
+<rect x="640" y="215" width="284" height="825" rx="20" fill="#f3f6f8" stroke="#cddbe3" stroke-width="2.5" />
+<rect x="640" y="215" width="284" height="83" rx="16" fill="#11364a" stroke="none" stroke-width="2.5" />
+<text x="782" y="269" fill="#ffffff" font-size="35" font-weight="680" text-anchor="middle" data-fit="260">丙 · 转售</text>
+<rect x="652" y="334" width="260" height="152" rx="17" fill="#edf4ff" stroke="#88b4e3" stroke-width="2.5" />
+<text x="782" y="398.88" fill="#103e75" font-size="32" font-weight="700" text-anchor="middle" data-fit="246">直接受理售后</text>
+<text x="782" y="446.7" fill="#16539a" font-size="29" font-weight="550" text-anchor="middle" data-fit="244">平台批准</text>
+<path d="M782 486 v74" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<rect x="652" y="562" width="260" height="151" rx="17" fill="#ffffff" stroke="#cddbe3" stroke-width="2.5" />
+<text x="782" y="626.38" fill="#102e43" font-size="32" font-weight="700" text-anchor="middle" data-fit="246">平台负责退款</text>
+<text x="782" y="674.2" fill="#446073" font-size="29" font-weight="550" text-anchor="middle" data-fit="244">退 40 元</text>
+<path d="M782 713 v81" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<rect x="652" y="796" width="260" height="175" rx="17" fill="#e3f6ef" stroke="#006f63" stroke-width="2.5" />
+<text x="782" y="872.38" fill="#064d46" font-size="32" font-weight="700" text-anchor="middle" data-fit="246">平台承担 4</text>
+<text x="782" y="920.2" fill="#006f63" font-size="29" font-weight="550" text-anchor="middle" data-fit="244">工作室承担 36</text>
+<rect x="36" y="1078" width="888" height="78" rx="14" fill="#11364a" stroke="none" stroke-width="2.5" />
+<text x="480" y="1129" fill="#ffffff" font-size="32" font-weight="620" text-anchor="middle" data-fit="854">谁办理退款，谁最终分担，分别看合同。</text>
+</g></svg>

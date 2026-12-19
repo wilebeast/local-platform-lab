@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1249" viewBox="0 0 960 1249" role="img" aria-labelledby="title desc">
+<title id="title">命中 150 万，为什么只拦了 100 万？</title><desc id="desc">C 的每一笔，都能找到另一条拦截规则</desc>
+<defs><marker id="head" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#486578"/></marker></defs>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="0" y="0" width="960" height="1249" rx="0" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<rect x="36" y="26" width="10" height="30" rx="3" fill="#006f63" stroke="none" stroke-width="2.5" />
+<text x="61" y="51" fill="#006f63" font-size="27" font-weight="700" text-anchor="start" data-fit="0">图 01   /   对照表</text>
+<text x="924" y="51" fill="#446073" font-size="25" font-weight="550" text-anchor="end" data-fit="0">架构师的商业思维与工程实践</text>
+<text x="36" y="116" fill="#102e43" font-size="46" font-weight="720" text-anchor="start" data-fit="888">命中 150 万，为什么只拦了 100 万？</text>
+<text x="37" y="165" fill="#446073" font-size="28" font-weight="500" text-anchor="start" data-fit="886">把每笔申请只放进一行，最后一列以万元计</text>
+<rect x="36" y="209" width="888" height="83" rx="12" fill="#11364a" stroke="none" stroke-width="2.5" />
+<text x="184" y="263" fill="#ffffff" font-size="33" font-weight="670" text-anchor="middle" data-fit="284">只命中这些规则</text>
+<text x="480" y="263" fill="#ffffff" font-size="33" font-weight="670" text-anchor="middle" data-fit="284">申请笔数</text>
+<text x="776" y="263" fill="#ffffff" font-size="33" font-weight="670" text-anchor="middle" data-fit="284">申请金额</text>
+<rect x="36" y="303" width="888" height="94" rx="10" fill="#f8fafc" stroke="none" stroke-width="2.5" />
+<rect x="36" y="303" width="291" height="94" rx="10" fill="#edf4ff" stroke="none" stroke-width="2.5" />
+<text x="184" y="362" fill="#16539a" font-size="34" font-weight="680" text-anchor="middle" data-fit="278">A</text>
+<text x="480" y="362" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="278">400</text>
+<text x="776" y="362" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="278">20</text>
+<rect x="36" y="405" width="888" height="94" rx="10" fill="#f3f6f8" stroke="none" stroke-width="2.5" />
+<rect x="36" y="405" width="291" height="94" rx="10" fill="#e3f6ef" stroke="none" stroke-width="2.5" />
+<text x="184" y="464" fill="#006f63" font-size="34" font-weight="680" text-anchor="middle" data-fit="278">B</text>
+<text x="480" y="464" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="278">400</text>
+<text x="776" y="464" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="278">20</text>
+<rect x="36" y="507" width="888" height="94" rx="10" fill="#f8fafc" stroke="none" stroke-width="2.5" />
+<rect x="36" y="507" width="291" height="94" rx="10" fill="#edf4ff" stroke="none" stroke-width="2.5" />
+<text x="184" y="566" fill="#16539a" font-size="34" font-weight="680" text-anchor="middle" data-fit="278">A、B</text>
+<text x="480" y="566" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="278">200</text>
+<text x="776" y="566" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="278">10</text>
+<rect x="36" y="609" width="888" height="94" rx="10" fill="#f3f6f8" stroke="none" stroke-width="2.5" />
+<rect x="36" y="609" width="291" height="94" rx="10" fill="#e3f6ef" stroke="none" stroke-width="2.5" />
+<text x="184" y="668" fill="#006f63" font-size="34" font-weight="680" text-anchor="middle" data-fit="278">A、C</text>
+<text x="480" y="668" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="278">400</text>
+<text x="776" y="668" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="278">20</text>
+<rect x="36" y="711" width="888" height="94" rx="10" fill="#f8fafc" stroke="none" stroke-width="2.5" />
+<rect x="36" y="711" width="291" height="94" rx="10" fill="#edf4ff" stroke="none" stroke-width="2.5" />
+<text x="184" y="770" fill="#16539a" font-size="34" font-weight="680" text-anchor="middle" data-fit="278">B、C</text>
+<text x="480" y="770" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="278">200</text>
+<text x="776" y="770" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="278">10</text>
+<rect x="36" y="813" width="888" height="94" rx="10" fill="#f3f6f8" stroke="none" stroke-width="2.5" />
+<rect x="36" y="813" width="291" height="94" rx="10" fill="#e3f6ef" stroke="none" stroke-width="2.5" />
+<text x="184" y="872" fill="#006f63" font-size="34" font-weight="680" text-anchor="middle" data-fit="278">A、B、C</text>
+<text x="480" y="872" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="278">200</text>
+<text x="776" y="872" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="278">10</text>
+<rect x="36" y="915" width="888" height="94" rx="10" fill="#f8fafc" stroke="none" stroke-width="2.5" />
+<rect x="36" y="915" width="291" height="94" rx="10" fill="#edf4ff" stroke="none" stroke-width="2.5" />
+<text x="184" y="974" fill="#16539a" font-size="34" font-weight="680" text-anchor="middle" data-fit="278">其余规则</text>
+<text x="480" y="974" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="278">200</text>
+<text x="776" y="974" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="278">10</text>
+<rect x="36" y="1017" width="888" height="94" rx="10" fill="#f3f6f8" stroke="none" stroke-width="2.5" />
+<rect x="36" y="1017" width="291" height="94" rx="10" fill="#e3f6ef" stroke="none" stroke-width="2.5" />
+<text x="184" y="1076" fill="#006f63" font-size="34" font-weight="680" text-anchor="middle" data-fit="278">最终拦截</text>
+<text x="480" y="1076" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="278">2,000</text>
+<text x="776" y="1076" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="278">100</text>
+<rect x="36" y="1147" width="888" height="78" rx="14" fill="#11364a" stroke="none" stroke-width="2.5" />
+<text x="480" y="1198" fill="#ffffff" font-size="32" font-weight="620" text-anchor="middle" data-fit="854">C 的每一笔，都能找到另一条拦截规则</text>
+</g></svg>

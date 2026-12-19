@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1160" viewBox="0 0 960 1160" role="img" aria-labelledby="title desc">
+<title id="title">“发送成功”，是哪一步成功了？</title><desc id="desc">两轮调用，第二次服务商接收。没有收件服务器回执。</desc>
+<defs><marker id="head" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#486578"/></marker></defs>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="0" y="0" width="960" height="1160" rx="0" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<rect x="36" y="26" width="10" height="30" rx="3" fill="#006f63" stroke="none" stroke-width="2.5" />
+<text x="61" y="51" fill="#006f63" font-size="27" font-weight="700" text-anchor="start" data-fit="0">图 01   /   一封邮件的时序</text>
+<text x="924" y="51" fill="#446073" font-size="25" font-weight="550" text-anchor="end" data-fit="0">架构图别再乱画   ·   通知中心</text>
+<text x="36" y="116" fill="#102e43" font-size="46" font-weight="720" text-anchor="start" data-fit="888">“发送成功”，是哪一步成功了？</text>
+<text x="37" y="165" fill="#446073" font-size="28" font-weight="500" text-anchor="start" data-fit="886">示例 · 实线代表发生过的交互，时间为通知中心记录时间。</text>
+<rect x="141" y="211" width="214" height="78" rx="17" fill="#f3f6f8" stroke="#cddbe3" stroke-width="2.5" />
+<text x="248" y="260.88" fill="#102e43" font-size="32" font-weight="700" text-anchor="middle" data-fit="200">资金系统</text>
+<path d="M248 290 V858" stroke="#8da8b9" stroke-width="3" stroke-dasharray="8 8"/>
+<rect x="419" y="211" width="214" height="78" rx="17" fill="#e3f6ef" stroke="#006f63" stroke-width="2.5" />
+<text x="526" y="260.88" fill="#064d46" font-size="32" font-weight="700" text-anchor="middle" data-fit="200">通知中心</text>
+<path d="M526 290 V858" stroke="#8da8b9" stroke-width="3" stroke-dasharray="8 8"/>
+<rect x="711" y="211" width="214" height="78" rx="17" fill="#edf4ff" stroke="#88b4e3" stroke-width="2.5" />
+<text x="818" y="260.88" fill="#103e75" font-size="32" font-weight="700" text-anchor="middle" data-fit="200">邮件服务商</text>
+<path d="M818 290 V858" stroke="#8da8b9" stroke-width="3" stroke-dasharray="8 8"/>
+<path d="M248 375 H526" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<text x="387" y="358" fill="#102e43" font-size="30" font-weight="620" text-anchor="middle" data-fit="270">委托发信</text>
+<path d="M526 461 H248" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<text x="387" y="444" fill="#102e43" font-size="30" font-weight="620" text-anchor="middle" data-fit="270">受理，返回 701</text>
+<text x="39" y="469" fill="#006f63" font-size="31" font-weight="670" text-anchor="start" data-fit="172">12:00:01</text>
+<path d="M526 562 H818" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<text x="672" y="545" fill="#102e43" font-size="30" font-weight="620" text-anchor="middle" data-fit="284">首轮提交</text>
+<path d="M818 649 H526" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<text x="672" y="632" fill="#102e43" font-size="30" font-weight="620" text-anchor="middle" data-fit="284">限流，未接收</text>
+<text x="39" y="657" fill="#006f63" font-size="31" font-weight="670" text-anchor="start" data-fit="172">12:00:04</text>
+<path d="M526 756 H818" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<text x="672" y="739" fill="#102e43" font-size="30" font-weight="620" text-anchor="middle" data-fit="284">第二轮提交</text>
+<path d="M818 843 H526" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<text x="672" y="826" fill="#102e43" font-size="30" font-weight="620" text-anchor="middle" data-fit="284">接收并给凭证</text>
+<text x="39" y="851" fill="#006f63" font-size="31" font-weight="670" text-anchor="start" data-fit="172">12:00:41</text>
+<rect x="36" y="895" width="428" height="126" rx="17" fill="#e3f6ef" stroke="#006f63" stroke-width="2.5" />
+<text x="250" y="947.22" fill="#064d46" font-size="33" font-weight="700" text-anchor="middle" data-fit="414">通知中心有记录</text>
+<text x="250" y="994.7" fill="#006f63" font-size="29" font-weight="550" text-anchor="middle" data-fit="412">701 保留，待办 901 删除</text>
+<rect x="487" y="895" width="437" height="126" rx="17" fill="#fff1df" stroke="#e4b78c" stroke-width="2.5" />
+<text x="705.5" y="947.22" fill="#984115" font-size="33" font-weight="700" text-anchor="middle" data-fit="423">还缺一份证据</text>
+<text x="705.5" y="994.7" fill="#984115" font-size="29" font-weight="550" text-anchor="middle" data-fit="421">收件服务器的接收回执</text>
+<rect x="36" y="1058" width="888" height="78" rx="14" fill="#11364a" stroke="none" stroke-width="2.5" />
+<text x="480" y="1109" fill="#ffffff" font-size="32" font-weight="620" text-anchor="middle" data-fit="854">服务商接下了信，用户有没有看到仍需核实。</text>
+</g></svg>
