@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1274" viewBox="0 0 960 1274" role="img" aria-labelledby="title desc">
+<title id="title">共用一条主干，也能分开发版</title><desc id="desc">共享应用按租户隔离数据，专属环境独立安排发布窗口。两个环境都从同一产品主干取得支持版本。</desc>
+<defs><marker id="head" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#486578"/></marker></defs>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="0" y="0" width="960" height="1274" rx="0" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<rect x="36" y="26" width="10" height="30" rx="3" fill="#006f63" stroke="none" stroke-width="2.5" />
+<text x="61" y="51" fill="#006f63" font-size="27" font-weight="700" text-anchor="start" data-fit="0">图 06   /   部署架构</text>
+<text x="924" y="51" fill="#446073" font-size="25" font-weight="550" text-anchor="end" data-fit="0">架构师的商业思维与工程实践</text>
+<text x="36" y="116" fill="#102e43" font-size="46" font-weight="720" text-anchor="start" data-fit="888">共用一条主干，也能分开发版</text>
+<text x="37" y="165" fill="#446073" font-size="28" font-weight="500" text-anchor="start" data-fit="886">实线表示部署选择。虚线框表示运行环境的隔离范围。</text>
+<rect x="36" y="210" width="888" height="134" rx="17" fill="#e3f6ef" stroke="#006f63" stroke-width="2.5" />
+<text x="480" y="267.58" fill="#064d46" font-size="37" font-weight="700" text-anchor="middle" data-fit="874">一条产品主干</text>
+<text x="480" y="314" fill="#006f63" font-size="30" font-weight="550" text-anchor="middle" data-fit="872">同一套发布流程，保留受支持版本和补丁</text>
+<path d="M480 344 V383 H252 V428" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<path d="M480 383 H708 V428" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<rect x="36" y="430" width="430" height="95" rx="17" fill="#f3f6f8" stroke="#cddbe3" stroke-width="2.5" />
+<text x="251" y="489.4" fill="#102e43" font-size="35" font-weight="700" text-anchor="middle" data-fit="416">标准版 3.3</text>
+<rect x="494" y="430" width="430" height="95" rx="17" fill="#f3f6f8" stroke="#cddbe3" stroke-width="2.5" />
+<text x="709" y="489.4" fill="#102e43" font-size="35" font-weight="700" text-anchor="middle" data-fit="416">标准版 3.2</text>
+<rect x="36" y="621" width="430" height="494" rx="21" fill="#f6f9fb" stroke="#8ca8b7" stroke-width="2.5" stroke-dasharray="12 8"/>
+<text x="251" y="664" fill="#446073" font-size="29" font-weight="650" text-anchor="middle" data-fit="420">共享环境</text>
+<rect x="494" y="621" width="430" height="494" rx="21" fill="#f6f9fb" stroke="#8ca8b7" stroke-width="2.5" stroke-dasharray="12 8"/>
+<text x="709" y="664" fill="#446073" font-size="29" font-weight="650" text-anchor="middle" data-fit="420">松桥专属环境</text>
+<path d="M251 525 V615" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<rect x="123" y="548" width="256" height="43" rx="9" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<text x="251" y="580" fill="#102e43" font-size="29" font-weight="550" text-anchor="middle" data-fit="252">按常规计划部署</text>
+<rect x="55" y="704" width="392" height="129" rx="17" fill="#e3f6ef" stroke="#006f63" stroke-width="2.5" />
+<text x="251" y="757.38" fill="#064d46" font-size="32" font-weight="700" text-anchor="middle" data-fit="378">多家共用应用</text>
+<text x="251" y="804.9" fill="#006f63" font-size="28" font-weight="550" text-anchor="middle" data-fit="376">按企业身份授权</text>
+<path d="M251 833 V887" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<rect x="55" y="890" width="392" height="100" rx="17" fill="#ffffff" stroke="#cddbe3" stroke-width="2.5" />
+<text x="251" y="950.54" fill="#102e43" font-size="31" font-weight="700" text-anchor="middle" data-fit="378">共享库，隔离租户</text>
+<text x="251" y="1060" fill="#446073" font-size="29" font-weight="570" text-anchor="middle" data-fit="376">逐户核对访问边界</text>
+<path d="M709 525 V615" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<rect x="581" y="548" width="256" height="43" rx="9" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<text x="709" y="580" fill="#102e43" font-size="29" font-weight="550" text-anchor="middle" data-fit="252">按约定窗口部署</text>
+<rect x="513" y="704" width="392" height="129" rx="17" fill="#edf4ff" stroke="#88b4e3" stroke-width="2.5" />
+<text x="709" y="757.38" fill="#103e75" font-size="32" font-weight="700" text-anchor="middle" data-fit="378">松桥专用应用</text>
+<text x="709" y="804.9" fill="#16539a" font-size="28" font-weight="550" text-anchor="middle" data-fit="376">独立计算资源</text>
+<path d="M709 833 V887" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<rect x="513" y="890" width="392" height="100" rx="17" fill="#ffffff" stroke="#cddbe3" stroke-width="2.5" />
+<text x="709" y="950.54" fill="#102e43" font-size="31" font-weight="700" text-anchor="middle" data-fit="378">松桥专属数据库</text>
+<text x="709" y="1060" fill="#446073" font-size="29" font-weight="570" text-anchor="middle" data-fit="376">单独巡检和恢复</text>
+<rect x="36" y="1172" width="888" height="78" rx="14" fill="#11364a" stroke="none" stroke-width="2.5" />
+<text x="480" y="1223" fill="#ffffff" font-size="32" font-weight="620" text-anchor="middle" data-fit="854">独立环境要另算钱。旧版本也要约定支持期限。</text>
+</g></svg>

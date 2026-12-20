@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1164" viewBox="0 0 960 1164" role="img" aria-labelledby="title desc">
+<title id="title">都是 8,200 元，为什么只加签一张？</title><desc id="desc">E214 三月三十一日提交，E215 四月一日提交。审批版本在正式提交时选定，导出格式另外确认。</desc>
+<defs><marker id="head" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#486578"/></marker></defs>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="0" y="0" width="960" height="1164" rx="0" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<rect x="36" y="26" width="10" height="30" rx="3" fill="#006f63" stroke="none" stroke-width="2.5" />
+<text x="61" y="51" fill="#006f63" font-size="27" font-weight="700" text-anchor="start" data-fit="0">图 03   /   版本与时间</text>
+<text x="924" y="51" fill="#446073" font-size="25" font-weight="550" text-anchor="end" data-fit="0">架构师的商业思维与工程实践</text>
+<text x="36" y="116" fill="#102e43" font-size="46" font-weight="720" text-anchor="start" data-fit="888">都是 8,200 元，为什么只加签一张？</text>
+<text x="37" y="165" fill="#446073" font-size="28" font-weight="500" text-anchor="start" data-fit="886">松桥零售   /   按门店当地时间选制度，达到门槛就加签。</text>
+<rect x="36" y="210" width="888" height="118" rx="17" fill="#f3f6f8" stroke="#cddbe3" stroke-width="2.5" />
+<text x="480" y="258.56" fill="#102e43" font-size="34" font-weight="700" text-anchor="middle" data-fit="874">4 月 1 日 00:00 切换制度</text>
+<text x="480" y="305.7" fill="#446073" font-size="29" font-weight="550" text-anchor="middle" data-fit="872">从满 10,000 元加签，改为满 5,000 元加签</text>
+<rect x="36" y="369" width="431" height="146" rx="17" fill="#edf4ff" stroke="#88b4e3" stroke-width="2.5" />
+<text x="251.5" y="431.56" fill="#103e75" font-size="34" font-weight="700" text-anchor="middle" data-fit="417">E214  ·  8,200 元</text>
+<text x="251.5" y="479" fill="#16539a" font-size="30" font-weight="550" text-anchor="middle" data-fit="415">03-31   23:58 提交</text>
+<path d="M251 515 V610" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<rect x="155" y="544" width="192" height="43" rx="9" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<text x="251" y="576" fill="#102e43" font-size="29" font-weight="550" text-anchor="middle" data-fit="188">按旧制度</text>
+<rect x="36" y="612" width="431" height="158" rx="17" fill="#edf4ff" stroke="#88b4e3" stroke-width="2.5" />
+<text x="251.5" y="680.56" fill="#103e75" font-size="34" font-weight="700" text-anchor="middle" data-fit="417">经理批完即通过</text>
+<text x="251.5" y="728" fill="#16539a" font-size="30" font-weight="550" text-anchor="middle" data-fit="415">8,200 ＜ 10,000</text>
+<rect x="493" y="369" width="431" height="146" rx="17" fill="#e3f6ef" stroke="#006f63" stroke-width="2.5" />
+<text x="708.5" y="431.56" fill="#064d46" font-size="34" font-weight="700" text-anchor="middle" data-fit="417">E215  ·  8,200 元</text>
+<text x="708.5" y="479" fill="#006f63" font-size="30" font-weight="550" text-anchor="middle" data-fit="415">04-01   00:03 提交</text>
+<path d="M708 515 V610" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<rect x="612" y="544" width="192" height="43" rx="9" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<text x="708" y="576" fill="#102e43" font-size="29" font-weight="550" text-anchor="middle" data-fit="188">按新制度</text>
+<rect x="493" y="612" width="431" height="158" rx="17" fill="#e3f6ef" stroke="#006f63" stroke-width="2.5" />
+<text x="708.5" y="680.56" fill="#064d46" font-size="34" font-weight="700" text-anchor="middle" data-fit="417">经理批后等加签</text>
+<text x="708.5" y="728" fill="#006f63" font-size="30" font-weight="550" text-anchor="middle" data-fit="415">8,200 ≥ 5,000</text>
+<text x="480" y="827" fill="#102e43" font-size="32" font-weight="600" text-anchor="middle" data-fit="849">两张单都在 4 月 1 日早上 9 点处理。</text>
+<rect x="36" y="870" width="888" height="158" rx="17" fill="#fff1df" stroke="#e4b78c" stroke-width="2.5" />
+<text x="480" y="939.24" fill="#984115" font-size="36" font-weight="700" text-anchor="middle" data-fit="874">ERP 多行格式 4 月 8 日才启用</text>
+<text x="480" y="986" fill="#984115" font-size="30" font-weight="550" text-anchor="middle" data-fit="872">E215 审批完成后先等待，验收通过再创建导出任务。</text>
+<rect x="36" y="1062" width="888" height="78" rx="14" fill="#11364a" stroke="none" stroke-width="2.5" />
+<text x="480" y="1113" fill="#ffffff" font-size="32" font-weight="620" text-anchor="middle" data-fit="854">审批看提交时的制度，导出看任务采用的格式。</text>
+</g></svg>

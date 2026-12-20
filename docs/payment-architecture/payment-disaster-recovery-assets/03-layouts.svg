@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1430" viewBox="0 0 960 1430" role="img" aria-labelledby="title desc">
+<title id="title">先看哪条线会断，再决定建几座城</title><desc id="desc">单机房、同城两机房、异地温备、异地双活的应用部署与流量分工。</desc>
+<defs><marker id="head" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#486578"/></marker></defs>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="0" y="0" width="960" height="1430" rx="0" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<rect x="36" y="26" width="10" height="30" rx="3" fill="#006f63" stroke="none" stroke-width="2.5" />
+<text x="61" y="51" fill="#006f63" font-size="27" font-weight="700" text-anchor="start" data-fit="0">图 03   /   部署架构</text>
+<text x="924" y="51" fill="#446073" font-size="25" font-weight="550" text-anchor="end" data-fit="0">架构图别再乱画   ·   支付容灾</text>
+<text x="36" y="116" fill="#102e43" font-size="46" font-weight="720" text-anchor="start" data-fit="888">先看哪条线会断，再决定建几座城</text>
+<text x="37" y="165" fill="#446073" font-size="28" font-weight="500" text-anchor="start" data-fit="886">实线为日常业务流量，虚线为备用路径。图中省略数据复制。</text>
+<rect x="36" y="201" width="888" height="261" rx="16" fill="#f3f6f8" stroke="#cddbe3" stroke-width="2.5" />
+<text x="58" y="249" fill="#102e43" font-size="31" font-weight="660" text-anchor="start" data-fit="606">01   单机房高可用</text>
+<text x="898" y="249" fill="#446073" font-size="27" font-weight="560" text-anchor="end" data-fit="325">防单节点故障</text>
+<rect x="65" y="286" width="233" height="96" rx="17" fill="#ffffff" stroke="#cddbe3" stroke-width="2.5" />
+<text x="181.5" y="345.22" fill="#102e43" font-size="33" font-weight="700" text-anchor="middle" data-fit="219">门店入口</text>
+<rect x="427" y="271" width="464" height="128" rx="15" fill="#e4eef7" stroke="#92b5d9" stroke-width="2.5" />
+<text x="659" y="306" fill="#16539a" font-size="28" font-weight="680" text-anchor="middle" data-fit="0">A 城  ·  一间机房</text>
+<rect x="441" y="320" width="209" height="65" rx="17" fill="#ffffff" stroke="#cddbe3" stroke-width="2.5" />
+<text x="545.5" y="362.7" fill="#102e43" font-size="30" font-weight="700" text-anchor="middle" data-fit="195">节点 1</text>
+<rect x="667" y="320" width="209" height="65" rx="17" fill="#ffffff" stroke="#cddbe3" stroke-width="2.5" />
+<text x="771.5" y="362.7" fill="#102e43" font-size="30" font-weight="700" text-anchor="middle" data-fit="195">节点 2</text>
+<path d="M298 334 H422" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<text x="480" y="444" fill="#446073" font-size="28" font-weight="580" text-anchor="middle" data-fit="847">任一节点可接单。机房断电时，两个节点一起停。</text>
+<rect x="36" y="478" width="888" height="261" rx="16" fill="#f3f6f8" stroke="#cddbe3" stroke-width="2.5" />
+<text x="58" y="526" fill="#102e43" font-size="31" font-weight="660" text-anchor="start" data-fit="606">02   同城双机房</text>
+<text x="898" y="526" fill="#446073" font-size="27" font-weight="560" text-anchor="end" data-fit="325">防单机房故障</text>
+<rect x="65" y="563" width="233" height="96" rx="17" fill="#fff1df" stroke="#e4b78c" stroke-width="2.5" />
+<text x="181.5" y="622.22" fill="#984115" font-size="33" font-weight="700" text-anchor="middle" data-fit="219">共用出口</text>
+<rect x="427" y="548" width="464" height="128" rx="15" fill="#e4eef7" stroke="#92b5d9" stroke-width="2.5" />
+<text x="659" y="583" fill="#16539a" font-size="28" font-weight="680" text-anchor="middle" data-fit="0">A 城  ·  两间机房</text>
+<rect x="441" y="597" width="209" height="65" rx="17" fill="#ffffff" stroke="#cddbe3" stroke-width="2.5" />
+<text x="545.5" y="639.7" fill="#102e43" font-size="30" font-weight="700" text-anchor="middle" data-fit="195">机房 1</text>
+<rect x="667" y="597" width="209" height="65" rx="17" fill="#ffffff" stroke="#cddbe3" stroke-width="2.5" />
+<text x="771.5" y="639.7" fill="#102e43" font-size="30" font-weight="700" text-anchor="middle" data-fit="195">机房 2</text>
+<path d="M298 611 H422" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<text x="480" y="721" fill="#984115" font-size="28" font-weight="580" text-anchor="middle" data-fit="847">本例两个机房共用区域出口，出口断开就都收不了款。</text>
+<rect x="36" y="755" width="888" height="261" rx="16" fill="#f3f6f8" stroke="#cddbe3" stroke-width="2.5" />
+<text x="58" y="803" fill="#102e43" font-size="31" font-weight="660" text-anchor="start" data-fit="606">03   异地温备</text>
+<text x="898" y="803" fill="#446073" font-size="27" font-weight="560" text-anchor="end" data-fit="325">跨地域接管</text>
+<rect x="65" y="840" width="233" height="96" rx="17" fill="#ffffff" stroke="#cddbe3" stroke-width="2.5" />
+<text x="181.5" y="899.22" fill="#102e43" font-size="33" font-weight="700" text-anchor="middle" data-fit="219">门店入口</text>
+<rect x="435" y="819" width="454" height="67" rx="17" fill="#e3f6ef" stroke="#006f63" stroke-width="2.5" />
+<text x="662" y="863.04" fill="#064d46" font-size="31" font-weight="700" text-anchor="middle" data-fit="440">A 城  ·  接全部订单</text>
+<rect x="435" y="900" width="454" height="67" rx="17" fill="#f3f6f8" stroke="#cddbe3" stroke-width="2.5" />
+<text x="662" y="944.04" fill="#102e43" font-size="31" font-weight="700" text-anchor="middle" data-fit="440">B 城  ·  小规模待命</text>
+<path d="M298 888 H355 V853 H430" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<path d="M355 888 V933 H430" fill="none" stroke="#446073" stroke-width="3.5" stroke-dasharray="10 9" marker-end="url(#head)"/>
+<text x="480" y="998" fill="#446073" font-size="28" font-weight="580" text-anchor="middle" data-fit="847">B 平时运行验证交易，故障时还要扩容、接管。</text>
+<rect x="36" y="1032" width="888" height="261" rx="16" fill="#f3f6f8" stroke="#cddbe3" stroke-width="2.5" />
+<text x="58" y="1080" fill="#102e43" font-size="31" font-weight="660" text-anchor="start" data-fit="606">04   异地双活</text>
+<text x="898" y="1080" fill="#446073" font-size="27" font-weight="560" text-anchor="end" data-fit="325">两地日常接单</text>
+<rect x="65" y="1117" width="233" height="96" rx="17" fill="#ffffff" stroke="#cddbe3" stroke-width="2.5" />
+<text x="181.5" y="1176.22" fill="#102e43" font-size="33" font-weight="700" text-anchor="middle" data-fit="219">门店入口</text>
+<rect x="435" y="1096" width="454" height="67" rx="17" fill="#e3f6ef" stroke="#006f63" stroke-width="2.5" />
+<text x="662" y="1140.04" fill="#064d46" font-size="31" font-weight="700" text-anchor="middle" data-fit="440">A 城  ·  接甲组订单</text>
+<rect x="435" y="1177" width="454" height="67" rx="17" fill="#edf4ff" stroke="#88b4e3" stroke-width="2.5" />
+<text x="662" y="1221.04" fill="#103e75" font-size="31" font-weight="700" text-anchor="middle" data-fit="440">B 城  ·  接乙组订单</text>
+<path d="M298 1165 H355 V1130 H430" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<path d="M355 1165 V1210 H430" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<text x="480" y="1275" fill="#446073" font-size="28" font-weight="580" text-anchor="middle" data-fit="847">两个地域都服务真实订单。接管后，单城要扛全部峰值。</text>
+<rect x="36" y="1328" width="888" height="78" rx="14" fill="#11364a" stroke="none" stroke-width="2.5" />
+<text x="480" y="1379" fill="#ffffff" font-size="32" font-weight="620" text-anchor="middle" data-fit="854">两地仍共用的依赖，要另外验证它失效时怎么办。</text>
+</g></svg>

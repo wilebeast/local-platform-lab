@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1368" viewBox="0 0 960 1368" role="img" aria-labelledby="title desc">
+<title id="title">换一套 ERP，哪段代码需要动？</title><desc id="desc">核心控制流程、金额和归属。规则只给路径，适配器转换文件，受控出口核实投递。</desc>
+<defs><marker id="head" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#486578"/></marker></defs>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="0" y="0" width="960" height="1368" rx="0" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<rect x="36" y="26" width="10" height="30" rx="3" fill="#006f63" stroke="none" stroke-width="2.5" />
+<text x="61" y="51" fill="#006f63" font-size="27" font-weight="700" text-anchor="start" data-fit="0">图 04   /   应用架构</text>
+<text x="924" y="51" fill="#446073" font-size="25" font-weight="550" text-anchor="end" data-fit="0">架构师的商业思维与工程实践</text>
+<text x="36" y="116" fill="#102e43" font-size="46" font-weight="720" text-anchor="start" data-fit="888">换一套 ERP，哪段代码需要动？</text>
+<text x="37" y="165" fill="#446073" font-size="28" font-weight="500" text-anchor="start" data-fit="886">实线表示调用或委托。虚线表示返回结果。</text>
+<rect x="36" y="210" width="888" height="430" rx="21" fill="#f6f9fb" stroke="#8ca8b7" stroke-width="2.5" stroke-dasharray="12 8"/>
+<text x="480" y="253" fill="#446073" font-size="29" font-weight="650" text-anchor="middle" data-fit="878">报销产品   /   负责金额、审批和归属</text>
+<rect x="60" y="299" width="402" height="161" rx="17" fill="#e3f6ef" stroke="#006f63" stroke-width="2.5" />
+<text x="261" y="347.06" fill="#064d46" font-size="34" font-weight="700" text-anchor="middle" data-fit="388">报销核心</text>
+<text x="261" y="393.9" fill="#006f63" font-size="28" font-weight="550" text-anchor="middle" data-fit="386">选择流程、保存依据</text>
+<text x="261" y="435.9" fill="#006f63" font-size="28" font-weight="550" text-anchor="middle" data-fit="386">核对分摊与总金额</text>
+<rect x="615" y="299" width="282" height="161" rx="17" fill="#edf4ff" stroke="#88b4e3" stroke-width="2.5" />
+<text x="756" y="346.38" fill="#103e75" font-size="32" font-weight="700" text-anchor="middle" data-fit="268">审批规则</text>
+<text x="756" y="393.9" fill="#16539a" font-size="28" font-weight="550" text-anchor="middle" data-fit="266">只返回路径</text>
+<text x="756" y="435.9" fill="#16539a" font-size="28" font-weight="550" text-anchor="middle" data-fit="266">没有付款权</text>
+<path d="M462 340 H612" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<rect x="492" y="317" width="88" height="43" rx="9" fill="#f6f9fb" stroke="none" stroke-width="2.5" />
+<text x="536" y="349" fill="#102e43" font-size="26" font-weight="550" text-anchor="middle" data-fit="84">条件</text>
+<path d="M615 420 H465" fill="none" stroke="#446073" stroke-width="3.5" stroke-dasharray="10 9" marker-end="url(#head)"/>
+<rect x="493" y="396" width="86" height="43" rx="9" fill="#f6f9fb" stroke="none" stroke-width="2.5" />
+<text x="536" y="428" fill="#102e43" font-size="26" font-weight="550" text-anchor="middle" data-fit="82">路径</text>
+<path d="M261 460 V500" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<rect x="60" y="502" width="837" height="106" rx="17" fill="#ffffff" stroke="#cddbe3" stroke-width="2.5" />
+<text x="478.5" y="565.54" fill="#102e43" font-size="29" font-weight="700" text-anchor="middle" data-fit="823">已确认的 E215   /   门店 4,920 元 ＋ 总部 3,280 元</text>
+<path d="M479 608 V706" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<rect x="273" y="645" width="410" height="43" rx="9" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<text x="478" y="677" fill="#102e43" font-size="26" font-weight="550" text-anchor="middle" data-fit="406">X215   ·   格式与映射已确定</text>
+<rect x="168" y="708" width="624" height="100" rx="17" fill="#e3f6ef" stroke="#006f63" stroke-width="2.5" />
+<text x="480" y="769.56" fill="#064d46" font-size="34" font-weight="700" text-anchor="middle" data-fit="610">按客户选择一个适配器</text>
+<path d="M480 808 V842 H246 V883" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<path d="M480 842 H714 V883" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<rect x="36" y="885" width="426" height="127" rx="17" fill="#edf4ff" stroke="#88b4e3" stroke-width="2.5" />
+<text x="249" y="937.38" fill="#103e75" font-size="32" font-weight="700" text-anchor="middle" data-fit="412">松桥 ERP 适配器</text>
+<text x="249" y="985.2" fill="#16539a" font-size="29" font-weight="550" text-anchor="middle" data-fit="410">门店编码 WX017</text>
+<rect x="498" y="885" width="426" height="127" rx="17" fill="#edf4ff" stroke="#88b4e3" stroke-width="2.5" />
+<text x="711" y="937.38" fill="#103e75" font-size="32" font-weight="700" text-anchor="middle" data-fit="412">另一家 ERP 适配器</text>
+<text x="711" y="985.2" fill="#16539a" font-size="29" font-weight="550" text-anchor="middle" data-fit="410">门店编码 006017</text>
+<path d="M249 1012 V1053 H480 V1094" fill="none" stroke="#446073" stroke-width="3.5" stroke-dasharray="10 9" marker-end="url(#head)"/>
+<path d="M711 1012 V1053 H480" fill="none" stroke="#446073" stroke-width="3.5" stroke-dasharray="10 9" />
+<rect x="355" y="1032" width="250" height="43" rx="9" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<text x="480" y="1064" fill="#102e43" font-size="29" font-weight="550" text-anchor="middle" data-fit="246">最终导出文件</text>
+<rect x="36" y="1096" width="888" height="134" rx="17" fill="#e3f6ef" stroke="#006f63" stroke-width="2.5" />
+<text x="480" y="1152.56" fill="#064d46" font-size="34" font-weight="700" text-anchor="middle" data-fit="874">平台解析最终文件，逐行复核后发送</text>
+<text x="480" y="1199.7" fill="#006f63" font-size="29" font-weight="550" text-anchor="middle" data-fit="872">ERP 回执另存。适配器不直接修改报销数据。</text>
+<rect x="36" y="1266" width="888" height="78" rx="14" fill="#11364a" stroke="none" stroke-width="2.5" />
+<text x="480" y="1317" fill="#ffffff" font-size="32" font-weight="620" text-anchor="middle" data-fit="854">客户能换编码，不能借此改变报销金额和归属。</text>
+</g></svg>

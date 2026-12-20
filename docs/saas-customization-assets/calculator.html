@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>100 万的定制合同，第三年还赚钱吗？</title>
+<style>
+:root {
+  --ink: #112e49;
+  --muted: #4c6477;
+  --teal: #006855;
+  --mist: #ebf6f2;
+  --loss: #994126;
+  --rule: #d5e1e4;
+  --rail: #eaf0f3;
+  --gutter: clamp(14px,4vw,40px);
+}
+* { box-sizing: border-box }
+body {
+  margin: 0; color: var(--ink); background: #fff;
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+main { max-width: 920px; padding: clamp(18px,4vh,44px) var(--gutter) 42px; margin: auto }
+h1,h2,h3,p,fieldset { margin: 0 }
+fieldset,legend { padding: 0; border: 0; min-width: 0 }
+h1 { font-size: clamp(17px,5.3vw,34px); line-height: 1.35; letter-spacing: -.02em; text-wrap: balance }
+h2,summary { font-size: clamp(16px,3vw,19px); font-weight: 650 }
+h3,legend { font-size: 16px; font-weight: 650 }
+small,.hint,footer { color: var(--muted); font-size: 14px; line-height: 1.55 }
+header { padding-bottom: 16px }
+header p { margin-top: 6px }
+button,input { font: inherit; color: inherit }
+button,summary,label { cursor: pointer }
+button { background: transparent; border: 0; color: var(--teal); padding: 8px 0; font-size: 15px; font-weight: 600 }
+a { color: var(--teal); text-underline-offset: 4px }
+:focus-visible { outline: 3px solid #1277ad; outline-offset: 3px }
+[hidden] { display: none !important }
+.neg { color: var(--loss) }
+.pos { color: var(--teal) }
+.delta { margin: 10px 0 14px; background: var(--mist); padding: 14px clamp(12px,3vw,22px); border-radius: 4px 14px 14px 4px; border-left: 4px solid var(--teal) }
+.delta p { margin-top: 6px; font-size: 15px }
+details { border-top: 1px solid var(--rule) }
+summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; list-style: none; padding: 15px 0 }
+summary::-webkit-details-marker { display: none }
+summary::after { content: ""; width: 9px; height: 9px; flex: none; border-right: 2px solid var(--teal); border-bottom: 2px solid var(--teal); transform: translate(-4px,-2px) rotate(45deg) }
+details[open] > summary::after { transform: translate(-4px,3px) rotate(225deg) }
+.details { padding: 0 0 20px }
+.details p { margin: 4px 0 12px; font-size: 15px }
+table { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 8px 0 14px; font-size: clamp(13px,2.3vw,16px) }
+caption { text-align: left; font-weight: 650; padding: 6px 0 }
+th,td { padding: 8px 4px; text-align: right; border-bottom: 1px solid var(--rule); font-weight: 400; line-height: 1.4 }
+th:first-child { text-align: left; width: 43%; padding-left: 0 }
+thead th { color: var(--muted) }
+tfoot th,tfoot td { font-weight: 650; background: var(--mist) }
+tfoot th:first-child { padding-left: 4px }
+td:last-child,th:last-child { padding-right: 0 }
+.edit-group { margin: 18px 0 }
+.edit-group legend { margin-bottom: 7px }
+.fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 16px }
+.fields label { display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; color: var(--muted); font-size: 14px }
+.entry { color: var(--ink); margin-top: 4px; display: flex; align-items: center; border: 1px solid #a5b7c3; border-radius: 7px; overflow: hidden }
+.entry:focus-within { outline: 2px solid var(--teal); outline-offset: 1px }
+.entry input { border: none; width: 100%; min-width: 0; font-size: 16px; padding: 9px 0 9px 10px; background: transparent; outline: none }
+.entry em { font-style: normal; white-space: nowrap; padding: 0 9px 0 4px; color: var(--muted); font-size: 13px }
+.error:empty { display: none }
+.error { margin-top: 3px; color: var(--loss); font-size: 13px }
+.entry:has(input[aria-invalid=true]) { border-color: var(--loss) }
+#warning { margin: 18px 0; color: var(--loss); font-weight: 600; font-size: 15px }
+.actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 12px 0 20px }
+.actions a { padding: 9px 14px; background: var(--teal); color: white; text-decoration: none; border-radius: 7px; font-weight: 600; font-size: 15px }
+#live { color: var(--teal); font-weight: 600 }
+footer { border-top: 1px solid var(--rule); padding-top: 14px }
+#scenarios { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 3px; padding: 4px; border-radius: 12px; background: var(--rail) }
+#scenarios button { font-size: 16px; line-height: 1.4; border-radius: 9px; color: var(--ink); padding: 8px 0 }
+#scenarios small { display: block; font-weight: 400; font-size: 14px }
+#scenarios button[aria-pressed=true] { color: white; background: var(--ink) }
+#scenarios button[aria-pressed=true] small { color: #dfeef0 }
+#answer { margin: 18px 0 10px }
+#choice { margin-bottom: 6px }
+.metric { display: grid; grid-template-columns: 31% 34% 35%; align-items: baseline; line-height: 1.35; text-align: right }
+.metric > :first-child { text-align: left }
+.metric.labels { font-size: 14px; color: var(--muted); padding: 4px 0 6px; border-bottom: 1px solid var(--rule) }
+.metric-row { margin: 9px 0 13px }
+.metric-row strong { font-weight: 650; font-size: clamp(20px,4vw,25px); letter-spacing: -.02em }
+.track { background: var(--rail); height: 12px; border-radius: 2px; display: flex; position: relative; margin-top: 7px }
+.track i { display: block; width: var(--reserved); background: #577995; border-radius: 2px 0 0 2px }
+.track i:last-child { width: var(--maintenance); background: var(--teal); border-radius: 0 2px 2px 0 }
+.track::after { content: ""; position: absolute; width: 2px; height: 22px; top: -5px; left: var(--budget); transform: translateX(-50%); background: var(--ink); box-shadow: 0 0 0 1px white }
+.keys { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 5px 18px; color: var(--muted); font-size: 13px; margin: 15px 0 12px }
+.keys span { display: flex; align-items: center; gap: 5px }
+.keys span::before { content: ""; width: 12px; height: 9px; background: #577995; border-radius: 1px }
+.keys span:nth-child(2)::before { background: var(--teal) }
+.keys span:last-child::before { background: var(--ink); width: 2px; height: 14px }
+#timing { font-size: 15px; margin-top: 9px }
+#comparison { margin: 16px 0 7px }
+#comparison tbody tr:nth-child(2n+1) th { font-weight: 600 }
+#comparison tbody tr:nth-child(2n) th { color: var(--muted) }
+#comparison th,#comparison td { font-size: clamp(14px,2vw,16px) }
+#caution { margin-bottom: 14px }
+#fixedPresets { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 9px 0 6px; font-size: 14px }
+#fixedPresets button { padding: 5px 10px; min-height: 38px; border: 1px solid var(--rule); border-radius: 7px; font-size: 14px }
+#fixedPresets button[aria-pressed=true] { background: var(--teal); color: white; border-color: var(--teal) }
+.deployment { display: flex; align-items: center; gap: 8px; margin: 12px 0 3px; font-size: 15px; font-weight: 650 }
+.deployment input { width: 19px; height: 19px; margin: 0; accent-color: var(--teal) }
+#deploymentNote { margin-top: 8px }
+@media (min-width: 620px) {
+  .fields { grid-template-columns: repeat(3,minmax(0,1fr)) }
+  #scenarios button { padding: 11px }
+  .metric-row { margin: 12px 0 18px }
+}
+@media (max-width: 420px) {
+  .fields { gap: 10px }
+  .keys { gap: 4px 12px; font-size: 12px }
+  .entry input { padding-left: 7px }
+  .entry em { padding-right: 6px }
+  .fields label { font-size: 13px }
+  #scenarios small,.metric.labels { font-size: 13px }
+  .metric b,.delta p,#timing { font-size: 14px }
+  table { font-size: 14px }
+}
+@media (max-width: 350px) {
+  #fixedPresets { gap: 5px }
+  #fixedPresets button { padding: 5px 7px }
+  .keys { gap: 4px 8px }
+}
+</style>
+</head>
+<body>
+<main id="top">
+  <header>
+    <h1>100 万的定制合同，第三年还赚钱吗？</h1>
+    <p class="hint">每户都算满 36 个月。结余等于合同总额减去下列成本，所有金额均为万元。数据为教学示例。</p>
+  </header>
+  <noscript>请启用 JavaScript 后使用离线测算器。</noscript>
+  <div id="scenarios" role="group" aria-label="选择客户数和部署方式，保留当前报价与成本">
+    <button type="button" data-scenario="0" aria-pressed="true">1 户<small>共享部署</small></button>
+    <button type="button" data-scenario="1" aria-pressed="false">2 户<small>共享部署</small></button>
+    <button type="button" data-scenario="2" aria-pressed="false">1 户<small>独立部署</small></button>
+  </div>
+  <p id="warning" role="alert" hidden></p>
+  <section id="answer" aria-live="polite" aria-atomic="true">
+    <h2 id="choice"></h2>
+    <div class="metric labels"><span>方案</span><span>三年总成本</span><span>三年结余</span></div>
+    <div id="rows"></div>
+    <div class="keys" aria-hidden="true"><span>标准及一次性成本</span><span>增量维护</span><span>合同总额</span></div>
+    <div class="delta">
+      <h3 id="verdict"></h3>
+      <p id="timing"></p>
+    </div>
+    <table id="comparison">
+      <caption>第一户和下一户分别要花多少？</caption>
+      <thead><tr><th scope="col">每户（万元）</th><th scope="col">专属分支</th><th scope="col">共用主干</th></tr></thead>
+      <tbody id="perClient"></tbody>
+    </table>
+    <p class="hint" id="caution">把共用投入全部算给首户，首户的三年成本就是保本报价。下一户仅供试算，合计只计入上面选定的客户数。</p>
+    <h3>签下几户，共用主干才更省钱？</h3>
+    <p id="threshold"></p>
+    <p class="hint" id="contrast"></p>
+  </section>
+  <div id="fixedPresets" role="group" aria-label="快速调整整组一次性共用投入">
+    <span>试改共用投入</span>
+    <button type="button" id="fixed28" aria-pressed="true">28 万元</button>
+    <button type="button" id="fixed60" aria-pressed="false">60 万元</button>
+  </div>
+  <p class="hint" style="margin:5px 0 16px">切换页首场景会保留报价与成本。先只算已签客户，再试试多签一户。</p>
+  <details id="breakdown">
+    <summary>逐项核对 36 个月的成本</summary>
+    <div class="details">
+      <p id="deploymentNote"></p>
+      <table>
+        <caption id="groupCaption"></caption>
+        <thead><tr><th scope="col">成本（万元）</th><th scope="col">专属分支</th><th scope="col">共用主干</th></tr></thead>
+        <tbody id="costItems"></tbody>
+        <tfoot id="totals"></tfoot>
+      </table>
+      <h3>第一户在哪个月超过合同额？</h3>
+      <p class="hint">先留足三年标准成本和一次性费用，再逐月累加额外维护费。这里只看成本何时超出报价，不推算实际收付款日期。</p>
+      <p id="branchTiming"></p>
+      <p id="sharedTiming"></p>
+    </div>
+  </details>
+  <details id="parameters">
+    <summary>改户数、部署方式、报价和成本</summary>
+    <p class="hint">修改后自动重算。金额单位为万元，不加千分位。月费仅填标准服务之外的新增费用。</p>
+    <form id="inputs" novalidate>
+      <label class="deployment"><input type="checkbox" id="isolated">每户独立部署，两种方案都计入额外成本</label>
+      <div id="fields"></div>
+    </form>
+    <p id="live" aria-live="polite"></p>
+    <div class="actions">
+      <button type="button" id="reset">恢复全部示例值</button>
+      <a href="#top" id="review">回到测算结果</a>
+    </div>
+  </details>
+  <footer>假设各户报价、适配与维护条件相同，同一批客户可复用主干扩展。标准成本包含三年常规服务。未计折现、税费及其他未列成本，结余不代表公司净利润。数据仅在本页计算。</footer>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const groups = [
+  ['同一组客户',[
+    ['customers','本次计算户数','户','1'],
+    ['price','每户三年合同总额','万元','100'],
+    ['standard','每户三年标准成本','万元','40']
+  ]],
+  ['专属分支，每户单独改造',[
+    ['branchSetup','每户一次性改造','万元','18'],
+    ['branchMonthly','每户每月增量维护','万元','1.5']
+  ]],
+  ['共用主干，扩展只建一次',[
+    ['sharedFixed','整组一次性共用投入','万元','28'],
+    ['sharedSetup','每户一次性适配','万元','8'],
+    ['sharedMonthly','每户每月增量维护','万元','0.5']
+  ]],
+  ['独立部署时，两种方案每户额外增加',[
+    ['isolatedSetup','一次性部署','万元','6'],
+    ['isolatedMonthly','每月运维','万元','0.4']
+  ]]
+];
+const fields = groups.flatMap(group=>group[1]);
+const defaults = Object.fromEntries(fields.map(([id,,,value])=>[id,value]));
+$('fields').innerHTML = groups.map(([name,items]) =>
+  '<fieldset class="edit-group"><legend>'+name+'</legend><div class="fields">'+
+  items.map(([id,label,unit,value]) =>
+    '<label for="'+id+'">'+label+'<span class="entry"><input type="text" inputmode="'+(id==='customers'?'numeric':'decimal')+
+    '" id="'+id+'" value="'+value+'" autocomplete="off" spellcheck="false" aria-describedby="'+id+'Error"><em>'+unit+
+    '</em></span><span class="error" id="'+id+'Error"></span></label>'
+  ).join('')+'</div></fieldset>'
+).join('');
+const scenarioButtons = Array.from(document.querySelectorAll('#scenarios button'));
+const scenarios = [[1n,false],[2n,false],[1n,true]];
+const months = 36n;
+const unit = 1000000n; // 输入单位是万元，整数运算单位是分。
+function validate(values) {
+  const data = {}, errors = {};
+  for (const [id] of fields) {
+    const raw = String(values[id] ?? '').trim();
+    const count = id==='customers';
+    if (!raw) { errors[id]='请填写数值'; continue }
+    if (count ? !/^\d+$/.test(raw) : !/^(?:\d+(?:\.\d{1,6})?|\.\d{1,6})$/.test(raw)) {
+      errors[id] = count ? '户数须为正整数' : '请填非负数，最多六位小数';
+      continue;
+    }
+    const [whole,part=''] = raw.split('.');
+    if (whole.length>12) { errors[id]='整数部分最多 12 位'; continue }
+    data[id] = count ? BigInt(whole) : BigInt(whole || '0')*unit+BigInt(part.padEnd(6,'0'));
+    if (count && !data[id]) errors[id]='至少选择 1 户';
+  }
+  return {data,errors};
+}
+function calculate(v,isolated=false) {
+  const n = v.customers;
+  const setup = isolated ? v.isolatedSetup : 0n;
+  const monthly = isolated ? v.isolatedMonthly : 0n;
+  const deployment = setup+monthly*months;
+  const revenue = v.price*n;
+  function plan(name,fixed,adapt,maintenance) {
+    const upfront = v.standard+setup+adapt;
+    const recurring = monthly+maintenance;
+    const next = upfront+recurring*months;
+    const first = fixed+next;
+    const reserved = fixed+upfront*n;
+    const ongoing = recurring*months*n;
+    const total = reserved+ongoing;
+    const initial = fixed+upfront;
+    // 零表示刚留足标准成本及一次性费用就超额。null 表示 36 个月内没有超额。
+    let overMonth = null;
+    if (initial>v.price) overMonth = 0n;
+    else if (first>v.price && recurring>0n) overMonth = (v.price-initial)/recurring+1n;
+    return {name,fixed,adapt,maintenance,initial,recurring,first,next,total,reserved,ongoing,overMonth,
+      firstBalance:v.price-first,nextBalance:v.price-next,balance:revenue-total};
+  }
+  const branch = plan('专属分支',0n,v.branchSetup,v.branchMonthly);
+  const shared = plan('共用主干',v.sharedFixed,v.sharedSetup,v.sharedMonthly);
+  const saving = branch.next-shared.next;
+  // 只有每户节省金额乘户数严格超过固定投入才算更省。
+  const cheaperFrom = saving>0n ? v.sharedFixed/saving+1n : null;
+  const equalAt = saving>0n && v.sharedFixed>0n && v.sharedFixed%saving===0n ? v.sharedFixed/saving : null;
+  return {branch,shared,saving,cheaperFrom,equalAt,deployment,revenue,difference:branch.total-shared.total};
+}
+const abs = n => n<0n?-n:n;
+const grouped = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+function money(n) {
+  const fraction = String(abs(n)%unit).padStart(6,'0').replace(/0+$/,'');
+  return (n<0n?'−':'')+grouped(abs(n)/unit)+(fraction?'.'+fraction:'');
+}
+const signed = n => (n>0n?'+':'')+money(n);
+const tone = n => n<0n?'neg':n>0n?'pos':'';
+const differenceText = diff => diff===0n ? '两种方案总成本相同' :
+  '共用主干比专属分支'+(diff>0n?'少花 ':'多花 ')+money(abs(diff))+' 万元';
+function timing(p,detail=false) {
+  const month = p.overMonth;
+  if (!detail) {
+    if (month===null) return p.name+'三年内未超出报价';
+    return p.name+(month===0n?'计入一次性费用时就超出报价':'从第 '+month+' 个月起超过报价');
+  }
+  const intro = p.name+'首户先预留 '+money(p.initial)+' 万元';
+  if (month===0n) return intro+'，尚未计入月费就已超过合同额。';
+  const formula = intro+'，每月再加 '+money(p.recurring)+' 万元。';
+  if (month===null) return formula+'36 个月累计 '+money(p.first)+' 万元，没有超过合同额。';
+  const prev = month>1n ? '第 '+(month-1n)+' 个月累计 '+money(p.initial+p.recurring*(month-1n))+' 万元，' : '';
+  return formula+prev+'第 '+month+' 个月累计 '+money(p.initial+p.recurring*month)+' 万元，首次超过合同额。';
+}
+function thresholdText(r,v) {
+  if (r.saving===0n && !v.sharedFixed) return '每户成本相同，共用投入为零。无论几户，两种方案总成本都相同。';
+  if (r.saving<=0n) return '共用主干每新增一户的成本'+(r.saving===0n?'与分支相同':'比分支高 '+money(-r.saving)+' 万元')+'，增加户数无法让主干更省钱。';
+  const equal = r.equalAt!==null ? '签下 '+grouped(r.equalAt)+' 户时总成本相同。' : '';
+  return '共用扩展一次投入 '+money(v.sharedFixed)+' 万元，之后每户改造和维护少花 '+money(r.saving)+' 万元。'+
+    equal+'从第 '+grouped(r.cheaperFrom)+' 户起，共用主干的总成本更低。';
+}
+function row(label,branch,shared,withSign=false) {
+  const cell = x=>'<td class="'+(withSign?tone(x):'')+'">'+(withSign?signed(x):money(x))+'</td>';
+  return '<tr><th scope="row">'+label+'</th>'+cell(branch)+cell(shared)+'</tr>';
+}
+function render(v,isolated,r) {
+  const {branch:b,shared:s,revenue,deployment,difference} = r;
+  const n = v.customers;
+  const group = grouped(n)+' 户'+(isolated?'独立部署':'共享部署');
+  $('choice').textContent = group+'，合同合计 '+money(revenue)+' 万元';
+  const max = [b.total,s.total,revenue,1n].reduce((x,y)=>x>y?x:y);
+  const width = x => (Number(x)*100/Number(max))+'%';
+  $('rows').innerHTML = [b,s].map(p=>
+    '<div class="metric-row"><div class="metric"><b>'+p.name+'</b><strong>'+money(p.total)+'</strong>'+
+    '<strong class="'+tone(p.balance)+'">'+signed(p.balance)+'</strong></div>'+
+    '<div class="track" aria-hidden="true" style="--reserved:'+width(p.reserved)+';--maintenance:'+width(p.ongoing)+';--budget:'+width(revenue)+'"><i></i><i></i></div></div>'
+  ).join('');
+  $('verdict').textContent = differenceText(difference);
+  $('timing').textContent = '只看第一户，先留足标准成本和一次性费用。'+timing(b)+'，'+timing(s)+'。';
+  $('perClient').innerHTML = row('首户保本报价',b.first,s.first)+row('首户结余',b.firstBalance,s.firstBalance,true)+
+    row('再接一户的成本',b.next,s.next)+row('再接一户的结余',b.nextBalance,s.nextBalance,true);
+  $('threshold').textContent = thresholdText(r,v);
+  $('contrast').textContent = '签 1 户时，主干结余 '+signed(s.firstBalance)+' 万元。签 2 户时，主干合计结余 '+signed(s.firstBalance+s.nextBalance)+' 万元。';
+  $('deploymentNote').textContent = isolated ?
+    '每户独立部署，两种方案每户都要再加 '+money(v.isolatedSetup)+' + '+money(v.isolatedMonthly)+' × 36 = '+money(deployment)+' 万元。' :
+    '共享部署，两种方案都无需支付独立部署的额外费用。';
+  $('groupCaption').textContent = group+'的三年合计';
+  $('costItems').innerHTML = row('三年标准成本',v.standard*n,v.standard*n)+row('整组共用投入',0n,s.fixed)+
+    row('改造或适配',b.adapt*n,s.adapt*n)+row('增量维护',b.maintenance*n*months,s.maintenance*n*months)+
+    row('独立部署与运维',deployment*n,deployment*n);
+  $('totals').innerHTML = row('三年总成本',b.total,s.total)+row('合同总额',revenue,revenue)+row('三年结余',b.balance,s.balance,true);
+  $('branchTiming').textContent = timing(b,true);
+  $('sharedTiming').textContent = timing(s,true);
+  $('live').textContent = group+'，专属分支结余 '+signed(b.balance)+' 万元，共用主干结余 '+signed(s.balance)+' 万元。';
+}
+function update() {
+  const values = Object.fromEntries(fields.map(([id])=>[id,$(id).value]));
+  const isolated = $('isolated').checked;
+  const {data,errors} = validate(values);
+  for (const [id] of fields) {
+    $(id+'Error').textContent = errors[id] || '';
+    $(id).setAttribute('aria-invalid',String(Boolean(errors[id])));
+  }
+  scenarioButtons.forEach((button,i)=>{
+    const [customers,deploy] = scenarios[i];
+    button.setAttribute('aria-pressed',String(data.customers===customers && deploy===isolated));
+  });
+  for (const value of [28,60]) $('fixed'+value).setAttribute('aria-pressed',String(data.sharedFixed===BigInt(value)*unit));
+  const invalid = Object.keys(errors).length>0;
+  $('answer').hidden = $('breakdown').hidden = invalid;
+  $('warning').hidden = !invalid;
+  if (invalid) {
+    $('warning').textContent = '输入有误，已暂停测算。请修正下方标出的项目。';
+    $('live').textContent = '请先修正标出的输入项。';
+    $('parameters').open = true;
+    $('review').textContent = '查看错误';
+    return;
+  }
+  $('warning').textContent = '';
+  $('review').textContent = '回到测算结果';
+  render(data,isolated,calculate(data,isolated));
+}
+scenarioButtons.forEach((button,i)=>button.addEventListener('click',()=>{
+  const [customers,deploy] = scenarios[i];
+  $('customers').value = String(customers);
+  $('isolated').checked = deploy;
+  update();
+}));
+for (const value of [28,60]) $('fixed'+value).addEventListener('click',()=>{
+  $('sharedFixed').value=String(value);
+  update();
+});
+$('inputs').addEventListener('input',event=>{
+  const field = event.target;
+  const before = field.getBoundingClientRect().top;
+  const wasHidden = $('answer').hidden;
+  update();
+  if (wasHidden !== $('answer').hidden && before >= 0 && before < window.innerHeight) {
+    window.scrollBy(0,field.getBoundingClientRect().top-before);
+  }
+});
+$('inputs').addEventListener('submit',event=>event.preventDefault());
+$('review').addEventListener('click',event=>{
+  const invalid = document.querySelector('[aria-invalid="true"]');
+  if (invalid) { event.preventDefault(); invalid.focus() }
+});
+$('reset').addEventListener('click',()=>{
+  for (const [id,value] of Object.entries(defaults)) $(id).value = value;
+  $('isolated').checked = false;
+  update();
+});
+update();
+</script>
+</body>
+</html>

@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>支付容灾，300 万花得值吗？</title>
+<style>
+:root {
+  --ink: #112e49;
+  --muted: #4c6477;
+  --teal: #006855;
+  --mist: #ebf6f2;
+  --loss: #994126;
+  --rule: #d5e1e4;
+  --rail: #eaf0f3;
+  --gutter: clamp(14px,4vw,40px);
+}
+* { box-sizing: border-box }
+body {
+  margin: 0; color: var(--ink); background: #fff;
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+main { max-width: 920px; padding: clamp(18px,4vh,44px) var(--gutter) 42px; margin: auto }
+h1,h2,h3,p,fieldset { margin: 0 }
+fieldset,legend { padding: 0; border: 0; min-width: 0 }
+h1 { font-size: clamp(20px,5.3vw,34px); line-height: 1.35; letter-spacing: -.02em }
+h2,summary { font-size: clamp(16px,3vw,19px); font-weight: 650 }
+h3,legend { font-size: 16px; font-weight: 650 }
+small,.hint,footer { color: var(--muted); font-size: 14px; line-height: 1.55 }
+header { padding-bottom: 16px }
+header p { margin-top: 6px }
+button,input { font: inherit; color: inherit }
+button,summary,label { cursor: pointer }
+button { background: transparent; border: 0; color: var(--teal); padding: 8px 0; font-size: 15px; font-weight: 600 }
+a { color: var(--teal); text-underline-offset: 4px }
+:focus-visible,#scenarios input:focus-visible + span { outline: 3px solid #1277ad; outline-offset: 3px }
+[hidden] { display: none !important }
+.vh { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+#scenarios { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); padding: 4px; background: var(--rail); border-radius: 12px }
+#scenarios span { display: flex; flex-direction: column; text-align: center; justify-content: center; height: 100%; gap: 1px; border-radius: 9px; font-weight: 650; padding: 7px 1px; font-size: clamp(14px,3vw,16px); line-height: 1.4 }
+#scenarios small { font-size: 13px; font-weight: 400 }
+#scenarios input:checked + span { background: var(--ink); color: #fff }
+#scenarios input:checked + span small { color: #d9ecef }
+#answer { margin-top: 18px }
+#scenarioText { margin-top: 9px }
+#choice { color: var(--teal); margin-bottom: 4px }
+.comparison { display: grid; grid-template-columns: clamp(68px,18vw,144px) minmax(54px,1fr) minmax(103px,32%); column-gap: clamp(6px,2vw,20px); align-items: center }
+.titles { color: var(--muted); font-size: 13px; line-height: 1.3; min-height: 36px }
+.titles > :last-child,.balance { text-align: right }
+.scale,.track { position: relative; width: 100% }
+.scale { height: 1.4em }
+.scale span { position: absolute; transform: translateX(-50%); white-space: nowrap; font-size: 12px; top: .1em }
+.scale .end { right: 0; transform: none }
+.row { min-height: 54px; border-top: 1px solid var(--rule); padding: 7px 0; line-height: 1.3 }
+.plan b,.plan small { display: block }
+.plan { font-size: 15px }
+.plan small { font-size: 13px; margin-top: 1px }
+.track { height: 10px; border-radius: 2px; background: var(--rail) }
+.track i { display: block; border-radius: 2px; background: #58778f; height: 100%; width: var(--length) }
+.track i.eligible { background: var(--teal) }
+.track::before,.track::after { position: absolute; content: ""; top: -6px; height: 22px; width: 1px; background: #8297a3; box-shadow: 1px 0 #ffffffbf }
+.track::before { left: var(--two) }
+.track::after { left: var(--five) }
+.extended .scale span:not(.end),.extended .track::before,.extended .track::after { display: none }
+.balance { font-size: clamp(16px,3.8vw,24px); font-weight: 650; letter-spacing: -.025em }
+.neg { color: var(--loss) }
+.pos { color: var(--teal) }
+.delta { margin: 10px 0 14px; background: var(--mist); padding: 14px clamp(12px,3vw,22px); border-radius: 4px 14px 14px 4px; border-left: 4px solid var(--teal) }
+.delta h3 { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 3px 10px }
+.delta strong { font-size: clamp(17px,3.5vw,23px) }
+.delta p { margin-top: 6px; font-size: 15px }
+details { border-top: 1px solid var(--rule) }
+summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; list-style: none; padding: 15px 0 }
+summary::-webkit-details-marker { display: none }
+summary::after { content: ""; width: 9px; height: 9px; flex: none; border-right: 2px solid var(--teal); border-bottom: 2px solid var(--teal); transform: translate(-4px,-2px) rotate(45deg) }
+details[open] > summary::after { transform: translate(-4px,3px) rotate(225deg) }
+.details { padding: 0 0 20px }
+.details p { margin: 4px 0 12px; font-size: 15px }
+table { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 8px 0 14px; font-size: clamp(13px,2.3vw,16px) }
+caption { text-align: left; font-weight: 650; padding: 6px 0 }
+th,td { padding: 8px 4px; text-align: right; border-bottom: 1px solid var(--rule); font-weight: 400; line-height: 1.4 }
+th:first-child { text-align: left; width: 28%; padding-left: 0 }
+thead th { color: var(--muted) }
+tfoot th,tfoot td { font-weight: 650; background: var(--mist) }
+tfoot th:first-child { padding-left: 4px }
+td:last-child,th:last-child { padding-right: 0 }
+.edit-group { margin: 18px 0 }
+.edit-group legend { margin-bottom: 7px }
+.fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 16px }
+.fields label { display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; color: var(--muted); font-size: 14px }
+.entry { color: var(--ink); margin-top: 4px; display: flex; align-items: center; border: 1px solid #a5b7c3; border-radius: 7px; overflow: hidden }
+.entry:focus-within { outline: 2px solid var(--teal); outline-offset: 1px }
+.entry input { border: none; width: 100%; min-width: 0; font-size: 16px; padding: 9px 0 9px 10px; background: transparent; outline: none }
+.entry em { font-style: normal; white-space: nowrap; padding: 0 9px 0 4px; color: var(--muted); font-size: 13px }
+.error:empty { display: none }
+.error { margin-top: 3px; color: var(--loss); font-size: 13px }
+.entry:has(input[aria-invalid=true]) { border-color: var(--loss) }
+#warning { margin: 18px 0; color: var(--loss); font-weight: 600; font-size: 15px }
+.actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 12px 0 20px }
+.actions a { padding: 9px 14px; background: var(--teal); color: white; text-decoration: none; border-radius: 7px; font-weight: 600; font-size: 15px }
+#live { color: var(--teal); font-weight: 600 }
+footer { border-top: 1px solid var(--rule); padding-top: 14px }
+@media (min-width: 620px) {
+  .plan { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; font-size: 16px }
+  .plan small,.titles { font-size: 14px }
+  .row { min-height: 58px }
+  .fields { grid-template-columns: repeat(3,minmax(0,1fr)) }
+  #scenarios span { padding: 10px }
+  #scenarios small { font-size: 14px }
+}
+@media (max-width: 460px) {
+  table,thead,tbody,tfoot { display: block }
+  tr { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)) }
+  th:first-child { width: auto }
+  thead th:first-child { display: none }
+  tbody th:first-child,tfoot th:first-child { grid-column: 1 / -1; border: none; padding: 9px 0 0; color: var(--muted) }
+  tfoot th:first-child { padding-left: 4px }
+  td,th { padding: 4px 2px; text-align: left; font-size: 14px }
+  td:last-child,th:last-child { text-align: right; padding-right: 3px }
+  td:nth-child(3),th:nth-child(3) { text-align: center }
+  caption { display: block; font-size: 15px }
+  .fields { gap: 10px }
+}
+@media (max-width: 350px) {
+  .balance { font-size: 15px }
+  .titles { font-size: 12px }
+  .scale span { font-size: 11px }
+  .entry input { padding-left: 6px }
+  .entry em { padding-right: 5px }
+  .fields label { font-size: 13px }
+  .delta p { font-size: 14px }
+  #scenarios small { font-size: 12px }
+}
+</style>
+</head>
+<body>
+<main id="top">
+  <header>
+    <h1>支付容灾，300 万花得值吗？</h1>
+    <p class="hint">先确认资金安全、合规和实测恢复时间都达标，再算投产后三年的账。以下均为虚构示例。</p>
+  </header>
+  <noscript>请启用 JavaScript 后使用离线测算器。</noscript>
+  <fieldset id="scenarios">
+    <legend class="vh">选择已确认的新增合同</legend>
+    <label><input class="vh" name="scenario" type="radio" value="0" checked><span>无新增合同<small>只靠减少损失</small></span></label>
+    <label><input class="vh" name="scenario" type="radio" value="1"><span>仅合同 A<small>≤ 5 分钟</small></span></label>
+    <label><input class="vh" name="scenario" type="radio" value="2"><span>合同 A + B<small>再加 ≤ 2 分钟</small></span></label>
+  </fieldset>
+  <p class="hint" id="scenarioText"></p>
+  <p id="warning" role="alert" hidden></p>
+  <section id="answer" aria-live="polite" aria-atomic="true">
+    <h2 id="choice"></h2>
+    <div id="plot">
+      <div class="comparison titles">
+        <span>恢复用时</span>
+        <div class="scale" aria-hidden="true"><span style="left:var(--two)">2分</span><span style="left:var(--five)">5分</span><span class="end" id="end"></span></div>
+        <span>比现状净增（元）</span>
+      </div>
+      <div id="rows"></div>
+    </div>
+    <div class="delta">
+      <h3>双活比温备 <strong id="difference"></strong></h3>
+      <p id="bridge"></p>
+    </div>
+  </section>
+  <details id="breakdown">
+    <summary>逐项核对这笔账</summary>
+    <div class="details">
+      <p id="base"></p>
+      <p class="hint">假设商户组和订单强度相同，成交损失随中断时间等比例变化。只要发生中断，就有一次处理费。超过 5 分钟才赔付。</p>
+      <div id="incidentTable"></div>
+      <p>从投产起算整三年，不贴现。三年净增等于省下的事故损失，加上新增合同的净贡献，再减去建设费和三年运维费。</p>
+      <div id="periodTable"></div>
+      <p class="hint">按订单金额计算支付率。每次事故的毛贡献损失按未取整的成交损失计算，四舍五入到分后再累计。表内金额单位为元。</p>
+    </div>
+  </details>
+  <details id="parameters">
+    <summary>调整事故次数、合同和费用</summary>
+    <p class="hint">修改后自动重算。金额以元输入，不加千分位。恢复用时可填小数，现状固定为 10 分钟。</p>
+    <form id="inputs" novalidate></form>
+    <p id="live" aria-live="polite"></p>
+    <div class="actions">
+      <button type="button" id="reset">恢复全部示例值</button>
+      <a href="#top" id="review">回到测算结果</a>
+    </div>
+  </details>
+  <footer>只计入已确认、且方案能通过验收的合同。真实决策还要核对演练记录、赔付条款和合同兑现条件。数据只在本页计算。</footer>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const groups = [
+  ['三年内的同类事故', [
+    ['events','事故总次数','次','1'],
+    ['handling','每次处理费','元','20000'],
+    ['penalty','超 5 分钟赔付','元','80000']
+  ]],
+  ['每份合同每年额外带来的净贡献', [
+    ['a','合同 A（≤ 5 分钟）','元','500000'],
+    ['b','合同 B（≤ 2 分钟）','元','700000']
+  ],'两份合同可叠加。请填扣除其他新增成本后的金额，容灾费用单独计算。合同是否已确认由页首选项决定。'],
+  ['异地温备', [
+    ['warmMinutes','恢复用时','分钟','4'],
+    ['warmBuild','一次性建设费','元','600000'],
+    ['warmRun','每年运维费','元','200000']
+  ]],
+  ['异地双活', [
+    ['dualMinutes','恢复用时','分钟','1'],
+    ['dualBuild','一次性建设费','元','1800000'],
+    ['dualRun','每年运维费','元','400000']
+  ]],
+  ['中断 10 分钟的同一组商户', [
+    ['volume','受影响订单金额','元','10000000'],
+    ['normal','正常时 24 小时支付率','%','98'],
+    ['actual','事故后 24 小时支付率','%','90'],
+    ['fee','平台服务费率','%','0.6'],
+    ['channel','可省的通道费率','%','0.4']
+  ]]
+];
+const fields = groups.flatMap(group => group[1]);
+const defaults = Object.fromEntries(fields.map(([id,,,value]) => [id,value]));
+$('inputs').innerHTML = groups.map(([name,items,note]) =>
+  '<fieldset class="edit-group"><legend>'+name+'</legend><div class="fields">'+
+  items.map(([id,label,unit,value]) =>
+    '<label for="'+id+'">'+label+'<span class="entry"><input type="text" inputmode="'+(id==='events'?'numeric':'decimal')+
+    '" id="'+id+'" value="'+value+'" autocomplete="off" spellcheck="false" aria-describedby="'+id+'Error"><em>'+unit+
+    '</em></span><span class="error" id="'+id+'Error"></span></label>'
+  ).join('')+'</div>'+(note?'<p class="hint" style="margin-top:8px">'+note+'</p>':'')+'</fieldset>'
+).join('');
+
+// 费用以分、时长以百分之一分钟、费率以万分之一保存。事故次数为整数。
+function validate(values) {
+  const data = {}, errors = {};
+  for (const [id,,unit] of fields) {
+    const raw = String(values[id] ?? '').trim();
+    const count = id === 'events';
+    if (!raw) { errors[id] = '请填写数值，允许填 0'; continue }
+    if (raw.startsWith('-')) { errors[id] = '不能为负数'; continue }
+    if (count ? !/^\d+$/.test(raw) : !/^(?:\d+(?:\.\d{1,2})?|\.\d{1,2})$/.test(raw)) {
+      errors[id] = count ? '请填非负整数' : '请填非负数，最多两位小数';
+      continue;
+    }
+    const [whole,part=''] = raw.split('.');
+    if (whole.length > 12) { errors[id] = '整数部分最多 12 位'; continue }
+    data[id] = BigInt(whole || '0') * (count ? 1n : 100n) + BigInt(part.padEnd(2,'0'));
+    if (unit === '%' && data[id] > 10000n) errors[id] = '百分比不能超过 100';
+  }
+  if (!errors.normal && !errors.actual && data.actual > data.normal)
+    errors.actual = '此模型要求事故后支付率不高于正常值';
+  if (!errors.fee && !errors.channel && data.channel > data.fee)
+    errors.channel = '此模型要求通道费率不高于服务费率';
+  return {data,errors};
+}
+function roundRatio(numerator,denominator) {
+  return (numerator + denominator / 2n) / denominator;
+}
+function calculate(v,scenario) {
+  const plans = [];
+  const gap = v.normal - v.actual;
+  const margin = v.fee - v.channel;
+  function add(name,time,build,run) {
+    // 基准中断为 1000 个百分之一分钟。中间值不取整。
+    const missed = v.volume * gap * time;
+    const sales = roundRatio(missed,10000n * 1000n);
+    const gross = roundRatio(missed * margin,10000n * 10000n * 1000n);
+    const handling = time > 0n ? v.handling : 0n;
+    const penalty = time > 500n ? v.penalty : 0n;
+    const loss = gross + handling + penalty;
+    const a = scenario >= 1 && time <= 500n ? v.a * 3n : 0n;
+    const b = scenario === 2 && time <= 200n ? v.b * 3n : 0n;
+    const contracts = a + b;
+    const ops = run * 3n;
+    const cost = build + ops;
+    const saved = ((plans[0]?.loss ?? loss) - loss) * v.events;
+    const net = saved + contracts - cost;
+    plans.push({name,time,sales,gross,handling,penalty,loss,saved,a,b,contracts,build,ops,cost,net});
+  }
+  add('现状',1000n,0n,0n);
+  add('异地温备',v.warmMinutes,v.warmBuild,v.warmRun);
+  add('异地双活',v.dualMinutes,v.dualBuild,v.dualRun);
+  const [,w,d] = plans;
+  return {plans,perEvent:w.loss-d.loss,extraCost:d.cost-w.cost,extraContracts:d.contracts-w.contracts,
+    delta:d.net-w.net,margin};
+}
+const abs = n => n < 0n ? -n : n;
+const grouped = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+function decimal(n,group=false) {
+  const integer = abs(n)/100n;
+  const digits = String(abs(n)%100n).padStart(2,'0').replace(/0+$/,'');
+  return (n<0n?'−':'')+(group?grouped(integer):String(integer))+(digits?'.'+digits:'');
+}
+const money = n => decimal(n,true);
+const signed = n => (n>0n?'+':'')+money(n);
+const tone = n => n<0n?'neg':n>0n?'pos':'';
+function table(caption,plans,rows,total) {
+  function row([label,key]) {
+    return '<tr><th scope="row">'+label+'</th>'+plans.map(p =>
+      '<td class="'+(key==='net'?tone(p[key]):'')+'">'+(key==='net'?signed:money)(p[key])+'</td>'
+    ).join('')+'</tr>';
+  }
+  return '<table><caption>'+caption+'</caption><thead><tr><th scope="col">项目</th>'+
+    plans.map(p => '<th scope="col">'+p.name+'</th>').join('')+
+    '</tr></thead><tbody>'+rows.map(row).join('')+'</tbody><tfoot>'+row(total)+'</tfoot></table>';
+}
+function comparison(n,more,less,same) {
+  return n ? (n>0n?more:less)+money(abs(n))+' 元' : same;
+}
+function render(v,scenario,result) {
+  const {plans,perEvent,extraCost,extraContracts,delta,margin} = result;
+  const [base,,dual] = plans;
+  const high = plans.reduce((best,p)=>p.net>best?p.net:best,0n);
+  const names = plans.filter(p=>p.net===high).map(p=>p.name);
+  const choice = names.length===3 ? '三种方案的三年净收益相同' :
+    names.join('、')+'的三年净收益'+(names.length>1?'并列':'')+'最高';
+  $('choice').textContent = choice;
+  $('live').textContent = choice+'。'+(high>0n?'比现状多赚 '+money(high)+' 元。':'');
+  const costHint = dual.cost===300000000n ? '' : '按当前输入，双活三年投入 '+money(dual.cost)+' 元。';
+  $('scenarioText').textContent = [
+    '先算一算，少损失的钱够不够抵消三年的新增投入？',
+    '合同 A 验收通过后，每年新增 '+money(v.a)+' 元净贡献。',
+    '验收通过后，A 每年新增 '+money(v.a)+' 元，B 每年另加 '+money(v.b)+' 元。'
+  ][scenario]+costHint;
+  const max = plans.reduce((m,p)=>p.time>m?p.time:m,1000n);
+  const length = time => (Number(time)*100/Number(max))+'%';
+  $('plot').style.setProperty('--two',length(200n));
+  $('plot').style.setProperty('--five',length(500n));
+  $('plot').classList.toggle('extended',max>1100n);
+  $('end').textContent = max > 1000000n ? '' : decimal(max)+'分';
+  $('rows').innerHTML = plans.map(p =>
+    '<div class="comparison row"><div class="plan"><b>'+p.name+'</b><small>'+decimal(p.time)+' 分钟</small></div>'+
+    '<div class="track" aria-hidden="true"><i class="'+(p.time<=500n?'eligible':'')+'" style="--length:'+length(p.time)+'"></i></div>'+
+    '<div class="balance '+tone(p.net)+'">'+signed(p.net)+'</div></div>'
+  ).join('');
+  $('difference').textContent = comparison(delta,'多赚 ','少赚 ','净收益相同');
+  $('difference').className = tone(delta);
+  const accidents = v.events===0n ? '三年没有同类事故，两种方案都没有事故损失' :
+    '三年发生 '+grouped(v.events)+' 次同类事故，'+comparison(perEvent,'双活每次少损失 ','双活每次多损失 ','两种方案单次损失相同')+
+    (v.events>1n && perEvent!==0n ? '，合计'+comparison(perEvent*v.events,'少损失 ','多损失 ','') : '');
+  $('bridge').textContent = accidents+'。'+comparison(extraContracts,'合同净贡献多 ','合同净贡献少 ','合同净贡献相同')+
+    '，'+comparison(extraCost,'双活多投入 ','双活少投入 ','两种方案投入相同')+'。';
+  $('base').textContent = '中断 10 分钟，少成交 '+money(v.volume)+' ×（'+decimal(v.normal)+'% − '+decimal(v.actual)+
+    '%）= '+money(base.sales)+' 元。平台每笔少赚的比例是 '+decimal(v.fee)+'% − '+decimal(v.channel)+
+    '% = '+decimal(margin)+'%，对应毛贡献损失 '+money(base.gross)+' 元。';
+  $('incidentTable').innerHTML = table('一次事故损失多少（元）',plans,[
+    ['少成交的订单金额','sales'],['毛贡献损失','gross'],['处理费','handling'],['赔付','penalty']
+  ],['单次平台损失','loss']);
+  $('periodTable').innerHTML = table('三年比现状多赚多少（元）',plans,[
+    ['节省的事故损失','saved'],['合同 A 净贡献','a'],['合同 B 净贡献','b'],
+    ['一次性建设费','build'],['三年运维费','ops'],['三年新增成本','cost']
+  ],['三年净增','net']);
+}
+function update() {
+  const values = Object.fromEntries(fields.map(([id])=>[id,$(id).value]));
+  const {data,errors} = validate(values);
+  const invalid = Object.keys(errors).length>0;
+  for (const [id] of fields) {
+    $(id+'Error').textContent = errors[id] || '';
+    $(id).setAttribute('aria-invalid',String(Boolean(errors[id])));
+  }
+  for (const id of ['answer','scenarioText','breakdown']) $(id).hidden = invalid;
+  $('warning').hidden = !invalid;
+  if (invalid) {
+    $('warning').textContent = '有输入项需要修正，已暂停测算。请检查下方提示。';
+    $('live').textContent = '请先修正标出的输入项。';
+    $('parameters').open = true;
+    $('review').textContent = '查看错误';
+    return;
+  }
+  $('warning').textContent = '';
+  $('review').textContent = '回到测算结果';
+  const scenario = Number(document.querySelector('input[name="scenario"]:checked').value);
+  render(data,scenario,calculate(data,scenario));
+}
+$('scenarios').addEventListener('change',update);
+$('inputs').addEventListener('input',event=>{
+  // 隐藏过期结果或恢复结果时，保持正在编辑的输入框在原处。
+  const field = event.target;
+  const before = field.getBoundingClientRect().top;
+  const wasHidden = $('answer').hidden;
+  update();
+  if (wasHidden !== $('answer').hidden && before >= 0 && before < window.innerHeight) {
+    window.scrollBy(0,field.getBoundingClientRect().top-before);
+  }
+});
+$('inputs').addEventListener('submit',event=>event.preventDefault());
+$('review').addEventListener('click',event=>{
+  const invalid = document.querySelector('[aria-invalid="true"]');
+  if (invalid) { event.preventDefault(); invalid.focus() }
+});
+$('reset').addEventListener('click',()=>{
+  for (const [id,value] of Object.entries(defaults)) $(id).value = value;
+  document.querySelector('input[name="scenario"][value="0"]').checked = true;
+  update();
+});
+update();
+</script>
+</body>
+</html>

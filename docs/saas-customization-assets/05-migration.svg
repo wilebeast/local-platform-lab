@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1250" viewBox="0 0 960 1250" role="img" aria-labelledby="title desc">
+<title id="title">哪一天开始，旧程序不能再接管？</title><desc id="desc">从单行到多行，先兼容旧数据再迁移和开放能力。存入多行后，只能回退到能保护新数据的版本。</desc>
+<defs><marker id="head" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#486578"/></marker></defs>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="0" y="0" width="960" height="1250" rx="0" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<rect x="36" y="26" width="10" height="30" rx="3" fill="#006f63" stroke="none" stroke-width="2.5" />
+<text x="61" y="51" fill="#006f63" font-size="27" font-weight="700" text-anchor="start" data-fit="0">图 05   /   数据迁移</text>
+<text x="924" y="51" fill="#446073" font-size="25" font-weight="550" text-anchor="end" data-fit="0">架构师的商业思维与工程实践</text>
+<text x="36" y="116" fill="#102e43" font-size="46" font-weight="720" text-anchor="start" data-fit="888">哪一天开始，旧程序不能再接管？</text>
+<text x="37" y="165" fill="#446073" font-size="28" font-weight="500" text-anchor="start" data-fit="886">按单据逐笔核对。图中的每一步都要保留旧单的金额和归属。</text>
+<rect x="36" y="202" width="888" height="145" rx="17" fill="#f3f6f8" stroke="#cddbe3" stroke-width="2.5" />
+<text x="480" y="264.06" fill="#102e43" font-size="34" font-weight="700" text-anchor="middle" data-fit="874">第一步  ·  旧字段仍然有效</text>
+<text x="480" y="311.2" fill="#446073" font-size="29" font-weight="550" text-anchor="middle" data-fit="872">过渡版把同一笔单行数据写到旧字段和新明细。</text>
+<path d="M480 347 V391" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<rect x="36" y="394" width="888" height="146" rx="17" fill="#edf4ff" stroke="#88b4e3" stroke-width="2.5" />
+<text x="480" y="456.56" fill="#103e75" font-size="34" font-weight="700" text-anchor="middle" data-fit="874">第二步  ·  旧写入程序全部退出</text>
+<text x="480" y="503.7" fill="#16539a" font-size="29" font-weight="550" text-anchor="middle" data-fit="872">补齐历史单，逐笔比对。差异清零后，改读明细。</text>
+<path d="M480 540 V588" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<rect x="36" y="591" width="888" height="125" rx="17" fill="#e3f6ef" stroke="#006f63" stroke-width="2.5" />
+<text x="480" y="643.06" fill="#064d46" font-size="34" font-weight="700" text-anchor="middle" data-fit="874">第三步  ·  允许一张单分给两个部门</text>
+<text x="480" y="690.2" fill="#006f63" font-size="29" font-weight="550" text-anchor="middle" data-fit="872">E215  /  门店 4,920 元  ＋  总部 3,280 元</text>
+<path d="M39 770 H920" fill="none" stroke="#984115" stroke-width="3.5" stroke-dasharray="10 9" />
+<rect x="300" y="748" width="360" height="43" rx="9" fill="#fff1df" stroke="none" stroke-width="2.5" />
+<text x="480" y="780" fill="#102e43" font-size="29" font-weight="550" text-anchor="middle" data-fit="356">第一张多行单已经保存</text>
+<rect x="36" y="825" width="428" height="151" rx="17" fill="#fff1df" stroke="#e4b78c" stroke-width="2.5" />
+<text x="250" y="867.38" fill="#984115" font-size="32" font-weight="700" text-anchor="middle" data-fit="414">原版无法表达两行</text>
+<text x="250" y="914.9" fill="#984115" font-size="28" font-weight="550" text-anchor="middle" data-fit="412">单个字段放不下</text>
+<text x="250" y="956.9" fill="#984115" font-size="28" font-weight="550" text-anchor="middle" data-fit="412">两个部门的分摊</text>
+<rect x="496" y="825" width="428" height="151" rx="17" fill="#e3f6ef" stroke="#006f63" stroke-width="2.5" />
+<text x="710" y="867.38" fill="#064d46" font-size="32" font-weight="700" text-anchor="middle" data-fit="414">可以退回兼容版</text>
+<text x="710" y="914.9" fill="#006f63" font-size="28" font-weight="550" text-anchor="middle" data-fit="412">暂停新增多行</text>
+<text x="710" y="956.9" fill="#006f63" font-size="28" font-weight="550" text-anchor="middle" data-fit="412">保留已有的两行</text>
+<text x="480" y="1067" fill="#102e43" font-size="31" font-weight="650" text-anchor="middle" data-fit="870">第四步  ·  旧依赖退出，恢复演练通过，才删旧字段。</text>
+<rect x="36" y="1148" width="888" height="78" rx="14" fill="#11364a" stroke="none" stroke-width="2.5" />
+<text x="480" y="1199" fill="#ffffff" font-size="32" font-weight="620" text-anchor="middle" data-fit="854">先看哪份数据需要保护，再决定能退到哪个版本。</text>
+</g></svg>

@@ -8,6 +8,7 @@
 2. [架构图别再乱画（进阶）：图画完了，怎么证明架构合理？](./架构图别再乱画-进阶-用五个问题审查架构.md)
 3. [架构图别再乱画（三）：图上分了模块，代码为什么还没解耦？](./架构图别再乱画-第三篇-从架构图到代码边界.md)
 4. [架构图别再乱画｜同一份需求，为什么三个架构师画出了三套架构？](./wechat-one-requirement-three-architectures.md)（[三案对照、评审表与离线测算器](./three-architectures-assets/README.md)）
+5. [架构图别再乱画｜支付系统宕机了 10 分钟，值得花 300 万做异地双活吗？](./wechat-payment-disaster-recovery-roi.md)（[7 张图、切换验收表与容灾测算器](./payment-disaster-recovery-assets/README.md)）
 
 ## 资金系统专题
 

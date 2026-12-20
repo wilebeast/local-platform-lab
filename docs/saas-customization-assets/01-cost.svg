@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1150" viewBox="0 0 960 1150" role="img" aria-labelledby="title desc">
+<title id="title">第 29 个月，成本超过合同额</title><desc id="desc">分支第 28 个月预算耗尽，第 29 个月超出，第 36 个月累计一百一十二万元。</desc>
+<defs><marker id="head" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#486578"/></marker></defs>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="0" y="0" width="960" height="1150" rx="0" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<rect x="36" y="26" width="10" height="30" rx="3" fill="#006f63" stroke="none" stroke-width="2.5" />
+<text x="61" y="51" fill="#006f63" font-size="27" font-weight="700" text-anchor="start" data-fit="0">图 01   /   合同预算</text>
+<text x="924" y="51" fill="#446073" font-size="25" font-weight="550" text-anchor="end" data-fit="0">架构师的商业思维与工程实践</text>
+<text x="36" y="116" fill="#102e43" font-size="46" font-weight="720" text-anchor="start" data-fit="888">第 29 个月，成本超过合同额</text>
+<text x="37" y="165" fill="#446073" font-size="28" font-weight="500" text-anchor="start" data-fit="886">金额为万元。先预留全部标准成本，再逐月累加专属维护费。</text>
+<rect x="36" y="203" width="888" height="144" rx="17" fill="#e3f6ef" stroke="#006f63" stroke-width="2.5" />
+<text x="480" y="266.26" fill="#064d46" font-size="39" font-weight="700" text-anchor="middle" data-fit="874">100 − 40 − 18 ＝ 42 万元</text>
+<text x="480" y="311.7" fill="#006f63" font-size="29" font-weight="550" text-anchor="middle" data-fit="872">总报价扣掉标准服务和改造费，能留给维护的预算</text>
+<text x="51" y="410" fill="#446073" font-size="31" font-weight="660" text-anchor="start" data-fit="820">已预留成本与累计维护费（万元）</text>
+<text x="99" y="782" fill="#446073" font-size="28" font-weight="500" text-anchor="end" data-fit="0">60</text>
+<path d="M117 772 L891 772" fill="none" stroke="#cddbe3" stroke-width="2"/>
+<text x="99" y="658" fill="#446073" font-size="28" font-weight="500" text-anchor="end" data-fit="0">80</text>
+<path d="M117 648 L891 648" fill="none" stroke="#cddbe3" stroke-width="2"/>
+<text x="99" y="534" fill="#446073" font-size="28" font-weight="500" text-anchor="end" data-fit="0">100</text>
+<path d="M117 524 H891" fill="none" stroke="#984115" stroke-width="3.5" stroke-dasharray="10 9" />
+<path d="M117 434 L117 834" fill="none" stroke="#446073" stroke-width="2"/>
+<path d="M117 834 L895 834" fill="none" stroke="#446073" stroke-width="2"/>
+<text x="117" y="875" fill="#102e43" font-size="29" font-weight="560" text-anchor="middle" data-fit="0">0</text>
+<path d="M117 834 L117 844" fill="none" stroke="#446073" stroke-width="2"/>
+<text x="366.6" y="875" fill="#102e43" font-size="29" font-weight="560" text-anchor="middle" data-fit="0">12</text>
+<path d="M366.6 834 L366.6 844" fill="none" stroke="#446073" stroke-width="2"/>
+<text x="616.2" y="875" fill="#102e43" font-size="29" font-weight="560" text-anchor="middle" data-fit="0">24</text>
+<path d="M616.2 834 L616.2 844" fill="none" stroke="#446073" stroke-width="2"/>
+<text x="699.4" y="875" fill="#102e43" font-size="29" font-weight="560" text-anchor="middle" data-fit="0">28</text>
+<path d="M699.4 834 L699.4 844" fill="none" stroke="#446073" stroke-width="2"/>
+<text x="865.8000000000001" y="875" fill="#102e43" font-size="29" font-weight="560" text-anchor="middle" data-fit="0">36</text>
+<path d="M865.8000000000001 834 L865.8000000000001 844" fill="none" stroke="#446073" stroke-width="2"/>
+<path d="M117 784.4 L699.4 524" fill="none" stroke="#006f63" stroke-width="7"/>
+<path d="M699.4 524 L865.8000000000001 449.59999999999997" fill="none" stroke="#984115" stroke-width="7"/>
+<path d="M699.4 524 V834" fill="none" stroke="#92a3ad" stroke-width="3.5" stroke-dasharray="10 9" />
+<circle cx="699.4" cy="524" r="10" fill="#006f63" stroke="none" stroke-width="3"/>
+<circle cx="865.8000000000001" cy="449.59999999999997" r="9" fill="#984115" stroke="none" stroke-width="3"/>
+<text x="151" y="496" fill="#984115" font-size="31" font-weight="660" text-anchor="start" data-fit="359">报价上限 100 万</text>
+<text x="675" y="465" fill="#984115" font-size="31" font-weight="660" text-anchor="start" data-fit="148">112 万</text>
+<text x="190" y="806" fill="#006f63" font-size="31" font-weight="660" text-anchor="start" data-fit="251">起点 58 万</text>
+<text x="890" y="914" fill="#446073" font-size="26" font-weight="580" text-anchor="end" data-fit="0">维护月数</text>
+<text x="477" y="962" fill="#102e43" font-size="35" font-weight="660" text-anchor="middle" data-fit="856">每月 1.5 万元 × 36 个月 ＝ 54 万元</text>
+<rect x="36" y="1048" width="888" height="78" rx="14" fill="#11364a" stroke="none" stroke-width="2.5" />
+<text x="480" y="1099" fill="#ffffff" font-size="32" font-weight="620" text-anchor="middle" data-fit="854">第 28 个月刚好用完，最后 8 个月还要花 12 万元。</text>
+</g></svg>

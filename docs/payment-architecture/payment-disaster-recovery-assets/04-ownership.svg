@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1280" viewBox="0 0 960 1280" role="img" aria-labelledby="title desc">
+<title id="title">两座城都接单，同一笔钱谁能动？</title><desc id="desc">甲组的最后一笔记录落在 A 和 C。A 失联，B 需要从 C 补齐后再接手。</desc>
+<defs><marker id="head" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#486578"/></marker></defs>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="0" y="0" width="960" height="1280" rx="0" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<rect x="36" y="26" width="10" height="30" rx="3" fill="#006f63" stroke="none" stroke-width="2.5" />
+<text x="61" y="51" fill="#006f63" font-size="27" font-weight="700" text-anchor="start" data-fit="0">图 04   /   写入归属</text>
+<text x="924" y="51" fill="#446073" font-size="25" font-weight="550" text-anchor="end" data-fit="0">架构图别再乱画   ·   支付容灾</text>
+<text x="36" y="116" fill="#102e43" font-size="46" font-weight="720" text-anchor="start" data-fit="888">两座城都接单，同一笔钱谁能动？</text>
+<text x="37" y="165" fill="#446073" font-size="28" font-weight="500" text-anchor="start" data-fit="886">双活示例 · 应用按资金分区路由，三地各存完整数据副本。</text>
+<rect x="36" y="210" width="425" height="132" rx="17" fill="#e3f6ef" stroke="#006f63" stroke-width="2.5" />
+<text x="248.5" y="265.9" fill="#064d46" font-size="35" font-weight="700" text-anchor="middle" data-fit="411">A 城支付应用</text>
+<text x="248.5" y="313" fill="#006f63" font-size="30" font-weight="550" text-anchor="middle" data-fit="409">甲组的退款请求</text>
+<rect x="499" y="210" width="425" height="132" rx="17" fill="#edf4ff" stroke="#88b4e3" stroke-width="2.5" />
+<text x="711.5" y="265.9" fill="#103e75" font-size="35" font-weight="700" text-anchor="middle" data-fit="411">B 城支付应用</text>
+<text x="711.5" y="313" fill="#16539a" font-size="30" font-weight="550" text-anchor="middle" data-fit="409">乙组的退款请求</text>
+<path d="M248 342 V438" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<path d="M712 342 V438" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<rect x="101" y="369" width="294" height="43" rx="9" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<text x="248" y="401" fill="#102e43" font-size="29" font-weight="550" text-anchor="middle" data-fit="290">申请动用甲组余额</text>
+<rect x="565" y="369" width="294" height="43" rx="9" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<text x="712" y="401" fill="#102e43" font-size="29" font-weight="550" text-anchor="middle" data-fit="290">申请动用乙组余额</text>
+<rect x="36" y="441" width="888" height="362" rx="21" fill="#f6f9fb" stroke="#8ca8b7" stroke-width="2.5" stroke-dasharray="12 8"/>
+<text x="480" y="484" fill="#446073" font-size="29" font-weight="650" text-anchor="middle" data-fit="878">关键交易存储   ·   每个分区至少两地持久化才提交</text>
+<rect x="63" y="513" width="248" height="209" rx="17" fill="#e3f6ef" stroke="#006f63" stroke-width="2.5" />
+<text x="187" y="584.72" fill="#064d46" font-size="33" font-weight="700" text-anchor="middle" data-fit="234">A 副本</text>
+<text x="187" y="632.2" fill="#006f63" font-size="29" font-weight="550" text-anchor="middle" data-fit="232">甲组主写</text>
+<text x="187" y="674.2" fill="#006f63" font-size="29" font-weight="550" text-anchor="middle" data-fit="232">乙组副本</text>
+<rect x="326" y="513" width="248" height="209" rx="17" fill="#ffffff" stroke="#cddbe3" stroke-width="2.5" />
+<text x="450" y="584.72" fill="#102e43" font-size="33" font-weight="700" text-anchor="middle" data-fit="234">C 副本</text>
+<text x="450" y="632.2" fill="#446073" font-size="29" font-weight="550" text-anchor="middle" data-fit="232">甲、乙副本</text>
+<text x="450" y="674.2" fill="#446073" font-size="29" font-weight="550" text-anchor="middle" data-fit="232">存完整记录</text>
+<rect x="592" y="513" width="248" height="209" rx="17" fill="#edf4ff" stroke="#88b4e3" stroke-width="2.5" />
+<text x="716" y="584.72" fill="#103e75" font-size="33" font-weight="700" text-anchor="middle" data-fit="234">B 副本</text>
+<text x="716" y="632.2" fill="#16539a" font-size="29" font-weight="550" text-anchor="middle" data-fit="232">乙组主写</text>
+<text x="716" y="674.2" fill="#16539a" font-size="29" font-weight="550" text-anchor="middle" data-fit="232">甲组副本</text>
+<text x="480" y="775" fill="#446073" font-size="29" font-weight="620" text-anchor="middle" data-fit="841">举例   /   甲组最后一笔已存入 A 和 C，B 还没收到。</text>
+<path d="M480 803 V902" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<rect x="265" y="831" width="430" height="43" rx="9" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<text x="480" y="863" fill="#102e43" font-size="29" font-weight="550" text-anchor="middle" data-fit="426">A 失联，甲组停止旧写入</text>
+<rect x="36" y="906" width="888" height="118" rx="17" fill="#fff1df" stroke="#e4b78c" stroke-width="2.5" />
+<text x="480" y="954.9" fill="#984115" font-size="35" font-weight="700" text-anchor="middle" data-fit="874">先恢复甲组的已提交记录</text>
+<text x="480" y="1001.7" fill="#984115" font-size="29" font-weight="550" text-anchor="middle" data-fit="872">B 与 C 按协议选主，补齐缺失的那一笔</text>
+<path d="M480 1024 V1069" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<rect x="36" y="1070" width="888" height="85" rx="17" fill="#e3f6ef" stroke="#006f63" stroke-width="2.5" />
+<text x="480" y="1124.06" fill="#064d46" font-size="34" font-weight="700" text-anchor="middle" data-fit="874">B 安全接管甲组，旧任期写入被拒绝</text>
+<rect x="36" y="1178" width="888" height="78" rx="14" fill="#11364a" stroke="none" stroke-width="2.5" />
+<text x="480" y="1229" fill="#ffffff" font-size="32" font-weight="620" text-anchor="middle" data-fit="854">只会投票的第三地，补不回丢失的交易记录。</text>
+</g></svg>

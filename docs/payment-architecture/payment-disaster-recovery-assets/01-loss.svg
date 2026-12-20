@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1190" viewBox="0 0 960 1190" role="img" aria-labelledby="title desc">
+<title id="title">受影响 1,000 万元，公司赔了多少？</title><desc id="desc">按金额比较正常与实际支付率，收入和成本分别计算，补偿与应急开支另列。</desc>
+<defs><marker id="head" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#486578"/></marker></defs>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="0" y="0" width="960" height="1190" rx="0" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<rect x="36" y="26" width="10" height="30" rx="3" fill="#006f63" stroke="none" stroke-width="2.5" />
+<text x="61" y="51" fill="#006f63" font-size="27" font-weight="700" text-anchor="start" data-fit="0">图 01   /   事故损失</text>
+<text x="924" y="51" fill="#446073" font-size="25" font-weight="550" text-anchor="end" data-fit="0">架构图别再乱画   ·   支付容灾</text>
+<text x="36" y="116" fill="#102e43" font-size="46" font-weight="720" text-anchor="start" data-fit="888">受影响 1,000 万元，公司赔了多少？</text>
+<text x="37" y="165" fill="#446073" font-size="28" font-weight="500" text-anchor="start" data-fit="886">按原始订单去重，跟踪 24 小时。以下均为教学假设。</text>
+<rect x="36" y="209" width="888" height="328" rx="18" fill="#f3f6f8" stroke="#cddbe3" stroke-width="2.5" />
+<text x="62" y="271" fill="#102e43" font-size="31" font-weight="660" text-anchor="start" data-fit="820">正常预计付成</text>
+<text x="898" y="271" fill="#16539a" font-size="34" font-weight="700" text-anchor="end" data-fit="0">98%   /   980 万元</text>
+<rect x="62" y="292" width="836" height="30" rx="6" fill="#dce7ed" stroke="none" stroke-width="2.5" />
+<rect x="62" y="292" width="819.28" height="30" rx="6" fill="#16539a" stroke="none" stroke-width="2.5" />
+<text x="62" y="387" fill="#102e43" font-size="31" font-weight="660" text-anchor="start" data-fit="820">这次实际付成</text>
+<text x="898" y="387" fill="#006f63" font-size="34" font-weight="700" text-anchor="end" data-fit="0">90%   /   900 万元</text>
+<rect x="62" y="408" width="836" height="30" rx="6" fill="#dce7ed" stroke="none" stroke-width="2.5" />
+<rect x="62" y="408" width="752.4" height="30" rx="6" fill="#006f63" stroke="none" stroke-width="2.5" />
+<text x="480" y="501" fill="#102e43" font-size="34" font-weight="670" text-anchor="middle" data-fit="840">同一批订单，估计少成交 80 万元</text>
+<path d="M480 537 V592" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<rect x="36" y="595" width="418" height="146" rx="17" fill="#edf4ff" stroke="#88b4e3" stroke-width="2.5" />
+<text x="245" y="658.24" fill="#103e75" font-size="36" font-weight="700" text-anchor="middle" data-fit="404">少收 4,800 元</text>
+<text x="245" y="705.3" fill="#16539a" font-size="31" font-weight="550" text-anchor="middle" data-fit="402">80 万 × 0.6% 服务费</text>
+<text x="480" y="680" fill="#102e43" font-size="44" font-weight="650" text-anchor="middle" data-fit="0">−</text>
+<rect x="506" y="595" width="418" height="146" rx="17" fill="#e3f6ef" stroke="#006f63" stroke-width="2.5" />
+<text x="715" y="658.24" fill="#064d46" font-size="36" font-weight="700" text-anchor="middle" data-fit="404">省下 3,200 元</text>
+<text x="715" y="705.3" fill="#006f63" font-size="31" font-weight="550" text-anchor="middle" data-fit="402">80 万 × 0.4% 通道费</text>
+<rect x="36" y="776" width="888" height="275" rx="16" fill="#fff1df" stroke="#edc193" stroke-width="2.5" />
+<text x="71" y="842" fill="#102e43" font-size="31" font-weight="660" text-anchor="start" data-fit="485">少赚的交易贡献</text>
+<text x="885" y="842" fill="#984115" font-size="38" font-weight="690" text-anchor="end" data-fit="313">1,600 元</text>
+<path d="M67 875 L893 875" fill="none" stroke="#efdabd" stroke-width="2"/>
+<text x="71" y="932" fill="#102e43" font-size="31" font-weight="660" text-anchor="start" data-fit="485">合同补偿（超过 5 分钟）</text>
+<text x="885" y="932" fill="#984115" font-size="38" font-weight="690" text-anchor="end" data-fit="313">80,000 元</text>
+<path d="M67 965 L893 965" fill="none" stroke="#efdabd" stroke-width="2"/>
+<text x="71" y="1022" fill="#102e43" font-size="31" font-weight="660" text-anchor="start" data-fit="485">新增应急处置费用</text>
+<text x="885" y="1022" fill="#984115" font-size="38" font-weight="690" text-anchor="end" data-fit="313">20,000 元</text>
+<rect x="36" y="1088" width="888" height="78" rx="14" fill="#11364a" stroke="none" stroke-width="2.5" />
+<text x="480" y="1139" fill="#ffffff" font-size="32" font-weight="620" text-anchor="middle" data-fit="854">平台本次损失估计为 101,600 元。</text>
+</g></svg>

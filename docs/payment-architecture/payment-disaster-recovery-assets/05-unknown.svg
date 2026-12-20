@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1324" viewBox="0 0 960 1324" role="img" aria-labelledby="title desc">
+<title id="title">80 元已扣，另一座城还要再扣吗？</title><desc id="desc">旧站已提交扣款意图。银行扣款响应丢失，新站按原号查询，凭据只入账一次。</desc>
+<defs><marker id="head" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#486578"/></marker></defs>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="0" y="0" width="960" height="1324" rx="0" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<rect x="36" y="26" width="10" height="30" rx="3" fill="#006f63" stroke="none" stroke-width="2.5" />
+<text x="61" y="51" fill="#006f63" font-size="27" font-weight="700" text-anchor="start" data-fit="0">图 05   /   故障时序</text>
+<text x="924" y="51" fill="#446073" font-size="25" font-weight="550" text-anchor="end" data-fit="0">架构图别再乱画   ·   支付容灾</text>
+<text x="36" y="116" fill="#102e43" font-size="46" font-weight="720" text-anchor="start" data-fit="888">80 元已扣，另一座城还要再扣吗？</text>
+<text x="37" y="165" fill="#446073" font-size="28" font-weight="500" text-anchor="start" data-fit="886">订单 O81  ·  渠道扣款号 K17  ·  箭头按时间从上往下读。</text>
+<rect x="37" y="205" width="236" height="91" rx="17" fill="#f3f6f8" stroke="#cddbe3" stroke-width="2.5" />
+<text x="155" y="262.06" fill="#102e43" font-size="34" font-weight="700" text-anchor="middle" data-fit="222">A 城旧站</text>
+<path d="M155 298 V1126" fill="none" stroke="#95acb7" stroke-width="3.5" stroke-dasharray="10 9" />
+<rect x="362" y="205" width="236" height="91" rx="17" fill="#e3f6ef" stroke="#006f63" stroke-width="2.5" />
+<text x="480" y="262.06" fill="#064d46" font-size="34" font-weight="700" text-anchor="middle" data-fit="222">B 城接管站</text>
+<path d="M480 298 V1126" fill="none" stroke="#95acb7" stroke-width="3.5" stroke-dasharray="10 9" />
+<rect x="687" y="205" width="236" height="91" rx="17" fill="#edf4ff" stroke="#88b4e3" stroke-width="2.5" />
+<text x="805" y="262.06" fill="#103e75" font-size="34" font-weight="700" text-anchor="middle" data-fit="222">支付渠道</text>
+<path d="M805 298 V1126" fill="none" stroke="#95acb7" stroke-width="3.5" stroke-dasharray="10 9" />
+<rect x="42" y="326" width="540" height="100" rx="17" fill="#ffffff" stroke="#cddbe3" stroke-width="2.5" />
+<text x="312" y="386.88" fill="#102e43" font-size="32" font-weight="700" text-anchor="middle" data-fit="526">O81 和 K17 已跨地域提交</text>
+<path d="M155 517 H805" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<rect x="198.5" y="463" width="563" height="43" rx="9" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<text x="480" y="495" fill="#102e43" font-size="30" font-weight="550" text-anchor="middle" data-fit="559">旧站提交 K17，渠道实际扣款 80 元</text>
+<path d="M805 616 H203" fill="none" stroke="#984115" stroke-width="3.5" stroke-dasharray="10 9" />
+<rect x="262" y="561" width="488" height="43" rx="9" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<text x="506" y="593" fill="#102e43" font-size="30" font-weight="550" text-anchor="middle" data-fit="484">响应丢失，旧站没有拿到结果</text>
+<path d="M179 604 L201 628" fill="none" stroke="#984115" stroke-width="5"/>
+<path d="M201 604 L179 628" fill="none" stroke="#984115" stroke-width="5"/>
+<rect x="36" y="660" width="888" height="105" rx="17" fill="#fff1df" stroke="#e4b78c" stroke-width="2.5" />
+<text x="480" y="723.38" fill="#984115" font-size="32" font-weight="700" text-anchor="middle" data-fit="874">旧站失联并被隔离，新站接管后保留“确认中”</text>
+<path d="M480 860 H805" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<rect x="492.5" y="806" width="300" height="43" rx="9" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<text x="642.5" y="838" fill="#102e43" font-size="30" font-weight="550" text-anchor="middle" data-fit="296">按原号 K17 查单</text>
+<path d="M805 969 H480" fill="none" stroke="#486578" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" marker-end="url(#head)"/>
+<rect x="497.5" y="915" width="290" height="43" rx="9" fill="#ffffff" stroke="none" stroke-width="2.5" />
+<text x="642.5" y="947" fill="#102e43" font-size="30" font-weight="550" text-anchor="middle" data-fit="286">确认实扣 80 元</text>
+<rect x="42" y="818" width="317" height="208" rx="17" fill="#f3f6f8" stroke="#cddbe3" stroke-width="2.5" />
+<text x="200.5" y="889.22" fill="#102e43" font-size="33" font-weight="700" text-anchor="middle" data-fit="303">门店再点一次</text>
+<text x="200.5" y="936.7" fill="#446073" font-size="29" font-weight="550" text-anchor="middle" data-fit="301">仍用 O81 查进度</text>
+<text x="200.5" y="978.7" fill="#446073" font-size="29" font-weight="550" text-anchor="middle" data-fit="301">不重复发起扣款</text>
+<rect x="36" y="1062" width="888" height="127" rx="17" fill="#e3f6ef" stroke="#006f63" stroke-width="2.5" />
+<text x="480" y="1115.4" fill="#064d46" font-size="35" font-weight="700" text-anchor="middle" data-fit="874">核对凭据，只入账一次</text>
+<text x="480" y="1162.5" fill="#006f63" font-size="30" font-weight="550" text-anchor="middle" data-fit="872">按 O81 补出小票，门店也要防止重复交货</text>
+<rect x="36" y="1222" width="888" height="78" rx="14" fill="#11364a" stroke="none" stroke-width="2.5" />
+<text x="480" y="1273" fill="#ffffff" font-size="32" font-weight="620" text-anchor="middle" data-fit="854">旧站不能再写库，已经发出去的扣款仍然有效。</text>
+</g></svg>

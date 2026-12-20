@@ -7,6 +7,8 @@
 
 ## 架构师的商业思维与工程实践
 
+**长期研究资料库**　《架构图别再乱画》和《架构师的商业思维与工程实践》两个系列共用 [AWS Whitepapers（亚马逊云科技白皮书）](https://docs.aws.amazon.com/whitepapers/)。选题时从业务问题出发，查找相关白皮书，提炼设计原则、适用条件与取舍。写作时链接到具体章节，区分原文结论、企业公开实践和文章中的教学推演。
+
 - 01　[10 个研发、50 个需求，架构师怎么决定哪些系统不做？](../wechat-10-engineers-50-requests.md)（[50 条需求、取舍表与 7 张配图](../rd-priorities-assets/README.md)）
 - 02　[架构图别再乱画｜同一份需求，为什么三个架构师画出了三套架构？](../payment-architecture/wechat-one-requirement-three-architectures.md)（[7 张图、评审表与测算器](../payment-architecture/three-architectures-assets/README.md)）
 - 03　[当 AI Agent 开始花你的钱，支付系统要重新设计了吗？](../wechat-agent-payment-delegation.md)（[委托授权单与付款判定表](../agent-payment-delegation-assets/review.md)）
@@ -14,6 +16,8 @@
 - 05　[一家公司、100 张企业卡、100 万余额，账户模型怎么设计？](../wechat-corporate-card-shared-balance.md)（[账户关系图与并发授权验算表](../corporate-card-shared-balance-assets/checks.md)）
 - 06　[AI 公司是怎么收钱的？从一次失败的 Agent 调用拆解实时计费](../wechat-ai-agent-metering.md)（[从用量到收款的逐笔核对表](../ai-agent-metering-assets/reconciliation.csv)）
 - 07　[支付系统怎么设计，取决于你到底在做什么生意](../wechat-payment-business-roles.md)（[三种商业角色的责任矩阵与架构差异图](../payment-business-roles-assets/review.md)）
+- 08　[架构图别再乱画｜支付系统宕机了 10 分钟，值得花 300 万做异地双活吗？](../payment-architecture/wechat-payment-disaster-recovery-roi.md)（[7 张图、切换验收表与容灾测算器](../payment-architecture/payment-disaster-recovery-assets/README.md)）
+- 09　[客户愿意签 100 万的合同，只要求拉一个专属分支，架构师该答应吗？](../wechat-saas-customization-branch-cost.md)（[7 张图、定制决策表与三年成本测算器](../saas-customization-assets/README.md)）
 
 第 03 至 07 篇共用[绘图脚本](draw-series.cjs)，每篇的素材目录保留了图中文字与布局（`figures.json`）、SVG 源图和公众号用 PNG。在本目录运行 `node draw-series.cjs ../agent-payment-delegation-assets --png` 可重新生成第 03 篇的配图。导出 PNG 需要 Playwright、Chromium 和中文字体。
 
