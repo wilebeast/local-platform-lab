@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="1171" viewBox="0 0 960 1171" role="img" aria-labelledby="title desc">
-<title id="title">同一个收银台，三份不同的合同</title><desc id="desc">看订单如何约定，不能只看公司名称。</desc>
+<title id="title">同一门课，消费者向谁买？</title><desc id="desc">乙收工作室的销售款，丙收自己的销售款。</desc>
 <defs><marker id="head" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#486578"/></marker></defs>
 <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
 <rect x="0" y="0" width="960" height="1171" rx="0" fill="#ffffff" stroke="none" stroke-width="2.5" />
 <rect x="36" y="26" width="10" height="30" rx="3" fill="#006f63" stroke="none" stroke-width="2.5" />
 <text x="61" y="51" fill="#006f63" font-size="27" font-weight="700" text-anchor="start" data-fit="0">图 01   /   对照表</text>
 <text x="924" y="51" fill="#446073" font-size="25" font-weight="550" text-anchor="end" data-fit="0">架构师的商业思维与工程实践</text>
-<text x="36" y="116" fill="#102e43" font-size="46" font-weight="720" text-anchor="start" data-fit="888">同一个收银台，三份不同的合同</text>
-<text x="37" y="165" fill="#446073" font-size="28" font-weight="500" text-anchor="start" data-fit="886">三个案例均假设已完成所需签约，以下只比较这笔交易</text>
+<text x="36" y="116" fill="#102e43" font-size="46" font-weight="720" text-anchor="start" data-fit="888">同一门课，消费者向谁买？</text>
+<text x="37" y="165" fill="#446073" font-size="28" font-weight="500" text-anchor="start" data-fit="886">先看订单上的卖家，再看平台为什么给工作室付款。</text>
 <rect x="36" y="209" width="888" height="83" rx="12" fill="#11364a" stroke="none" stroke-width="2.5" />
-<text x="147" y="263" fill="#ffffff" font-size="33" font-weight="670" text-anchor="middle" data-fit="210">问题</text>
-<text x="369" y="263" fill="#ffffff" font-size="33" font-weight="670" text-anchor="middle" data-fit="210">甲 · 软件</text>
-<text x="591" y="263" fill="#ffffff" font-size="33" font-weight="670" text-anchor="middle" data-fit="210">乙 · 收款</text>
-<text x="813" y="263" fill="#ffffff" font-size="33" font-weight="670" text-anchor="middle" data-fit="210">丙 · 转售</text>
+<text x="147" y="263" fill="#ffffff" font-size="33" font-weight="670" text-anchor="middle" data-fit="210">这笔订单</text>
+<text x="369" y="263" fill="#ffffff" font-size="33" font-weight="670" text-anchor="middle" data-fit="210">甲 · 卖软件</text>
+<text x="591" y="263" fill="#ffffff" font-size="28" font-weight="670" text-anchor="middle" data-fit="210">乙 · 平台代收</text>
+<text x="813" y="263" fill="#ffffff" font-size="28" font-weight="670" text-anchor="middle" data-fit="210">丙 · 平台自收</text>
 <rect x="36" y="303" width="888" height="115" rx="10" fill="#f8fafc" stroke="none" stroke-width="2.5" />
 <rect x="36" y="303" width="217" height="115" rx="10" fill="#edf4ff" stroke="none" stroke-width="2.5" />
 <text x="147" y="372.5" fill="#16539a" font-size="34" font-weight="680" text-anchor="middle" data-fit="204">谁卖课</text>
@@ -21,34 +21,34 @@
 <text x="813" y="372.5" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="204">平台</text>
 <rect x="36" y="426" width="888" height="115" rx="10" fill="#f3f6f8" stroke="none" stroke-width="2.5" />
 <rect x="36" y="426" width="217" height="115" rx="10" fill="#e3f6ef" stroke="none" stroke-width="2.5" />
-<text x="147" y="495.5" fill="#006f63" font-size="34" font-weight="680" text-anchor="middle" data-fit="204">对接收单</text>
-<text x="369" y="495.5" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="204">工作室</text>
-<text x="591" y="495.5" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="204">平台协助</text>
-<text x="813" y="495.5" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="204">平台</text>
+<text x="147" y="495.5" fill="#006f63" font-size="34" font-weight="680" text-anchor="middle" data-fit="204">工作室身份</text>
+<text x="369" y="495.5" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="204">卖家</text>
+<text x="591" y="495.5" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="204">卖家</text>
+<text x="813" y="495.5" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="204">供应商</text>
 <rect x="36" y="549" width="888" height="115" rx="10" fill="#f8fafc" stroke="none" stroke-width="2.5" />
 <rect x="36" y="549" width="217" height="115" rx="10" fill="#edf4ff" stroke="none" stroke-width="2.5" />
-<text x="147" y="618.5" fill="#16539a" font-size="34" font-weight="680" text-anchor="middle" data-fit="204">谁收结算</text>
-<text x="369" y="618.5" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="204">工作室</text>
-<text x="591" y="618.5" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="204">按约代结</text>
-<text x="813" y="618.5" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="204">平台</text>
+<text x="147" y="618.5" fill="#16539a" font-size="34" font-weight="680" text-anchor="middle" data-fit="204">谁收课款</text>
+<text x="369" y="618.5" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="204">工作室自收</text>
+<text x="591" y="618.5" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="204">平台代收</text>
+<text x="813" y="618.5" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="204">平台自收</text>
 <rect x="36" y="672" width="888" height="115" rx="10" fill="#f3f6f8" stroke="none" stroke-width="2.5" />
 <rect x="36" y="672" width="217" height="115" rx="10" fill="#e3f6ef" stroke="none" stroke-width="2.5" />
-<text x="147" y="741.5" fill="#006f63" font-size="34" font-weight="680" text-anchor="middle" data-fit="204">退款决定</text>
-<text x="369" y="741.5" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="204">工作室</text>
-<text x="591" y="741.5" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="204">工作室</text>
-<text x="813" y="741.5" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="204">平台</text>
+<text x="147" y="741.5" fill="#006f63" font-size="34" font-weight="680" text-anchor="middle" data-fit="204">工作室所得</text>
+<text x="369" y="741.5" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="204">机构直结款</text>
+<text x="591" y="741.5" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="204">商户结算款</text>
+<text x="813" y="741.5" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="204">课程供货款</text>
 <rect x="36" y="795" width="888" height="115" rx="10" fill="#f8fafc" stroke="none" stroke-width="2.5" />
 <rect x="36" y="795" width="217" height="115" rx="10" fill="#edf4ff" stroke="none" stroke-width="2.5" />
-<text x="147" y="864.5" fill="#16539a" font-size="34" font-weight="680" text-anchor="middle" data-fit="204">平台动作</text>
-<text x="369" y="864.5" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="204">转交</text>
-<text x="591" y="864.5" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="204">按授权办理</text>
-<text x="813" y="864.5" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="204">对客退款</text>
+<text x="147" y="864.5" fill="#16539a" font-size="34" font-weight="680" text-anchor="middle" data-fit="204">谁批退款</text>
+<text x="369" y="864.5" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="204">工作室</text>
+<text x="591" y="864.5" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="204">工作室</text>
+<text x="813" y="864.5" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="204">平台</text>
 <rect x="36" y="918" width="888" height="115" rx="10" fill="#f3f6f8" stroke="none" stroke-width="2.5" />
 <rect x="36" y="918" width="217" height="115" rx="10" fill="#e3f6ef" stroke="none" stroke-width="2.5" />
-<text x="147" y="987.5" fill="#006f63" font-size="34" font-weight="680" text-anchor="middle" data-fit="204">对账对象</text>
-<text x="369" y="987.5" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="204">交易结果</text>
-<text x="591" y="987.5" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="204">商户应付</text>
-<text x="813" y="987.5" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="204">供应商应付</text>
+<text x="147" y="987.5" fill="#006f63" font-size="34" font-weight="680" text-anchor="middle" data-fit="204">平台动作</text>
+<text x="369" y="987.5" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="204">转交申请</text>
+<text x="591" y="987.5" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="204">按授权办理</text>
+<text x="813" y="987.5" fill="#102e43" font-size="34" font-weight="550" text-anchor="middle" data-fit="204">向顾客退款</text>
 <rect x="36" y="1069" width="888" height="78" rx="14" fill="#11364a" stroke="none" stroke-width="2.5" />
-<text x="480" y="1120" fill="#ffffff" font-size="32" font-weight="620" text-anchor="middle" data-fit="854">看订单如何约定，不能只看公司名称。</text>
+<text x="480" y="1120" fill="#ffffff" font-size="32" font-weight="620" text-anchor="middle" data-fit="854">乙收工作室的销售款，丙收自己的销售款。</text>
 </g></svg>
