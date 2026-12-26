@@ -1,0 +1,30 @@
+<svg width="900" height="886" viewBox="0 0 900 886" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d"><title id="t">第 12 秒，三个人在等你答复</title><desc id="d">同一时刻，首页能展示参考价，另一位客户不能新试算，已锁价的小林可以确认。</desc>
+<defs><marker id="arr" markerWidth="6" markerHeight="6" refX="5.2" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#006758"/></marker></defs>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+<rect x="0" y="0" width="900" height="886" rx="0" fill="#FBFAF6" stroke-width="2" stroke="none" />
+<rect x="42" y="36" width="22" height="22" rx="5" fill="#006758" stroke-width="2" stroke="none" />
+<text x="81" y="57" text-anchor="start" font-size="26" fill="#006758" font-weight="650">技术方案怎么做抽象</text>
+<text x="858" y="57" text-anchor="end" font-size="26" fill="#465F6E" font-weight="600">图  01   /   05</text>
+<text x="40" y="130" text-anchor="start" font-size="46" fill="#102D42" font-weight="700">第 12 秒，三个人在等你答复</text>
+<rect x="42" y="174" width="816" height="180" rx="22" fill="#102D42" stroke-width="2" stroke="none" />
+<text x="78" y="229" text-anchor="start" font-size="39" fill="#B6F2D7" font-weight="650">12:00:12</text>
+<text x="78" y="303" text-anchor="start" font-size="48" fill="#FFFFFF" font-weight="700">1 美元  ≈  7.20 元</text>
+<text x="818" y="228" text-anchor="end" font-size="30" fill="#FFFFFF" font-weight="500">上次观测  12:00:00</text>
+<text x="818" y="302" text-anchor="end" font-size="32" fill="#B6F2D7" font-weight="600">已过去 12 秒</text>
+<text x="52" y="427" text-anchor="start" font-size="36" fill="#102D42" font-weight="650">首页还能显示 7.20 吗？</text>
+<text x="52" y="475" text-anchor="start" font-size="30" fill="#465F6E" font-weight="500">展示期限为 60 秒</text>
+<rect x="699" y="392" width="152" height="89" rx="44" fill="#E0F5EC" stroke-width="2" stroke="none" />
+<text x="775" y="451" text-anchor="middle" font-size="38" fill="#006758" font-weight="750">能</text>
+<line x1="42" x2="858" y1="511" y2="511" stroke="#C7D3D1" stroke-width="2" stroke-dasharray=""/>
+<text x="52" y="560" text-anchor="start" font-size="36" fill="#102D42" font-weight="650">能给新客户试算吗？</text>
+<text x="52" y="608" text-anchor="start" font-size="30" fill="#465F6E" font-weight="500">新试算要求行情不足 5 秒</text>
+<rect x="699" y="525" width="152" height="89" rx="44" fill="#FFE9DD" stroke-width="2" stroke="none" />
+<text x="775" y="584" text-anchor="middle" font-size="38" fill="#A83C20" font-weight="750">不能</text>
+<line x1="42" x2="858" y1="644" y2="644" stroke="#C7D3D1" stroke-width="2" stroke-dasharray=""/>
+<text x="52" y="693" text-anchor="start" font-size="36" fill="#102D42" font-weight="650">小林还能确认 718 元吗？</text>
+<text x="52" y="741" text-anchor="start" font-size="30" fill="#465F6E" font-weight="500">第 2 秒锁价，第 32 秒到期</text>
+<rect x="699" y="658" width="152" height="89" rx="44" fill="#E0F5EC" stroke-width="2" stroke="none" />
+<text x="775" y="717" text-anchor="middle" font-size="38" fill="#006758" font-weight="750">能</text>
+<line x1="42" x2="858" y1="794" y2="794" stroke="#C7D3D1" stroke-width="2" stroke-dasharray=""/>
+<text x="450" y="850" text-anchor="middle" font-size="31" fill="#006758" font-weight="650">先问清楚，谁要拿这个价格做什么？</text>
+</g></svg>

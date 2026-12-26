@@ -1,0 +1,45 @@
+<svg width="900" height="1285" viewBox="0 0 900 1285" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d"><title id="t">顾客在银行授权后，谁接着收款？</title><desc id="d">旧版 iDEAL 需等书店向 Stripe 创建 Charge。自动确认流程中，书店网页先向 Stripe 确认付款意图，顾客再去银行授权，随后由 Stripe 继续处理。</desc>
+<defs><marker id="arr" markerWidth="6" markerHeight="6" refX="5.2" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#006758"/></marker></defs>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+<rect x="0" y="0" width="900" height="1285" rx="0" fill="#FBFAF6" stroke-width="2" stroke="none" />
+<rect x="42" y="36" width="22" height="22" rx="5" fill="#006758" stroke-width="2" stroke="none" />
+<text x="81" y="57" text-anchor="start" font-size="26" fill="#006758" font-weight="650">架构师怎么做抽象   /   Stripe</text>
+<text x="858" y="57" text-anchor="end" font-size="26" fill="#465F6E" font-weight="600">图  02   /   04</text>
+<text x="40" y="130" text-anchor="start" font-size="46" fill="#102D42" font-weight="700">顾客在银行授权后，谁接着收款？</text>
+<text x="43" y="187" text-anchor="start" font-size="30" fill="#465F6E" font-weight="500">只有书店的通知处理程序在 10:00 至 17:00 停机。</text>
+<rect x="42" y="224" width="392" height="115" rx="17" fill="#FFE9DD" stroke-width="2" stroke="none" />
+<text x="238" y="271" text-anchor="middle" font-size="36" fill="#A83C20" font-weight="700">旧版 iDEAL</text>
+<text x="238" y="315" text-anchor="middle" font-size="30" fill="#A83C20" font-weight="550">书店在授权后发起收款</text>
+<rect x="466" y="224" width="392" height="115" rx="17" fill="#E0F5EC" stroke-width="2" stroke="none" />
+<text x="662" y="271" text-anchor="middle" font-size="36" fill="#006758" font-weight="700">新版 iDEAL</text>
+<text x="662" y="315" text-anchor="middle" font-size="30" fill="#006758" font-weight="550">采用自动确认</text>
+<line x1="450" x2="450" y1="345" y2="1168" stroke="#C7D3D1" stroke-width="2" stroke-dasharray="6 8"/>
+<rect x="42" y="364" width="816" height="56" rx="8" fill="#E5EBEC" stroke-width="2" stroke="none" />
+<text x="450" y="403" text-anchor="middle" font-size="30" fill="#122F43" font-weight="630">跳转银行前    /    书店向 Stripe 发了什么？</text>
+<text x="238" y="479" text-anchor="middle" font-size="31" fill="#465F6E" font-weight="540">书店 → Stripe</text>
+<text x="238" y="531" text-anchor="middle" font-size="34" fill="#A83C20" font-weight="680">只创建 Source</text>
+<text x="662" y="479" text-anchor="middle" font-size="31" fill="#465F6E" font-weight="540">书店 → Stripe</text>
+<text x="662" y="531" text-anchor="middle" font-size="34" fill="#006758" font-weight="680">创建意图并提交确认</text>
+<rect x="42" y="567" width="816" height="56" rx="8" fill="#E5EBEC" stroke-width="2" stroke="none" />
+<text x="450" y="606" text-anchor="middle" font-size="30" fill="#122F43" font-weight="630">10:00    /    顾客在银行授权付款</text>
+<text x="238" y="682" text-anchor="middle" font-size="31" fill="#465F6E" font-weight="540">Stripe 等书店提交</text>
+<text x="238" y="734" text-anchor="middle" font-size="34" fill="#A83C20" font-weight="680">创建 Charge 的请求</text>
+<text x="662" y="682" text-anchor="middle" font-size="31" fill="#465F6E" font-weight="540">Stripe 继续处理</text>
+<text x="662" y="734" text-anchor="middle" font-size="34" fill="#006758" font-weight="680">无需书店再次确认</text>
+<rect x="42" y="770" width="816" height="56" rx="8" fill="#E5EBEC" stroke-width="2" stroke="none" />
+<text x="450" y="809" text-anchor="middle" font-size="30" fill="#122F43" font-weight="630">16:00    /    旧版收款窗口到期</text>
+<text x="238" y="885" text-anchor="middle" font-size="31" fill="#465F6E" font-weight="540">书店未发起收款</text>
+<text x="238" y="937" text-anchor="middle" font-size="34" fill="#A83C20" font-weight="680">Stripe 自动发起退款</text>
+<text x="662" y="885" text-anchor="middle" font-size="31" fill="#465F6E" font-weight="540">假设收款已成功</text>
+<text x="662" y="937" text-anchor="middle" font-size="34" fill="#006758" font-weight="680">书店还没处理通知</text>
+<rect x="42" y="973" width="816" height="56" rx="8" fill="#E5EBEC" stroke-width="2" stroke="none" />
+<text x="450" y="1012" text-anchor="middle" font-size="30" fill="#122F43" font-weight="630">17:00    /    书店程序恢复，核查结果</text>
+<rect x="42" y="1042" width="392" height="128" rx="13" fill="#A83C20" stroke-width="2" stroke="none" />
+<text x="238" y="1088" text-anchor="middle" font-size="31" fill="#FFFFFF" font-weight="540">若仍要购买</text>
+<text x="238" y="1140" text-anchor="middle" font-size="34" fill="#FFFFFF" font-weight="680">顾客需重新付款</text>
+<rect x="466" y="1042" width="392" height="128" rx="13" fill="#006758" stroke-width="2" stroke="none" />
+<text x="662" y="1088" text-anchor="middle" font-size="31" fill="#FFFFFF" font-weight="540">核对收款记录</text>
+<text x="662" y="1140" text-anchor="middle" font-size="34" fill="#FFFFFF" font-weight="680">书店补办发货</text>
+<line x1="42" x2="858" y1="1193" y2="1193" stroke="#C7D3D1" stroke-width="2" stroke-dasharray=""/>
+<text x="450" y="1249" text-anchor="middle" font-size="31" fill="#006758" font-weight="650">书店向 Stripe 提交确认，顾客向银行授权。</text>
+</g></svg>

@@ -1,0 +1,40 @@
+<svg width="900" height="1155" viewBox="0 0 900 1155" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d"><title id="t">确认兑换时，还需要再查行情吗？</title><desc id="d">逻辑模块和数据依赖。箭头表示交付内容。展示、试算使用市场观测，签发凭证时重验，确认用已签发的凭证。</desc>
+<defs><marker id="arr" markerWidth="6" markerHeight="6" refX="5.2" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#006758"/></marker></defs>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+<rect x="0" y="0" width="900" height="1155" rx="0" fill="#FBFAF6" stroke-width="2" stroke="none" />
+<rect x="42" y="36" width="22" height="22" rx="5" fill="#006758" stroke-width="2" stroke="none" />
+<text x="81" y="57" text-anchor="start" font-size="26" fill="#006758" font-weight="650">技术方案怎么做抽象</text>
+<text x="858" y="57" text-anchor="end" font-size="26" fill="#465F6E" font-weight="600">图  04   /   05</text>
+<text x="40" y="130" text-anchor="start" font-size="46" fill="#102D42" font-weight="700">确认兑换时，还需要再查行情吗？</text>
+<text x="44" y="190" text-anchor="start" font-size="29" fill="#465F6E" font-weight="500">锁价产品的职责图   /   箭头表示交给下游的数据</text>
+<rect x="42" y="240" width="816" height="138" rx="18" fill="#102D42" stroke-width="2" stroke="none" />
+<text x="450" y="300" text-anchor="middle" font-size="36" fill="#FFFFFF" font-weight="680">行情接入</text>
+<text x="450" y="351" text-anchor="middle" font-size="29" fill="#B6F2D7" font-weight="500">统一方向、单位和观测时间</text>
+<line x1="232" x2="232" y1="378" y2="413" stroke="#006758" stroke-width="4" stroke-dasharray=""/>
+<text x="232" y="453" text-anchor="middle" font-size="30" fill="#006758" font-weight="600">市场观测</text>
+<path d="M232 472v39" fill="none" stroke="#006758" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<line x1="668" x2="668" y1="378" y2="413" stroke="#006758" stroke-width="4" stroke-dasharray=""/>
+<text x="668" y="453" text-anchor="middle" font-size="30" fill="#006758" font-weight="600">市场观测</text>
+<path d="M668 472v39" fill="none" stroke="#006758" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="42" y="525" width="380" height="146" rx="18" fill="#E0F5EC" stroke-width="2" stroke="none" />
+<text x="232" y="589" text-anchor="middle" font-size="36" fill="#006758" font-weight="680">首页展示</text>
+<text x="232" y="640" text-anchor="middle" font-size="29" fill="#006758" font-weight="500">判断 60 秒展示期限</text>
+<rect x="478" y="525" width="380" height="146" rx="18" fill="#E6EDFC" stroke-width="2" stroke="none" />
+<text x="668" y="589" text-anchor="middle" font-size="36" fill="#264F9C" font-weight="680">报价与锁价</text>
+<text x="668" y="640" text-anchor="middle" font-size="29" fill="#264F9C" font-weight="500">检查行情，计算金额</text>
+<text x="232" y="744" text-anchor="middle" font-size="30" fill="#122F43" font-weight="600">可以继续显示 7.20</text>
+<text x="232" y="792" text-anchor="middle" font-size="29" fill="#465F6E" font-weight="500">不授予交易权利</text>
+<path d="M668 671v30" fill="none" stroke="#006758" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="480" y="712" width="376" height="104" rx="12" fill="#FFFFFF" stroke-width="2" stroke="#006758" />
+<text x="668" y="754" text-anchor="middle" font-size="32" fill="#006758" font-weight="680">锁价凭证 Q17</text>
+<text x="668" y="795" text-anchor="middle" font-size="27" fill="#122F43" font-weight="500">小林 · 100 美元 → 718 元</text>
+<path d="M668 816v38" fill="none" stroke="#006758" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="478" y="867" width="380" height="146" rx="18" fill="#102D42" stroke-width="2" stroke="none" />
+<text x="668" y="931" text-anchor="middle" font-size="36" fill="#FFFFFF" font-weight="680">确认兑换</text>
+<text x="668" y="982" text-anchor="middle" font-size="29" fill="#B6F2D7" font-weight="500">核对凭证，建立兑换单</text>
+<text x="49" y="931" text-anchor="start" font-size="32" fill="#122F43" font-weight="600">小林提交凭证号</text>
+<text x="49" y="980" text-anchor="start" font-size="29" fill="#465F6E" font-weight="500">及本次请求号</text>
+<path d="M325 944H461" fill="none" stroke="#006758" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<line x1="42" x2="858" y1="1063" y2="1063" stroke="#C7D3D1" stroke-width="2" stroke-dasharray=""/>
+<text x="450" y="1119" text-anchor="middle" font-size="31" fill="#006758" font-weight="650">只有客户申请并成功锁价，才有一份可兑现的承诺。</text>
+</g></svg>

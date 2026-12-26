@@ -1,0 +1,29 @@
+<svg width="900" height="935" viewBox="0 0 900 935" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d"><title id="t">第一张卡失败，订单还可以继续付</title><desc id="d">同一张订单 O7 关联同一收款意图 P1，保留卡 A 失败与卡 B 成功两次尝试。</desc>
+<defs><marker id="arr" markerWidth="6" markerHeight="6" refX="5.2" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#006758"/></marker></defs>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+<rect x="0" y="0" width="900" height="935" rx="0" fill="#FBFAF6" stroke-width="2" stroke="none" />
+<rect x="42" y="36" width="22" height="22" rx="5" fill="#006758" stroke-width="2" stroke="none" />
+<text x="81" y="57" text-anchor="start" font-size="26" fill="#006758" font-weight="650">架构师怎么做抽象   /   Stripe</text>
+<text x="858" y="57" text-anchor="end" font-size="26" fill="#465F6E" font-weight="600">图  03   /   04</text>
+<text x="40" y="130" text-anchor="start" font-size="46" fill="#102D42" font-weight="700">第一张卡失败，订单还可以继续付</text>
+<text x="43" y="188" text-anchor="start" font-size="30" fill="#465F6E" font-weight="500">顾客只买一本书，约定全额收款一次。编号为示意。</text>
+<rect x="42" y="229" width="816" height="94" rx="18" fill="#102D42" stroke-width="2" stroke="none" />
+<text x="71" y="289" text-anchor="start" font-size="36" fill="#FFFFFF" font-weight="700">书店订单 O7</text>
+<text x="827" y="289" text-anchor="end" font-size="35" fill="#B6F2D7" font-weight="650">应收 10.99 欧元</text>
+<path d="M450 325 V372" fill="none" stroke="#006758" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="42" y="381" width="816" height="148" rx="18" fill="#E0F5EC" stroke-width="2" stroke="none" />
+<text x="450" y="439" text-anchor="middle" font-size="38" fill="#006758" font-weight="700">同一收款意图 P1</text>
+<text x="450" y="494" text-anchor="middle" font-size="31" fill="#006758" font-weight="520">第一次被拒后可以换卡，最后收款成功</text>
+<path d="M450 530 V565 H238 V608" fill="none" stroke="#006758" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M450 565 H662 V608" fill="none" stroke="#006758" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="42" y="618" width="392" height="183" rx="18" fill="#FFE9DD" stroke-width="2" stroke="none" />
+<text x="238" y="666" text-anchor="middle" font-size="30" fill="#465F6E" font-weight="550">第一次 · 卡 A</text>
+<text x="238" y="724" text-anchor="middle" font-size="38" fill="#A83C20" font-weight="700">C1  被拒绝</text>
+<text x="238" y="775" text-anchor="middle" font-size="30" fill="#A83C20" font-weight="580">收款 0 欧元</text>
+<rect x="466" y="618" width="392" height="183" rx="18" fill="#E6EDFC" stroke-width="2" stroke="none" />
+<text x="662" y="666" text-anchor="middle" font-size="30" fill="#465F6E" font-weight="550">第二次 · 卡 B</text>
+<text x="662" y="724" text-anchor="middle" font-size="38" fill="#264F9C" font-weight="700">C2  成功</text>
+<text x="662" y="775" text-anchor="middle" font-size="30" fill="#264F9C" font-weight="580">收款 10.99 欧元</text>
+<line x1="42" x2="858" y1="843" y2="843" stroke="#C7D3D1" stroke-width="2" stroke-dasharray=""/>
+<text x="450" y="899" text-anchor="middle" font-size="31" fill="#006758" font-weight="650">一笔购买，两次尝试，保留两条 Charge 记录。</text>
+</g></svg>

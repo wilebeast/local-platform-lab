@@ -2,10 +2,8 @@
 
 [返回文章索引](README.md)
 
-配套稿件可在本地 `docs/` 目录按文件名查找。
-
-- 开篇《架构师是怎么做抽象的？Stripe 花了十年，才想明白一笔支付到底是什么》　`wechat-stripe-payment-abstraction.md`
-- 方法篇《技术方案怎么做抽象？一个「是否有效」，为什么越改越难用？》　`wechat-technical-design-abstraction.md`
+- 开篇　[架构师是怎么做抽象的？Stripe 花了十年，才想明白一笔支付到底是什么](../wechat-stripe-payment-abstraction.md)
+- 方法篇　[技术方案怎么做抽象？一个「是否有效」，为什么越改越难用？](../wechat-technical-design-abstraction.md)
 
 **给这个系列定一个规矩。每篇先让读者在白板上做一次选择，再翻开那家公司的设计资料。**
 

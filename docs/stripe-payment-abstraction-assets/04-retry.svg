@@ -1,0 +1,30 @@
+<svg width="900" height="975" viewBox="0 0 900 975" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d"><title id="t">同样说“再试一次”，该换哪个编号？</title><desc id="d">比较创建响应丢失、换卡继续支付、新购第二单三种情况。K1 为一次创建调用的幂等键。</desc>
+<defs><marker id="arr" markerWidth="6" markerHeight="6" refX="5.2" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#006758"/></marker></defs>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+<rect x="0" y="0" width="900" height="975" rx="0" fill="#FBFAF6" stroke-width="2" stroke="none" />
+<rect x="42" y="36" width="22" height="22" rx="5" fill="#006758" stroke-width="2" stroke="none" />
+<text x="81" y="57" text-anchor="start" font-size="26" fill="#006758" font-weight="650">架构师怎么做抽象   /   Stripe</text>
+<text x="858" y="57" text-anchor="end" font-size="26" fill="#465F6E" font-weight="600">图  04   /   04</text>
+<text x="40" y="130" text-anchor="start" font-size="46" fill="#102D42" font-weight="700">同样说“再试一次”，该换哪个编号？</text>
+<text x="43" y="187" text-anchor="start" font-size="29" fill="#465F6E" font-weight="500">O7 是订单，P1 是收款意图，K1 是创建 P1 的幂等键。</text>
+<rect x="42" y="227" width="816" height="193" rx="17" fill="#E0F5EC" stroke-width="2" stroke="none" />
+<rect x="65" y="250" width="65" height="52" rx="10" fill="#006758" stroke-width="2" stroke="none" />
+<text x="97" y="287" text-anchor="middle" font-size="30" fill="#FFFFFF" font-weight="700">01</text>
+<text x="152" y="289" text-anchor="start" font-size="34" fill="#122F43" font-weight="650">创建成功，返回途中断网</text>
+<text x="68" y="344" text-anchor="start" font-size="34" fill="#006758" font-weight="700">保留 O7，复用 K1 找回 P1</text>
+<text x="68" y="392" text-anchor="start" font-size="30" fill="#465F6E" font-weight="520">幂等键有效期内，按原参数重试创建。</text>
+<rect x="42" y="440" width="816" height="193" rx="17" fill="#E6EDFC" stroke-width="2" stroke="none" />
+<rect x="65" y="463" width="65" height="52" rx="10" fill="#264F9C" stroke-width="2" stroke="none" />
+<text x="97" y="500" text-anchor="middle" font-size="30" fill="#FFFFFF" font-weight="700">02</text>
+<text x="152" y="502" text-anchor="start" font-size="34" fill="#122F43" font-weight="650">卡 A 明确被拒，顾客换卡</text>
+<text x="68" y="557" text-anchor="start" font-size="34" fill="#264F9C" font-weight="700">保留 O7 和 P1，换成卡 B</text>
+<text x="68" y="605" text-anchor="start" font-size="30" fill="#465F6E" font-weight="520">确认是新的操作，不能沿用创建时的 K1。</text>
+<rect x="42" y="653" width="816" height="193" rx="17" fill="#FFE9DD" stroke-width="2" stroke="none" />
+<rect x="65" y="676" width="65" height="52" rx="10" fill="#A83C20" stroke-width="2" stroke="none" />
+<text x="97" y="713" text-anchor="middle" font-size="30" fill="#FFFFFF" font-weight="700">03</text>
+<text x="152" y="715" text-anchor="start" font-size="34" fill="#122F43" font-weight="650">顾客决定另下一单</text>
+<text x="68" y="770" text-anchor="start" font-size="34" fill="#A83C20" font-weight="700">新订单 O8，新意图 P2</text>
+<text x="68" y="818" text-anchor="start" font-size="30" fill="#465F6E" font-weight="520">创建 P2 用新键。即便书名和金额都一样。</text>
+<line x1="42" x2="858" y1="883" y2="883" stroke="#C7D3D1" stroke-width="2" stroke-dasharray=""/>
+<text x="450" y="939" text-anchor="middle" font-size="31" fill="#006758" font-weight="650">分别认清这次购买、这笔收款、这一次调用。</text>
+</g></svg>

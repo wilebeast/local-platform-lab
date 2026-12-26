@@ -1,0 +1,45 @@
+<svg width="900" height="901" viewBox="0 0 900 901" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d"><title id="t">行情和承诺，各有自己的钟</title><desc id="d">从十二点整开始计时，展示到第 60 秒，试算到第 5 秒，已签发的锁价凭证从第 2 秒有效到第 32 秒，不包含截止时刻。</desc>
+<defs><marker id="arr" markerWidth="6" markerHeight="6" refX="5.2" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#006758"/></marker></defs>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+<rect x="0" y="0" width="900" height="901" rx="0" fill="#FBFAF6" stroke-width="2" stroke="none" />
+<rect x="42" y="36" width="22" height="22" rx="5" fill="#006758" stroke-width="2" stroke="none" />
+<text x="81" y="57" text-anchor="start" font-size="26" fill="#006758" font-weight="650">技术方案怎么做抽象</text>
+<text x="858" y="57" text-anchor="end" font-size="26" fill="#465F6E" font-weight="600">图  03   /   05</text>
+<text x="40" y="130" text-anchor="start" font-size="46" fill="#102D42" font-weight="700">行情和承诺，各有自己的钟</text>
+<text x="42" y="191" text-anchor="start" font-size="31" fill="#465F6E" font-weight="500">从 12:00:00 起计秒，彩色区间不含右端点。</text>
+<text x="48" y="258" text-anchor="start" font-size="34" fill="#006758" font-weight="650">展示参考价</text>
+<text x="305" y="258" text-anchor="start" font-size="29" fill="#465F6E" font-weight="500">从观测时算 60 秒</text>
+<rect x="78" y="295" width="744" height="30" rx="8" fill="#E0E6E7" stroke-width="2" stroke="none" />
+<rect x="78" y="295" width="744" height="30" rx="7" fill="#006758" stroke-width="2" stroke="none" />
+<text x="78" y="371" text-anchor="middle" font-size="30" fill="#006758" font-weight="650">0</text>
+<text x="822" y="371" text-anchor="middle" font-size="30" fill="#006758" font-weight="650">60</text>
+<text x="48" y="432" text-anchor="start" font-size="34" fill="#A83C20" font-weight="650">新客户试算</text>
+<text x="305" y="432" text-anchor="start" font-size="29" fill="#465F6E" font-weight="500">从观测时算 5 秒</text>
+<rect x="78" y="469" width="744" height="30" rx="8" fill="#E0E6E7" stroke-width="2" stroke="none" />
+<rect x="78" y="469" width="62" height="30" rx="7" fill="#A83C20" stroke-width="2" stroke="none" />
+<text x="78" y="545" text-anchor="middle" font-size="30" fill="#A83C20" font-weight="650">0</text>
+<text x="140" y="545" text-anchor="middle" font-size="30" fill="#A83C20" font-weight="650">5</text>
+<text x="48" y="606" text-anchor="start" font-size="34" fill="#264F9C" font-weight="650">小林的锁价</text>
+<text x="305" y="606" text-anchor="start" font-size="29" fill="#465F6E" font-weight="500">从签发时算 30 秒</text>
+<rect x="78" y="643" width="744" height="30" rx="8" fill="#E0E6E7" stroke-width="2" stroke="none" />
+<rect x="102.8" y="643" width="372" height="30" rx="7" fill="#264F9C" stroke-width="2" stroke="none" />
+<text x="102.8" y="719" text-anchor="middle" font-size="30" fill="#264F9C" font-weight="650">2</text>
+<text x="474.8" y="719" text-anchor="middle" font-size="30" fill="#264F9C" font-weight="650">32</text>
+<line x1="226.8" x2="226.8" y1="279" y2="341" stroke="#122F43" stroke-width="3" stroke-dasharray=""/>
+<circle cx="226.8" cy="310" r="12" fill="#FFFFFF"/>
+<circle cx="226.8" cy="310" r="8" fill="#122F43"/>
+<text x="243.8" y="370" text-anchor="start" font-size="28" fill="#122F43" font-weight="600">第 12 秒</text>
+<text x="852" y="258" text-anchor="end" font-size="30" fill="#006758" font-weight="650">可展示</text>
+<line x1="226.8" x2="226.8" y1="453" y2="515" stroke="#122F43" stroke-width="3" stroke-dasharray=""/>
+<circle cx="226.8" cy="484" r="12" fill="#FFFFFF"/>
+<circle cx="226.8" cy="484" r="8" fill="#122F43"/>
+<text x="243.8" y="544" text-anchor="start" font-size="28" fill="#122F43" font-weight="600">第 12 秒</text>
+<text x="852" y="432" text-anchor="end" font-size="30" fill="#A83C20" font-weight="650">已超时</text>
+<line x1="226.8" x2="226.8" y1="627" y2="689" stroke="#122F43" stroke-width="3" stroke-dasharray=""/>
+<circle cx="226.8" cy="658" r="12" fill="#FFFFFF"/>
+<circle cx="226.8" cy="658" r="8" fill="#122F43"/>
+<text x="243.8" y="718" text-anchor="start" font-size="28" fill="#122F43" font-weight="600">第 12 秒</text>
+<text x="852" y="606" text-anchor="end" font-size="30" fill="#006758" font-weight="650">可确认</text>
+<line x1="42" x2="858" y1="809" y2="809" stroke="#C7D3D1" stroke-width="2" stroke-dasharray=""/>
+<text x="450" y="865" text-anchor="middle" font-size="31" fill="#006758" font-weight="650">第 31 秒，行情已旧，锁价还剩 1 秒。</text>
+</g></svg>

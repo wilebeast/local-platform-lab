@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>技术方案怎么做抽象？一个「是否有效」，为什么越改越难用？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf1ee;color:#243b49;font:17px/1.88 "PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{max-width:742px;margin:18px auto;background:white;padding:44px 58px 74px}
+h1,h2,h3,b,strong{color:#122f43;font-weight:680}h1,h2,h3{line-height:1.44;text-wrap:pretty}h1{font-size:32px;margin:.32em 0 .75em;letter-spacing:-.025em}h2{font-size:24px;margin:1.85em 0 .7em}h3{font-size:20px;margin-top:1.35em}.eyebrow,a{color:#006758}.eyebrow{font-size:14px;font-weight:680;letter-spacing:.04em}
+a{text-underline-offset:.2em}nav a{display:inline-block;font-size:15px;background:#e0f5ec;border-radius:6px;padding:4px 12px;text-decoration:none}
+p{margin:1.05em 0}hr{border:0;border-top:1px solid #c7d3d1;margin:2em 0}strong{background:linear-gradient(transparent 74%,#e0f5ec 74%)}blockquote{margin:1.3em 0;border-left:4px solid #006758;background:#f3f8f5;padding:.4em 1.1em}blockquote p{margin:.4em 0}img{width:100%;height:auto;display:block}figure{margin:24px 0}
+ul{padding-left:1.35em}li{margin:.6em 0}code{background:#f2f6f8;border-radius:4px;padding:.15em .3em;font: .88em/1.65 Menlo,monospace}
+pre{line-height:1.5;padding:18px 20px;border-radius:10px;background:#102d42;color:#f1fffa;white-space:pre-wrap;overflow-wrap:anywhere}pre code{color:inherit;padding:0;background:none;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.62}td,th{text-align:left;padding:10px 8px;border-bottom:1px solid #d6e2e1;vertical-align:top}th{background:#e9f5f1;color:#085744}td:first-child{font-weight:600}tbody tr:nth-child(even){background:#f7f9f8}
+section{margin:1.8em 0;padding:24px;background:#f6faf8;border:1px solid #b3d3cb;border-radius:15px;font-size:15px;scroll-margin-top:15px}section h3{font-size:26px;margin:.36em 0}output{color:#006758;font-variant-numeric:tabular-nums}input{accent-color:#006758}input[type=range]{width:100%;display:block;margin:12px 0 8px;min-height:32px;cursor:pointer}
+.jumps{display:flex;gap:6px;flex-wrap:wrap}button{font:inherit;line-height:1.6;color:#143c4c;border:1px solid #bbcec8;background:white;padding:5px 2px;flex:1;border-radius:7px;cursor:pointer;white-space:nowrap}button[aria-pressed=true]{background:#006758;color:white;border-color:#006758}
+.check{display:flex;align-items:center;gap:8px;margin:16px 0;cursor:pointer}input[type=checkbox]{width:18px;height:18px;margin:0}.pair{display:flex;align-items:center;justify-content:space-between;padding:9px 1px;gap:5px;border-top:1px solid #d4e9df}.yes{color:#006758}.no{color:#a83c20}#why{color:#3e5a66;margin:8px 0 0;font-size:14px}
+@media(max-width:660px){body{background:white}main{margin:0;padding:24px 20px 45px}h1{font-size:26px;text-wrap:balance}h2{font-size:22px}pre{padding:13px}pre code{font-size:12px}td,th{padding:8px 5px;font-size:14px}figure{margin:23px -10px}section{padding:16px;margin:22px -6px}.jumps{gap:4px}button{font-size:14px}}
+@media(max-width:360px){section{font-size:14px}button{font-size:12px}.pair{font-size:13px}pre code{font-size:11px}}
+</style></head>
+<body><main><div class="eyebrow">架构师的商业思维与工程实践　/　11</div><h1>技术方案怎么做抽象？<br>一个「是否有效」，为什么越改越难用？</h1><nav><a href="#clock">试一试　拖动时间线 ↓</a></nav>
+<p>假设你正在评审一份技术方案。有人指着屏幕上的最后一个字段问你。</p>
+<p>“这个 <code>IsValid</code>，你打算填 true 还是 false？”</p>
+<pre><code class="language-go">type Price struct {
+    Rate    Decimal  // 汇率
+    IsValid bool     // 是否有效
+}
+</code></pre>
+<p>一个布尔值，有什么好讨论的？我们把时钟拨到中午十二点。</p>
+<p><strong>12:00:00</strong>，市场参考汇率是 7.20。按这个数，100 美元折合 720 元人民币。</p>
+<p><strong>12:00:02</strong>，小林想把 100 美元换成人民币。平台给客户的汇率是 7.20 − 0.02 = 7.18，每卖出 1 美元可以换回 7.18 元。小林点了「锁定汇率」，页面提示「30 秒内确认，可得 718 元」。</p>
+<p>接下来，行情源一直没更新。</p>
+<p><strong>12:00:12</strong>，三个人同时来问你。</p>
+<blockquote>
+<p>产品经理问，首页还能显示刚才的 7.20 吗？</p>
+<p>另一位客户问，我也想换 100 美元，能给我算一下吗？</p>
+<p>小林问，我现在点确认，你们还认刚才的 718 元吗？</p>
+</blockquote>
+<p>事先约好的产品规则很简单。行情满 60 秒就从首页隐藏，满 5 秒就不能再用于新试算或签发新凭证。已锁定的价格从锁定那一刻起保留 30 秒。</p>
+<p>所以，三个答案依次是 <strong>能、不能、能</strong>。</p>
+<figure><img width="1800" height="1772" alt="图 01 同一时刻，首页可以展示参考价，新试算等待行情，已锁价客户仍能确认" src="01-decisions.png"></figure>
+<p>现在轮到你了。那个 <code>IsValid</code> 怎么填？</p>
+<p>如果你已经觉得第三个人问的和前两个人不一样，先记下这个直觉。一会儿我们用两条测试把它证明出来。</p>
+<p>我很喜欢拿这道题聊技术方案。很多人第一次听到“抽象一下”，会去找相同的字段、相似的代码，看看能不能提一个公共接口。这个办法能发现重复，却很难告诉你，哪些东西放到一起会出错。</p>
+<p>今天我们就开一场小型方案评审。每次只加一个需求。你会看到一个字段怎样被删掉，一段重复代码为什么值得提取，以及一个看上去很像价格的东西，为什么最后得给它单独编个号。</p>
+<p>文中的产品、数字和时间规则都是教学设定。我们只讨论给定条件下的报价与履约，假定资金和其他交易条件均已满足。</p>
+<h2>一、第一版明明够用，第二个团队接进来就错了</h2>
+<p>把时间再往前拨。产品刚上线，只有一张行情页。</p>
+<p>产品经理说：“汇率满 60 秒没更新，就把数字隐藏。”</p>
+<p>当时页面上只有一个判断，拿当前时间减去上次行情的观测时间，看结果是否小于 60 秒。把这个即时判断叫 <code>IsValid</code>，大家都理解。叫 <code>CanDisplay</code> 会更清楚。</p>
+<p>后来换汇团队也需要行情。研发看了一眼接口，汇率有了，是否有效也有了，接过来用就行。</p>
+<p>直到第一次演练行情中断，大家才发现，<strong>两个团队都在说“有效”，但把后半句话省了。</strong></p>
+<p>我会请两边各自把需求补成一句完整的话。</p>
+<ul>
+<li>首页拿到一条行情，要决定<strong>还能不能把这个数字展示给用户</strong>。</li>
+<li>换汇团队拿到同一条行情，要决定<strong>能不能用它给新来的客户算钱</strong>。</li>
+</ul>
+<p>接着只改一个条件。先给他们一条 2 秒前的行情，两边都说能。换成 70 秒前的，两边都说不能。</p>
+<p>如果测试只覆盖这两条，公共字段看起来设计得非常好。</p>
+<p><strong>换成 12 秒前的试试。</strong></p>
+<p>这一次，两边的答案分开了。我们找到了一条能区分两个概念的用例。</p>
+<p>做抽象时，我常用一个很便宜的办法。把两个看上去相同的需求并排写下来，固定其他条件，专门找一个让它们给出不同答案的例子。找到以后，先别拆系统，看看究竟缺了什么。</p>
+<p>这里缺的是两个字，<strong>用途</strong>。</p>
+<h2>二、两家行情源交来的数字不同，为什么反而能合？</h2>
+<p>你可能会说，用途不同，那干脆首页和换汇各接一套行情。</p>
+<p>这个方案当然能跑。现在给你加一个需求。为了减少对单一供应商的依赖，团队准备接入第二家行情源。</p>
+<p>两家都报美元兑人民币的市场参考价，同一时刻发来的数据长这样。</p>
+<table>
+<thead>
+<tr>
+<th>来源</th>
+<th align="right">原始数值</th>
+<th>供应商给出的含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td align="right">7.20</td>
+<td>每 1 美元折合 7.20 元</td>
+</tr>
+<tr>
+<td>乙</td>
+<td align="right">720.00</td>
+<td>每 100 美元折合 720.00 元</td>
+</tr>
+</tbody></table>
+<p>页面和换汇各接一遍，就得各自记住乙的单位。哪边忘了除以 100，哪边就会把 100 美元的参考金额算成 72,000 元。哪天乙换了接口，两处还得一起改。</p>
+<p>这时我会请你在白板中间画一条线。左边站着两家供应商，右边站着首页和换汇团队。</p>
+<p><strong>让右边的人写一张便条，告诉左边的人，交过来什么东西，以后自己就不用翻供应商文档了。</strong></p>
+<figure><img width="1800" height="1864" alt="图 02 两个供应商按不同单位报价，接入侧统一币种方向、每单位汇率和市场观测时间，保留来源供追溯" src="02-observation.png"></figure>
+<p>便条上可以这样写。</p>
+<blockquote>
+<p>请给我一个货币对，标明前一种货币每 1 单位折合多少后一种货币。再附上行情来源和观测时间。</p>
+</blockquote>
+<p>这句话已经足够推导出一个数据结构。以下用简化的 Go 写法，<code>Decimal</code> 表示十进制数。</p>
+<pre><code class="language-go">type Observation struct {
+    Base       Currency  // USD，拿什么去换
+    Counter    Currency  // CNY，换回什么
+    Rate       Decimal   // 每 1 USD 对应多少 CNY
+    ObservedAt time.Time // 来源观察到行情的时间
+    Source     string    // 这条观测来自哪里
+}
+</code></pre>
+<p>甲的接入代码直接取 7.20。乙的接入代码算一次 720.00 ÷ 100，也得到 7.20。两条观测仍然保留各自的来源。将来查差异，仍能区分哪家报了哪个数。</p>
+<p>为什么一定要留 <code>ObservedAt</code>？假设乙把十二点整的行情，在第 12 秒又发了一遍。接收时间刚刚更新，行情已经有 12 秒了。要是把接收时间当成观测时间，一次重发就让过期行情又能拿来试算了。</p>
+<p>反过来，来源刚做了一次新观测，数值碰巧还等于 7.20，这就是一条新行情。<strong>数字变没变，回答不了行情有多新。</strong></p>
+<p>来一道加试题。第三家也返回 7.20，但它说的是“客户今天卖出 100 美元，本行愿意按这个价买入”。能直接塞进刚才的市场参考价吗？</p>
+<p>我会先停下来。这个价格可能已经包含针对方向和金额的调整。把它当成市场参考价，下游再减一次 0.02，就可能重复调整。单位换算能消除计量方式的差异，消除不了交易条件的差异。</p>
+<p>你可以用“换一家试试”来检验这次抽象。甲换成乙，首页和试算的计算方法都不用动。换成第三家，两边都要重新解释这个数，它就不满足同一份输入约定。</p>
+<p>这就是我对抽象的理解。<strong>为了让使用者完成一件具体的事，找出他必须知道的区别，把其余细节留给最了解它们的人。</strong></p>
+<p>供应商的字段名和原始报价单位可以藏起来。价格口径、币种方向和观测时间必须留下。至于最初那个 <code>IsValid</code>，它没有出现在 <code>Observation</code> 里。供应商提供行情时，还不知道下游要拿它做什么。</p>
+<h2>三、共用一份行情，要不要共用一个判断？</h2>
+<p>现在两个团队终于能拿到同一种行情。为集中讨论，下面假定已经选出一条来源可靠、口径正确的观测。</p>
+<p>有位同事提出，删掉公共字段，把判断写成一个带用途参数的函数。</p>
+<pre><code class="language-go">IsValid(observation, purpose, now)
+</code></pre>
+<p>传首页就判断 60 秒，传试算就判断 5 秒。行不行？</p>
+<p><strong>行。到目前为止，问题已经解决了。</strong></p>
+<p>如果两边长期只差一个时限，我甚至会把最底下的比较写成一个函数。</p>
+<pre><code class="language-go">func FreshWithin(at, now time.Time, limit time.Duration) bool {
+    age := now.Sub(at)
+    return age &gt;= 0 &amp;&amp; age &lt; limit
+}
+</code></pre>
+<p>首页传入自己的展示时限，试算传入自己的报价时限。时限由各自的业务模块决定，外部用户不能自己传个 24 小时进来。</p>
+<p>为什么这里能提公共函数，前面的公共字段却不够用？</p>
+<p>因为两边对“过去了多久”“刚好到期怎么算”的理解完全一致。谁都可以拿同一把尺子量。<strong>量完之后，首页允许多旧的价格展示，换汇愿意承担多大的行情风险，分别由各自的业务负责人决定。</strong></p>
+<p>下个月，首页想把 60 秒改成 90 秒，并在最后 30 秒标注“更新延迟”。换汇规则要跟着改吗？</p>
+<p>不用。首页可以调整展示体验，换汇团队无需重新决定报价条件。</p>
+<h2>四、最容易走错的一步，给用途再加一个「确认兑换」</h2>
+<p>回到小林。他在第 2 秒锁价，第 12 秒才点确认。</p>
+<p>工程师顺手往 <code>IsValid</code> 里加了第三个分支。</p>
+<pre><code class="language-go">case Confirm:
+    return FreshWithin(obs.ObservedAt, now, 30*time.Second)
+</code></pre>
+<p>在第 12 秒测一遍，返回 true。看起来三个问题都解决了。</p>
+<p>我会请测试同学先别换时间，<strong>只换一个人</strong>。</p>
+<p>另一位客户也卖出 100 美元。他从没锁过价，能不能直接按小林那份 718 元的条件成交？</p>
+<p>不能。可函数收到的行情、用途和当前时间全都没变。它连这两个人都区分不开。</p>
+<p>有人说，加个用户编号就好了。</p>
+<p>那再试一次。假设小林还没提交确认，把时间拨到第 31 秒。程序说行情已经超过 30 秒，拒绝成交。小林举起手机，倒计时还剩 1 秒。</p>
+<p>谁算错了？</p>
+<figure><img width="1800" height="1802" alt="图 03 三条时间线。展示与新试算从第 0 秒算，锁价从第 2 秒算，到第 32 秒失效" src="03-clocks.png"></figure>
+<p>我们把两个起点混在了一起。行情在第 0 秒被观察到，平台在第 2 秒才作出承诺。承诺的截止时刻是第 2 秒加 30 秒，也就是第 32 秒。第 31 秒仍在有效期内。</p>
+<p>更有意思的是，假设第 12 秒行情恢复，参考价变成了 7.10。新客户按同样的规则试算，只能得到 100 × (7.10 − 0.02) = 708 元。小林拿着原来的锁价凭证，按约定仍可得到 718 元。</p>
+<p>这 10 元差额由谁承担？按本例，平台得兑现自己给出的条件。平台如何管理这段期间的风险，得另做安排。这里相差的是两份客户报价，单凭这个差额算不出平台的实际盈亏。</p>
+<p><strong>市场可以在承诺不变的情况下变动。承诺也可以在市场不变的情况下失效。</strong></p>
+<p>两个东西有各自的起点、终点和改变原因。到这一步，才有足够的理由引入一个新对象。</p>
+
+<section id="clock" aria-labelledby="demo-title">
+<span class="eyebrow">交互演示 · 锁价尚未使用</span>
+<h3 id="demo-title">把时钟拨到第 <output id="second">12</output> 秒</h3>
+<label for="time">从 12:00:00 开始，拖动滑块看三种判断</label>
+<input id="time" type="range" min="0" max="72" step="1" value="12">
+<div class="jumps" role="group" aria-label="选择第几秒">
+<button type="button" data-t="2">2 秒</button><button type="button" data-t="5">5 秒</button><button type="button" data-t="12">12 秒</button><button type="button" data-t="31">31 秒</button><button type="button" data-t="32">32 秒</button><button type="button" data-t="60">60 秒</button>
+</div>
+<label class="check"><input type="checkbox" id="recover">第 12 秒更新一次，汇率变成 7.10</label>
+<div aria-live="polite" aria-atomic="true">
+<div class="pair"><span>首页展示</span><b id="display"></b></div>
+<div class="pair"><span>新试算 · 100 美元</span><b id="estimate"></b></div>
+<div class="pair"><span>小林的 Q17</span><b id="locked"></b></div>
+<div id="why"></div>
+</div>
+</section>
+<script>
+(function(){
+const by=id=>document.getElementById(id)
+function set(id,yes,s){
+ const el=by(id)
+ el.textContent=s
+ el.className=yes?'yes':'no'
+}
+function refresh(){
+ const t=Number(by('time').value)
+ const changed=by('recover').checked && t>=12
+ const age=t-(changed?12:0)
+ by('second').textContent=t
+ document.querySelectorAll('[data-t]').forEach(btn=>btn.setAttribute('aria-pressed', Number(btn.dataset.t)===t))
+ set('display',age<60,age<60?(changed?'7.10':'7.20'):'已隐藏')
+ set('estimate',age<5,age<5?(changed?'708 元':'718 元'):'等新行情')
+ const live=t>=2&&t<32
+ set('locked',live,t<2?'未签发':live?'可按 718 元确认':'已到期')
+ by('why').textContent='最近一条行情距今 '+age+' 秒。'+(t<2?'第 2 秒才签发锁价。':live?'锁价还有 '+(32-t)+' 秒到期。':'第 32 秒起，不能用 Q17 发起新兑换。')
+}
+document.querySelectorAll('[data-t]').forEach(btn=>btn.addEventListener('click',()=>{by('time').value=btn.dataset.t;refresh()}))
+by('time').addEventListener('input', refresh)
+by('recover').addEventListener('change',refresh)
+refresh()
+})()
+</script>
+<h2>五、什么时候，一个计算结果值得单独编个号？</h2>
+<p>试算结果是 718 元，锁价结果也是 718 元。为什么还要多一张凭证？</p>
+<p>想象客服接到小林的电话。</p>
+<p>“我刚才明明看到 718 元。”</p>
+<p>客服能查到他看过一次试算。仅凭这条记录，能答应一定给他 718 元吗？</p>
+<p>不能。还得查到平台确实向小林签发过一份承诺。</p>
+<p>给这份承诺编个号，叫 <strong>Q17</strong>。一项一项往里填，每填一项，先说出少了它会答错哪道题。</p>
+<table>
+<thead>
+<tr>
+<th>Q17 上记录什么</th>
+<th>少了它，哪件事说不清</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>持有人是小林</td>
+<td>别人拿到编号能用吗？</td>
+</tr>
+<tr>
+<td>卖出 100 美元，换回 718 元人民币</td>
+<td>改成 200 美元，或者把买卖方向倒过来，还算数吗？</td>
+</tr>
+<tr>
+<td>12:00:02 签发，12:00:32 到期</td>
+<td>以后把锁价期调短，已经发出去的凭证何时失效？</td>
+</tr>
+<tr>
+<td>是否已使用，关联哪笔兑换</td>
+<td>客户第一次确认后断网，再点一次该怎么办？</td>
+</tr>
+</tbody></table>
+<p>第 12 秒确认时，服务端先核实登录用户的身份，再按 Q17 取出当初的约定。首先检查持有人和交易条件。对于第一次有效确认，服务端要让“占用这份承诺”和“建立对应的兑换单”一起成功或一起失败。</p>
+<p>如果两份记录在同一个数据库里，可以在一次事务中完成条件更新和建单，再给兑换单的锁价编号加唯一约束。两次确认同时赶到，最多只能有一张兑换单使用 Q17。已经受理的同一请求重试，返回原单进度。后续扣款和入账仍要由交易系统确认。</p>
+<p>现在，每个入口都能说清自己凭什么作出决定。下面只列业务输入，客户身份和当前时间由服务端确定。</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>作决定的依据</th>
+<th>给调用者的结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>展示</td>
+<td>行情、展示时限</td>
+<td>参考价及时间，或暂不可用</td>
+</tr>
+<tr>
+<td>试算</td>
+<td>行情、方向、金额、定价规则</td>
+<td>预计到账，或等待新行情</td>
+</tr>
+<tr>
+<td>锁价</td>
+<td>客户、方向、金额、重新核定的报价</td>
+<td>锁价凭证，或无法锁价</td>
+</tr>
+<tr>
+<td>确认</td>
+<td>客户、凭证号、请求号</td>
+<td>兑换单，或拒绝原因</td>
+</tr>
+</tbody></table>
+<p>这里特意留了两个细节。</p>
+<p>申请锁价时，服务端重新检查行情和交易条件。试算之后如果金额变了，页面要把新条件展示给客户，由客户决定是否确认。</p>
+<p>确认时，调用方只需交出凭证号和本次请求号。服务端按 Q17 里写好的 100 美元和 718 元建单。用户想改成 200 美元，就得重新申请锁价。如果内部调用还带有金额，也要与凭证核对。</p>
+<figure><img width="1800" height="2310" alt="图 04 行情接入统一产生市场观测，展示和定价分别使用。签发的凭证交给兑换模块，确认时按凭证处理" src="04-boundaries.png"></figure>
+<p>这张图画的是责任边界。在同一个程序、同一个数据库里，一样能按图实现。图上最值得看的是<strong>少掉的那根线</strong>。在本例的锁价约定下，确认兑换不需要再向行情模块询问“现在多少钱”。</p>
+<p>如果产品只承诺确认时按最新价成交，那根线就得画回去。此时要定义变价后怎样让客户重新确认，锁价凭证这一整块反倒可以删掉。</p>
+<p>产品少承诺一句话，设计就能少维护一种对象。这比给每个项目套上完整的报价系统省事得多。</p>
+<p>还有一种方案，保留一个 <code>GetPrice</code>，多传几个可选参数。传币种就查行情，传金额就做试算，再传一个“锁价”开关就创建凭证。技术上做得到。</p>
+<p>但一个原本只读的查询，现在有时会让平台承担 30 秒的价格承诺。调用超时，客户端还敢不敢像刷新首页那样直接重试？如果决定把它们放在同一个接口里，至少得让调用方能明确区分这两种行为。上面的设计把查询和签发分开，正好省掉了这层猜测。</p>
+<h2>六、改完以后，拿什么证明抽象有用？</h2>
+<p>我会安排两场验收。第一场让程序跑，第二场请产品经理改需求。</p>
+<h3>第一场，把这一分钟重新过一遍</h3>
+<p>我写了一个小程序，假设第 0 秒以后一直没有新的市场观测。第 0 秒到第 59 秒，每个整秒都问一次“能否展示”和“能否新试算”。60 个时点，一共 120 次判断。</p>
+<table>
+<thead>
+<tr>
+<th>做法</th>
+<th align="right">错误拒绝展示</th>
+<th align="right">错误允许试算</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>两边共用一个 5 秒的有效标记</td>
+<td align="right">55 次</td>
+<td align="right">0 次</td>
+</tr>
+<tr>
+<td>两边共用一个 60 秒的有效标记</td>
+<td align="right">0 次</td>
+<td align="right">55 次</td>
+</tr>
+<tr>
+<td>共用观测，按用途分别判断</td>
+<td align="right">0 次</td>
+<td align="right">0 次</td>
+</tr>
+</tbody></table>
+<p>为什么恰好是 55？前 5 个时点，两边都允许。从第 5 秒到第 59 秒，每一秒都应该给出两个不同答案。59 − 5 + 1 = 55。</p>
+<p>其实不用跑程序也能证明。<strong>哪怕让这个公共标记每秒都重新计算一次，只要两边直接照抄同一个答案，这 55 个时点每次至少会错一边。</strong> 把超时参数从 5 秒调成 20 秒，只会改变谁受影响。</p>
+<p>再把 Q17 单独拿出来测。换人，拒绝。给内部校验传入与凭证不符的 200 美元，拒绝。小林用原条件确认一次，记录 718 元。同一请求重试，复用结果。换一个请求号再来，不能再次使用。拿独立的未使用凭证分别试第 31 秒和第 32 秒，前者接受，后者到期。</p>
+<p>这些是单进程教学实验的结果。55 次代表这组输入下的判断错误，不能据此估算线上订单损失。并发抢占和实际入账需要另做测试。</p>
+<h3>第二场，明天早上同时来三条需求</h3>
+<p>我在评审会上更愿意花时间做这场验收。把方案给一个没参与设计的同事，请他在图上圈出要改的地方。</p>
+<table>
+<thead>
+<tr>
+<th>新需求</th>
+<th>应该改哪里</th>
+<th>用什么证明没改坏别处</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>乙改成按每 1,000 美元报 7,200 元</td>
+<td>乙的接入代码</td>
+<td>标准化后仍是 7.20，试算仍得 718 元</td>
+</tr>
+<tr>
+<td>首页把展示期限延长到 90 秒</td>
+<td>展示规则和文案</td>
+<td>第 70 秒允许展示带时间的旧价，仍然不能新试算</td>
+</tr>
+<tr>
+<td>以后锁价期缩短到 15 秒</td>
+<td>新凭证的签发规则</td>
+<td>已发的 Q17 仍在第 32 秒到期，不拿今天的配置重算昨天的承诺</td>
+</tr>
+</tbody></table>
+<p>上面三条我也放进了小程序，逐一改掉输入或规则，核对最后一列的结果。</p>
+<p>再来一条更难的。产品经理要支持小林先换 30 美元，剩下 70 美元稍后再换。</p>
+<p>这回，改个参数可不够了。原来可以说“凭证用过就不能再用”，现在要知道还剩多少、每一笔用了多少、两次同时申请会不会超过总额。兑换单和凭证的关系也从最多一张变成了可以有多张。</p>
+<p>我们找到了原方案的适用边界。<strong>如果连业务承诺都变了，允许模型跟着变。</strong> 在产品只需要整笔兑换时，把“每张凭证最多对应一张兑换单”写进方案，就已经是一项有价值的设计决定。</p>
+<h2>七、离开换汇系统，再做一道题</h2>
+<p>一家书店只剩最后一本书。小林提交订单，书店答应为他保留 15 分钟。第 3 分钟，小陈也来买。</p>
+<p>商品页显示“可售 0 本”。小陈不能再下单。小林却应该可以付款。</p>
+<p>现在有人给你看一个 <code>stock.isAvailable</code>，说所有购买入口都先判断它。你会从哪里开始？</p>
+<p>我会先问：“这个 0，已经把小林留的那一本扣掉了吗？”</p>
+<p>如果已经扣掉，再让小林付款时检查“可售库存大于 0”，就会出现一个很荒唐的结果。</p>
+<p><strong>书店越认真地替小林把书留好，小林就越买不到这本书。</strong></p>
+<p>书架上还有 1 本，已替小林保留 1 本，可供新买家下单的数量是 1 − 1 = 0。新订单查可售数量。小林付款查自己的保留记录，付款成功后按这份记录履约，不再抢一次可售库存。</p>
+<p>换汇和卖书的字段、流程、风险都不一样。真正值得带走的是刚才那句追问。<strong>这次操作是在申请一项新的承诺，还是在兑现一项已经给过的承诺？</strong></p>
+<h2>八、下次评审，带一张空白纸就够了</h2>
+<figure><img width="1800" height="2320" alt="图 05 把两个用例并排写下，找出答案分开的时刻，再用反例和变更检验设计" src="05-review.png"></figure>
+<p>如果有人说“这里应该抽象一下”，我会请他在纸上写下两段话。</p>
+<blockquote>
+<p>这两个用例都需要知道 ______。只要给出 ______，调用者就不用再了解 ______。</p>
+<p>当 ______ 发生时，第一个用例应该 ______，第二个用例却应该 <strong><strong><strong>。因此，</strong></strong></strong> 不能由它们共用。</p>
+</blockquote>
+<p>最后把刚才的设计分成三类，看看自己做了哪几种抽象。</p>
+<ul>
+<li><strong>抽象数据。</strong> 换一个提供方，调用者还能照常完成工作，就找到了值得统一的输入。</li>
+<li><strong>抽象规则。</strong> 同一份输入，两边理应给出不同答案，就把差异留在各自的规则里。它们仍可以共用计算方法。</li>
+<li><strong>识别独立的业务对象。</strong> 一件事有自己的起点和终点，过几天还有人来追问当时答应了什么、后来有没有兑现，就值得考虑单独记录。</li>
+</ul>
+<p>评审结束前，我还会请他加一句。</p>
+<p><strong>“如果明天只改其中一条规则，哪一块代码应该完全不用动？”</strong></p>
+<p>能在白板上指给同事看，能拿一个反例证明这个区别确实重要，还能用一次需求变更检验自己的判断，这份技术方案就把抽象讲清楚了。</p>
+<hr>
+<p><strong>延伸阅读</strong></p>
+<ul>
+<li>David Parnas 在<a href="https://www.cs.lafayette.edu/~gexia/cs301/resources/parnas.html">《On the Criteria To Be Used in Decomposing Systems into Modules》</a>里，用同一个问题比较两套模块划分。读的时候可以留意，哪些容易改变的设计决定被留在了模块内部。</li>
+<li>Sandi Metz 的<a href="https://sandimetz.com/blog/2016/1/20/the-wrong-abstraction">《The Wrong Abstraction》</a>讨论了公共代码不断增加参数和条件之后，如何退回到具体用例，重新寻找共同点。</li>
+<li>AWS 的<a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/hexagonal-architectures/adapt-to-change.html">《适应变化》</a>和<a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/rel03-bp03.html">《为每个 API 提供服务契约》</a>分别讨论如何隔离外部实现、如何让调用双方独立演进。本文的换汇与书店案例均为教学推演。</li>
+</ul>
+
+</main></body></html>

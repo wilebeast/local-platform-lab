@@ -1,0 +1,41 @@
+<svg width="900" height="1160" viewBox="0 0 900 1160" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d"><title id="t">评审技术方案，先在纸上写五行</title><desc id="d">可复用的评审卡。补用途、找反例、认共同点、查变化、改需求，每一步用同一笔换汇验证。</desc>
+<defs><marker id="arr" markerWidth="6" markerHeight="6" refX="5.2" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#006758"/></marker></defs>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+<rect x="0" y="0" width="900" height="1160" rx="0" fill="#FBFAF6" stroke-width="2" stroke="none" />
+<rect x="42" y="36" width="22" height="22" rx="5" fill="#006758" stroke-width="2" stroke="none" />
+<text x="81" y="57" text-anchor="start" font-size="26" fill="#006758" font-weight="650">技术方案怎么做抽象</text>
+<text x="858" y="57" text-anchor="end" font-size="26" fill="#465F6E" font-weight="600">图  05   /   05</text>
+<text x="40" y="130" text-anchor="start" font-size="46" fill="#102D42" font-weight="700">评审技术方案，先在纸上写五行</text>
+<text x="43" y="193" text-anchor="start" font-size="31" fill="#465F6E" font-weight="500">一次只比较两个用例，一次只改一个条件。</text>
+<circle cx="83" cy="270" r="33" fill="#102D42"/>
+<text x="83" y="282" text-anchor="middle" font-size="34" fill="#FFFFFF" font-weight="700">1</text>
+<text x="142" y="278" text-anchor="start" font-size="36" fill="#102D42" font-weight="680">把用途写完整</text>
+<text x="142" y="326" text-anchor="start" font-size="31" fill="#006758" font-weight="600">谁拿什么，准备做哪件事？</text>
+<text x="142" y="369" text-anchor="start" font-size="29" fill="#465F6E" font-weight="500">首页展示参考价，客户申请新试算。</text>
+<line x1="83" x2="83" y1="309" y2="362" stroke="#C7D3D1" stroke-width="3" stroke-dasharray="6 6"/>
+<circle cx="83" cy="433" r="33" fill="#102D42"/>
+<text x="83" y="445" text-anchor="middle" font-size="34" fill="#FFFFFF" font-weight="700">2</text>
+<text x="142" y="441" text-anchor="start" font-size="36" fill="#102D42" font-weight="680">找到答案分开的那一刻</text>
+<text x="142" y="489" text-anchor="start" font-size="31" fill="#006758" font-weight="600">哪一个输入能让两边给出不同答案？</text>
+<text x="142" y="532" text-anchor="start" font-size="29" fill="#465F6E" font-weight="500">行情已有 12 秒，能展示，不能试算。</text>
+<line x1="83" x2="83" y1="472" y2="525" stroke="#C7D3D1" stroke-width="3" stroke-dasharray="6 6"/>
+<circle cx="83" cy="596" r="33" fill="#102D42"/>
+<text x="83" y="608" text-anchor="middle" font-size="34" fill="#FFFFFF" font-weight="700">3</text>
+<text x="142" y="604" text-anchor="start" font-size="36" fill="#102D42" font-weight="680">找出真正可以共用的内容</text>
+<text x="142" y="652" text-anchor="start" font-size="31" fill="#006758" font-weight="600">换一家供应商，调用方还要改算法吗？</text>
+<text x="142" y="695" text-anchor="start" font-size="29" fill="#465F6E" font-weight="500">统一每美元报价，留下来源和观测时间。</text>
+<line x1="83" x2="83" y1="635" y2="688" stroke="#C7D3D1" stroke-width="3" stroke-dasharray="6 6"/>
+<circle cx="83" cy="759" r="33" fill="#102D42"/>
+<text x="83" y="771" text-anchor="middle" font-size="34" fill="#FFFFFF" font-weight="700">4</text>
+<text x="142" y="767" text-anchor="start" font-size="36" fill="#102D42" font-weight="680">让两个东西各自变化一次</text>
+<text x="142" y="815" text-anchor="start" font-size="31" fill="#006758" font-weight="600">一个变了，另一个能保持不变吗？</text>
+<text x="142" y="858" text-anchor="start" font-size="29" fill="#465F6E" font-weight="500">行情跌到 7.10，旧凭证仍承诺 718 元。</text>
+<line x1="83" x2="83" y1="798" y2="851" stroke="#C7D3D1" stroke-width="3" stroke-dasharray="6 6"/>
+<circle cx="83" cy="922" r="33" fill="#102D42"/>
+<text x="83" y="934" text-anchor="middle" font-size="34" fill="#FFFFFF" font-weight="700">5</text>
+<text x="142" y="930" text-anchor="start" font-size="36" fill="#102D42" font-weight="680">请产品经理改一条需求</text>
+<text x="142" y="978" text-anchor="start" font-size="31" fill="#006758" font-weight="600">谁必须改，谁应该完全不用动？</text>
+<text x="142" y="1021" text-anchor="start" font-size="29" fill="#465F6E" font-weight="500">首页延长展示，试算仍守住 5 秒期限。</text>
+<line x1="42" x2="858" y1="1068" y2="1068" stroke="#C7D3D1" stroke-width="2" stroke-dasharray=""/>
+<text x="450" y="1124" text-anchor="middle" font-size="31" fill="#006758" font-weight="650">如果两边必须给出不同答案，就别共用同一个结论。</text>
+</g></svg>

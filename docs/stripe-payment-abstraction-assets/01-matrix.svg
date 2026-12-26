@@ -1,0 +1,35 @@
+<svg width="900" height="870" viewBox="0 0 900 870" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d"><title id="t">收款前和收款后，各要等谁？</title><desc id="d">以早期 Charge 为界。普通卡、ACH、旧版 iDEAL 和历史比特币支付分别覆盖四种组合。</desc>
+<defs><marker id="arr" markerWidth="6" markerHeight="6" refX="5.2" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#006758"/></marker></defs>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+<rect x="0" y="0" width="900" height="870" rx="0" fill="#FBFAF6" stroke-width="2" stroke="none" />
+<rect x="42" y="36" width="22" height="22" rx="5" fill="#006758" stroke-width="2" stroke="none" />
+<text x="81" y="57" text-anchor="start" font-size="26" fill="#006758" font-weight="650">架构师怎么做抽象   /   Stripe</text>
+<text x="858" y="57" text-anchor="end" font-size="26" fill="#465F6E" font-weight="600">图  01   /   04</text>
+<text x="40" y="130" text-anchor="start" font-size="46" fill="#102D42" font-weight="700">收款前和收款后，各要等谁？</text>
+<text x="43" y="185" text-anchor="start" font-size="31" fill="#465F6E" font-weight="500">按 Stripe 早期接口比较，以创建 Charge 为界。</text>
+<rect x="240" y="225" width="618" height="79" rx="14" fill="#102D42" stroke-width="2" stroke="none" />
+<text x="549" y="277" text-anchor="middle" font-size="33" fill="#FFFFFF" font-weight="650">创建后，多久知道收款结果？</text>
+<text x="390" y="361" text-anchor="middle" font-size="32" fill="#006758" font-weight="650">通常立即知道</text>
+<text x="708" y="361" text-anchor="middle" font-size="32" fill="#006758" font-weight="650">还要等结果</text>
+<text x="124" y="275" text-anchor="middle" font-size="31" fill="#102D42" font-weight="700">创建前</text>
+<text x="124" y="319" text-anchor="middle" font-size="30" fill="#465F6E" font-weight="500">还需要</text>
+<text x="124" y="359" text-anchor="middle" font-size="28" fill="#465F6E" font-weight="500">顾客行动吗？</text>
+<rect x="43" y="393" width="174" height="162" rx="15" fill="#FFFFFF" stroke-width="2" stroke="#C7D3D1" />
+<rect x="43" y="572" width="174" height="162" rx="15" fill="#FFFFFF" stroke-width="2" stroke="#C7D3D1" />
+<text x="130" y="487" text-anchor="middle" font-size="37" fill="#102D42" font-weight="700">不用</text>
+<text x="130" y="666" text-anchor="middle" font-size="37" fill="#102D42" font-weight="700">需要</text>
+<rect x="240" y="393" width="300" height="162" rx="15" fill="#102D42" stroke-width="2" stroke="none" />
+<text x="390" y="461" text-anchor="middle" font-size="36" fill="#FFFFFF" font-weight="700">早期普通卡</text>
+<text x="390" y="512" text-anchor="middle" font-size="29" fill="#B6F2D7" font-weight="550">提交后看结果</text>
+<rect x="558" y="393" width="300" height="162" rx="15" fill="#E6EDFC" stroke-width="2" stroke="none" />
+<text x="708" y="461" text-anchor="middle" font-size="36" fill="#102D42" font-weight="700">ACH 扣款</text>
+<text x="708" y="512" text-anchor="middle" font-size="29" fill="#264F9C" font-weight="550">等银行处理</text>
+<rect x="240" y="572" width="300" height="162" rx="15" fill="#E0F5EC" stroke-width="2" stroke="none" />
+<text x="390" y="640" text-anchor="middle" font-size="36" fill="#102D42" font-weight="700">旧版 iDEAL</text>
+<text x="390" y="691" text-anchor="middle" font-size="29" fill="#006758" font-weight="550">先去银行确认</text>
+<rect x="558" y="572" width="300" height="162" rx="15" fill="#FFE9DD" stroke-width="2" stroke="none" />
+<text x="708" y="640" text-anchor="middle" font-size="36" fill="#102D42" font-weight="700">早期比特币</text>
+<text x="708" y="691" text-anchor="middle" font-size="29" fill="#A83C20" font-weight="550">先转账，再等确认</text>
+<line x1="42" x2="858" y1="778" y2="778" stroke="#C7D3D1" stroke-width="2" stroke-dasharray=""/>
+<text x="450" y="834" text-anchor="middle" font-size="31" fill="#006758" font-weight="650">最早的普通卡，恰好把两段等待都省掉了。</text>
+</g></svg>

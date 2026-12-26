@@ -1,0 +1,8 @@
+go1.26.4 darwin arm64
+磁盘 预计到账 718 元
+内存 预计到账 718 元
+ZIP 预计到账 718 元
+该 ZIP 条目支持 io.Seeker = false
+fs.ReadFile 读取相同内容。基本包装器 Open=1，扩展包装器 Open=0、ReadFile=1
+列目录后改名，条目保留原名 notice.txt
+查询原条目详情：fs.ErrNotExist
