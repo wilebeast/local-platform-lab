@@ -9,6 +9,7 @@
 
 **长期研究资料库**　《架构图别再乱画》和《架构师的商业思维与工程实践》两个系列共用 [AWS Whitepapers（亚马逊云科技白皮书）](https://docs.aws.amazon.com/whitepapers/)。选题时从业务问题出发，查找相关白皮书，提炼设计原则、适用条件与取舍。写作时链接到具体章节，区分原文结论、企业公开实践和文章中的教学推演。
 
+- [架构师是怎么做抽象的？｜Stripe 之后的十个选题、用例推演与工程资料](wechat-architect-abstraction-series-plan.md)
 - 01　[10 个研发、50 个需求，架构师怎么决定哪些系统不做？](../wechat-10-engineers-50-requests.md)（[50 条需求、取舍表与 7 张配图](../rd-priorities-assets/README.md)）
 - 02　[架构图别再乱画｜同一份需求，为什么三个架构师画出了三套架构？](../payment-architecture/wechat-one-requirement-three-architectures.md)（[7 张图、评审表与测算器](../payment-architecture/three-architectures-assets/README.md)）
 - 03　[当 AI Agent 开始花你的钱，支付系统要重新设计了吗？](../wechat-agent-payment-delegation.md)（[委托授权单与付款判定表](../agent-payment-delegation-assets/review.md)）
