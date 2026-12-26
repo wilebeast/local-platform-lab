@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 983" width="900" height="983" role="img" aria-labelledby="title description"><title id="title">四次下单，只有一次创建了任务</title><desc id="description">未带证书未通过握手。排版申请被授权拦截。发布申请 101 份被业务拦截。发布申请 100 份成功。</desc><g font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="0" y="0" width="900" height="983" rx="0" fill="#FAF8F1" stroke="none" stroke-width="2"/>
+<rect x="39" y="30" width="30" height="31" rx="3" fill="#006658" stroke="none" stroke-width="2"/>
+<path d="M47 39 h14 M47 46 h14 M47 53 h8" fill="none" stroke="#FAF8F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="84" y="57" fill="#006658" font-size="27" font-weight="700" text-anchor="start">校刊印刷室   /   mTLS</text>
+<text x="858" y="57" fill="#48606A" font-size="27" font-weight="650" text-anchor="end">P42     ·     04 / 05</text>
+<path d="M41 85 H859" fill="none" stroke="#122F39" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="38" y="150" fill="#122F39" font-size="45" font-weight="700" text-anchor="start">四次下单，只有一次创建了任务</text>
+<text x="40" y="202" fill="#48606A" font-size="30" font-weight="500" text-anchor="start">同一张印单 P42，批准印 100 份。各次独立运行。</text>
+<rect x="42" y="248" width="816" height="97" rx="13" fill="#122F39" stroke="none" stroke-width="2"/>
+<text x="158" y="308" fill="#FFFFFF" font-size="30" font-weight="650" text-anchor="middle">申请</text>
+<text x="361" y="308" fill="#FFFFFF" font-size="30" font-weight="650" text-anchor="middle">握手</text>
+<text x="496" y="308" fill="#FFFFFF" font-size="30" font-weight="650" text-anchor="middle">权限</text>
+<text x="631" y="308" fill="#FFFFFF" font-size="30" font-weight="650" text-anchor="middle">份数</text>
+<text x="777" y="308" fill="#FFFFFF" font-size="30" font-weight="650" text-anchor="middle">新任务</text>
+<rect x="42" y="359" width="816" height="112" rx="12" fill="#FFFFFF" stroke="#CCD9D6" stroke-width="2"/>
+<text x="158" y="404" fill="#122F39" font-size="32" font-weight="700" text-anchor="middle">无证书</text>
+<text x="158" y="446" fill="#48606A" font-size="30" font-weight="600" text-anchor="middle">100 份</text>
+<circle cx="361" cy="415" r="30" fill="#963B1E"/>
+<path d="M350 404 l22 22 m0 -22 l-22 22" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="496" y="425" fill="#85989C" font-size="36" font-weight="500" text-anchor="middle">—</text>
+<text x="631" y="425" fill="#85989C" font-size="36" font-weight="500" text-anchor="middle">—</text>
+<text x="777" y="429" fill="#122F39" font-size="44" font-weight="700" text-anchor="middle">0</text>
+<rect x="42" y="481" width="816" height="112" rx="12" fill="#FFFFFF" stroke="#CCD9D6" stroke-width="2"/>
+<text x="158" y="526" fill="#122F39" font-size="32" font-weight="700" text-anchor="middle">排版</text>
+<text x="158" y="568" fill="#48606A" font-size="30" font-weight="600" text-anchor="middle">100 份</text>
+<circle cx="361" cy="537" r="30" fill="#006658"/>
+<path d="M347 537 l10 10 18 -22" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="496" cy="537" r="30" fill="#963B1E"/>
+<path d="M485 526 l22 22 m0 -22 l-22 22" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="631" y="547" fill="#85989C" font-size="36" font-weight="500" text-anchor="middle">—</text>
+<text x="777" y="551" fill="#122F39" font-size="44" font-weight="700" text-anchor="middle">0</text>
+<rect x="42" y="603" width="816" height="112" rx="12" fill="#FFFFFF" stroke="#CCD9D6" stroke-width="2"/>
+<text x="158" y="648" fill="#122F39" font-size="32" font-weight="700" text-anchor="middle">发布</text>
+<text x="158" y="690" fill="#963B1E" font-size="30" font-weight="600" text-anchor="middle">101 份</text>
+<circle cx="361" cy="659" r="30" fill="#006658"/>
+<path d="M347 659 l10 10 18 -22" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="496" cy="659" r="30" fill="#006658"/>
+<path d="M482 659 l10 10 18 -22" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="631" cy="659" r="30" fill="#963B1E"/>
+<path d="M620 648 l22 22 m0 -22 l-22 22" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="777" y="673" fill="#122F39" font-size="44" font-weight="700" text-anchor="middle">0</text>
+<rect x="42" y="725" width="816" height="112" rx="12" fill="#DBF1E6" stroke="#CCD9D6" stroke-width="2"/>
+<text x="158" y="770" fill="#122F39" font-size="32" font-weight="700" text-anchor="middle">发布</text>
+<text x="158" y="812" fill="#48606A" font-size="30" font-weight="600" text-anchor="middle">100 份</text>
+<circle cx="361" cy="781" r="30" fill="#006658"/>
+<path d="M347 781 l10 10 18 -22" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="496" cy="781" r="30" fill="#006658"/>
+<path d="M482 781 l10 10 18 -22" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="631" cy="781" r="30" fill="#006658"/>
+<path d="M617 781 l10 10 18 -22" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="777" y="795" fill="#006658" font-size="44" font-weight="700" text-anchor="middle">1</text>
+<text x="450" y="877" fill="#48606A" font-size="29" font-weight="560" text-anchor="middle">✓ 通过　　　 × 拒绝　　　 — 未执行</text>
+<path d="M42 883 H858" fill="none" stroke="#CCD9D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="450" y="944" fill="#006658" font-size="32" font-weight="700" text-anchor="middle">只看任务数，分不出前三次分别停在哪一步。</text>
+</g></svg>

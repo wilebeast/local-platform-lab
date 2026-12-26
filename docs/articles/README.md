@@ -18,6 +18,7 @@
 - 07　[支付系统怎么设计，取决于你到底在做什么生意](../wechat-payment-business-roles.md)（[三种商业角色的责任矩阵与架构差异图](../payment-business-roles-assets/review.md)）
 - 08　[架构图别再乱画｜支付系统宕机了 10 分钟，值得花 300 万做异地双活吗？](../payment-architecture/wechat-payment-disaster-recovery-roi.md)（[7 张图、切换验收表与容灾测算器](../payment-architecture/payment-disaster-recovery-assets/README.md)）
 - 09　[客户愿意签 100 万的合同，只要求拉一个专属分支，架构师该答应吗？](../wechat-saas-customization-branch-cost.md)（[7 张图、定制决策表与三年成本测算器](../saas-customization-assets/README.md)）
+- 13　[大家的 ca.crt 都一样，为什么我不能冒充你？一张印单讲透 mTLS](../wechat-mtls-service-identity.md)（[手机阅读版](../mtls-service-identity-assets/read.html) · [5 张配图与评审表](../mtls-service-identity-assets/README.md) · [本地 gRPC 实验](../../labs/mtls-service-identity/README.md)）
 
 第 03 至 07 篇共用[绘图脚本](draw-series.cjs)，每篇的素材目录保留了图中文字与布局（`figures.json`）、SVG 源图和公众号用 PNG。在本目录运行 `node draw-series.cjs ../agent-payment-delegation-assets --png` 可重新生成第 03 篇的配图。导出 PNG 需要 Playwright、Chromium 和中文字体。
 

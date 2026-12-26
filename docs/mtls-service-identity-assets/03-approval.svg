@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 998" width="900" height="998" role="img" aria-labelledby="title description"><title id="title">办证时，谁来核对申请表上的名字？</title><desc id="description">集群确认申请者是 layout-sa。审批策略只允许其申请 layout 身份，不允许申请 publisher 身份。</desc><g font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="0" y="0" width="900" height="998" rx="0" fill="#FAF8F1" stroke="none" stroke-width="2"/>
+<rect x="39" y="30" width="30" height="31" rx="3" fill="#006658" stroke="none" stroke-width="2"/>
+<path d="M47 39 h14 M47 46 h14 M47 53 h8" fill="none" stroke="#FAF8F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="84" y="57" fill="#006658" font-size="27" font-weight="700" text-anchor="start">校刊印刷室   /   mTLS</text>
+<text x="858" y="57" fill="#48606A" font-size="27" font-weight="650" text-anchor="end">P42     ·     03 / 05</text>
+<path d="M41 85 H859" fill="none" stroke="#122F39" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="38" y="150" fill="#122F39" font-size="45" font-weight="700" text-anchor="start">办证时，谁来核对申请表上的名字？</text>
+<text x="40" y="202" fill="#48606A" font-size="30" font-weight="500" text-anchor="start">假设排版服务直接向集群提交证书申请。</text>
+<rect x="42" y="246" width="816" height="160" rx="17" fill="#122F39" stroke="none" stroke-width="2"/>
+<text x="450" y="301" fill="#A6E8CE" font-size="31" font-weight="600" text-anchor="middle">集群认证过的申请者</text>
+<text x="450" y="366" fill="#FFFFFF" font-size="40" font-weight="700" text-anchor="middle">排版服务的账号  layout-sa</text>
+<path d="M450 406 V445 M239 445 H661" fill="none" stroke="#122F39" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M239 445 V483 m-10 -11 l10 11 10 -11" fill="none" stroke="#122F39" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="42" y="494" width="394" height="222" rx="16" fill="#FFFFFF" stroke="#CCD9D6" stroke-width="2"/>
+<text x="65" y="543" fill="#48606A" font-size="30" font-weight="500" text-anchor="start">申请的证书身份</text>
+<text x="65" y="607" fill="#122F39" font-size="41" font-weight="700" text-anchor="start">layout</text>
+<path d="M65 637 h346" fill="none" stroke="#CCD9D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 7"/>
+<text x="239" y="690" fill="#006658" font-size="32" font-weight="650" text-anchor="middle">身份匹配</text>
+<rect x="42" y="736" width="394" height="123" rx="15" fill="#DBF1E6" stroke="none" stroke-width="2"/>
+<g transform="translate(239,798) rotate(-8)">
+<rect x="-74" y="-31" width="148" height="62" rx="7" fill="none" stroke="#006658" stroke-width="2"/>
+<text x="0" y="11" fill="#006658" font-size="31" font-weight="700" text-anchor="middle">允许签发</text>
+</g>
+<path d="M661 445 V483 m-10 -11 l10 11 10 -11" fill="none" stroke="#122F39" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="464" y="494" width="394" height="222" rx="16" fill="#FFFFFF" stroke="#CCD9D6" stroke-width="2"/>
+<text x="487" y="543" fill="#48606A" font-size="30" font-weight="500" text-anchor="start">申请的证书身份</text>
+<text x="487" y="607" fill="#122F39" font-size="41" font-weight="700" text-anchor="start">publisher</text>
+<path d="M487 637 h346" fill="none" stroke="#CCD9D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 7"/>
+<text x="661" y="690" fill="#963B1E" font-size="32" font-weight="650" text-anchor="middle">身份不符</text>
+<rect x="464" y="736" width="394" height="123" rx="15" fill="#FBE7D9" stroke="none" stroke-width="2"/>
+<g transform="translate(661,798) rotate(-8)">
+<rect x="-74" y="-31" width="148" height="62" rx="7" fill="none" stroke="#963B1E" stroke-width="2"/>
+<text x="0" y="11" fill="#963B1E" font-size="31" font-weight="700" text-anchor="middle">拒绝签发</text>
+</g>
+<path d="M42 898 H858" fill="none" stroke="#CCD9D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="450" y="959" fill="#006658" font-size="32" font-weight="700" text-anchor="middle">申请上的签名能证明持有私钥，名字还得另核。</text>
+</g></svg>
