@@ -1,0 +1,1280 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>行情服务与流式网关技术方案</title><style>
+    :root{color-scheme:light;--ink:#152f49;--sea:#076c64;--rule:#dce5eb}
+    *{box-sizing:border-box} html{scroll-padding-top:18px}
+    body{margin:0;color:#273e52;background:#f3f7fa;font:16px/1.85 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",sans-serif}
+    .layout{display:grid;grid-template-columns:256px minmax(0,1fr);max-width:1400px;margin:0 auto;align-items:start}
+    aside{position:sticky;top:0;padding:38px 15px 24px 12px;max-height:100vh;overflow:auto}
+    .logo{font-size:13px;font-weight:750;letter-spacing:.12em;color:var(--sea);padding:0 10px}
+    summary{font-size:19px;font-weight:650;padding:12px 10px;cursor:pointer;color:var(--ink)}
+    nav a{display:flex;gap:10px;padding:8px 10px;border-radius:6px;text-decoration:none;font-size:14px;line-height:1.55;color:#39556e}
+    nav a:hover,nav a.current{color:var(--sea);background:#dff1ed}nav b{font:600 13px/1.8 ui-monospace,monospace;color:var(--sea)}
+    main {background:white;padding:48px clamp(28px,4vw,72px) 100px;min-width:0;border-left:1px solid var(--rule);border-right:1px solid var(--rule)}
+    h1,h2,h3,strong{color:var(--ink);line-height:1.5}
+    h1+p a,h1+p strong{display:inline-block;white-space:nowrap}h1{font-size:clamp(28px,3vw,42px);margin:0;letter-spacing:.012em}
+    h1+p{font-size:14px;line-height:2.1;padding-bottom:20px;border-bottom:2px solid var(--sea)}
+    h1+p+p{padding:18px 22px;border-left:4px solid var(--sea);background:#ecf8f5;border-radius:0 8px 8px 0}
+    h2{font-size:26px;border-top:1px solid var(--rule);margin-top:56px;padding-top:24px}
+    h3{margin-top:32px;font-size:21px;color:var(--sea)}
+    p,li,td{overflow-wrap:anywhere}p{margin:17px 0}
+    li{padding-left:.25em;margin:.65em 0}ol,ul{padding-left:1.55em}
+    a{color:#086967;text-underline-offset:3px}
+    figure{margin:26px 0 30px}img{display:block;width:100%;border:1px solid var(--rule);border-radius:9px;cursor:zoom-in}
+    figcaption{color:#557087;text-align:center;font-size:14px;padding-top:7px}
+    .tablewrap,pre{overflow:auto;margin:20px 0 24px;border:1px solid var(--rule);border-radius:9px}
+    table{border-collapse:collapse;font-size:14.5px;line-height:1.7;width:100%;min-width:640px}
+    th{background:var(--ink);text-align:left;color:white;font-weight:600}
+    td,th{padding:12px 14px;vertical-align:top}
+    td{border-top:1px solid var(--rule);min-width:112px}td:first-child{font-weight:560;color:var(--ink)}
+    tr:nth-child(even){background:#f5f9fb}
+    code,pre{font: .92em/1.75 ui-monospace,SFMono-Regular,Menlo,monospace} code{background:#eaf2f7;padding:.11em .28em;border-radius:4px}
+    pre{background:#112942;color:#e2f6f0;border:none;padding:20px}pre code{padding:0;background:none;font-size:1em}
+    footer{margin-top:42px;padding-top:18px;border-top:1px solid var(--rule)}
+    @media(max-width:920px){.layout{display:block}aside{position:static;max-height:none;padding:14px 14px 8px}
+      nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr))}
+      main{padding:24px 18px 50px;border:0}h2{font-size:22px;margin-top:38px}h3{font-size:19px} figcaption{font-size:12px}
+      .tablewrap{scrollbar-width:thin}td,th{padding:10px}nav a{padding:5px 9px;font-size:13px}}
+    @media screen and (max-width:680px){
+      h1{font-size:clamp(19px,6.55vw,26px)}h1+p{display:flex;flex-wrap:wrap;gap:5px 13px;font-size:0;line-height:1.6}
+      h1+p a,h1+p strong{font-size:14px}h1+p strong{width:100%}
+      .tablewrap:has(td[data-label]){border:none;border-radius:0}
+      table:has(td[data-label]),table:has(td[data-label]) tbody{display:block;min-width:0}
+      table:has(td[data-label]) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+      tr:has(td[data-label]){display:block;border-radius:9px;border:1px solid #d8e2ea;background:white;margin-bottom:16px;overflow:hidden}
+      td[data-label]{display:block;padding:10px 14px;font-size:15px;font-weight:400}
+      td[data-label]:first-child{background:#eaf1f6;border:0;font-weight:650}
+      td[data-label]::before{display:block;content:attr(data-label);font-size:12px;font-weight:650;letter-spacing:.04em;color:var(--sea);margin-bottom:3px}
+    }
+    @media print{aside,footer,figcaption{display:none}.layout{display:block}main{border:none;padding:0}body{font-size:10.5pt}
+      figure,tr,pre{break-inside:avoid}h2,h3{break-after:avoid}th{background:white;color:var(--ink)}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;color:var(--ink)}
+      .tablewrap{overflow:visible}table{font-size:9pt;min-width:0}td,th{padding:6px;min-width:0}h2{margin-top:20px}}
+  </style></head><body id="top"><div class="layout"><aside><div class="logo">QUOTE   /   STREAM</div><details open><summary>评审目录</summary><nav><a href="#s01"><b>01</b>先把三个产品承诺分开</a><a href="#s02"><b>02</b>用例怎样推到服务边界</a><a href="#s03"><b>03</b>原设计、会议修订和代码基线</a><a href="#s04"><b>04</b>行情服务如何产生一笔可解释的价格</a><a href="#s05"><b>05</b>服务接口与兑换取价</a><a href="#s06"><b>06</b>多节点怎样防止价格倒退</a><a href="#s07"><b>07</b>流式网关怎样把行情送到设备</a><a href="#s08"><b>08</b>后续私人流的权限与恢复</a><a href="#s09"><b>09</b>部署、容量与故障处理</a><a href="#s10"><b>10</b>开发顺序、兼容和验收</a><a href="#s11"><b>11</b>随方案交付的验证材料</a></nav></details></aside><main><h1>行情服务与流式网关技术方案</h1>
+<p><strong>Quote × Stream　·　工程评审稿 v1.0</strong>　｜　<a href="README.md">Markdown 原稿</a>　<a href="contracts/quote.proto">内部 RPC</a>　<a href="contracts/openapi.json">HTTP 契约</a>　<a href="contracts/stream.jsonl">WebSocket 帧</a>　<a href="verify.py">离线验算</a></p>
+<p><strong>先交付一件可验证的事。</strong> 用户打开行情页能拿到价格。断掉所有交易所输入，即使页面每秒仍收到消息，价格也会准时失效。恢复后，即使数值恰好没变，也能凭新观测重新显示。此时兑换服务还要独立判断能否给出试算结果。</p>
+<p>这份设计覆盖公开行情、参考汇率以及后续的账户通知和对话流。依据为《行情服务》《流式网关 Stream》、2026 年 12 月 23 日会议转写及本地代码快照。<strong>会议方向</strong>表示当时的选择，<strong>提案</strong>表示本文为联调补齐的规则。本文所列接口、算法参数、容量与验收目标均须通过评审或实测才能成为上线契约。所有案例均为模拟，不含真实客户、令牌或内部地址。</p>
+<h2 id="s01">01　先把三个产品承诺分开</h2>
+<p>一位客户在首页看到 1 USDT 约值 1 USD，打开兑换页输入 10,000 USDT，最后点击确认。三个页面动作看起来都在“取价格”，承担的责任不同。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>用户问题</th>
+<th>给出答案的一方</th>
+<th>依据与结果</th>
+<th>出问题时</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>现在市场大约多少钱</td>
+<td>Quote 计算，Stream 或 BFF 传递，页面呈现</td>
+<td>行情单价、观测质量、采样时刻和展示期限</td>
+<td>短时标明末次报价，到期撤下实时数字</td>
+</tr>
+<tr>
+<td>这两个币种的参考汇率是多少</td>
+<td>Quote 的 GetSwapQuote</td>
+<td>同一快照的两腿价格、方向和一次公开报价调整</td>
+<td>任一条件不满足，保留失败原因，禁止拿首页两数相除替代</td>
+</tr>
+<tr>
+<td>我能换得多少，平台是否接受本次兑换</td>
+<td>兑换业务与计费模块</td>
+<td>身份、金额、权限、主体费率、余额、可执行价格和业务规则</td>
+<td>拒绝或重新询价。只有业务事务成功才有实际资金结果</td>
+</tr>
+</tbody></table></div>
+<p>若 USDT 的三个可靠来源都报 0.80 USD，行情质量可以是满分。此时按 1 美元承兑 10,000 单位会产生 <code>10,000 × (1 − 0.80) = 2,000 USD</code> 的价差敞口。能否承担敞口由业务决定。行情层不承诺锚定价值，不创建订单，也不冻结余额。</p>
+<figure><a href="figures/01-business.png" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9Ijc2MCIgdmlld0JveD0iMCAwIDEyMDAgNzYwIiBmb250LWZhbWlseT0iUGluZ0ZhbmcgU0MsIE5vdG8gU2FucyBDSksgU0MsIHNhbnMtc2VyaWYiPjx0aXRsZT7lkIzkuIDkuKrlrqLmiLfvvIzkuInkuKrkuI3lkIznmoTkuJrliqHmib/or7o8L3RpdGxlPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMjAwIiBoZWlnaHQ9Ijc2MCIgcng9IjAiIGZpbGw9IiNmYmZjZmUiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMTAiIGhlaWdodD0iMTEwIiByeD0iMCIgZmlsbD0iIzAwNmY2NyIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEuNCIvPjx0ZXh0IHg9IjQyIiB5PSI0OSIgZm9udC1zaXplPSIzMiIgZm9udC13ZWlnaHQ9IjY1MCIgZmlsbD0iIzE0MmQ0NyIgdGV4dC1hbmNob3I9InN0YXJ0Ij7lkIzkuIDkuKrlrqLmiLfvvIzkuInkuKrkuI3lkIznmoTkuJrliqHmib/or7o8L3RleHQ+PHRleHQgeD0iNDIiIHk9Ijg1IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjNDM1ZTc2IiB0ZXh0LWFuY2hvcj0ic3RhcnQiPuaMieWIl+ivu+OAguavj+S4gOWIl+aYr+S4gOenjeWPr+eLrOeri+mqjOaUtueahOiDveWKm++8jOWQkeS4i+eci+Wug+eahOi0o+S7u+S4juWkseaViOi+ueeVjOOAgjwvdGV4dD48cmVjdCB4PSI5NDkiIHk9IjI0IiB3aWR0aD0iMjE3IiBoZWlnaHQ9IjU1IiByeD0iMTAiIGZpbGw9IiMxNDJkNDciIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48dGV4dCB4PSIxMDU4IiB5PSI2MCIgZm9udC1zaXplPSIyMSIgZm9udC13ZWlnaHQ9IjY1MCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjAxICAgLyAgIOS4muWKoeaetuaehDwvdGV4dD48cG9seWxpbmUgcG9pbnRzPSIzNCwxMTEgMTE2NiwxMTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q4ZTNlYyIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+PHJlY3QgeD0iMzMiIHk9IjE0MyIgd2lkdGg9IjM2MiIgaGVpZ2h0PSIxMDkiIHJ4PSIxMyIgZmlsbD0iI2UzZjVmMCIgc3Ryb2tlPSIjMDA2ZjY3IiBzdHJva2Utd2lkdGg9IjEuNCIvPjx0ZXh0IHg9IjIxNCIgeT0iMTkwLjUiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI2NTAiIGZpbGw9IiMwMDZmNjciIHRleHQtYW5jaG9yPSJtaWRkbGUiPummlumhteeci+ihjOaDhTwvdGV4dD48dGV4dCB4PSIyMTQiIHk9IjIyMi41IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMTQyZDQ3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7njrDlnKjlpKfmpoLlgLzlpJrlsJHpkrE8L3RleHQ+PHBvbHlsaW5lIHBvaW50cz0iMjE0LDI1MiAyMTQsMzA1IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDZmNjciIHN0cm9rZS13aWR0aD0iMi42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIxNCwzMDUpIHJvdGF0ZSg5MCkiIGZpbGw9IiMwMDZmNjciIGQ9Ik0wIDBMLTEyIC02TC0xMiA2WiIvPjxyZWN0IHg9IjMzIiB5PSIzMDUiIHdpZHRoPSIzNjIiIGhlaWdodD0iMTUxIiByeD0iMTMiIGZpbGw9IiNlM2Y1ZjAiIHN0cm9rZT0iIzAwNmY2NyIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48dGV4dCB4PSIyMTQiIHk9IjM1OC41IiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNjUwIiBmaWxsPSIjMDA2ZjY3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7ooYzmg4XkuI7kuqTku5g8L3RleHQ+PHRleHQgeD0iMjE0IiB5PSIzOTAuNSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzE0MmQ0NyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+6aqM6K+B5p2l5rqQ44CB5o2i566X44CB5YiG5Y+RPC90ZXh0Pjx0ZXh0IHg9IjIxNCIgeT0iNDIwLjUiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMxNDJkNDciIHRleHQtYW5jaG9yPSJtaWRkbGUiPumhtemdouaMieaXtumXtOWIpOaWreaYr+WQpuWxleekujwvdGV4dD48cG9seWxpbmUgcG9pbnRzPSIyMTQsNDU2IDIxNCw1MTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwNmY2NyIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjE0LDUxMCkgcm90YXRlKDkwKSIgZmlsbD0iIzAwNmY2NyIgZD0iTTAgMEwtMTIgLTZMLTEyIDZaIi8+PHJlY3QgeD0iMzMiIHk9IjUxMCIgd2lkdGg9IjM2MiIgaGVpZ2h0PSIxMTgiIHJ4PSIxMyIgZmlsbD0iI2VlZjNmNyIgc3Ryb2tlPSIjMTQyZDQ3IiBzdHJva2Utd2lkdGg9IjEuNCIvPjx0ZXh0IHg9IjIxNCIgeT0iNTYyIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNjUwIiBmaWxsPSIjMTQyZDQ3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7lj6/ku6XmmL7npLrmnKvmrKHku7fmoLw8L3RleHQ+PHRleHQgeD0iMjE0IiB5PSI1OTQiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMxNDJkNDciIHRleHQtYW5jaG9yPSJtaWRkbGUiPui2hei/h+WxleekuuaIquatouW/hemhu+aSpOS4izwvdGV4dD48cmVjdCB4PSI0MTkiIHk9IjE0MyIgd2lkdGg9IjM2MiIgaGVpZ2h0PSIxMDkiIHJ4PSIxMyIgZmlsbD0iI2U5ZjFmZiIgc3Ryb2tlPSIjMjI1OWExIiBzdHJva2Utd2lkdGg9IjEuNCIvPjx0ZXh0IHg9IjYwMCIgeT0iMTkwLjUiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI2NTAiIGZpbGw9IiMyMjU5YTEiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuWFkeaNoumhteivleeulzwvdGV4dD48dGV4dCB4PSI2MDAiIHk9IjIyMi41IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMTQyZDQ3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7mr4/ljZXkvY3og73mjaLlpJrlsJE8L3RleHQ+PHBvbHlsaW5lIHBvaW50cz0iNjAwLDI1MiA2MDAsMzA1IiBmaWxsPSJub25lIiBzdHJva2U9IiMyMjU5YTEiIHN0cm9rZS13aWR0aD0iMi42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYwMCwzMDUpIHJvdGF0ZSg5MCkiIGZpbGw9IiMyMjU5YTEiIGQ9Ik0wIDBMLTEyIC02TC0xMiA2WiIvPjxyZWN0IHg9IjQxOSIgeT0iMzA1IiB3aWR0aD0iMzYyIiBoZWlnaHQ9IjE1MSIgcng9IjEzIiBmaWxsPSIjZTlmMWZmIiBzdHJva2U9IiMyMjU5YTEiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHRleHQgeD0iNjAwIiB5PSIzNTguNSIgZm9udC1zaXplPSIyNCIgZm9udC13ZWlnaHQ9IjY1MCIgZmlsbD0iIzIyNTlhMSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5Y+C6ICD5rGH546HPC90ZXh0Pjx0ZXh0IHg9IjYwMCIgeT0iMzkwLjUiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMxNDJkNDciIHRleHQtYW5jaG9yPSJtaWRkbGUiPumAieWPluWQjOaJueS4pOiFv+WSjOiwg+aVtOinhOWImTwvdGV4dD48dGV4dCB4PSI2MDAiIHk9IjQyMC41IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMTQyZDQ3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7lj4zmlrnpg73opoHmu6HotrPnlKjku7fmnaHku7Y8L3RleHQ+PHBvbHlsaW5lIHBvaW50cz0iNjAwLDQ1NiA2MDAsNTEwIiBmaWxsPSJub25lIiBzdHJva2U9IiMyMjU5YTEiIHN0cm9rZS13aWR0aD0iMi42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYwMCw1MTApIHJvdGF0ZSg5MCkiIGZpbGw9IiMyMjU5YTEiIGQ9Ik0wIDBMLTEyIC02TC0xMiA2WiIvPjxyZWN0IHg9IjQxOSIgeT0iNTEwIiB3aWR0aD0iMzYyIiBoZWlnaHQ9IjExOCIgcng9IjEzIiBmaWxsPSIjZWVmM2Y3IiBzdHJva2U9IiMxNDJkNDciIHN0cm9rZS13aWR0aD0iMS40Ii8+PHRleHQgeD0iNjAwIiB5PSI1NjIiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI2NTAiIGZpbGw9IiMxNDJkNDciIHRleHQtYW5jaG9yPSJtaWRkbGUiPuS4jeW+l+iHquihjOaOqOeulzwvdGV4dD48dGV4dCB4PSI2MDAiIHk9IjU5NCIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzE0MmQ0NyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5LiA5p2h6IW/5LiN5ZCI5qC85bCx5pqC5YGc6K+V566XPC90ZXh0PjxyZWN0IHg9IjgwNSIgeT0iMTQzIiB3aWR0aD0iMzYyIiBoZWlnaHQ9IjEwOSIgcng9IjEzIiBmaWxsPSIjZmZmMmRiIiBzdHJva2U9IiM5YjUyMDkiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHRleHQgeD0iOTg2IiB5PSIxOTAuNSIgZm9udC1zaXplPSIyNCIgZm9udC13ZWlnaHQ9IjY1MCIgZmlsbD0iIzliNTIwOSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5o+Q5Lqk5YWR5o2iPC90ZXh0Pjx0ZXh0IHg9Ijk4NiIgeT0iMjIyLjUiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMxNDJkNDciIHRleHQtYW5jaG9yPSJtaWRkbGUiPuaMieS7gOS5iOadoeS7tuaOpeWPl+S6pOaYkzwvdGV4dD48cG9seWxpbmUgcG9pbnRzPSI5ODYsMjUyIDk4NiwzMDUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzliNTIwOSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTg2LDMwNSkgcm90YXRlKDkwKSIgZmlsbD0iIzliNTIwOSIgZD0iTTAgMEwtMTIgLTZMLTEyIDZaIi8+PHJlY3QgeD0iODA1IiB5PSIzMDUiIHdpZHRoPSIzNjIiIGhlaWdodD0iMTUxIiByeD0iMTMiIGZpbGw9IiNmZmYyZGIiIHN0cm9rZT0iIzliNTIwOSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48dGV4dCB4PSI5ODYiIHk9IjM1OC41IiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNjUwIiBmaWxsPSIjOWI1MjA5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7kuqTmmJPkuI7orqHotLk8L3RleHQ+PHRleHQgeD0iOTg2IiB5PSIzOTAuNSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzE0MmQ0NyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5qCh6aqM55So5oi35oSP5oS/44CB6aKd5bqm44CB6LWE6YeRPC90ZXh0Pjx0ZXh0IHg9Ijk4NiIgeT0iNDIwLjUiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMxNDJkNDciIHRleHQtYW5jaG9yPSJtaWRkbGUiPumHjeaWsOWPluS7t+W5tuiusOW9leaIkOS6pOS+neaNrjwvdGV4dD48cG9seWxpbmUgcG9pbnRzPSI5ODYsNDU2IDk4Niw1MTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzliNTIwOSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTg2LDUxMCkgcm90YXRlKDkwKSIgZmlsbD0iIzliNTIwOSIgZD0iTTAgMEwtMTIgLTZMLTEyIDZaIi8+PHJlY3QgeD0iODA1IiB5PSI1MTAiIHdpZHRoPSIzNjIiIGhlaWdodD0iMTE4IiByeD0iMTMiIGZpbGw9IiNlZWYzZjciIHN0cm9rZT0iIzE0MmQ0NyIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48dGV4dCB4PSI5ODYiIHk9IjU2MiIgZm9udC1zaXplPSIyNCIgZm9udC13ZWlnaHQ9IjY1MCIgZmlsbD0iIzE0MmQ0NyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5LiN5b6X5ou/5Y+C6ICD5Lu355u05o6l5omj6LSmPC90ZXh0Pjx0ZXh0IHg9Ijk4NiIgeT0iNTk0IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMTQyZDQ3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7mnaHku7blj5jljJbpnIDopoHph43mlrDnoa7orqQ8L3RleHQ+PHJlY3QgeD0iMzIiIHk9IjY4NiIgd2lkdGg9IjExMzYiIGhlaWdodD0iNTIiIHJ4PSIxMSIgZmlsbD0iIzE0MmQ0NyIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEuNCIvPjx0ZXh0IHg9IjYwMCIgeT0iNzIwIiBmb250LXNpemU9IjIxIiBmb250LXdlaWdodD0iNjUwIiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5LiJ5a626YO95oqlIDAuODAgVVNEIOWPr+S7peW+l+WIsOmrmOi0qOmHj+WIhuOAguaYr+WQpuaMiSAxIFVTRCDmib/lhZHvvIzku43pobvkuJrliqHni6znq4vmjojmnYPjgII8L3RleHQ+PC9zdmc+Cg==" alt="图 01　业务架构。三类用户问题分别由行情、交付和交易团队负责"></a><figcaption>图 01　业务架构。三类用户问题分别由行情、交付和交易团队负责　·　点图查看 PNG</figcaption></figure>
+<p><strong>交付顺序</strong>　第一期只开公开读价与匿名订阅。公开兑换参考价可以影子比对，独立验收后再切。交易用价、账户通知和 AI 对话按各自条件启用。本文不引入锁价产品、K 线仓库或通用工作流。</p>
+<h3>从这笔交易倒推设计</h3>
+<p>同一笔模拟行情在全文与附件中共用 <code>T = 2026-12-23 12:00:00 UTC</code>，即 <code>1798027200000</code> 毫秒。假设三个独立来源都在 T 新报 0.99995，随后断源，采样任务仍正常运行。表中整秒为采样时点，设备在收到对应批次后更新。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>观察时点</th>
+<th>用户看到什么</th>
+<th>若这时申请参考汇率</th>
+<th>由谁保证</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>T + 0.2 秒</td>
+<td>每单位 0.99995 USD，实时</td>
+<td>参考汇率 0.99980000，按卖出方向已扣一次公开调整</td>
+<td>Quote 用同一批次计算，计算见 5.3</td>
+</tr>
+<tr>
+<td>T + 1 秒</td>
+<td>价格不变，标注末次报价</td>
+<td>新查询返回 11000。即使原结果写着 3 秒截止，当前已经缺少新观测</td>
+<td>Quote 更新状态，客户端不据此继续交易</td>
+</tr>
+<tr>
+<td>T + 10 秒</td>
+<td>清除价格</td>
+<td>仍无价</td>
+<td>全量空集清除。即使收不到空集，设备也须自行到期</td>
+</tr>
+<tr>
+<td>T + 12 秒</td>
+<td>新事件仍报 0.99995，恢复实时</td>
+<td>重新核验通过才有新的参考汇率</td>
+<td>采集器按观测版本判新，不能仅按数值去重</td>
+</tr>
+</tbody></table></div>
+<p><strong>结论</strong>　传输仍在继续、报价仍可展示、当前允许试算、业务可以成交，各有判断依据。下文里“腿”指同一兑换中卖出或买入一侧的 USD 单价与时间，“水位”指已接受的最新时间或版本，用来拦住旧数据。</p>
+<h3>评审时怎么读五张图</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>图与视角</th>
+<th>谁用它做决定</th>
+<th>追一条用例</th>
+<th>看图边界</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>01 业务能力</td>
+<td>产品、资金负责人决定承诺</td>
+<td>首页还有旧价时能否试算</td>
+<td>目标职责，不表示进程数量</td>
+</tr>
+<tr>
+<td>02 应用架构</td>
+<td>研发划分服务与调用方向</td>
+<td>谁算价、谁订阅、谁能动账</td>
+<td>目标逻辑模块，不表示实例数量</td>
+</tr>
+<tr>
+<td>03 数据架构</td>
+<td>数据与风控确认价格依据</td>
+<td>一家源失效，为什么价格不变而质量要降</td>
+<td>单币事实及生命周期，不表示物理表</td>
+</tr>
+<tr>
+<td>04 协作时序</td>
+<td>客户端与服务端约定失败恢复</td>
+<td>订阅、首帧、断源、恢复、退订</td>
+<td>一条会话的一段时间</td>
+</tr>
+<tr>
+<td>05 技术部署</td>
+<td>平台与值班团队决定隔离和扩容</td>
+<td>慢连接、故障切流、服务重启</td>
+<td>参考拓扑，副本数按容量验证</td>
+</tr>
+</tbody></table></div>
+<h2 id="s02">02　用例怎样推到服务边界</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>编号和触发</th>
+<th>输入及权威来源</th>
+<th>应用入口和输出</th>
+<th>边界、失败及验收</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>U1 访客打开行情页</td>
+<td>Quote 已完成的一轮全量采样</td>
+<td>BFF → GetPrices，一个覆盖全部公开币种的快照</td>
+<td>一次读同一指针，冷启动和有效空集分开。测 T01、T04</td>
+</tr>
+<tr>
+<td>U2 停留在页面</td>
+<td>连接上的公开订阅和 Quote 全量流</td>
+<td>Stream → subscribe → 首帧与后续覆盖</td>
+<td>同一连接同一主题仅有一个订阅，重连重订，退订有明确生效点。测 T05、T06</td>
+</tr>
+<tr>
+<td>U3 进入兑换页</td>
+<td>支持的卖出、买入币种和生效费用配置</td>
+<td>BFF → GetSwapQuote，返回双腿和已调整参考汇率</td>
+<td>纯读，无报价不派生。测 T07</td>
+</tr>
+<tr>
+<td>U4 提交一笔兑换</td>
+<td>登录主体、金额、用户确认条件、计费规则、服务端取价</td>
+<td>兑换业务 → 校验、计费、账务事务，返回业务单结果</td>
+<td>幂等和资金只在交易侧处理。行情不可用时不允许自动降成 1∶1。测 T08</td>
+</tr>
+<tr>
+<td>U5 采集断流或节点更换</td>
+<td>每源最后事件、接收时间、配置版本、消费者已有进度</td>
+<td>Quote 回补和采样，订阅方重建流</td>
+<td>有效的新观测才能延长价格期限。测 T02、T03、T09</td>
+</tr>
+<tr>
+<td>U6 登录、续期和切换账户</td>
+<td>用户中心签发身份、当前成员关系</td>
+<td>auth、switch_account，建立或更换连接绑定</td>
+<td>同连接串行切换，失效后停发私人帧。测 T10、T11</td>
+</tr>
+<tr>
+<td>U7 账户通知断连重收</td>
+<td>消息中心已提交的记录及账户游标</td>
+<td>订阅提示、按游标补拉</td>
+<td>网关只转交提示，业务服务可查历史。测 T12</td>
+</tr>
+<tr>
+<td>U8 对话生成中取消或掉线</td>
+<td>对话服务持有的请求及分段结果</td>
+<td>双向流按请求路由，缺段或断线回查</td>
+<td>取消指定请求，不影响同连接其他请求。测 T13</td>
+</tr>
+</tbody></table></div>
+<p>分拆依据有两个。行情源每秒变化，订阅同一公开全集的连接看到相同内容，实例可共享编码。账户消息只能发给特定成员，交付失败必须能补查。把两类输入放进同一个无限队列，慢连接既会拖住行情，也会拖住权限更新。因此保留两个独立服务，Stream 内部按交付语义分队列。</p>
+<figure><a href="figures/02-apps.png" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjkxMyIgdmlld0JveD0iMCAwIDEyMDAgOTEzIiBmb250LWZhbWlseT0iUGluZ0ZhbmcgU0MsIE5vdG8gU2FucyBDSksgU0MsIHNhbnMtc2VyaWYiPjx0aXRsZT7osIHlkJHosIHlj5HotbfosIPnlKjvvIzosIHog73lhrPlrprmiJDkuqQ8L3RpdGxlPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjkxMyIgcng9IjAiIGZpbGw9IiNmYmZjZmUiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMTAiIGhlaWdodD0iMTEwIiByeD0iMCIgZmlsbD0iIzAwNmY2NyIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEuNCIvPjx0ZXh0IHg9IjQyIiB5PSI0OSIgZm9udC1zaXplPSIzMiIgZm9udC13ZWlnaHQ9IjY1MCIgZmlsbD0iIzE0MmQ0NyIgdGV4dC1hbmNob3I9InN0YXJ0Ij7osIHlkJHosIHlj5HotbfosIPnlKjvvIzosIHog73lhrPlrprmiJDkuqQ8L3RleHQ+PHRleHQgeD0iNDIiIHk9Ijg1IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjNDM1ZTc2IiB0ZXh0LWFuY2hvcj0ic3RhcnQiPueureWktOS7juiwg+eUqOaWueaMh+WQkeaPkOS+m+aWueOAguiuoumYheW7uueri+WQju+8jOihjOaDheayv+ebuOWPjeaWueWQkei/lOWbnuOAguiZmue6v+S4uuWQjue7reaOpeWFpeOAgjwvdGV4dD48cmVjdCB4PSI5NDkiIHk9IjI0IiB3aWR0aD0iMjE3IiBoZWlnaHQ9IjU1IiByeD0iMTAiIGZpbGw9IiMxNDJkNDciIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48dGV4dCB4PSIxMDU4IiB5PSI2MCIgZm9udC1zaXplPSIyMSIgZm9udC13ZWlnaHQ9IjY1MCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjAyICAgLyAgIOW6lOeUqOaetuaehDwvdGV4dD48cG9seWxpbmUgcG9pbnRzPSIzNCwxMTEgMTE2NiwxMTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q4ZTNlYyIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+PHJlY3QgeD0iMzQiIHk9IjE0NSIgd2lkdGg9IjMwNCIgaGVpZ2h0PSIxMTUiIHJ4PSIxMyIgZmlsbD0iI2VlZjNmNyIgc3Ryb2tlPSIjMTQyZDQ3IiBzdHJva2Utd2lkdGg9IjEuNCIvPjx0ZXh0IHg9IjE4NiIgeT0iMTk1LjUiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI2NTAiIGZpbGw9IiMxNDJkNDciIHRleHQtYW5jaG9yPSJtaWRkbGUiPuiuvuWkh+S4jue9kemhtTwvdGV4dD48dGV4dCB4PSIxODYiIHk9IjIyNy41IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMTQyZDQ3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7pppblsY/mn6Xor6LjgIHorqLpmIXjgIHliLDmnJ/muIXpmaQ8L3RleHQ+PHJlY3QgeD0iNDQ4IiB5PSIxNDUiIHdpZHRoPSIzMDQiIGhlaWdodD0iMTE1IiByeD0iMTMiIGZpbGw9IiNlOWYxZmYiIHN0cm9rZT0iIzIyNTlhMSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48dGV4dCB4PSI2MDAiIHk9IjE5NS41IiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNjUwIiBmaWxsPSIjMjI1OWExIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5CRkY8L3RleHQ+PHRleHQgeD0iNjAwIiB5PSIyMjcuNSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzE0MmQ0NyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5qCh6aqM44CB6ZmQ5rWB44CB5Y2P6K6u6L2s5o2iPC90ZXh0PjxyZWN0IHg9Ijg2MiIgeT0iMTQ1IiB3aWR0aD0iMzA0IiBoZWlnaHQ9IjExNSIgcng9IjEzIiBmaWxsPSIjZmZmMmRiIiBzdHJva2U9IiM5YjUyMDkiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHRleHQgeD0iMTAxNCIgeT0iMTk1LjUiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI2NTAiIGZpbGw9IiM5YjUyMDkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuWFkeaNouS4muWKoTwvdGV4dD48dGV4dCB4PSIxMDE0IiB5PSIyMjcuNSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzE0MmQ0NyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+6YeN5paw5Y+W5Lu344CB5qCh6aqM5LiO6K6h6LS5PC90ZXh0Pjxwb2x5bGluZSBwb2ludHM9IjMzOCwyMDIgNDQ4LDIwMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDk2NTgwIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0NDgsMjAyKSByb3RhdGUoMCkiIGZpbGw9IiM0OTY1ODAiIGQ9Ik0wIDBMLTEyIC02TC0xMiA2WiIvPjx0ZXh0IHg9IjM5MyIgeT0iMTg3IiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNjUwIiBmaWxsPSIjNDM1ZTc2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5IVFRQPC90ZXh0Pjxwb2x5bGluZSBwb2ludHM9Ijc1MiwyMDIgODYyLDIwMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWI1MjA5IiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4NjIsMjAyKSByb3RhdGUoMCkiIGZpbGw9IiM5YjUyMDkiIGQ9Ik0wIDBMLTEyIC02TC0xMiA2WiIvPjx0ZXh0IHg9IjgwNyIgeT0iMTg3IiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNjUwIiBmaWxsPSIjOWI1MjA5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7mj5DkuqQ8L3RleHQ+PHBvbHlsaW5lIHBvaW50cz0iMTg2LDI2MCAxODYsMzY0IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDZmNjciIHN0cm9rZS13aWR0aD0iMi42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE4NiwzNjQpIHJvdGF0ZSg5MCkiIGZpbGw9IiMwMDZmNjciIGQ9Ik0wIDBMLTEyIC02TC0xMiA2WiIvPjx0ZXh0IHg9IjIwMiIgeT0iMzE4IiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNjUwIiBmaWxsPSIjMDA2ZjY3IiB0ZXh0LWFuY2hvcj0ic3RhcnQiPldTUzwvdGV4dD48cmVjdCB4PSIzNCIgeT0iMzY0IiB3aWR0aD0iMzA0IiBoZWlnaHQ9IjE0NCIgcng9IjEzIiBmaWxsPSIjZTNmNWYwIiBzdHJva2U9IiMwMDZmNjciIHN0cm9rZS13aWR0aD0iMS40Ii8+PHRleHQgeD0iMTg2IiB5PSI0MTQiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI2NTAiIGZpbGw9IiMwMDZmNjciIHRleHQtYW5jaG9yPSJtaWRkbGUiPlN0cmVhbTwvdGV4dD48dGV4dCB4PSIxODYiIHk9IjQ0NiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzE0MmQ0NyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+54us56uL6L+e5o6l5Lu75Yqh44CB6K6i6ZiF57Si5byVPC90ZXh0Pjx0ZXh0IHg9IjE4NiIgeT0iNDc2IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMTQyZDQ3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7lhbHkuqvlhazlvIDooYzmg4XmnIDmlrDluKc8L3RleHQ+PHJlY3QgeD0iNDQ4IiB5PSIzNjQiIHdpZHRoPSI3MTgiIGhlaWdodD0iMzE2IiByeD0iMTUiIGZpbGw9IndoaXRlIiBzdHJva2U9IiMyMjU5YTEiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHRleHQgeD0iNDcxIiB5PSI0MDEiIGZvbnQtc2l6ZT0iMjMiIGZvbnQtd2VpZ2h0PSI2NTAiIGZpbGw9IiMyMjU5YTEiIHRleHQtYW5jaG9yPSJzdGFydCI+UXVvdGUgIC8gIOWQjOS4gOaJueasoeaUr+aMgeS4ieenjeivu+WPljwvdGV4dD48cmVjdCB4PSI0NzAiIHk9IjQyNSIgd2lkdGg9IjY3NCIgaGVpZ2h0PSI4MyIgcng9IjEzIiBmaWxsPSIjZTlmMWZmIiBzdHJva2U9IiMyMjU5YTEiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHRleHQgeD0iODA3IiB5PSI0NTkuNSIgZm9udC1zaXplPSIyNCIgZm9udC13ZWlnaHQ9IjY1MCIgZmlsbD0iIzIyNTlhMSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5o6l5Y+j5bGCPC90ZXh0Pjx0ZXh0IHg9IjgwNyIgeT0iNDkxLjUiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMxNDJkNDciIHRleHQtYW5jaG9yPSJtaWRkbGUiPlN1YnNjcmliZVByaWNlcyAgIMK3ICAgR2V0UHJpY2VzICAgwrcgICBHZXRTd2FwUXVvdGU8L3RleHQ+PHJlY3QgeD0iNDcwIiB5PSI1NzEiIHdpZHRoPSIzMTQiIGhlaWdodD0iODYiIHJ4PSIxMyIgZmlsbD0iI2UzZjVmMCIgc3Ryb2tlPSIjMDA2ZjY3IiBzdHJva2Utd2lkdGg9IjEuNCIvPjx0ZXh0IHg9IjYyNyIgeT0iNjA3IiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNjUwIiBmaWxsPSIjMDA2ZjY3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7kuI3lj6/lj5jooYzmg4Xlhajpm4Y8L3RleHQ+PHRleHQgeD0iNjI3IiB5PSI2MzkiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMxNDJkNDciIHRleHQtYW5jaG9yPSJtaWRkbGUiPuWNleasoeabv+aNouaMh+mSiDwvdGV4dD48cmVjdCB4PSI4MzAiIHk9IjU3MSIgd2lkdGg9IjMxNCIgaGVpZ2h0PSI4NiIgcng9IjEzIiBmaWxsPSIjZTNmNWYwIiBzdHJva2U9IiMwMDZmNjciIHN0cm9rZS13aWR0aD0iMS40Ii8+PHRleHQgeD0iOTg3IiB5PSI2MDciIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI2NTAiIGZpbGw9IiMwMDZmNjciIHRleHQtYW5jaG9yPSJtaWRkbGUiPumHh+mbhuS4juWkmua6kOWumuS7tzwvdGV4dD48dGV4dCB4PSI5ODciIHk9IjYzOSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzE0MmQ0NyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5q+P5rqQ6Iez5aSa5LiA5Lu95qC35pysPC90ZXh0Pjxwb2x5bGluZSBwb2ludHM9IjYwMCwyNjAgNjAwLDM2NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjI1OWExIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MDAsMzY0KSByb3RhdGUoOTApIiBmaWxsPSIjMjI1OWExIiBkPSJNMCAwTC0xMiAtNkwtMTIgNloiLz48dGV4dCB4PSI2MTYiIHk9IjMxOCIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjY1MCIgZmlsbD0iIzIyNTlhMSIgdGV4dC1hbmNob3I9InN0YXJ0Ij7mn6Xku7cgLyDor5Xnrpc8L3RleHQ+PHBvbHlsaW5lIHBvaW50cz0iMTAxNCwyNjAgMTAxNCwzNjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzliNTIwOSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTAxNCwzNjQpIHJvdGF0ZSg5MCkiIGZpbGw9IiM5YjUyMDkiIGQ9Ik0wIDBMLTEyIC02TC0xMiA2WiIvPjx0ZXh0IHg9IjEwMzAiIHk9IjMxOCIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjY1MCIgZmlsbD0iIzliNTIwOSIgdGV4dC1hbmNob3I9InN0YXJ0Ij7lj5fmjqflj5bku7c8L3RleHQ+PHBvbHlsaW5lIHBvaW50cz0iMzM4LDQ2NCA0NzAsNDY0IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDZmNjciIHN0cm9rZS13aWR0aD0iMi42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ3MCw0NjQpIHJvdGF0ZSgwKSIgZmlsbD0iIzAwNmY2NyIgZD0iTTAgMEwtMTIgLTZMLTEyIDZaIi8+PHRleHQgeD0iNDAxIiB5PSI0NDkiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI2NTAiIGZpbGw9IiMwMDZmNjciIHRleHQtYW5jaG9yPSJtaWRkbGUiPuiuoumYheWFqOmbhjwvdGV4dD48cG9seWxpbmUgcG9pbnRzPSI2MjUsNTA4IDYyNSw1NzEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzIyNTlhMSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjI1LDU3MSkgcm90YXRlKDkwKSIgZmlsbD0iIzIyNTlhMSIgZD0iTTAgMEwtMTIgLTZMLTEyIDZaIi8+PHRleHQgeD0iNjUxIiB5PSI1NDgiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiM0MzVlNzYiIHRleHQtYW5jaG9yPSJzdGFydCI+6K+7PC90ZXh0Pjxwb2x5bGluZSBwb2ludHM9IjgzMCw2MTQgNzg0LDYxNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDA2ZjY3IiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3ODQsNjE0KSByb3RhdGUoMTgwKSIgZmlsbD0iIzAwNmY2NyIgZD0iTTAgMEwtMTIgLTZMLTEyIDZaIi8+PHJlY3QgeD0iMzQiIHk9IjU3OSIgd2lkdGg9IjMwNCIgaGVpZ2h0PSIxMDEiIHJ4PSIxMyIgZmlsbD0iI2Y0ZWNmYSIgc3Ryb2tlPSIjNzM0NjgyIiBzdHJva2Utd2lkdGg9IjEuNCIvPjx0ZXh0IHg9IjE4NiIgeT0iNjIyLjUiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI2NTAiIGZpbGw9IiM3MzQ2ODIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPui6q+S7veS4juengeaciea1gTwvdGV4dD48dGV4dCB4PSIxODYiIHk9IjY1NC41IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMTQyZDQ3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7nlKjmiLfkuK3lv4PjgIHpgJrnn6XjgIHlr7nor508L3RleHQ+PHBvbHlsaW5lIHBvaW50cz0iMTg2LDUwOCAxODYsNTc5IiBmaWxsPSJub25lIiBzdHJva2U9IiM3MzQ2ODIiIHN0cm9rZS13aWR0aD0iMi42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSI2IDYiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxODYsNTc5KSByb3RhdGUoOTApIiBmaWxsPSIjNzM0NjgyIiBkPSJNMCAwTC0xMiAtNkwtMTIgNloiLz48cmVjdCB4PSIzNCIgeT0iNzIzIiB3aWR0aD0iNzUwIiBoZWlnaHQ9Ijc3IiByeD0iMTMiIGZpbGw9IiNlZWYzZjciIHN0cm9rZT0iIzE0MmQ0NyIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48dGV4dCB4PSI0MDkiIHk9Ijc1NC41IiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNjUwIiBmaWxsPSIjMTQyZDQ3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7pmpTnprvovrnnlYw8L3RleHQ+PHRleHQgeD0iNDA5IiB5PSI3ODYuNSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzE0MmQ0NyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+U3RyZWFtIOWPqui0n+i0o+S6pOS7mO+8jFF1b3RlIOWPqui0n+i0o+ihjOaDhe+8jOi1hOmHkeWPmOabtOeUseS6pOaYk+S+p+aPkOS6pDwvdGV4dD48cmVjdCB4PSI4MzAiIHk9IjcyMyIgd2lkdGg9IjMxNCIgaGVpZ2h0PSI3NyIgcng9IjEzIiBmaWxsPSIjZWVmM2Y3IiBzdHJva2U9IiMxNDJkNDciIHN0cm9rZS13aWR0aD0iMS40Ii8+PHRleHQgeD0iOTg3IiB5PSI3NTQuNSIgZm9udC1zaXplPSIyNCIgZm9udC13ZWlnaHQ9IjY1MCIgZmlsbD0iIzE0MmQ0NyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5aSW6YOo6KGM5oOF5rqQPC90ZXh0Pjx0ZXh0IHg9Ijk4NyIgeT0iNzg2LjUiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMxNDJkNDciIHRleHQtYW5jaG9yPSJtaWRkbGUiPldTIOS4u+mHh+mbhuOAgUhUVFAg6KGl57y6PC90ZXh0Pjxwb2x5bGluZSBwb2ludHM9Ijk4Niw2NTcgOTg2LDcyMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDk2NTgwIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5ODYsNzIzKSByb3RhdGUoOTApIiBmaWxsPSIjNDk2NTgwIiBkPSJNMCAwTC0xMiAtNkwtMTIgNloiLz48dGV4dCB4PSIxMDAwIiB5PSI3MTAiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiM0MzVlNzYiIHRleHQtYW5jaG9yPSJzdGFydCI+6K+75Y+WPC90ZXh0PjxyZWN0IHg9IjMyIiB5PSI4MzkiIHdpZHRoPSIxMTM2IiBoZWlnaHQ9IjUyIiByeD0iMTEiIGZpbGw9IiMxNDJkNDciIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48dGV4dCB4PSI2MDAiIHk9Ijg3MyIgZm9udC1zaXplPSIyMSIgZm9udC13ZWlnaHQ9IjY1MCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPummluWxj+eUsSBCRkYg5ouJ5Y+W77yM5ZCO57ut55SxIFN0cmVhbSDmjqjpgIHjgILlj4LogIPmsYfnjoflv4XpobvlnKggUXVvdGUg5YaF5LiA5qyh5Y+W6b2Q5Lik5p2h6IW/44CCPC90ZXh0Pjwvc3ZnPgo=" alt="图 02　应用架构。读取、发布、订阅与执行的责任"></a><figcaption>图 02　应用架构。读取、发布、订阅与执行的责任　·　点图查看 PNG</figcaption></figure>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>单元</th>
+<th>拥有的状态和职责</th>
+<th>不承担的责任</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Quote 采集器和定价器</td>
+<td>来源连接、样本筛选、计价单位、采样、质量、报价依据和快照</td>
+<td>用户连接、账户权限、成交裁决</td>
+</tr>
+<tr>
+<td>Quote 查询和发布</td>
+<td>GetPrices、GetSwapQuote、SubscribePrices，共用不可变快照</td>
+<td>单独维护第二份“推送价”</td>
+</tr>
+<tr>
+<td>BFF</td>
+<td>公开 HTTP、输入校验、限频、协议映射、失败透传</td>
+<td>跨节点拼接两腿、自算兜底汇率</td>
+</tr>
+<tr>
+<td>Stream 订阅管理器</td>
+<td>主题集合、路由索引、最新公共帧、上游订阅</td>
+<td>写 Socket、存业务历史、重算价格</td>
+</tr>
+<tr>
+<td>Stream 连接任务</td>
+<td>单连接读写、身份、写入顺序、心跳、关闭和清理</td>
+<td>替客户端确认业务消息已读</td>
+</tr>
+<tr>
+<td>用户中心、通知、对话服务</td>
+<td>成员关系、可恢复的消息、请求与生成结果，各有所有者</td>
+<td>维护全网 Socket</td>
+</tr>
+<tr>
+<td>兑换与计费</td>
+<td>成交许可、订单、账户、实际费率与审计证据</td>
+<td>把客户端页面缓存当成成交依据</td>
+</tr>
+</tbody></table></div>
+<p><strong>复用到哪里为止。</strong> 首期按共用样本格式实现各来源的适配器，普通函数完成价格换算。一个交易所的格式变化只影响它的适配器。站内信与对话复用连接、鉴权和限流，保留不同的恢复协议。所有权不同的模块不共写一份状态。</p>
+<h2 id="s03">03　原设计、会议修订和代码基线</h2>
+<h3>3.1 以会议后段结论为主</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>议题</th>
+<th>设计稿或早期说法</th>
+<th>本版采用的方案</th>
+<th>回听位置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>定价</td>
+<td>单源 TWAP、窗口环和 41 个槽</td>
+<td>固定时点每源取最后有效观测，跨源加权。旧窗口算例不再是验收标准</td>
+<td>00:03:47–00:10:39</td>
+</tr>
+<tr>
+<td>多实例</td>
+<td>etcd 选主、Redis 同步确认价、订阅全部节点</td>
+<td>各自采集、计算、发布。每个下游进程选择一条活动流，故障重选</td>
+<td>11:32–14:55</td>
+</tr>
+<tr>
+<td>数据质量</td>
+<td>对外展示来源类型</td>
+<td>外部给质量分与时间，内部留依据。来源名称不透出</td>
+<td>06:28、16:39–24:50</td>
+</tr>
+<tr>
+<td>没有新数据</td>
+<td>旧稿到期移除，会上允许转发历史值</td>
+<td>公开流只在展示期限内带原时间沿用，超期删除。历史查询若需要单立契约</td>
+<td>17:16–24:50</td>
+</tr>
+<tr>
+<td>兑换接口</td>
+<td>只发一个请求时间，或只给币种代码</td>
+<td>两腿分别给价格、质量与时间。旧版字段保留，新增接口独立演进</td>
+<td>27:38–31:53</td>
+</tr>
+<tr>
+<td>数值类型</td>
+<td>会上提出 double 与大整数库</td>
+<td>精确字段建议十进制字符串，旧版数值类型保持，需双方评审</td>
+<td>25:00–27:38</td>
+</tr>
+<tr>
+<td>背压与协议</td>
+<td>丢新帧、覆盖、断开均有讨论，price 与 prices 混用</td>
+<td>下文定义按消息类型处理。新版主题 price、推送 op=push，须与抓包对齐</td>
+<td>00:43:51–00:47:36、约 1 小时至 1 小时 5 分</td>
+</tr>
+<tr>
+<td>范围</td>
+<td>文档提前描述了身份能力</td>
+<td>演示覆盖公开行情。专用凭证、切户、账户消息和对话流均按后续项处理</td>
+<td>01:08:47、01:18:45</td>
+</tr>
+</tbody></table></div>
+<p>取消 TWAP 可以减少平滑带来的滞后。例如 30 秒中 29 秒报 1、最后 1 秒报 0.8，窗口均价仍为 0.993333…，最新价已到 0.8。代价是更容易跟随瞬时异常，必须单测来源分歧、覆盖不足和市场整体跳变。取消选主也放弃了单一发布顺序，不能承诺所有节点永远只差末位小数。</p>
+<p>会议演示为两秒一帧，本文用一秒一轮验证时效和容量。周期可配。若改回两秒，断流阈值、首帧预算和用价期限必须联动复核。</p>
+<h3>3.2 核对到的旧实现</h3>
+<p>以下为本地代码证据，不代表线上版本。文件位置按模块写，便于联调时定位，不含部署地址。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>基线</th>
+<th>看到的行为</th>
+<th>对迁移的约束</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>旧 Go 报价模块，缓存主线 <code>fac68fea7</code>，<code>api/quote/v1/price.go</code> 与 <code>internal/logic/quote/quote.go</code></td>
+<td>GET /quote/price、/quote/prices?symbols=…、/quote/swap。批量按指定币种，USD 固定为 1。普通跨币分支按价格比扣调整后截断 8 位，返回浮点数、来源和秒时间戳</td>
+<td>不原地把 from/to 字符串改成对象，不复用一个字段表示毫秒。旧批查最多 10 个代码，不能假设它就是全量查询</td>
+</tr>
+<tr>
+<td>同主线资金模块 <code>internal/logic/fund/price.go</code>、<code>user_fund.go</code> 和 <code>internal/logic/billing/billing.go</code></td>
+<td><code>FetchSwapPrice</code> 对 HTTP 成功的响应解码后可能直接返回 Data。<code>QuoteTokenSwap</code> 与 <code>TokenSwap</code> 的取价和计费在不同步骤。普通跨币执行仍可能重新取价</td>
+<td>须检查业务码、币对、有效期、精度。保留已批准的特殊计费路径，不能用预览代替提交校验</td>
+</tr>
+<tr>
+<td>客户端 <code>11d2bbff</code>，<code>src/features/</code> 下个人、企业、卡的报价函数</td>
+<td>存在请求失败或缺字段时用两侧价格相除的路径。部分代码把设备当前时间写入结果</td>
+<td>先改三条消费链，禁止对明确拒绝重新派生。旧路径与新路径分开测</td>
+</tr>
+<tr>
+<td>新版 Quote、Stream</td>
+<td>设计图和会议演示可证明意图。本地未找到能确认完整新版契约的服务实现、生成客户端及线上配置</td>
+<td>下述 v3 路径、WS 字段和 proto 属候选协议。上线前取得真实握手、样本帧、错误响应和版本基线</td>
+</tr>
+</tbody></table></div>
+<p>同一工程的工作分支和缓存主线存在差异，不能把不同版本的源选择策略拼到一个系统里。旧稿中的主从和缓存回退仅用于确定迁移边界。</p>
+<h2 id="s04">04　行情服务如何产生一笔可解释的价格</h2>
+<figure><a href="figures/03-data.png" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjkyOCIgdmlld0JveD0iMCAwIDEyMDAgOTI4IiBmb250LWZhbWlseT0iUGluZ0ZhbmcgU0MsIE5vdG8gU2FucyBDSksgU0MsIHNhbnMtc2VyaWYiPjx0aXRsZT7ku7fmoLzjgIHotKjph4/lkozml7bpl7TlpoLkvZXkuIDotbfkvKDpgJI8L3RpdGxlPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjkyOCIgcng9IjAiIGZpbGw9IiNmYmZjZmUiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMTAiIGhlaWdodD0iMTEwIiByeD0iMCIgZmlsbD0iIzAwNmY2NyIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEuNCIvPjx0ZXh0IHg9IjQyIiB5PSI0OSIgZm9udC1zaXplPSIzMiIgZm9udC13ZWlnaHQ9IjY1MCIgZmlsbD0iIzE0MmQ0NyIgdGV4dC1hbmNob3I9InN0YXJ0Ij7ku7fmoLzjgIHotKjph4/lkozml7bpl7TlpoLkvZXkuIDotbfkvKDpgJI8L3RleHQ+PHRleHQgeD0iNDIiIHk9Ijg1IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjNDM1ZTc2IiB0ZXh0LWFuY2hvcj0ic3RhcnQiPuekuuS+i+mHh+eUqOS4ieS4queLrOeriyBVU0Qg5biC5Zy644CC6Leo5biB6Lev5b6E6L+Y6KaB6K6w5b2V5L6d6LWW77yM5bm25L2/55So5pyA5pep55qE5L6d5o2u5pe26Ze044CCPC90ZXh0PjxyZWN0IHg9Ijk0OSIgeT0iMjQiIHdpZHRoPSIyMTciIGhlaWdodD0iNTUiIHJ4PSIxMCIgZmlsbD0iIzE0MmQ0NyIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEuNCIvPjx0ZXh0IHg9IjEwNTgiIHk9IjYwIiBmb250LXNpemU9IjIxIiBmb250LXdlaWdodD0iNjUwIiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MDMgICAvICAg5pWw5o2u5p625p6EPC90ZXh0Pjxwb2x5bGluZSBwb2ludHM9IjM0LDExMSAxMTY2LDExMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDhlM2VjIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz48cmVjdCB4PSIzMyIgeT0iMTQzIiB3aWR0aD0iMzYyIiBoZWlnaHQ9IjExNiIgcng9IjEzIiBmaWxsPSIjZTNmNWYwIiBzdHJva2U9IiMwMDZmNjciIHN0cm9rZS13aWR0aD0iMS40Ii8+PHRleHQgeD0iMjE0IiB5PSIxNzkiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI2NTAiIGZpbGw9IiMwMDZmNjciIHRleHQtYW5jaG9yPSJtaWRkbGUiPuadpea6kCBBICAgwrcgICDmnYPph40gNjA8L3RleHQ+PHRleHQgeD0iMjE0IiB5PSIyMTEiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMxNDJkNDciIHRleHQtYW5jaG9yPSJtaWRkbGUiPjEwMC4wMCBVU0Q8L3RleHQ+PHRleHQgeD0iMjE0IiB5PSIyNDEiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMxNDJkNDciIHRleHQtYW5jaG9yPSJtaWRkbGUiPlQg5pe25bey5pS25YiwPC90ZXh0Pjxwb2x5bGluZSBwb2ludHM9IjIxNCwyNTkgMjE0LDMyMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDA2ZjY3IiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMTQsMzIzKSByb3RhdGUoOTApIiBmaWxsPSIjMDA2ZjY3IiBkPSJNMCAwTC0xMiAtNkwtMTIgNloiLz48cmVjdCB4PSI0MTkiIHk9IjE0MyIgd2lkdGg9IjM2MiIgaGVpZ2h0PSIxMTYiIHJ4PSIxMyIgZmlsbD0iI2UzZjVmMCIgc3Ryb2tlPSIjMDA2ZjY3IiBzdHJva2Utd2lkdGg9IjEuNCIvPjx0ZXh0IHg9IjYwMCIgeT0iMTc5IiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNjUwIiBmaWxsPSIjMDA2ZjY3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7mnaXmupAgQiAgIMK3ICAg5p2D6YeNIDIwPC90ZXh0Pjx0ZXh0IHg9IjYwMCIgeT0iMjExIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMTQyZDQ3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xMDAuNTAgVVNEPC90ZXh0Pjx0ZXh0IHg9IjYwMCIgeT0iMjQxIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMTQyZDQ3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5UIOaXtuW3suaUtuWIsDwvdGV4dD48cG9seWxpbmUgcG9pbnRzPSI2MDAsMjU5IDYwMCwzMjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwNmY2NyIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjAwLDMyMykgcm90YXRlKDkwKSIgZmlsbD0iIzAwNmY2NyIgZD0iTTAgMEwtMTIgLTZMLTEyIDZaIi8+PHJlY3QgeD0iODA1IiB5PSIxNDMiIHdpZHRoPSIzNjIiIGhlaWdodD0iMTE2IiByeD0iMTMiIGZpbGw9IiNlM2Y1ZjAiIHN0cm9rZT0iIzAwNmY2NyIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48dGV4dCB4PSI5ODYiIHk9IjE3OSIgZm9udC1zaXplPSIyNCIgZm9udC13ZWlnaHQ9IjY1MCIgZmlsbD0iIzAwNmY2NyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5p2l5rqQIEMgICDCtyAgIOadg+mHjSAyMDwvdGV4dD48dGV4dCB4PSI5ODYiIHk9IjIxMSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzE0MmQ0NyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+OTkuNTAgVVNEPC90ZXh0Pjx0ZXh0IHg9Ijk4NiIgeT0iMjQxIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMTQyZDQ3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5UIOaXtuW3suaUtuWIsDwvdGV4dD48cG9seWxpbmUgcG9pbnRzPSI5ODYsMjU5IDk4NiwzMjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwNmY2NyIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTg2LDMyMykgcm90YXRlKDkwKSIgZmlsbD0iIzAwNmY2NyIgZD0iTTAgMEwtMTIgLTZMLTEyIDZaIi8+PHJlY3QgeD0iMzMiIHk9IjMyMyIgd2lkdGg9IjExMzQiIGhlaWdodD0iMTEwIiByeD0iMTMiIGZpbGw9IiNlOWYxZmYiIHN0cm9rZT0iIzIyNTlhMSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48dGV4dCB4PSI2MDAiIHk9IjM3MSIgZm9udC1zaXplPSIyNCIgZm9udC13ZWlnaHQ9IjY1MCIgZmlsbD0iIzIyNTlhMSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+RmVlZFNhbXBsZSAgIOKGkiAgIE5vcm1hbGl6ZWRJbnB1dCAgIOKGkiAgIFByaWNlUG9pbnQ8L3RleHQ+PHRleHQgeD0iNjAwIiB5PSI0MDMiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMxNDJkNDciIHRleHQtYW5jaG9yPSJtaWRkbGUiPigxMDAgw5cgNjAgKyAxMDAuNSDDlyAyMCArIDk5LjUgw5cgMjApIMO3IDEwMCA9IDEwMCBVU0QgICAgICDvvZwgICAgICDku7flt67nuqYgMS4wMDUl77yM6LSo6YePIDgwIOWIhjwvdGV4dD48cG9seWxpbmUgcG9pbnRzPSI0MDMsNDMzIDQwMyw0OTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzIyNTlhMSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDAzLDQ5Nikgcm90YXRlKDkwKSIgZmlsbD0iIzIyNTlhMSIgZD0iTTAgMEwtMTIgLTZMLTEyIDZaIi8+PHBvbHlsaW5lIHBvaW50cz0iOTk1LDQzMyA5OTUsNDk2IiBmaWxsPSJub25lIiBzdHJva2U9IiM5YjUyMDkiIHN0cm9rZS13aWR0aD0iMi42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDk5NSw0OTYpIHJvdGF0ZSg5MCkiIGZpbGw9IiM5YjUyMDkiIGQ9Ik0wIDBMLTEyIC02TC0xMiA2WiIvPjxyZWN0IHg9IjMzIiB5PSI0OTYiIHdpZHRoPSI3NDAiIGhlaWdodD0iMTIxIiByeD0iMTMiIGZpbGw9IiNlOWYxZmYiIHN0cm9rZT0iIzIyNTlhMSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48dGV4dCB4PSI0MDMiIHk9IjUzNC41IiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNjUwIiBmaWxsPSIjMjI1OWExIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5QcmljZVNuYXBzaG90ICAgwrcgICDmr4/oioLngrnmr4/ova7kuIDku73lhajpm4Y8L3RleHQ+PHRleHQgeD0iNDAzIiB5PSI1NjYuNSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzE0MmQ0NyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5om55qyh5pyJIHNhbXBsZWRfYXTvvIzmr4/kuKrku7fmoLzljZXni6zkv53nlZkgcXVvdGVkX2F044CBYmFzaXNfYXQ8L3RleHQ+PHRleHQgeD0iNDAzIiB5PSI1OTYuNSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzE0MmQ0NyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5pW05om55pu/5o2i77yM57y66aG55pKk5LiL44CC5q+P5LiA5p2h6IW/5b+F6aG75p2l6Ieq5ZCM5LiA5om55qyhPC90ZXh0PjxyZWN0IHg9IjgyMCIgeT0iNDk2IiB3aWR0aD0iMzQ3IiBoZWlnaHQ9IjEyMSIgcng9IjEzIiBmaWxsPSIjZmZmMmRiIiBzdHJva2U9IiM5YjUyMDkiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHRleHQgeD0iOTkzLjUiIHk9IjUzNC41IiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNjUwIiBmaWxsPSIjOWI1MjA5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5DYWxjdWxhdGlvbkV2aWRlbmNlPC90ZXh0Pjx0ZXh0IHg9Ijk5My41IiB5PSI1NjYuNSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzE0MmQ0NyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5q+P5biB5q+P6L2u55qE5p2l5rqQ5LiO54mI5pysPC90ZXh0Pjx0ZXh0IHg9Ijk5My41IiB5PSI1OTYuNSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzE0MmQ0NyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5oyJ6K6h566X5qCH6K+G5YWz6IGUPC90ZXh0Pjxwb2x5bGluZSBwb2ludHM9IjIxNCw2MTcgMjE0LDcwNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjI1OWExIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMTQsNzA3KSByb3RhdGUoOTApIiBmaWxsPSIjMjI1OWExIiBkPSJNMCAwTC0xMiAtNkwtMTIgNloiLz48cG9seWxpbmUgcG9pbnRzPSI2MDAsNjE3IDYwMCw3MDciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzIyNTlhMSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjAwLDcwNykgcm90YXRlKDkwKSIgZmlsbD0iIzIyNTlhMSIgZD0iTTAgMEwtMTIgLTZMLTEyIDZaIi8+PHBvbHlsaW5lIHBvaW50cz0iOTk1LDYxNyA5OTUsNzA3IiBmaWxsPSJub25lIiBzdHJva2U9IiM5YjUyMDkiIHN0cm9rZS13aWR0aD0iMi42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDk5NSw3MDcpIHJvdGF0ZSg5MCkiIGZpbGw9IiM5YjUyMDkiIGQ9Ik0wIDBMLTEyIC02TC0xMiA2WiIvPjx0ZXh0IHg9IjIzMiIgeT0iNjY5IiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNjUwIiBmaWxsPSIjNDM1ZTc2IiB0ZXh0LWFuY2hvcj0ic3RhcnQiPuWFrOW8gOaKleW9sTwvdGV4dD48dGV4dCB4PSI2MjAiIHk9IjY2OSIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjY1MCIgZmlsbD0iIzQzNWU3NiIgdGV4dC1hbmNob3I9InN0YXJ0Ij7kuKTohb/kuI7osIPmlbQ8L3RleHQ+PHRleHQgeD0iMTAxMCIgeT0iNjY5IiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNjUwIiBmaWxsPSIjNDM1ZTc2IiB0ZXh0LWFuY2hvcj0ic3RhcnQiPumHh+S/oeaXtueVmeWtmDwvdGV4dD48cmVjdCB4PSIzMyIgeT0iNzA3IiB3aWR0aD0iMzYyIiBoZWlnaHQ9IjEwNiIgcng9IjEzIiBmaWxsPSIjZTNmNWYwIiBzdHJva2U9IiMwMDZmNjciIHN0cm9rZS13aWR0aD0iMS40Ii8+PHRleHQgeD0iMjE0IiB5PSI3NTMiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI2NTAiIGZpbGw9IiMwMDZmNjciIHRleHQtYW5jaG9yPSJtaWRkbGUiPuihjOaDheW4pyAvIOafpeivojwvdGV4dD48dGV4dCB4PSIyMTQiIHk9Ijc4NSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzE0MmQ0NyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+ZXZlbnRfYXQg5Y+q6K+05piO5bCB6KOF5pe26Ze0PC90ZXh0PjxyZWN0IHg9IjQxOSIgeT0iNzA3IiB3aWR0aD0iMzYyIiBoZWlnaHQ9IjEwNiIgcng9IjEzIiBmaWxsPSIjZTlmMWZmIiBzdHJva2U9IiMyMjU5YTEiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHRleHQgeD0iNjAwIiB5PSI3NTMiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI2NTAiIGZpbGw9IiMyMjU5YTEiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuWPguiAg+axh+eOhzwvdGV4dD48dGV4dCB4PSI2MDAiIHk9Ijc4NSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzE0MmQ0NyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+54us56uL6K6+5pu055+t55qE6K+V566X5oiq5q2iPC90ZXh0PjxyZWN0IHg9IjgwNSIgeT0iNzA3IiB3aWR0aD0iMzYyIiBoZWlnaHQ9IjEwNiIgcng9IjEzIiBmaWxsPSIjZmZmMmRiIiBzdHJva2U9IiM5YjUyMDkiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHRleHQgeD0iOTg2IiB5PSI3NTMiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI2NTAiIGZpbGw9IiM5YjUyMDkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuS6pOaYk+S+neaNrjwvdGV4dD48dGV4dCB4PSI5ODYiIHk9Ijc4NSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzE0MmQ0NyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5a6e6ZmF55So5Lu36ZqP5Lia5Yqh5Y2V5L+d5a2YPC90ZXh0PjxyZWN0IHg9IjMyIiB5PSI4NTQiIHdpZHRoPSIxMTM2IiBoZWlnaHQ9IjUyIiByeD0iMTEiIGZpbGw9IiMxNDJkNDciIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48dGV4dCB4PSI2MDAiIHk9Ijg4OCIgZm9udC1zaXplPSIyMSIgZm9udC13ZWlnaHQ9IjY1MCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuiLpSBBIOe8uuWkseS4lCBC44CBQyDpg73mlrDmiqUgMTAw77yM5Lu35qC85LuN5Li6IDEwMO+8jOimhuebluWPquWJqSA0MCXvvIzor5XnrpflupTmi5Lnu53jgII8L3RleHQ+PC9zdmc+Cg==" alt="图 03　数据架构。来源样本生成单币报价，整批发布，再由各方按用途消费"></a><figcaption>图 03　数据架构。来源样本生成单币报价，整批发布，再由各方按用途消费　·　点图查看 PNG</figcaption></figure>
+<h3>4.1 按每条数据的实际含义建模</h3>
+<p>下表是一条数据沿图 03 的变化。符号 <code>BASE/QUOTE</code> 表示一单位 BASE 值多少 QUOTE，内部统一到 USD。所有 <code>*_at</code> 和 <code>*_until</code> 使用 UTC Unix 毫秒，区间左闭右开。值 0、缺失和时钟超界不能当成有效业务时间。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>模型及一条记录的粒度</th>
+<th>关键字段</th>
+<th>创建、变化与去向</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>FeedSample，一家来源对一个市场的观测</td>
+<td>venue, pair, price, time_kind, source_at, received_at, source_seq</td>
+<td>适配器负责。源序号可缺，时间语义必须确定。WS 与 HTTP 同源只占一个位置</td>
+</tr>
+<tr>
+<td>NormalizedInput，一份折算完的输入</td>
+<td>symbol, usd_price, source_key, dependency_ids, basis_at, weight</td>
+<td>归一模块生成，跨币折算取各依赖最早时间，保留路径</td>
+</tr>
+<tr>
+<td>PricePoint，一个币种的一次有效定价</td>
+<td>symbol, price, quoted_at, basis_at, quality, status, valid_until</td>
+<td>quoted_at 为真正形成价格的轮次边界，basis_at 为入选输入中最早的依据时间。quality 对应形成时的质量</td>
+</tr>
+<tr>
+<td>PriceSnapshot，一个进程的一轮公开全集</td>
+<td>snapshot_id, boot_id, seq, sampled_at, config_version, prices[]</td>
+<td>新批次替换旧批次，序号只在同一启动实例内递增。空数组有业务含义</td>
+</tr>
+<tr>
+<td>CalculationEvidence，一轮某币采用或排除的输入</td>
+<td>snapshot_id, symbol, calculation_id, 算法版本、输入摘要、时间、权重、排除原因</td>
+<td>内部诊断。沿用时指回原计算。交易采信时随业务单保存必要证据</td>
+</tr>
+<tr>
+<td>SwapReference，同批两腿和报价调整</td>
+<td>from, to, from_quote, to_quote, exchange_rate, evaluated_at, valid_until, snapshot_id</td>
+<td>纯读结果。有效期到达后需要重新查询，标识不授予成交权</td>
+</tr>
+<tr>
+<td>StreamFrame，一次交付</td>
+<td>topic, event_at, data</td>
+<td>网关封装。event_at 只代表封装时刻，晚到帧不能改变价格的业务年龄</td>
+</tr>
+</tbody></table></div>
+<h3>4.2 采集、回补和换算</h3>
+<ol>
+<li>启动先校验有效配置，订阅每个启用市场的 WS。每个交易所有自己的连接状态、退避和请求预算。Nacos 负责配置和发现，不参与每一笔取价。服务启动后，先等待所配置的每个来源完成初始同步，或达到预热期限（提案 5 秒）。完成至少一轮有合格输入的采样后才允许首次就绪。若至预热期限仍无任何可验证输入，维持未就绪并告警。已就绪后所有来源中断，采样任务继续推进失效，按规则发布空集。</li>
+<li>每个 <code>(venue, pair)</code> 只有一个状态写入者。多个网络任务将输入交给该写入者，校验后发布不可变样本。按源事件时间、同时间可比源序号判新。完全重复忽略，同一版本异价隔离并计数。序号重置要重新确认该源的会话及时间，不能仅凭新连接放行旧数据。</li>
+<li>参考 <a href="https://developers.binance.com/docs/binance-spot-api-docs/web-socket-streams">Binance 现货行情流</a>，ticker 的 <code>s/c/E</code> 映射到市场、最新价和事件时间。事件时间不保证是实际成交时刻。需要最后成交时间的用途必须另选有该证据的接口。其他交易所接入前逐家验证价格类别、时间单位、序号重置、休市与配额，不混用最新成交、买卖中间价与指数价。</li>
+<li>启动缺币、断流或超过补偿阈值才发起批量 HTTP。按源合并并发请求，限时、限频、退避，成功也走同一校验，不能写回历史窗口。若采用 <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints">现货价格查询</a> 的 <code>/api/v3/ticker/price</code>，返回的交易对和价格不足以证明行情时间。此类值只作诊断，未取得可比时间前不进入实时定价。若要求回补能恢复报价，接入验收必须提供带等价时间语义的来源。</li>
+<li>归一时先检查方向和依赖。BTC/USDT 为 50,000，USDT/USD 为 0.80，则 BTC/USD 为 40,000。反向市场取倒数，任一依赖过期或路径循环，整条输入失效。多条路径共享换算腿时记录共同依赖，不能把它们当成多份独立证明。首期试算仅放行直接 USD 市场或已评审的独立换算路径。</li>
+</ol>
+<p><strong>如何判断“新”。</strong> 保存每条路径上次参与采样的观测标识，由来源、市场、源时间及可比较的源序号构成。相同价格可以对应新的观测。只有传输时间变化的重复包不算新。若选择 ticker 事件时间，结论只限“行情源刚发布该报价”，不证明最近有人成交。若多个换算路径依赖同一 USDT/USD，P1 按依赖交集分组，每组只准一个预设代表参与计分和加权。组内优先级、权重提前配置，不能看过价格再挑代表。未能证明来源独立时不得进入严格试算。</p>
+<p><strong>建议的模块入口</strong>　<code>accept(sample) → accepted | duplicate | rejected</code>，<code>sampleAt(T, config) → PriceSnapshot</code>，<code>lookup(snapshot, symbol, use, now) → PricePoint | reason</code>。进程内共用一份模型。提供方字段在接入时换算一次，BFF 和 Stream 在对外时过滤内部证据。</p>
+<h3>4.3 每秒如何得到同一批数据</h3>
+<p>下列是供研发联调的 <strong>P1 示例配置</strong>，上线值待定。每轮固定一个不可变配置版本，采样周期 1 秒，按 Unix 整秒对齐。WS 缺失 2 秒开始补偿，样本年龄达到 3 秒退出计算。处理积压时直接跳至当前边界，记录跳过轮数，不补造中间行情。</p>
+<p><strong>一致的截点。</strong> 到边界 T 时，按本实例接收时刻截取输入。仅选择 <code>source_at ≤ T</code>、<code>received_at ≤ T</code> 且 <code>0 ≤ T − source_at &lt; 3000</code> 的最新合格样本。实现上可让每源写入者按轮次封存该轮候选，保留上一轮回看值和下一轮待处理区，调度器在有限等待后冻结候选集合。若新样本已覆盖旧样本且无法还原截点，该源本轮按缺失处理。禁止直接读取 T 之后的最新指针填补 T。时钟领先超过 250 ms 的异常样本隔离，不推进水位。微小未来时间待真实边界追上再参与。</p>
+<p><strong>价格和质量分别算。</strong> 按方向使用十进制定点或 Decimal，避免先转浮点再还原。以下阈值服务于测试和讨论，按币种配置。</p>
+<pre><code class="language-text">W = 本币全部启用的独立来源的配置权重之和，单项须为正
+S = 本轮通过时间、数值、单位与依赖检查的来源集合
+C = sum(S 内的权重) / W
+P = sum(S 内 price × weight) / sum(S 内的权重)
+D = (最高价 − 最低价) / 最低价
+A = T − 最早入选依据时间，单位 ms
+</code></pre>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>判断顺序</th>
+<th>规则及结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1. 可采纳性</td>
+<td>无有效来源不做除法。零价、非有限数、超精度、未配置币对不入选。若两家以上且 D ≥ 5%，整币本轮隔离，立即从公开结果移出，不把旧价装作正常。保留分歧证据</td>
+</tr>
+<tr>
+<td>2. 是否有新事实</td>
+<td>至少一条入选路径中有本轮新到且通过验新的源观测，才发布新价格。仅移除、改权重、网络重发或重复计算不能续期。数值相同但来源事件确实更新，可以重新定价</td>
+</tr>
+<tr>
+<td>3. 形成分数</td>
+<td><code>floor(100 × C) − 偏差扣分 − 年龄扣分</code>，下限 0。D 达到 1% 扣 20，A 达到 2000 ms 扣 10。单独立源最高 40 分。结果为 0 视为不可用。分数仅用于排序和门槛，不表示概率</td>
+</tr>
+<tr>
+<td>4. 时间和保留</td>
+<td>新价 <code>quoted_at = T</code>，<code>basis_at = min(入选依据时间)</code>，展示截止 <code>valid_until = min(quoted_at + 10000, basis_at + 10000)</code>。本轮没有新事实且无硬性隔离时，仅在截止前以 <code>last_known</code> 沿用原价、原分、原时间和原截止。过期、下架、冲突或定价口径变更时删除</td>
+</tr>
+<tr>
+<td>5. 恢复</td>
+<td>处于隔离的币种不走历史回退。P1 要求连续两轮有新样本、至少两独立源、D &lt; 1% 且质量 ≥ 70 才恢复。中间不合格重置计数。恢复前发生节点切换，敏感业务仍独立验证，不用节点本地隔离状态代替全局风控</td>
+</tr>
+</tbody></table></div>
+<p>当本轮有新输入但证据不足时，只允许以非零低分发布展示价，不能退回上一次高分替换它。单来源 D 取 0 只用于公式，质量上限仍生效。<strong>不能把单源满覆盖误读成多源互证。</strong> 只有一个已核准行情源时，可先做带提示的展示，严格用价保持关闭。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>60、20、20 三个配置权重</th>
+<th>运算过程，假设 A 小于 2 秒</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>100、100.5、99.5</td>
+<td>(6000 + 2010 + 1990) / 100 = 100，D = 1 / 99.5 ≈ 1.005%</td>
+<td>80 分</td>
+</tr>
+<tr>
+<td>第一家断流，另两家有新价且都为 0.80</td>
+<td>(16 + 16) / 40 = 0.80，原始覆盖 40%</td>
+<td>40 分，提示来源不足</td>
+</tr>
+<tr>
+<td>节点甲看到 1、0.8、0.8，节点乙看到三个 0.8</td>
+<td>单纯加权为 0.92 与 0.80，相对乙差 15%。甲的 D 为 25%</td>
+<td>P1 隔离甲的该币，乙可报 0.80。仅靠节点同步时钟无法消除差异</td>
+</tr>
+<tr>
+<td>三家全停</td>
+<td>没有新输入，不能用上次输入刷出新时间</td>
+<td>旧值转为末次报价，到期删除。整批允许为空</td>
+</tr>
+</tbody></table></div>
+<p><strong>异常隔离的范围。</strong> 同一来源、同一版本报出两个价，隔离这条来源观测，直到有经过校验的更新再参与。跨来源分歧触发整币隔离，按上表恢复。市场一致跳价不一定触发分歧阈值，另按币种记录相对前次有效报价的变化和参考锚偏离。阈值及停用权归交易与风控确认，缺少审批时不上交易路径。节点重启若不能确认旧隔离状态，先按恢复门槛预热，不能靠重启马上放行。</p>
+<h3>4.4 内存、发布与证据</h3>
+<p>单个采样任务构造整批不可变快照，一次交换当前指针，通知各订阅者。读者先固定指针再取价格，不能读取一条腿后换到下一批。发布按该进程的 <code>seq</code> 递增。订阅任务只拿最新指针，编码按同一格式和内容复用，任何连接的网络写入都不在发布锁内。发布停滞超过两轮加 500 ms 容差时实例撤掉就绪，监控与数据失效独立执行。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>状态</th>
+<th>主键或索引建议</th>
+<th>保存位置与清理</th>
+<th>谁能写</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>采样输入、当前快照</td>
+<td>来源＋市场，进程启动标识＋序号，币种索引</td>
+<td>Quote 内存，滚动替换。重启从实时输入预热</td>
+<td>每源单写者、每节点单发布者</td>
+</tr>
+<tr>
+<td>定价配置</td>
+<td>版本、有效起点、币种、来源、方向</td>
+<td>配置中心版本化发布。每轮原子装载，回滚生成新版本并保留旧记录</td>
+<td>运维发布，业务确认阈值，双人复核</td>
+</tr>
+<tr>
+<td>定价诊断</td>
+<td>calculation_id，按币种与时间检索</td>
+<td>内部受控日志。异常全记，普通采样保留比例和期限待定</td>
+<td>Quote。仅保留必要输入与排除理由</td>
+</tr>
+<tr>
+<td>交易采信记录</td>
+<td>业务单号＋取价环节＋尝试号，按请求号查重</td>
+<td>由交易服务在原有业务单与审计存储留存。成交引用的证据须随业务事实可靠保存</td>
+<td>交易服务</td>
+</tr>
+<tr>
+<td>订阅、会话、请求映射</td>
+<td>connection_id、(user_id, account_uid)、request_id</td>
+<td>Stream 实例内，断连或请求终态清除</td>
+<td>所属连接任务及分片索引</td>
+</tr>
+<tr>
+<td>历史消息与生成结果</td>
+<td>账户范围游标、消息 ID、请求 ID 和 seq</td>
+<td>通知或对话服务已有持久层按各自保留规则管理</td>
+<td>各业务服务</td>
+</tr>
+</tbody></table></div>
+<p><strong>配置怎样生效。</strong> <a href="contracts/p1.example.json">P1 示例配置</a> 只使用虚构来源 A、B、C，不含地址和凭证。加载时校验币种唯一、单位、权重为正、换算依赖无环、时间界限、来源独立性、调整比例在 [0, 1) 内。相同版本不同内容拒绝。先预加载，再到指定整秒统一切换，失败保留上一有效配置并报警。若旧版已被紧急停用或过了授权期，受影响币种必须停用，不能按旧版偷偷继续报价。配置变更本身不能为历史数据续期。切换改变计价口径时清除受影响的缓存，等待新观测。节点内报价、配置和调整规则封装成同一只读对象，一次切换。</p>
+<p><strong>首期没有新增关系表、余额更新或历史数据迁移。</strong> 失去 Quote 内存后重新采样，失去 Stream 后重订。若交易侧目前只保存最终金额，换源之前必须先补齐可审计的价格依据。每次采信至少保存两腿数值与依据时间、质量、调整版本、主体策略版本、精度、最终金额及计算引用。引用须可长期解析，否则随单复制精简输入，不能依赖临时诊断日志。交易侧表结构及迁移 SQL 待核对实际库表后另行评审。</p>
+<h2 id="s05">05　服务接口与兑换取价</h2>
+<h3>5.1 三个内部 RPC 的边界</h3>
+<p><a href="contracts/quote.proto">候选 Protobuf</a> 采用独立的评审包名。实际接入须先查现网字段号与包名，不可复用已删除的编号。内部调用按服务身份认证并做方法授权。Quote 不对公网开放。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>接口</th>
+<th>请求与结果</th>
+<th>空结果和重试</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>GetPrices({}) → PriceSnapshot</code></td>
+<td>全量，不传 symbol 列表。仅当前可展示币种，USD 为计价基准，默认不在列表中</td>
+<td>已完成采样且都失效时成功返回空数组。启动未就绪、采样任务停止时 UNAVAILABLE，不伪造空数组</td>
+</tr>
+<tr>
+<td><code>SubscribePrices({}) → stream PriceSnapshot</code></td>
+<td>服务端单向流。注册监听后读取当前值，立即给一份完整快照，随后只发更新版本</td>
+<td>首包之前错过通知也由最新指针覆盖。无新一轮超过预算，取消旧流并换节点。没有逐帧历史回放</td>
+</tr>
+<tr>
+<td><code>GetSwapQuote({from,to}) → SwapReference</code></td>
+<td>同一个不可变批次取出两侧，返回调整后参考汇率。无金额、无主体、无锁价</td>
+<td>参数不合法 INVALID_ARGUMENT，无有效报价 FAILED_PRECONDITION，传输或未就绪另行处理。业务拒绝不换节点碰运气</td>
+</tr>
+</tbody></table></div>
+<p><strong>RPC 到外部协议的映射。</strong> BFF 与 Stream 使用相同的公开投影。<code>PriceSnapshot</code> 只取 <code>sampled_at</code> 和按 symbol 排序的 <code>prices</code>。每个点只取 <code>symbol、price、quality、status、quoted_at、basis_at、valid_until</code>。内部枚举逐项映射为小写字符串。<code>SwapReference</code> 对外另取方向、净参考汇率、计算及截止时刻。币种重复、未知枚举、精度错误、时间顺序错误、缺少必需的消息体均为协议错误。拒绝整批并计数，不能把解码异常变成空批。proto3 的 repeated 缺省与空列表等价，只有在批次标识、启动标识、序号（从 1 起）、配置及截点都通过校验时才允许解释为空集。外部 JSON 始终显式输出 <code>prices: []</code>。</p>
+<p><strong>本地读取顺序。</strong> 行情展示和内部估值可以订阅后读进程内最近完整批次，先复核年龄与质量。断流或缓存不可用时，按用途在剩余预算内合并同一查询，最多一次回查。回查也走相同过滤。需要方向性参考汇率时只调用 GetSwapQuote。不要在消费端把两个 GetPrices 结果组合成净汇率。建议初始查询总预算 300 ms，超时原样返回无服务，交易调用方另有更短预算时服从调用方。</p>
+<h3>5.2 BFF 公开 HTTP 形状</h3>
+<p><a href="contracts/openapi.json">OpenAPI 3.0 契约与示例</a> 是供前后端评审的候选。路径沿用评审材料里的 v3 命名，尚待核对正式路由。本组接口仅提供匿名只读的标准市场行情，不传账户参数。对外仅接受已启用的 ASCII 大写字母和数字资产代码，不接受空白、重复参数或隐式别名。两个 GET 均禁用共享缓存续鲜，设置 <code>Cache-Control: no-store</code>。按调用来源限制请求频率与并发。</p>
+<pre><code class="language-http">GET /v3/quote/prices
+GET /v3/quote/swap?from=USDT&amp;to=USD
+</code></pre>
+<pre><code class="language-json">{
+  &quot;code&quot;: 200,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;from&quot;: &quot;USDT&quot;, &quot;to&quot;: &quot;USD&quot;, &quot;exchange_rate&quot;: &quot;0.99980000&quot;,
+    &quot;evaluated_at&quot;: 1798027200200, &quot;valid_until&quot;: 1798027203000,
+    &quot;from_quote&quot;: {
+      &quot;symbol&quot;: &quot;USDT&quot;, &quot;price&quot;: &quot;0.99995&quot;, &quot;quality&quot;: 100, &quot;status&quot;: &quot;live&quot;,
+      &quot;quoted_at&quot;: 1798027200000, &quot;basis_at&quot;: 1798027200000, &quot;valid_until&quot;: 1798027210000
+    },
+    &quot;to_quote&quot;: {
+      &quot;symbol&quot;: &quot;USD&quot;, &quot;price&quot;: &quot;1&quot;, &quot;quality&quot;: 100, &quot;status&quot;: &quot;fixed&quot;,
+      &quot;quoted_at&quot;: 1798027200000, &quot;basis_at&quot;: 1798027200000, &quot;valid_until&quot;: 1798027210000
+    }
+  }
+}
+</code></pre>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>客户端必须遵守的含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data.sampled_at / data.prices</code></td>
+<td>仅全量接口及行情推送。固定采样截点与全量列表，允许空数组，不允许把缺字段当成空</td>
+</tr>
+<tr>
+<td><code>symbol / price</code></td>
+<td>大写资产代码，单价为 USD / 资产单位。字段仅允许非负十进制文本，价格必须大于 0。不得隐式把 USDT 等同 USD</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td><code>live</code> 为产生该点时有新观测，<code>last_known</code> 为历史沿用，<code>fixed</code> 只允许作为兑换的 USD 基准腿。消费仍需校验时效。空值、未知值或不适用状态按不可用处理</td>
+</tr>
+<tr>
+<td><code>quality</code></td>
+<td>整数 0–100，0 拒用，1–69 仅可降级展示，70–100 仍要过时间及用途检查。缺字段不填 100。固定 USD 的 100 是基准约定，不算一个交易所</td>
+</tr>
+<tr>
+<td><code>quoted_at / basis_at / valid_until</code></td>
+<td>形成时间、最早依据时间和展示截止。USD 采用批次时刻和批次展示期限，只表示合成基准的有效范围。兑换顶层单独给更早的试算截止</td>
+</tr>
+<tr>
+<td><code>from / to / exchange_rate</code></td>
+<td>卖出代码、买入代码、每单位卖出币可换多少买入币。已计入公共调整，不能再次扣同一项</td>
+</tr>
+<tr>
+<td><code>evaluated_at</code></td>
+<td>本次计算参考汇率的时间，不覆盖任一腿的原始时间。客户端到期后重新查询</td>
+</tr>
+</tbody></table></div>
+<p><strong>编码约定。</strong> 候选精确字段从输入到计算使用十进制，输入最多 18 位整数和 18 位小数，越界拒绝。折算和除法用足够精度的整数比例计算，USD 点价对外与内部统一在形成时按 18 位小数四舍六入、恰好一半时取偶，去尾零。汇率使用这两条点价，最后一步向零截断到 8 位，截成 0 返回无价。最终资金金额遵循交易资产的精度规则，不能直接拿页面的显示小数进账。JSON 中大 ID 使用字符串，UTC 毫秒在支持范围内使用安全整数。普通 double 一旦发生舍入，后置大整数解析无法还原小数，参考 <a href="https://www.rfc-editor.org/rfc/rfc8259#section-6">RFC 8259 第 6 节</a> 和 <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt">BigInt 说明</a>。内部 proto 到 HTTP/WS 用显式映射，禁止直接透传包含来源、节点与策略的内部消息。</p>
+<h3>5.3 试算的确定性规则</h3>
+<ol>
+<li>输入必须为支持的、有方向的不同代码。未知、同币或未开通币对返回 9002。同币种业务捷径由原业务系统明确处理。检查配置是否存在，缺少费用规则不能默认免费。</li>
+<li>一次取快照。除固定 USD 外，每腿要求 <code>live</code>、质量 ≥ 70、至少两个独立来源、路径已批准。P1 要求报价和依据年龄都严格小于 3 秒，两条市场腿的 <code>quoted_at</code> 差不超过 1 秒。固定 USD 按同批次合成，不计独立源数和双腿时间差。异常时钟、失效批次一律拒绝。</li>
+<li><code>valid_until = min(各腿展示截止, 各市场腿 quoted_at + 3000, 各市场腿 basis_at + 3000)</code>。在这个时刻及以后返回无价。用服务端时钟判断，绝不依赖设备判断许可。</li>
+<li><code>净参考汇率 = 卖出币 USD 价 ÷ 买入币 USD 价 × (1 − 该方向调整比例)</code>。P1 例子用 0.00015，即 1.5 个基点。<code>0.99995 × 0.99985 = 0.9998000075</code>，截断后 <code>0.99980000</code>。反向重新按反向配置计算，不取净价倒数。</li>
+<li>计费层另有主体 FX 费用时，明确费用基数、顺序和合同。对照无调整、仅公共调整、仅主体费用、两者并存四组账单。若两处代表同一费用，只保留一个计算入口。调整版本和实际生效费率进入交易依据。</li>
+</ol>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>情形</th>
+<th>HTTP / code 提案</th>
+<th>页面和调用方</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>有效结果或已知全量为空</td>
+<td>200 / 200</td>
+<td>校验必填字段后采用。空集撤下该范围行情</td>
+</tr>
+<tr>
+<td>非法参数、未知资产、同币或不支持的方向</td>
+<td>400 / 9002</td>
+<td>改输入。禁止换源重算</td>
+</tr>
+<tr>
+<td>缺腿、分歧、过期、低质量或截断为零</td>
+<td>422 / 11000</td>
+<td>显示当前无法报价，保留输入，等待新样本或用户重询</td>
+</tr>
+<tr>
+<td>访问过频</td>
+<td>429 / 429</td>
+<td>按 Retry-After 退避</td>
+</tr>
+<tr>
+<td>依赖不可用或请求超时</td>
+<td>503 / 503 或 504 / 504</td>
+<td>显示连接异常。只读展示可在预算内恢复，不生成交易汇率</td>
+</tr>
+</tbody></table></div>
+<p>缺少费用配置或节点未加载已批准的定价版本，按依赖未就绪处理，返回 503。错误体例为 <code>{&quot;code&quot;:11000,&quot;message&quot;:&quot;no_valid_quote&quot;,&quot;data&quot;:null}</code>。先检查传输状态、业务码，再解码成功数据。外部不暴露内部源和异常堆栈。旧接口即使 HTTP 200 也必须识别业务拒绝。数字和 HTTP 状态映射需与统一错误码清单联审，不能按这里的草案改写旧流量。</p>
+<h3>5.4 成交怎样使用行情</h3>
+<p><strong>本次保持重新计价模式。</strong> 预览调用原业务的 <code>QuoteTokenSwap</code>，校验主体和金额后组装带费用的预计金额。提交调用 <code>TokenSwap</code>，再次取得服务端可执行的价格和主体规则，不能把匿名参考接口、缓存快照或 snapshot_id 直接当作用户授权。报价单本身不锁价。</p>
+<p>建议在交易换源前补齐以下门槛，均属业务侧改造，未纳入公开流上线。</p>
+<ul>
+<li>先按主体与业务请求号查已有结果。同键同参数重放原结果，参数摘要不同则拒绝。未知结果先查单，不能重新发起资金操作。无既有幂等能力时先建设，不凭 WebSocket 的 id 去重交易。</li>
+<li>在事务之外取价并取得可保存的来源依据。成交策略独立检查币对、偏离、敞口、额度以及用户同意的最低到账或重新确认条件。若现有界面未提供这些条件，保持当前交易路径，另行评审交易契约。</li>
+<li>事务内占住业务请求唯一性，重新核对账户、余额、价格截止与业务约束，同一最小提交单元保存业务结果、实际使用的价格依据、扣入账和可靠通知记录。竞争失败回读胜方结果。若账本独立部署，按既有预占与记账确认协议收敛，跨库不能假定同事务。</li>
+<li>交易成功后通知失败只补交通知。退款、卡授权、限额等分别确定原单价还是当时现价、时点和容差，未签核的用途不自动换源。</li>
+</ul>
+<h2 id="s06">06　多节点怎样防止价格倒退</h2>
+<p><code>SubscribePrices</code> 是每个订阅进程共享的一条活动流。Stream 有 N 个实例时通常有 N 条上游活动流，另有内部业务自己的流。每个 Quote 节点按自己的到达集合计算，发现列表可含多个节点，正常只有一条流能写同一个消费者缓存。这里的「选一条」不产生全局主节点。<a href="https://grpc.io/docs/what-is-grpc/core-concepts/">gRPC 的顺序约束</a>仅覆盖单次 RPC 内的消息。</p>
+<h3>6.1 订阅端需要保存什么</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>标记</th>
+<th>生效范围</th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>generation</td>
+<td>订阅方本地一轮切流的代次</td>
+<td>开始切换先增加代次，撤销前代写权限。所有异步回调携带它，在提交快照的临界区再核对</td>
+</tr>
+<tr>
+<td>query_id</td>
+<td>同代的一次并发补查</td>
+<td>跟新流共用 generation，仅补查需要校验 query_id。新流接管时注销</td>
+</tr>
+<tr>
+<td>boot_id + seq</td>
+<td>Quote 单进程启动周期</td>
+<td>同一进程拒收重复与倒序，允许跳号。重启或换节点不能横比 seq</td>
+</tr>
+<tr>
+<td>sampled_at</td>
+<td>相同协议、配置范围内的整批截点</td>
+<td>拒绝未来异常和落后整批。按币种排序比较原始业务字段，排除节点、序号、封装时刻和诊断 ID。同截点同内容不重复发布，异内容记录分歧，等后续批次</td>
+</tr>
+<tr>
+<td>quoted_at、basis_at 和单币指纹</td>
+<td>同一币种，跨节点保留</td>
+<td>低于已接受的形成时刻或依据下界，不能覆盖。相同形成时刻只允许同价、同依据、同截止的保守降级，绝不把历史升回实时</td>
+</tr>
+<tr>
+<td>event_at</td>
+<td>网关封装时刻</td>
+<td>只用于交付延迟分析，不参与定价或跨流排序</td>
+</tr>
+</tbody></table></div>
+<p>这里用 <strong>保守拒绝</strong> 换取不倒退，切流时可能短时少显示一个币种。新批次的不同成分会让最老依据时刻后退，即使市场价格确实变了也可能暂时隐藏该币。须观测拒绝率和持续时长，交易侧始终走同批取价。</p>
+<h3>6.2 一次完整切换</h3>
+<ol>
+<li>心跳正常但超过 <code>2 × 采样周期 + 500 ms</code> 未收到完整批次，或发现节点摘除，进入切换。单写者递增 generation，取消旧流，保留旧单币截止与水位。旧数据只能在剩余时间里显示末次值。</li>
+<li>切换期间可发一次有界 GetPrices 补查。建流和补查共享本轮 generation。补查先到可临时写入。新流首个合格批次与缓存同截点同内容时也要完成交接。在同一临界区提交新流并注销 query_id，晚到的补查在写入前必须复核两个标识。网络失败只标明断流，不把本地数据改成空集。新流须通过配置兼容、来源、批次时间与结构校验，首帧强制完整。</li>
+<li>同一临界区验证代次、顺序与时间，按币种过滤。明确的全量缺项立即删除，合法 <code>prices=[]</code> 清空展示。单币回退或同时间异价时隔离该币，其他合格币正常替换。删除也保留水位和删除截点，重新出现时要有晚于删除截点的新定价。水位随支持币种有界保存，配置下架至少保留至旧帧最迟失效。</li>
+<li>同步推进当前批次并一次发布。禁止把旧批次某一腿和新批次另一腿组成兑换价。切换后的第一个全量结果也受这些条件约束。配置不兼容期间继续失效计时，告警并重新发现。</li>
+<li>客户端重连也有自己的连接代次与单币水位。WS 首帧成功后取消旧 HTTP 首屏结果写入权。冷启动没有本地水位时，只承诺时间和质量约束，无法保证从未见过的历史顺序。</li>
+</ol>
+<p><strong>断流时谁改状态。</strong> 网关保留原始批次做分歧比较，断流时不重发同截点的改写帧。若写出前发现任一行已经超期，就丢弃整条待发帧，等下一份已过滤的完整批次。页面在断连或超过 2.5 秒没有更新时自行降级为末次报价，逐币定时到期清除。降级和移除只改展示，不改原始快照。相同截点的重发也不能把末次报价恢复成实时。</p>
+<p><strong>验收反例。</strong> 已接受 A 的 12:00:12 价格，B 在 12:00:14 发来 12:00:08 的同币旧价，不能写回。随后 A 在途回调带着 12:00:15 的价格抵达，代次不符仍拒绝。B 在 12:00:16 收到真正的新样本，才恢复显示。并行采样可以用于监控差异，不能在两条活跃流间不断选取对自己更有利的价格。</p>
+<h2 id="s07">07　流式网关怎样把行情送到设备</h2>
+<figure><a href="figures/04-sequence.png" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjEwMTYiIHZpZXdCb3g9IjAgMCAxMjAwIDEwMTYiIGZvbnQtZmFtaWx5PSJQaW5nRmFuZyBTQywgTm90byBTYW5zIENKSyBTQywgc2Fucy1zZXJpZiI+PHRpdGxlPuS4iua4uOaWrea6kO+8jOWxj+W5leS4iueahOS7t+agvOi/mOiDveeVmeWkmuS5hTwvdGl0bGU+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEyMDAiIGhlaWdodD0iMTAxNiIgcng9IjAiIGZpbGw9IiNmYmZjZmUiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMTAiIGhlaWdodD0iMTEwIiByeD0iMCIgZmlsbD0iIzAwNmY2NyIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEuNCIvPjx0ZXh0IHg9IjQyIiB5PSI0OSIgZm9udC1zaXplPSIzMiIgZm9udC13ZWlnaHQ9IjY1MCIgZmlsbD0iIzE0MmQ0NyIgdGV4dC1hbmNob3I9InN0YXJ0Ij7kuIrmuLjmlq3mupDvvIzlsY/luZXkuIrnmoTku7fmoLzov5jog73nlZnlpJrkuYU8L3RleHQ+PHRleHQgeD0iNDIiIHk9Ijg1IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjNDM1ZTc2IiB0ZXh0LWFuY2hvcj0ic3RhcnQiPlQg5pyA5ZCO5LiA5qyh5L6b5Lu35ZCO5pat5rqQ77yM6YeH5qC35ZKM6K6+5aSH6L+e5o6l5L+d5oyB6L+Q6KGM44CC5LuF5YiX5Ye65pyJ5Y+Y5YyW55qE5pe25Yi744CCPC90ZXh0PjxyZWN0IHg9Ijk0OSIgeT0iMjQiIHdpZHRoPSIyMTciIGhlaWdodD0iNTUiIHJ4PSIxMCIgZmlsbD0iIzE0MmQ0NyIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEuNCIvPjx0ZXh0IHg9IjEwNTgiIHk9IjYwIiBmb250LXNpemU9IjIxIiBmb250LXdlaWdodD0iNjUwIiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MDQgICAvICAg5Y2P5L2c5pe25bqPPC90ZXh0Pjxwb2x5bGluZSBwb2ludHM9IjM0LDExMSAxMTY2LDExMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDhlM2VjIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz48cmVjdCB4PSI4OCIgeT0iMTQwIiB3aWR0aD0iMjI0IiBoZWlnaHQ9IjY0IiByeD0iMTMiIGZpbGw9IiNlZWYzZjciIHN0cm9rZT0iIzE0MmQ0NyIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48dGV4dCB4PSIyMDAiIHk9IjE4MCIgZm9udC1zaXplPSIyNCIgZm9udC13ZWlnaHQ9IjY1MCIgZmlsbD0iIzE0MmQ0NyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5a6i5oi356uvPC90ZXh0Pjxwb2x5bGluZSBwb2ludHM9IjIwMCwyMDQgMjAwLDkwMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTJhOGJkIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWRhc2hhcnJheT0iNiA2Ii8+PHJlY3QgeD0iNTE0IiB5PSIxNDAiIHdpZHRoPSIyMjQiIGhlaWdodD0iNjQiIHJ4PSIxMyIgZmlsbD0iI2UzZjVmMCIgc3Ryb2tlPSIjMDA2ZjY3IiBzdHJva2Utd2lkdGg9IjEuNCIvPjx0ZXh0IHg9IjYyNiIgeT0iMTgwIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNjUwIiBmaWxsPSIjMDA2ZjY3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5TdHJlYW08L3RleHQ+PHBvbHlsaW5lIHBvaW50cz0iNjI2LDIwNCA2MjYsOTAyIiBmaWxsPSJub25lIiBzdHJva2U9IiM5MmE4YmQiIHN0cm9rZS13aWR0aD0iMi42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSI2IDYiLz48cmVjdCB4PSI5NDAiIHk9IjE0MCIgd2lkdGg9IjIyNCIgaGVpZ2h0PSI2NCIgcng9IjEzIiBmaWxsPSIjZTlmMWZmIiBzdHJva2U9IiMyMjU5YTEiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHRleHQgeD0iMTA1MiIgeT0iMTgwIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNjUwIiBmaWxsPSIjMjI1OWExIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5RdW90ZTwvdGV4dD48cG9seWxpbmUgcG9pbnRzPSIxMDUyLDIwNCAxMDUyLDkwMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTJhOGJkIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWRhc2hhcnJheT0iNiA2Ii8+PHBvbHlsaW5lIHBvaW50cz0iNjI2LDI0OCAyMDAsMjQ4IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDZmNjciIHN0cm9rZS13aWR0aD0iMi42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIwMCwyNDgpIHJvdGF0ZSgxODApIiBmaWxsPSIjMDA2ZjY3IiBkPSJNMCAwTC0xMiAtNkwtMTIgNloiLz48dGV4dCB4PSI0MTMiIHk9IjIzNiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjY1MCIgZmlsbD0iIzAwNmY2NyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Y29ubmVjdGVkICAgwrcgICDov57mjqXlt7LlsLHnu6o8L3RleHQ+PHBvbHlsaW5lIHBvaW50cz0iMjAwLDMwMCA2MjYsMzAwIiBmaWxsPSJub25lIiBzdHJva2U9IiM0OTY1ODAiIHN0cm9rZS13aWR0aD0iMi42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYyNiwzMDApIHJvdGF0ZSgwKSIgZmlsbD0iIzQ5NjU4MCIgZD0iTTAgMEwtMTIgLTZMLTEyIDZaIi8+PHRleHQgeD0iNDEzIiB5PSIyODgiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI2NTAiIGZpbGw9IiM0OTY1ODAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPnN1YnNjcmliZSAgIMK3ICAgcHJpY2U8L3RleHQ+PHBvbHlsaW5lIHBvaW50cz0iMTA1MiwzMDAgNjI2LDMwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjI1OWExIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MjYsMzAwKSByb3RhdGUoMTgwKSIgZmlsbD0iIzIyNTlhMSIgZD0iTTAgMEwtMTIgLTZMLTEyIDZaIi8+PHRleHQgeD0iODM5IiB5PSIyODgiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI2NTAiIGZpbGw9IiMyMjU5YTEiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuWFseS6q+a1geW3suacieS4gOS7veWujOaVtOW/q+eFpzwvdGV4dD48cG9seWxpbmUgcG9pbnRzPSI2MjYsMzU1IDIwMCwzNTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwNmY2NyIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjAwLDM1NSkgcm90YXRlKDE4MCkiIGZpbGw9IiMwMDZmNjciIGQ9Ik0wIDBMLTEyIC02TC0xMiA2WiIvPjx0ZXh0IHg9IjQxMyIgeT0iMzQzIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNjUwIiBmaWxsPSIjMDA2ZjY3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4yMDAgICDCtyAgIOiuoumYheeUn+aViDwvdGV4dD48cG9seWxpbmUgcG9pbnRzPSI2MjYsNDE2IDIwMCw0MTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwNmY2NyIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjAwLDQxNikgcm90YXRlKDE4MCkiIGZpbGw9IiMwMDZmNjciIGQ9Ik0wIDBMLTEyIC02TC0xMiA2WiIvPjx0ZXh0IHg9IjQxMyIgeT0iNDA0IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNjUwIiBmaWxsPSIjMDA2ZjY3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5saXZlICAgwrcgICAwLjk5OTk1IFVTRDwvdGV4dD48cmVjdCB4PSIyNCIgeT0iMzkwIiB3aWR0aD0iMTM0IiBoZWlnaHQ9IjQyIiByeD0iOSIgZmlsbD0iI2UzZjVmMCIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEuNCIvPjx0ZXh0IHg9IjkxIiB5PSI0MTgiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI2NTAiIGZpbGw9IiMwMDZmNjciIHRleHQtYW5jaG9yPSJtaWRkbGUiPlQ8L3RleHQ+PHBvbHlsaW5lIHBvaW50cz0iMTA1Miw0ODQgNjI2LDQ4NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWI1MjA5IiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MjYsNDg0KSByb3RhdGUoMTgwKSIgZmlsbD0iIzliNTIwOSIgZD0iTTAgMEwtMTIgLTZMLTEyIDZaIi8+PHRleHQgeD0iODM5IiB5PSI0NzIiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI2NTAiIGZpbGw9IiM5YjUyMDkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuaXoOaWsOingua1i++8jOS/neeVmeWOn+aKpeS7t+aXtumXtDwvdGV4dD48cG9seWxpbmUgcG9pbnRzPSI2MjYsNTI3IDIwMCw1MjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzliNTIwOSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjAwLDUyNykgcm90YXRlKDE4MCkiIGZpbGw9IiM5YjUyMDkiIGQ9Ik0wIDBMLTEyIC02TC0xMiA2WiIvPjx0ZXh0IHg9IjQxMyIgeT0iNTE1IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNjUwIiBmaWxsPSIjOWI1MjA5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5sYXN0X2tub3duICAgwrcgICDmnKvmrKHmiqXku7c8L3RleHQ+PHJlY3QgeD0iMjQiIHk9IjUwMSIgd2lkdGg9IjEzNCIgaGVpZ2h0PSI0MiIgcng9IjkiIGZpbGw9IiNmZmYyZGIiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48dGV4dCB4PSI5MSIgeT0iNTI5IiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNjUwIiBmaWxsPSIjOWI1MjA5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5UICsgMSDnp5I8L3RleHQ+PHBvbHlsaW5lIHBvaW50cz0iMTA1Miw1OTMgNjI2LDU5MyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWI1MjA5IiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MjYsNTkzKSByb3RhdGUoMTgwKSIgZmlsbD0iIzliNTIwOSIgZD0iTTAgMEwtMTIgLTZMLTEyIDZaIi8+PHRleHQgeD0iODM5IiB5PSI1ODEiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI2NTAiIGZpbGw9IiM5YjUyMDkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuWFqOmHj+epuumbhiAgIMK3ICAg5bGV56S65pyf6ZmQ5bey5YiwPC90ZXh0Pjxwb2x5bGluZSBwb2ludHM9IjYyNiw2MzUgMjAwLDYzNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWI1MjA5IiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMDAsNjM1KSByb3RhdGUoMTgwKSIgZmlsbD0iIzliNTIwOSIgZD0iTTAgMEwtMTIgLTZMLTEyIDZaIi8+PHRleHQgeD0iNDEzIiB5PSI2MjMiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI2NTAiIGZpbGw9IiM5YjUyMDkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPnByaWNlcyA9IFtdICAgwrcgICDmkqTkuIvooYzmg4U8L3RleHQ+PHJlY3QgeD0iMjQiIHk9IjYwOSIgd2lkdGg9IjEzNCIgaGVpZ2h0PSI0MiIgcng9IjkiIGZpbGw9IiNmZmYyZGIiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48dGV4dCB4PSI5MSIgeT0iNjM3IiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNjUwIiBmaWxsPSIjOWI1MjA5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5UICsgMTAg56eSPC90ZXh0Pjxwb2x5bGluZSBwb2ludHM9IjEwNTIsNzA2IDYyNiw3MDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzIyNTlhMSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjI2LDcwNikgcm90YXRlKDE4MCkiIGZpbGw9IiMyMjU5YTEiIGQ9Ik0wIDBMLTEyIC02TC0xMiA2WiIvPjx0ZXh0IHg9IjgzOSIgeT0iNjk0IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNjUwIiBmaWxsPSIjMjI1OWExIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7mlrDkuovku7bliLDovr7vvIzmlbDlgLzmnKrlj5g8L3RleHQ+PHBvbHlsaW5lIHBvaW50cz0iNjI2LDc1MCAyMDAsNzUwIiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDZmNjciIHN0cm9rZS13aWR0aD0iMi42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIwMCw3NTApIHJvdGF0ZSgxODApIiBmaWxsPSIjMDA2ZjY3IiBkPSJNMCAwTC0xMiAtNkwtMTIgNloiLz48dGV4dCB4PSI0MTMiIHk9IjczOCIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjY1MCIgZmlsbD0iIzAwNmY2NyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+bGl2ZSAgIMK3ICAg5paw5b2i5oiQ55qEIDAuOTk5OTU8L3RleHQ+PHJlY3QgeD0iMjQiIHk9IjcyNCIgd2lkdGg9IjEzNCIgaGVpZ2h0PSI0MiIgcng9IjkiIGZpbGw9IiNlM2Y1ZjAiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48dGV4dCB4PSI5MSIgeT0iNzUyIiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNjUwIiBmaWxsPSIjMDA2ZjY3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5UICsgMTIg56eSPC90ZXh0Pjxwb2x5bGluZSBwb2ludHM9IjIwMCw4MjMgNjI2LDgyMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDk2NTgwIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MjYsODIzKSByb3RhdGUoMCkiIGZpbGw9IiM0OTY1ODAiIGQ9Ik0wIDBMLTEyIC02TC0xMiA2WiIvPjx0ZXh0IHg9IjQxMyIgeT0iODExIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNjUwIiBmaWxsPSIjNDk2NTgwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj51bnN1YnNjcmliZSAgIMK3ICAgcHJpY2U8L3RleHQ+PHBvbHlsaW5lIHBvaW50cz0iNjI2LDg3NyAyMDAsODc3IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDZmNjciIHN0cm9rZS13aWR0aD0iMi42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIwMCw4NzcpIHJvdGF0ZSgxODApIiBmaWxsPSIjMDA2ZjY3IiBkPSJNMCAwTC0xMiAtNkwtMTIgNloiLz48dGV4dCB4PSI0MTMiIHk9Ijg2NSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjY1MCIgZmlsbD0iIzAwNmY2NyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MjAwICAgwrcgICDml6forqLpmIXkuI3og73lho3lhpk8L3RleHQ+PHRleHQgeD0iODQzIiB5PSI4NTEiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiM0MzVlNzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuWFseS6q+a1geWPr+e7p+e7reacjeWKoeWFtuS7lui/nuaOpTwvdGV4dD48cmVjdCB4PSIzMiIgeT0iOTQyIiB3aWR0aD0iMTEzNiIgaGVpZ2h0PSI1MiIgcng9IjExIiBmaWxsPSIjMTQyZDQ3IiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHRleHQgeD0iNjAwIiB5PSI5NzYiIGZvbnQtc2l6ZT0iMjEiIGZvbnQtd2VpZ2h0PSI2NTAiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7oi6Xov57lv6vnhafkuZ/mlLbkuI3liLDvvIzorr7lpIfku43pobvmjInljp/miKrmraLlrprml7bmkqTkuIvjgILooYzmg4Xmtojmga/liLDovr7ml7bpl7TkuI3og73lu7bplb/ku7fmoLzlr7/lkb3jgII8L3RleHQ+PC9zdmc+Cg==" alt="图 04　从订阅应答到旧价失效、同价恢复和退订"></a><figcaption>图 04　从订阅应答到旧价失效、同价恢复和退订　·　点图查看 PNG</figcaption></figure>
+<h3>7.1 接入与指令</h3>
+<p><strong>P1 候选入口</strong>　<code>WSS /v3/stream</code>，子协议 <code>market.v1</code>，UTF-8 JSON 文本帧。客户端先等 <code>connected</code>，再按页面需要订阅。原型中 price 与 prices 写法不一致，新版只使用 <code>price</code>。若抓包证实旧端已用 <code>prices</code>，只在原协议适配，不能在同一连接同时广播两种别名。未经版本协商不向旧端发送新帧。</p>
+<p><a href="contracts/stream.jsonl">可直接回放的 JSONL</a> 每行一条独立消息。以下省略冷启动时可能发生的等待。</p>
+<pre><code class="language-jsonl">{&quot;op&quot;:&quot;connected&quot;,&quot;code&quot;:200,&quot;data&quot;:{&quot;connection_id&quot;:&quot;c7&quot;,&quot;server_at&quot;:1798027200000,&quot;heartbeat_ms&quot;:20000}}
+{&quot;id&quot;:&quot;s1&quot;,&quot;op&quot;:&quot;subscribe&quot;,&quot;topics&quot;:[&quot;price&quot;]}
+{&quot;id&quot;:&quot;s1&quot;,&quot;op&quot;:&quot;subscribe&quot;,&quot;code&quot;:200,&quot;data&quot;:{&quot;topics&quot;:[&quot;price&quot;]}}
+{&quot;op&quot;:&quot;push&quot;,&quot;topic&quot;:&quot;price&quot;,&quot;event_at&quot;:1798027200200,&quot;data&quot;:{&quot;sampled_at&quot;:1798027200000,&quot;prices&quot;:[{&quot;symbol&quot;:&quot;USDT&quot;,&quot;price&quot;:&quot;0.99995&quot;,&quot;quality&quot;:100,&quot;status&quot;:&quot;live&quot;,&quot;quoted_at&quot;:1798027200000,&quot;basis_at&quot;:1798027200000,&quot;valid_until&quot;:1798027210000}]}}
+{&quot;id&quot;:&quot;u1&quot;,&quot;op&quot;:&quot;unsubscribe&quot;,&quot;topics&quot;:[&quot;price&quot;]}
+{&quot;id&quot;:&quot;u1&quot;,&quot;op&quot;:&quot;unsubscribe&quot;,&quot;code&quot;:200,&quot;data&quot;:{&quot;topics&quot;:[&quot;price&quot;]}}
+</code></pre>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>项</th>
+<th>编码和效果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id</code></td>
+<td>可选非空字符串，最长 64 字节。请求响应原样回显，缺省则不回。不得用它做身份或资金幂等。连接内不复用尚未完成的 id</td>
+</tr>
+<tr>
+<td><code>op</code></td>
+<td>客户端首期仅 subscribe、unsubscribe。服务端 connected 表示升级后就绪，回显同名 op 表示命令响应，push 表示主题数据。后期新增指令另行协商。未知、空值或缺失返回参数错误</td>
+</tr>
+<tr>
+<td><code>topics</code></td>
+<td>非空列表，先去重再校验，最多 8 个，整组成功或整组不生效。已订再订成功但不新增发送者。取消已知但未订的主题成功。未知或未上线主题返回 404</td>
+</tr>
+<tr>
+<td><code>code</code></td>
+<td>命令成功 200，格式错误 400，未认证 401，权限不足 403，未知主题 404，状态冲突 409，限频 429，依赖不可用 503。错误回原 op、可解析的 id 和稳定 message。无法解析 op 时固定回 <code>op=error</code>。不认识的结果一律按失败处理</td>
+</tr>
+<tr>
+<td><code>topic / data</code></td>
+<td>push 必带单个 topic。行情 data 与公开批查完全同形。未知主题不落缓存，结构错误不应用并触发有界重同步。确认帧无推送数据，推送帧无命令 id</td>
+</tr>
+</tbody></table></div>
+<p><strong>两种失败只回一个结果。</strong> 收到 <code>{&quot;id&quot;:&quot;s2&quot;,&quot;op&quot;:&quot;subscribe&quot;,&quot;topics&quot;:[&quot;price&quot;,&quot;unknown&quot;]}</code>，返回 <code>{&quot;id&quot;:&quot;s2&quot;,&quot;op&quot;:&quot;subscribe&quot;,&quot;code&quot;:404,&quot;message&quot;:&quot;unknown_topic&quot;}</code>，不改变已有订阅。若请求只含合法主题，但 Quote 仍在预热，返回 <code>{&quot;id&quot;:&quot;s3&quot;,&quot;op&quot;:&quot;subscribe&quot;,&quot;code&quot;:503,&quot;message&quot;:&quot;feed_not_ready&quot;}</code>（此例请求号为 s3）。失败帧不含快照。对未协商的私有主题，首期与未知主题同样返回 404。</p>
+<p><strong>第一帧不能丢。</strong> 对重复订阅已激活主题直接确认，不重放旧帧。首订先建立临时观察句柄，在提交订阅前核对上游就绪代次、当前快照和应答队列容量。若检查期间失去就绪，撤销句柄，只回 503。通过检查后由连接任务登记订阅版本并排入 200。写完 ACK 才重新读取最新快照，按版本消重和投递。健康批次即使为空也要推空数组。若提交后、首帧前上游失效，保留订阅等待恢复，超过首帧硬超时（P1 暂定 5 秒）则按 1013 关闭并退避重连。此时禁止对同一命令再回 503 或用旧批次伪造新轮次。</p>
+<p><strong>退订的完成点。</strong> 每个主题持有订阅代次。取消时使旧代次失效，清掉待发引用，写出成功应答。已进入套接字的旧帧不能追回，协议保证最后一条旧帧只能在退订 ACK 之前出现。所有入队和真正写出前都核对代次，重复订阅仍用一个发送路径。</p>
+<h3>7.2 连接、分槽和慢消费者</h3>
+<ul>
+<li><strong>连接管理器</strong>在升级前做 Origin 精确白名单、IP 与节点配额、接入速率检查。仅信任入口代理设置的客户端地址。非浏览器缺失 Origin 的来源走单独接入策略，Origin 不能代替身份。HTTP 阶段用 403、429、503 拒绝。只提供 TLS 入口，默认不启用消息压缩。安全检查参考 <a href="https://cheatsheetseries.owasp.org/cheatsheets/WebSocket_Security_Cheat_Sheet.html">OWASP WebSocket 指南</a>。</li>
+<li><strong>一连接一个 Tokio 所有者任务</strong>，持有 Socket、当前身份、订阅集、未决心跳和待写引用。共享索引只保留轻量句柄，不把锁带进 await。连接 ID 由启动标识和本地递增号组成，初始槽 <code>local_no % slots</code>，令牌与心跳信号独立于行情数据。有界写超时后销毁连接，不能在写了一半的帧后再继续复用。</li>
+<li><strong>分片和重平衡</strong>把心跳调度槽、连接登记表和账户反向索引分开。先监控槽最大值与均值之比。若确有持续倾斜，优先让新连接进入较轻的槽。迁移已建立连接时保存实际 slot 和版本，短锁更新映射，旧调度版本失效。按固定锁顺序更新，清理按新位置执行。没有压测依据不做全表停顿式重排。</li>
+<li><strong>停止</strong>先置不可接新连接，取消发现和新订阅，已连设备分批发送 1001。连接退出时只释放一次配额、订阅、路由、任务与请求，最后一个连接通知停机管理器。给出排空上限，超时强制取消，设备按断线恢复。</li>
+</ul>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>数据类</th>
+<th>路由与容器</th>
+<th>写不动时</th>
+<th>恢复语义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>price，首期</td>
+<td>每实例、协议版本、相同可见集合复用一份已编码 JSON，<code>watch</code> 保存最新值，连接仅持引用</td>
+<td>中间轮次可合并。发送前再检查截止，含到期行则丢弃待发帧。实际写阻塞超过 5 秒断开</td>
+<td>重新订阅最新全集，不补历史</td>
+</tr>
+<tr>
+<td>控制响应</td>
+<td>每连接独立有界 FIFO，命令串行</td>
+<td>不静默丢 ACK。满或写超时按过载关闭，新连接重建状态</td>
+<td>旧连接结果不能控制新连接</td>
+</tr>
+<tr>
+<td>account，后续</td>
+<td>用户加账户路由，有界消息与字节双限制</td>
+<td>满即标记落后，停止私人发送，尝试 1013 关闭</td>
+<td>异步通知只作提示，业务接口补拉</td>
+</tr>
+<tr>
+<td>assistant，后续</td>
+<td>服务端 request_id 定位原连接，每请求独立预算</td>
+<td>仅合并相邻文本，仍超限取消该请求并报错</td>
+<td>按 request_id、序列与终态查询</td>
+</tr>
+</tbody></table></div>
+<p><a href="https://docs.rs/tokio/latest/tokio/sync/watch/index.html">Tokio watch</a> 适合只保留最新值的场景。行情必须全量才能跳帧。若改成增量，先增加基线、连续序号、缺口检测和重拉，不能沿用本文的覆盖规则。<a href="https://grpc.io/docs/guides/flow-control/">gRPC 流控</a>限制传输压力，但每条设备连接仍需独立预算。</p>
+<h3>7.3 心跳、关闭和重连</h3>
+<p>建议 64 个心跳槽、每连接 20 秒一次，每 312.5 ms 唤醒一个槽。只有实际写出原生 Ping 后才记录待匹配载荷和时间。匹配最近一次 Ping 的 Pong 才清零，旧 Pong 与主动 Pong 不清零。到下一检查时仍未匹配才累计一次，合并掉的调度轮次不追罚。连续 3 次漏回关闭，另用独立写超时兜住无法发出 Ping 的连接。客户端使用协议栈，毋须自己定时发送 JSON 心跳。参见 <a href="https://www.rfc-editor.org/rfc/rfc6455#section-5.5">RFC 6455 第 5.5 节</a>。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>关闭信号</th>
+<th>触发</th>
+<th>客户端处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1000、1001</td>
+<td>正常退出、节点排空</td>
+<td>主动退出不重试。排空按需重新发现</td>
+</tr>
+<tr>
+<td>1009</td>
+<td>消息过大</td>
+<td>修正请求，停止原样重放</td>
+</tr>
+<tr>
+<td>1013</td>
+<td>过载、账户积压或慢写，能写关闭帧时才发送</td>
+<td>退避重连，私人业务按游标补拉</td>
+</tr>
+<tr>
+<td>4401</td>
+<td>凭证到期、失效</td>
+<td>清空私人状态，重新取令牌后认证</td>
+</tr>
+<tr>
+<td>4408</td>
+<td>连续漏回</td>
+<td>检查网络，退避重连</td>
+</tr>
+<tr>
+<td>4429</td>
+<td>控制指令持续超频</td>
+<td>冷却后恢复，降低指令频率</td>
+</tr>
+<tr>
+<td>无关闭帧、未知异常</td>
+<td>网络中断、进程退出等</td>
+<td>同样重建身份和订阅，不能因没收到 1013 就跳过补拉</td>
+</tr>
+</tbody></table></div>
+<p>4401、4408、4429 是本文应用约定，通用关闭码参考 <a href="https://www.iana.org/assignments/websocket/websocket.xhtml">IANA 注册表</a>。客户端按 <code>random(0, min(30s, 0.5s × 2^n))</code> 全抖动退避，连接稳定 60 秒后重置。限制每设备单个重连任务。前后台切换、休眠唤醒、时钟突变后重新校时和检查有效性。展示侧使用服务端时间加单调计时器，按网络不确定度提前失效。重复收到同一观测时不得把截止向后移。无法判定时间可信度就先显示不可用并重查。</p>
+<h2 id="s08">08　后续私人流的权限与恢复</h2>
+<p>这一章是扩展契约。首期不注册下列命令和主题，没有通过能力协商时一律返回未开放。先发布用户中心及历史补拉能力，再允许网关接入。</p>
+<h3>8.1 身份和账户是两个状态</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>输入与前置状态</th>
+<th>成功后的单连接状态</th>
+<th>失败处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>建连</td>
+<td>通过准入</td>
+<td>anonymous，可订 price</td>
+<td>HTTP 拒绝，不占长期配额</td>
+</tr>
+<tr>
+<td>auth 首次绑定</td>
+<td>用户中心签发面向 stream 的 JWT，附目标 account_uid</td>
+<td>验证用户、会话、账户关系后进入 bound(user,account,generation)</td>
+<td>验证失败不写路由，依赖故障拒绝私人订阅</td>
+</tr>
+<tr>
+<td>auth 续期</td>
+<td>同一用户、同一账户、同一会话且 exp 更晚的新凭证</td>
+<td>替换凭证，保留订阅，重设提醒</td>
+<td>不允许借续期切换身份。原授权失效立即停发</td>
+</tr>
+<tr>
+<td>switch_account</td>
+<td>已绑定，目标账户通过用户中心授权</td>
+<td>成功回执带新账户与新代次，旧私有订阅清空，公开 price 不变</td>
+<td>拒绝后原绑定仅在仍有效时保留，不抢先切 UI</td>
+</tr>
+<tr>
+<td>撤权、到期、退出</td>
+<td>到期计时器、撤权事件、主动关闭</td>
+<td>释放全部私人引用并关闭。需要公开行情再匿名重连</td>
+<td>不依赖客户端主动退出，不在过期连接保留订阅</td>
+</tr>
+</tbody></table></div>
+<p>凭证建议通过既有登录态换取，暂定 1 小时。用户中心负责签发和提供成员关系校验，网关在剩余不超过 300 秒时每枚令牌提醒一次 <code>auth_renewal</code>。续期复用 auth。网关校验算法白名单、签名、签发者、目标受众、时间和会话，用户标识来自验证结果。目标 account_uid 是请求参数，须查权威成员关系。预留撤权通知和短授权租期，超过租期又无法重新验证时停发。敏感权限需更严的即时验证。到期在定时、命令和发送三处检查。不把凭证放 URL，不记录原文。参考 <a href="https://www.rfc-editor.org/rfc/rfc8725#section-3">RFC 8725 第 3 节</a>。</p>
+<p><strong>续期与撤权竞态。</strong> 绑定代次与凭证版本分开。续期成功只更新凭证版本、exp、提醒标志和定时器，保留绑定代次与原订阅。旧定时器触发先核对凭证版本。异步校验返回时由连接任务复核连接、会话、绑定代次、凭证版本、旧凭证有效期和撤权状态。已过期或已撤权的身份不能被迟到响应恢复。</p>
+<p><strong>切户竞态。</strong> A 切 B 时先验证 B。验证结果必须仍匹配发起时的连接与身份代次。连接任务暂停私人写，废弃 A 的代次、反向索引及队列，取消其生成请求，再建立 B 绑定，发送应答。B 的新订阅在回执后建立。入队与写前均核对 <code>connection_id + user_id + account_uid + generation</code>。若中途失败且旧状态已拆除，关闭重连，不拼半份身份。设备只在应答后切换 UI 并隔离旧账户缓存。两台设备分别绑定各自账户，切换其中一台不影响另一台。</p>
+<h3>8.2 账户提示怎样避免跨实例漏收</h3>
+<p>业务服务先持久化可按用户和账户查询的消息，同一事务记录待发事件，再经可靠投递进入 Kafka。事件只含 <code>event_id、user_id、account_uid、cursor、kind、occurred_at</code> 等最小字段。网关收到后只向本机当前匹配且已订阅的连接发提示。交易结果、余额和已读状态仍由业务接口返回。</p>
+<ul>
+<li>小规模试点按每个活跃 Stream 实例独立消费组广播，每实例都读一份，再按本机路由过滤。共享一个组只会把一个分区分配到组内某个消费者，目标连接可能在另一台，见 <a href="https://kafka.apache.org/41/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html">Kafka 消费组说明</a>。大规模时根据事件量与副本数评估定向转发。</li>
+<li>仅接新事件须处理已有 offset，不能只配 latest。每次网关实例启动使用隔离的消费身份，整个实例共用，避免按设备创建消费组，分配完成并建立读取边界后才开放订阅。重平衡、消费中断、进程重启均要求客户端重新同步。提交 offset 只代表网关处理了提示，不代表客户已收到。</li>
+<li>恢复时客户端先认证并订阅，缓存实时提示，再按 <code>(user, account)</code> 的本地持久游标拉取至服务端返回的本次高水位。以 event_id 去重，按持久接口顺序落地后推进游标，继续处理缓冲提示。不能因为收到较新的推送就越过旧缺口。游标过期时拉全量再续。连接正常也在前台恢复和定时对齐时查最新游标，覆盖最后一条提示丢失而无后续事件的情形。</li>
+</ul>
+<p>例如本地已保存到游标 41，先收到提示 44，设备向通知服务请求 <code>ListMessages(account_uid, after=41, limit=50)</code>。服务端鉴权并固定本次读取上界 44，返回 42、43、44 和续页信息。持久化后再把本地游标推进到 44，丢弃缓冲里重复的 44。若 45 在此期间到达，继续向权威接口读下一页。数字仅用于解释顺序，真实游标可以不连续，客户端不能自行加一猜下一条。网关重平衡导致覆盖无法保证时，发出重同步要求，发不出就关闭有关连接。</p>
+<h3>8.3 对话（Finny）是有序分段，不适用最新值覆盖</h3>
+<p>服务端生成 <code>request_id</code>，记录所属用户、账户、原连接代次与上游流，双向 gRPC 交互。每段用 <code>seq_start、seq_end、kind、payload</code> 表示序列范围，kind 建议取 text、done、error、cancelled。只合并连续文本，不能跨过控制事件。每个请求串行产生一个终态，取消与完成竞争由对话服务决定，网关不自行宣告完成。遇到缺段、重复、尾段超时或连接中断，客户端凭请求号和最后连续序号向对话服务查历史与终态，服务端再次检查归属。后端若仅在节点内存保留会话，必须先解决亲和与恢复，才能承诺跨节点续接。</p>
+<p><strong>后续协议草案</strong>　下表用于约束 S5、S6 的接入，不属于首期 <code>market.v1</code>。新命令先协商版本，客户端只在授权成功后开启对应入口。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>方向</th>
+<th>字段与示例</th>
+<th>重试与恢复</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>设备 → 网关</td>
+<td><code>auth(id, credential, account_uid)</code>、<code>switch_account(id, account_uid)</code></td>
+<td>成功返回绑定账户、绑定代次与失效时刻。无成功回执不能假设已切换</td>
+</tr>
+<tr>
+<td>网关 → 设备</td>
+<td><code>push(account, event_id, cursor, kind, account_uid)</code></td>
+<td>只给当前账户已订连接，消息正文走授权查询</td>
+</tr>
+<tr>
+<td>设备 → 网关 → 对话服务</td>
+<td><code>start(id, client_request_id, input)</code>，成功返回 request_id</td>
+<td>client_request_id 由设备在发送前生成。对话服务按用户、账户和此键去重，首个回执丢失沿用原键找回请求</td>
+</tr>
+<tr>
+<td>对话服务 → 网关 → 设备</td>
+<td><code>push(assistant, request_id, seq_start, seq_end, kind, payload)</code></td>
+<td>已连续收到 1–4，收到 7 时从 4 之后回查。遇到部分重叠的合并段也回查，避免重复拼接</td>
+</tr>
+<tr>
+<td>设备 → 网关 → 对话服务</td>
+<td><code>cancel(id, request_id)</code>、<code>GetResult(request_id, after_seq)</code></td>
+<td>取消已受理仍须等待终态。查询鉴权后返回缺失段、最后连续序号与终态</td>
+</tr>
+</tbody></table></div>
+<h2 id="s09">09　部署、容量与故障处理</h2>
+<figure><a href="figures/05-runtime.png" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjkxOCIgdmlld0JveD0iMCAwIDEyMDAgOTE4IiBmb250LWZhbWlseT0iUGluZ0ZhbmcgU0MsIE5vdG8gU2FucyBDSksgU0MsIHNhbnMtc2VyaWYiPjx0aXRsZT7ov57mjqXjgIHorqHnrpflkozlpJbpg6jphY3pop3liIbliKvmianlrrk8L3RpdGxlPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjkxOCIgcng9IjAiIGZpbGw9IiNmYmZjZmUiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMTAiIGhlaWdodD0iMTEwIiByeD0iMCIgZmlsbD0iIzAwNmY2NyIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEuNCIvPjx0ZXh0IHg9IjQyIiB5PSI0OSIgZm9udC1zaXplPSIzMiIgZm9udC13ZWlnaHQ9IjY1MCIgZmlsbD0iIzE0MmQ0NyIgdGV4dC1hbmNob3I9InN0YXJ0Ij7ov57mjqXjgIHorqHnrpflkozlpJbpg6jphY3pop3liIbliKvmianlrrk8L3RleHQ+PHRleHQgeD0iNDIiIHk9Ijg1IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjNDM1ZTc2IiB0ZXh0LWFuY2hvcj0ic3RhcnQiPueureWktOaMh+WQkeS+nei1luOAguiZmue6v+ihqOekuuWkh+eUqOa1ge+8jOaOpeeuoeWQjuWOn+a1geWkseWOu+WGmeWFpeadg+OAguWJr+acrOaVsOS7heS4uuWuuemHj+a8lOeul+ekuuS+i+OAgjwvdGV4dD48cmVjdCB4PSI5NDkiIHk9IjI0IiB3aWR0aD0iMjE3IiBoZWlnaHQ9IjU1IiByeD0iMTAiIGZpbGw9IiMxNDJkNDciIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48dGV4dCB4PSIxMDU4IiB5PSI2MCIgZm9udC1zaXplPSIyMSIgZm9udC13ZWlnaHQ9IjY1MCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjA1ICAgLyAgIOaKgOacr+mDqOe9sjwvdGV4dD48cG9seWxpbmUgcG9pbnRzPSIzNCwxMTEgMTE2NiwxMTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q4ZTNlYyIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+PHRleHQgeD0iNDQiIHk9IjE2OCIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjY1MCIgZmlsbD0iIzE0MmQ0NyIgdGV4dC1hbmNob3I9InN0YXJ0Ij7lhaXlj6PkuI7phY3nva48L3RleHQ+PHJlY3QgeD0iMTkxIiB5PSIxMzYiIHdpZHRoPSI0OTIiIGhlaWdodD0iOTciIHJ4PSIxMyIgZmlsbD0iI2VlZjNmNyIgc3Ryb2tlPSIjMTQyZDQ3IiBzdHJva2Utd2lkdGg9IjEuNCIvPjx0ZXh0IHg9IjQzNyIgeT0iMTc3LjUiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI2NTAiIGZpbGw9IiMxNDJkNDciIHRleHQtYW5jaG9yPSJtaWRkbGUiPuWFpeWPo+S7o+eQhiAgIC8gICBIVFRQUyDkuI4gV1NTPC90ZXh0Pjx0ZXh0IHg9IjQzNyIgeT0iMjA5LjUiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMxNDJkNDciIHRleHQtYW5jaG9yPSJtaWRkbGUiPumZkOmAn+OAgeWNh+e6p+OAgeaOkuepuuS4jui/nuaOpeWIhumFjTwvdGV4dD48cmVjdCB4PSI3NTkiIHk9IjEzNiIgd2lkdGg9IjQwOSIgaGVpZ2h0PSI5NyIgcng9IjEzIiBmaWxsPSIjZjRlY2ZhIiBzdHJva2U9IiM3MzQ2ODIiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHRleHQgeD0iOTYzLjUiIHk9IjE3Ny41IiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNjUwIiBmaWxsPSIjNzM0NjgyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7phY3nva7kuI7lj5HnjrAgICAvICAgTmFjb3M8L3RleHQ+PHRleHQgeD0iOTYzLjUiIHk9IjIwOS41IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMTQyZDQ3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7lgaXlurfoioLngrnjgIHmnYPph43jgIHniYjmnKzkuI7nlJ/mlYjml7bpl7Q8L3RleHQ+PHRleHQgeD0iOTk3IiB5PSIyNzgiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiM3MzQ2ODIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPue9keWFs+WSjOihjOaDheiKgueCueiuoumYhemFjee9rjwvdGV4dD48cG9seWxpbmUgcG9pbnRzPSIzMTAsMjMzIDMxMCwzMTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ5NjU4MCIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzEwLDMxMSkgcm90YXRlKDkwKSIgZmlsbD0iIzQ5NjU4MCIgZD0iTTAgMEwtMTIgLTZMLTEyIDZaIi8+PHBvbHlsaW5lIHBvaW50cz0iNTY5LDIzMyA1NjksMjc1IDgyNCwyNzUgODI0LDMxMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDk2NTgwIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4MjQsMzExKSByb3RhdGUoOTApIiBmaWxsPSIjNDk2NTgwIiBkPSJNMCAwTC0xMiAtNkwtMTIgNloiLz48dGV4dCB4PSIzMjkiIHk9IjI3OSIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjY1MCIgZmlsbD0iIzQzNWU3NiIgdGV4dC1hbmNob3I9InN0YXJ0Ij5IVFRQPC90ZXh0Pjx0ZXh0IHg9IjU5MiIgeT0iMjYzIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNjUwIiBmaWxsPSIjNDM1ZTc2IiB0ZXh0LWFuY2hvcj0ic3RhcnQiPldTUzwvdGV4dD48dGV4dCB4PSI0NCIgeT0iMzM4IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNjUwIiBmaWxsPSIjMTQyZDQ3IiB0ZXh0LWFuY2hvcj0ic3RhcnQiPuS4muWKoeaOpeWFpTwvdGV4dD48cmVjdCB4PSIxOTEiIHk9IjMxMSIgd2lkdGg9IjI5MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxMyIgZmlsbD0iI2U5ZjFmZiIgc3Ryb2tlPSIjMjI1OWExIiBzdHJva2Utd2lkdGg9IjEuNCIvPjx0ZXh0IHg9IjMzNiIgeT0iMzQ5IiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNjUwIiBmaWxsPSIjMjI1OWExIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5CRkYg5Ymv5pys5rGgPC90ZXh0Pjx0ZXh0IHg9IjMzNiIgeT0iMzgxIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMTQyZDQ3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7mjInlgaXlurfnirbmgIHpgInmi6noioLngrk8L3RleHQ+PHRleHQgeD0iMzM2IiB5PSI0MTEiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMxNDJkNDciIHRleHQtYW5jaG9yPSJtaWRkbGUiPuaMieivt+axgumHj+WSjOiAl+aXtuaJqeWuuTwvdGV4dD48cmVjdCB4PSI1NTciIHk9IjMxMSIgd2lkdGg9IjYxMCIgaGVpZ2h0PSIxMjAiIHJ4PSIxMyIgZmlsbD0iI2UzZjVmMCIgc3Ryb2tlPSIjMDA2ZjY3IiBzdHJva2Utd2lkdGg9IjEuNCIvPjx0ZXh0IHg9Ijg2MiIgeT0iMzQ5IiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNjUwIiBmaWxsPSIjMDA2ZjY3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5TdHJlYW0gIMOXICAzPC90ZXh0Pjx0ZXh0IHg9Ijg2MiIgeT0iMzgxIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMTQyZDQ3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7mr4/lrp7kvovkuIDmnaHmtLvliqjmtYHvvIzov57mjqXlnKjlrp7kvovlhoXlrZjkuK08L3RleHQ+PHRleHQgeD0iODYyIiB5PSI0MTEiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMxNDJkNDciIHRleHQtYW5jaG9yPSJtaWRkbGUiPuaMiea0u+i3g+i/nuaOpeOAgeWGmeetieW+heS4juWHuuWPo+W4puWuveaJqeWuuTwvdGV4dD48cG9seWxpbmUgcG9pbnRzPSIzMzUsNDMxIDMzNSw1NDEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzIyNTlhMSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzM1LDU0MSkgcm90YXRlKDkwKSIgZmlsbD0iIzIyNTlhMSIgZD0iTTAgMEwtMTIgLTZMLTEyIDZaIi8+PHBvbHlsaW5lIHBvaW50cz0iNzA0LDQzMSA3MDQsNDc3IDUxNCw0NzcgNTE0LDU0MSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDA2ZjY3IiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1MTQsNTQxKSByb3RhdGUoOTApIiBmaWxsPSIjMDA2ZjY3IiBkPSJNMCAwTC0xMiAtNkwtMTIgNloiLz48cG9seWxpbmUgcG9pbnRzPSI5OTQsNDMxIDk5NCw1NDEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzliNTIwOSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1kYXNoYXJyYXk9IjYgNiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDk5NCw1NDEpIHJvdGF0ZSg5MCkiIGZpbGw9IiM5YjUyMDkiIGQ9Ik0wIDBMLTEyIC02TC0xMiA2WiIvPjx0ZXh0IHg9IjI5NSIgeT0iNDkyIiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNjUwIiBmaWxsPSIjMjI1OWExIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7mn6Xor6I8L3RleHQ+PHRleHQgeD0iNjM3IiB5PSI1MDciIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI2NTAiIGZpbGw9IiMwMDZmNjciIHRleHQtYW5jaG9yPSJtaWRkbGUiPuekuuS+i+WunuS+i+eahOa0u+WKqOa1gTwvdGV4dD48dGV4dCB4PSIxMDYzIiB5PSI0OTMiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI2NTAiIGZpbGw9IiM5YjUyMDkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuWIh+aNouWAmemAiTwvdGV4dD48dGV4dCB4PSI0NCIgeT0iNTY4IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNjUwIiBmaWxsPSIjMTQyZDQ3IiB0ZXh0LWFuY2hvcj0ic3RhcnQiPuihjOaDheiuoeeulzwvdGV4dD48cmVjdCB4PSIxOTEiIHk9IjU0MSIgd2lkdGg9IjQ1OSIgaGVpZ2h0PSIxMjYiIHJ4PSIxMyIgZmlsbD0iI2U5ZjFmZiIgc3Ryb2tlPSIjMjI1OWExIiBzdHJva2Utd2lkdGg9IjEuNCIvPjx0ZXh0IHg9IjQyMC41IiB5PSI1ODIiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI2NTAiIGZpbGw9IiMyMjU5YTEiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuaVhemanOWfnyBBICAgLyAgIFF1b3RlIEE8L3RleHQ+PHRleHQgeD0iNDIwLjUiIHk9IjYxNCIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzE0MmQ0NyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+54us56uL6YeH5qC344CB5YaF5a2Y5b+r54WnPC90ZXh0Pjx0ZXh0IHg9IjQyMC41IiB5PSI2NDQiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMxNDJkNDciIHRleHQtYW5jaG9yPSJtaWRkbGUiPmJvb3QgQSAgwrcgIHNlcSA4MDI8L3RleHQ+PHJlY3QgeD0iNzA5IiB5PSI1NDEiIHdpZHRoPSI0NTgiIGhlaWdodD0iMTI2IiByeD0iMTMiIGZpbGw9IiNlOWYxZmYiIHN0cm9rZT0iIzIyNTlhMSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48dGV4dCB4PSI5MzgiIHk9IjU4MiIgZm9udC1zaXplPSIyNCIgZm9udC13ZWlnaHQ9IjY1MCIgZmlsbD0iIzIyNTlhMSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5pWF6Zqc5Z+fIEIgICAvICAgUXVvdGUgQjwvdGV4dD48dGV4dCB4PSI5MzgiIHk9IjYxNCIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzE0MmQ0NyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+54us56uL6YeH5qC344CB5YaF5a2Y5b+r54WnPC90ZXh0Pjx0ZXh0IHg9IjkzOCIgeT0iNjQ0IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMTQyZDQ3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5ib290IEIgIMK3ICBzZXEgMjM8L3RleHQ+PHBvbHlsaW5lIHBvaW50cz0iNDIxLDY2NyA0MjEsNzI3IiBmaWxsPSJub25lIiBzdHJva2U9IiMyMjU5YTEiIHN0cm9rZS13aWR0aD0iMi42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQyMSw3MjcpIHJvdGF0ZSg5MCkiIGZpbGw9IiMyMjU5YTEiIGQ9Ik0wIDBMLTEyIC02TC0xMiA2WiIvPjxwb2x5bGluZSBwb2ludHM9IjkzOCw2NjcgOTM4LDcyNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjI1OWExIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5MzgsNzI3KSByb3RhdGUoOTApIiBmaWxsPSIjMjI1OWExIiBkPSJNMCAwTC0xMiAtNkwtMTIgNloiLz48dGV4dCB4PSI0NCIgeT0iNzUxIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNjUwIiBmaWxsPSIjMTQyZDQ3IiB0ZXh0LWFuY2hvcj0ic3RhcnQiPuWklumDqOaVsOaNrjwvdGV4dD48cmVjdCB4PSIxOTEiIHk9IjcyNyIgd2lkdGg9Ijk3NiIgaGVpZ2h0PSI4NCIgcng9IjEzIiBmaWxsPSIjZWVmM2Y3IiBzdHJva2U9IiMxNDJkNDciIHN0cm9rZS13aWR0aD0iMS40Ii8+PHRleHQgeD0iNjc5IiB5PSI3NjIiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI2NTAiIGZpbGw9IiMxNDJkNDciIHRleHQtYW5jaG9yPSJtaWRkbGUiPuS6pOaYk+aJgCBXUyDkuI4gSFRUUDwvdGV4dD48dGV4dCB4PSI2NzkiIHk9Ijc5NCIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzE0MmQ0NyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5q+P5LiqIFF1b3RlIOiKgueCueWNleeLrOW7uui/nuOAgeeLrOeri+mZkOmAn+OAguaJqeWuueWJjeajgOafpeS6pOaYk+aJgOmFjemineOAgjwvdGV4dD48cmVjdCB4PSIzMiIgeT0iODQ0IiB3aWR0aD0iMTEzNiIgaGVpZ2h0PSI1MiIgcng9IjExIiBmaWxsPSIjMTQyZDQ3IiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHRleHQgeD0iNjAwIiB5PSI4NzgiIGZvbnQtc2l6ZT0iMjEiIGZvbnQtd2VpZ2h0PSI2NTAiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7kuKTkuKroioLngrnnmoTluo/lj7fkuI3nm7TmjqXmr5TovoPjgILliIfmjaLml7bmjInorqLpmIXku6PmrKHjgIHmibnmrKHml7bpl7TlkozljZXluIHkvp3mja7liKTmlq3og73lkKbmjqXnrqHjgII8L3RleHQ+PC9zdmc+Cg==" alt="图 05　技术部署。外部网络、网关、行情与后续事件分别扩缩"></a><figcaption>图 05　技术部署。外部网络、网关、行情与后续事件分别扩缩　·　点图查看 PNG</figcaption></figure>
+<h3>9.1 运行依赖</h3>
+<p><strong>技术选型。</strong> Stream 延续原型的 Rust / Tokio 任务模型。Quote 的计算内核只依赖可注入时钟、输入批次和配置，部署为独立 gRPC 服务。若沿用 Rust，可采用单写任务、不可变共享引用与 watch 分发。旧 Go 服务通过生成的 gRPC 客户端适配，BFF 保留面向设备的独立 DTO。行情主链不经消息队列，避免积压旧行情。可恢复的账户消息才依赖持久记录和事件通道。要存历史行情时另建归档消费者，不能阻塞发布者。</p>
+<p>入口代理支持 WebSocket 升级与连接排空，将普通 HTTP 送 BFF，长连接送 Stream。现有连接固定在接入实例，断线可换实例。入口空闲超时要大于心跳检测周期并留网络余量。内部仅允许获授权工作负载调用对应 gRPC 方法。Quote 出站只放行配置过的源，限制连接数和回补速率。服务发现异常时保留还健康的现有流和最后有效配置，不接纳空配置，继续校验时效。</p>
+<p>Quote 部署至少两个分散故障域的独立实例，每个实例建立自己的上游连接。扩 Quote 会增加交易所请求与配额，不能跟随用户连接数盲目扩容。Stream 按活跃连接、写等待、出口带宽和可用文件描述符扩容。扩容只能吸纳新连接，原有热点实例靠受控排空缓解。网关首期不依赖 Kafka、账户服务、关系数据库、Redis 或 etcd 的选主功能。后续的集群级连接配额需要入口集中计数或租约，单节点限额不能当作全局限额。</p>
+<p><strong>探针与排空。</strong> 存活检查只检测本进程任务是否能推进，避免交易所停服引发全部副本反复重启。Quote 就绪要求配置有效、完成初始同步且近两轮加容差内仍在采样。Stream 公开监听要求配额可用、未处于排空状态。上游预热期间可以维持连接，订阅单独返回 503。Quote 停机先从发现中摘除，取消采集和回补，通知订阅结束，等待在途只读请求至截止后停止。发布任务阻塞、节点时钟大幅回拨时停止发布及试算，校时和重新预热后恢复。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>初始压测参数，均为提案</th>
+<th>建议起点</th>
+<th>修改前要看什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>每 IP 建连、每节点匿名连接</td>
+<td>10 次／秒短时突发 20，节点上限按压测设定</td>
+<td>NAT 共用出口误伤、代理地址可信度、限速命中</td>
+</tr>
+<tr>
+<td>控制指令、入站文本</td>
+<td>每连接 5 次／秒突发 10，单帧与分片重组后的单条入站消息均限 8 KiB</td>
+<td>短时批量订阅、非法帧与内存峰值</td>
+</tr>
+<tr>
+<td>登录后连接</td>
+<td>按用户跨设备暂定 5 条，登录与切户分别限速</td>
+<td>用户中心可用性、集中配额异常时禁止新增私有连接</td>
+</tr>
+<tr>
+<td>私人队列与对话</td>
+<td>账户每连接 32 条或 32 KiB 先到为准。对话单请求 64 KiB、每连接 2 个并发</td>
+<td>按需分配并受进程总预算约束，超出按各自协议恢复</td>
+</tr>
+<tr>
+<td>心跳与发送</td>
+<td>20 秒、漏 3 次、写超时 5 秒、控制队列 16 条</td>
+<td>低速网络、事件循环延迟、关闭原因</td>
+</tr>
+<tr>
+<td>服务滚动更新</td>
+<td>单批下线 1 个副本，先停止接入，排空最多 90 秒</td>
+<td>其他节点能否接管，重连峰值和上游连接配额</td>
+</tr>
+</tbody></table></div>
+<p><strong>估算每秒发送量。</strong> 假设 30,000 条长连接，60% 订阅，完整行情序列化后 6 KiB，1 秒一帧。仅应用数据就有 <code>30,000 × 0.6 × 6,144 = 110,592,000 B/s</code>，约 105.47 MiB/s 或 884.74 Mbit/s。3 台平均每台约 295 Mbit/s，失去一台后每台约 442 Mbit/s。若缩到 200 ms 一帧，总量约 4.42 Gbit/s。共享序列化降低 CPU 和复制，网络仍要发送 18,000 份。以上未含 TLS、重传和心跳，生产必须实测报文分布。</p>
+<p>每连接若预留 16 KiB 私有状态，30,000 条约占 468.75 MiB。若再为所有连接预分配 32 KiB 队列，将额外占 937.5 MiB。另测内核 Socket 缓冲、TLS、运行时任务和待写帧引用。取压测所得的 CPU、内存、带宽、文件句柄四种单机连接上限的最小值，按单机故障后仍有余量设置副本数。换源演练必须包含整批设备重连。</p>
+<h3>9.2 指标、告警与值班动作</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>监测位置</th>
+<th>核心指标</th>
+<th>试运行触发条件 → 处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>采集器</td>
+<td>每源事件间隔、最后有效输入年龄、断连、回补、迟到拒收、采样延迟</td>
+<td>活跃市场缺失超过 3 秒触发诊断，先分辨低成交与断链，查源限频、时钟、连接状态</td>
+</tr>
+<tr>
+<td>定价</td>
+<td>来源覆盖、质量分布、D、跨节点同批价差、隔离币数、配置版本</td>
+<td>达隔离线立即记录。连续 3 轮跨节点差超过 1% 报警，查各源依据和配置，必要时暂停该币试算</td>
+</tr>
+<tr>
+<td>网关</td>
+<td>活跃数、握手拒绝、订阅数、报价年龄、跳帧、写超时、关闭码、任务数量</td>
+<td>1013 比例 5 分钟超过 1% 先看是否多节点同涨，再查出口、写阻塞、消息突发和客户端版本</td>
+</tr>
+<tr>
+<td>页面</td>
+<td>首帧时延、最后一次可用报价年龄、过期仍展示时长、重连与补拉成功率</td>
+<td>合格报价缺失与链路不通分别统计。发现过期价显示为实时立即关闭相应展示</td>
+</tr>
+<tr>
+<td>兑换</td>
+<td>9002、11000、双腿时差、旧新净价差、拒绝后派生率、费用差异</td>
+<td>任何拒绝后派生、重复扣费或过期采信，立即切断新交易用价，按业务单复核</td>
+</tr>
+<tr>
+<td>私有流</td>
+<td>非法授权、撤权延迟、旧代次丢弃、跨户误发、游标缺口</td>
+<td>任一跨账户误发立即停私人分发、断受影响连接、保留审计证据并核查授权链</td>
+</tr>
+</tbody></table></div>
+<p>阈值需按币种流动性和真实基线调整。慢连接比率分母取同窗口关闭连接数，低样本设最小事件数。交易安全事件不设最小样本。指标标签只用有限的来源、币种、机房、错误类别和协议版本。请求号、账户标识不得作指标标签。按 trace_id 串联 BFF、取价、交易证据，连接日志单独保留脱敏关联号。告警按币种、节点和故障类别去重，先接值班通道再接协作群。</p>
+<h3>9.3 验收目标与操作手册</h3>
+<p>候选负载按上面的 30,000 连接、1 秒周期起测。稳定运行 30 分钟，另做 10 分钟单节点失效和 1% 慢连接。分别记录冷启动、稳态与恢复窗口。目标为健康热缓存条件下，从订阅 ACK 到客户端解析首个合法全量帧 p99 ≤ 1.5 秒，BFF 查询服务端 p99 ≤ 300 ms。单上游消失且备节点正常时，从最后一个合格批次到下一个合格批次 p99 ≤ 5 秒。不得把超时样本从失败率中剔除。行情过期仍标实时、跨账户交付、拒价后派生、重复资金执行均要求零容忍。上述数字未做集群实测。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>故障</th>
+<th>持续提供</th>
+<th>必须停止</th>
+<th>恢复证据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>单源失联</td>
+<td>其余合格来源、标注质量的展示</td>
+<td>不满足覆盖要求的试算</td>
+<td>HTTP 回补水位正确，恢复源无重复权重</td>
+</tr>
+<tr>
+<td>全源中断、WS 仍通</td>
+<td>心跳、合法空快照、旧价剩余展示期</td>
+<td>过期展示、基于旧价的新试算</td>
+<td>新事件重新形成报价，旧时间未改写</td>
+</tr>
+<tr>
+<td>Quote 节点下线</td>
+<td>连接保留，消费者重选</td>
+<td>旧代次写入、跨批拼接</td>
+<td>新快照、单币水位和切流时长可核对</td>
+</tr>
+<tr>
+<td>Stream 节点下线</td>
+<td>BFF 独立查询</td>
+<td>在其他节点假设原订阅还在</td>
+<td>重连、认证、重订和补拉完成</td>
+</tr>
+<tr>
+<td>用户中心或 Kafka 故障</td>
+<td>公开行情和有权限的业务查询</td>
+<td>未授权私人新绑定，无法确认权限时的继续投递</td>
+<td>恢复权威校验、业务接口补齐，重新建立路由</td>
+</tr>
+</tbody></table></div>
+<h2 id="s10">10　开发顺序、兼容和验收</h2>
+<h3>10.1 开发按风险隔离</h3>
+<pre><code class="language-text">S0 现有契约及样本冻结 → S1 Quote 影子计算 → S2 公开查询与行情流
+                       S1 → S3 参考汇率双读 → S4 交易按业务换源
+                       S2 → S5 身份与账户消息 → S6 对话恢复
+</code></pre>
+<p>S2 与 S3 可以并行。S4 要求交易端全部通过独立验收，S5 不等待交易换源。以下每行是独立评审和提交范围，单元内协议源文件、生成代码和契约测试一起交付。阶段状态均指本次目标方案，现有原型不视为通过。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>阶段与当前状态</th>
+<th>前置与提交范围</th>
+<th>风险、独立开关和回退</th>
+<th>完成条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>S0 待联调</td>
+<td>取得原服务 proto、客户端解析器、配置快照、正常与错误抓包</td>
+<td>只读，低风险。不改生产流量</td>
+<td>版本差异、精度、主题、错误码与历史行为有固定回归样本</td>
+</tr>
+<tr>
+<td>S1 待开发</td>
+<td>S0。适配器、时钟、定价、快照、内部流、证据和指标</td>
+<td>高。独立部署并影子计算，不对客户输出。停新任务即可回退</td>
+<td>T01–T04、T09，逐币比价及异常演练</td>
+</tr>
+<tr>
+<td>S2 待开发</td>
+<td>S1。BFF 新读接口、Stream 匿名流、客户端时效与退订</td>
+<td>中。按端版本灰度，回既有只读路径。无私人能力</td>
+<td>T04–T06、T09、T14，容量和首帧目标达标</td>
+</tr>
+<tr>
+<td>S3 待开发</td>
+<td>S1。参考价、费用对照、三端解析和错误短路</td>
+<td>高。先影子比对，再开试算。关闭时提示不可用，不能遇到拒绝就切另一套价</td>
+<td>T07、T15，业务和计费双签，无隐式回退</td>
+</tr>
+<tr>
+<td>S4 独立评审</td>
+<td>S3。交易重新取价、幂等、费用、审计、业务风控</td>
+<td>高。按业务和币对逐项授权。回退只影响新请求，未决单按原规则查证</td>
+<td>T08，验收无重复资金影响。证据可还原</td>
+</tr>
+<tr>
+<td>S5 后续</td>
+<td>S2 及用户中心签发、撤权、业务补拉。身份与通知</td>
+<td>高。关闭私有主题，恢复 HTTP 消息查询，公开流独立</td>
+<td>T10–T12，跨节点重连和撤权测试</td>
+</tr>
+<tr>
+<td>S6 后续</td>
+<td>S5 的身份能力及对话查询。双向流、序列、取消</td>
+<td>中高。关闭对话入口，未完成请求可按 ID 查询</td>
+<td>T13，缺段与尾帧丢失可恢复</td>
+</tr>
+</tbody></table></div>
+<p><strong>兼容发布顺序。</strong> 保留原端点和原 DTO。先发布新契约及解析测试，再部署影子生产者与不导流的 BFF，随后客户端按版本显式启用。旧客户端不改字段类型、时间单位和 topic。新客户端缺少 quality、过期依据或关键字段时按不可用处理，不从 source 猜质量。独立观察各版本覆盖率和业务失败率，旧流量清零并通过回退演练后才考虑移除兼容层。</p>
+<p><strong>灰度建议。</strong> 测试环境 → 内部设备 → 合格客户端的 1% → 10% → 50% → 全量。每档覆盖高峰、断链和一轮配置切换。若新旧结果不同，先按来源、时间、计价单位、舍入、费用逐项归因。只读影子请求不得进入下单、计费扣款或通知路径。公开读价回退不改变既有交易单和客户承诺。</p>
+<h3>10.2 验收矩阵</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>号</th>
+<th>注入条件</th>
+<th>可直接判定的结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>T01</td>
+<td>多源不同频率、同源多报、非正数、未来样本、跨币换算</td>
+<td>每源只入选一次，晚于截点的数据不入选，50,000 × 0.8 = 40,000</td>
+</tr>
+<tr>
+<td>T02</td>
+<td>HTTP 早请求晚返回，缺时间，再送同价新事件</td>
+<td>旧样本不覆盖，收包时间不变成行情时间，真正的新事件可以续鲜</td>
+</tr>
+<tr>
+<td>T03</td>
+<td>60% 来源缺失、三源分歧、三源同步跳变</td>
+<td>40 分、分歧隔离、脱锚另判。连续两轮符合恢复条件才解除隔离</td>
+</tr>
+<tr>
+<td>T04</td>
+<td>冷启动、两币变一币、变空、空转或完全断帧</td>
+<td>冷启返回不可用，缺项删除，整批清空，页面自行到期，失败不等于空批</td>
+</tr>
+<tr>
+<td>T05</td>
+<td>订阅检查时失去就绪、订阅瞬间发布、重复订退、混合未知主题</td>
+<td>未就绪只回 503，成功先应答后首帧，未知主题不部分成功，退订应答后没有旧帧</td>
+</tr>
+<tr>
+<td>T06</td>
+<td>一台设备停读，另一台持续收。过时 Pong、跳过调度轮</td>
+<td>正常设备持续收新值，等待有界，漏回只计已发未回</td>
+</tr>
+<tr>
+<td>T07</td>
+<td>空币种、同币、过期单腿、跨轮错配、回补无效、调整两次</td>
+<td>参数错 9002，无价 11000，净参考价按方向只调整一次</td>
+</tr>
+<tr>
+<td>T08</td>
+<td>并发提交、同键异参、提交前超期、事务后丢响应</td>
+<td>已提交查原单，超期不动账，每笔资金事实仅出现一次</td>
+</tr>
+<tr>
+<td>T09</td>
+<td>旧流晚到、备用节点时间落后、相同时间异价、补查早到和迟到</td>
+<td>禁止越代与倒退，隔离冲突，合法新批次恢复</td>
+</tr>
+<tr>
+<td>T10</td>
+<td>错受众、异用户续期、撤权、迟到响应、旧到期定时器</td>
+<td>未授权数据零交付，旧计时器不误关，撤权后不复活</td>
+</tr>
+<tr>
+<td>T11</td>
+<td>A 切 B 时迟到 A 的通知与授权响应，双设备同时在线</td>
+<td>回执后只见 B，另一设备不变，退出配额归还一次</td>
+</tr>
+<tr>
+<td>T12</td>
+<td>两个网关各驻一台设备、Kafka 重平衡、断线最后一条丢失</td>
+<td>每节点都可收到提示，重叠去重，最终与持久接口一致</td>
+</tr>
+<tr>
+<td>T13</td>
+<td>并发两次生成、缺段、合并、终态丢失、取消与完成竞争</td>
+<td>分段可定位，终态唯一，未超限请求不受影响</td>
+</tr>
+<tr>
+<td>T14</td>
+<td>满载排空一节点、建连突发、慢设备、长时间切后台</td>
+<td>延迟、带宽、内存、失败率与回收数据可对比，连接恢复不引发持续雪崩</td>
+</tr>
+<tr>
+<td>T15</td>
+<td>三个旧端分别收到 HTTP 200 业务拒绝、422、未知枚举、缺字段和传输失败</td>
+<td>错误可识别，不派生参考价，不把设备时间写成报价时间</td>
+</tr>
+</tbody></table></div>
+<h3>10.3 评审真正需要拍板的事</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>决策方</th>
+<th>上线前给出的答案</th>
+<th>答案缺失时的处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>行情、风控</td>
+<td>每币来源、换算依赖、真实可验证时间、权重、分歧线、恢复线和质量校准</td>
+<td>只做影子计算。单源不进严格用价</td>
+</tr>
+<tr>
+<td>产品、客户端、BFF</td>
+<td>实际路由与命令、旧端版本、空集与过期文案、数值编码、时间同步和错误码</td>
+<td>不覆盖旧接口，不开放不兼容协议</td>
+</tr>
+<tr>
+<td>交易、计费</td>
+<td>公共调整与主体费用、成交用价许可、用户确认边界、重新取价及审计期限</td>
+<td>现有交易路径保持，禁止因公开行情完成而自动切换</td>
+</tr>
+<tr>
+<td>用户中心、通知</td>
+<td>凭证声明、成员权限与撤权时限、游标保留和重拉</td>
+<td>仅匿名行情</td>
+</tr>
+<tr>
+<td>对话团队</td>
+<td>上游节点亲和、持久化序列、取消和终态查询</td>
+<td>不开双向对话</td>
+</tr>
+<tr>
+<td>平台与运维</td>
+<td>实际订阅数、帧大小、故障余量、监控阈值和回退负责人</td>
+<td>不作生产容量承诺</td>
+</tr>
+</tbody></table></div>
+<p><strong>下一步从 S0 开始。</strong> 固定一份真实但脱敏的旧版响应和新版原型帧，取得可编译的现网 proto，确定一组试点币种与可证明时间的来源。首次联调按图 04 断源再恢复。用同一组 UTC 时间核对 Quote 快照、Stream 帧和页面显示，计时过程中同时请求参考汇率，确认旧价不能发起新试算。</p>
+<h2 id="s11">11　随方案交付的验证材料</h2>
+<p>在本目录运行 <code>python3 -B verify.py</code> 复算样本、价格、试算、切换、订阅和切户边界。安装 protoc 后执行 <code>protoc -I contracts --descriptor_set_out=/dev/null contracts/quote.proto</code> 校验接口定义。<a href="verification.txt">执行记录</a> 包含 8 组离线验算与接口编译结果。示例检查只覆盖本方案使用的字段、结构和约束，未做完整 OpenAPI 规范认证。它不能证明第三方时钟、生产价格质量、现有服务兼容、真实授权、连接容量或实际资金入账。核对实现仍需要第 10 章的联调及故障注入。</p>
+<p>在本目录运行 <code>node source/build.cjs</code> 可通过<a href="source/build.cjs">构建脚本</a>重新生成配图与阅读页。需要 Node.js 22.12+、marked、sharp 与中文字体。Markdown 是编辑源，图中全部标注均描述本方案的目标结构。</p>
+<footer><a href="#top">返回目录 ↑</a></footer></main></div><script>if(matchMedia("(max-width:920px)").matches)document.querySelector("details").open=false;for(const table of document.querySelectorAll("table")){const cols=Array.from(table.rows[0].cells,c=>c.textContent);for(const td of table.querySelectorAll("td"))td.dataset.label=cols[td.cellIndex]}const sections=[...document.querySelectorAll("h2")], nav=[...document.querySelectorAll("nav a")]; function select(){const id=sections.filter(s=>s.getBoundingClientRect().top<=64).at(-1)?.id; nav.forEach(a=>a.classList.toggle("current",a.hash==="#"+id))} addEventListener("scroll",select,{passive:true});select();</script></body></html>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>行情流实验台 · WebSocket 业务负载调度</title>
+<style>
+*{box-sizing:border-box}
+:root{--a:#1852bc;--b:#00735d;--muted:#50677e;--line:#d5dfea;--paper:#f4f7fb;--rust:#9d400b}
+body{margin:0;background:#eef3f8;color:#173451;font:15px/1.65 system-ui,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1040px,94%);margin:clamp(16px,3vw,38px) auto;overflow-wrap:anywhere}
+h1,h2,h3,figure,p{margin:0}
+h1{font-size:clamp(23px,4vw,30px);line-height:1.4;margin:4px 0 6px}
+h2{font-size:20px}h3,figcaption{font-size:17px;font-weight:700}
+small,footer{font-size:14px;color:var(--muted)}
+header small,.a{color:var(--a);font-weight:650}.b{color:var(--b);font-weight:650}
+section{margin:16px 0;background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(14px,2.5vw,26px)}
+section>p,aside p{margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:14px 0 8px}
+figure{background:var(--paper);border-radius:12px;padding:14px 18px}
+.labels{display:flex;justify-content:space-between;align-items:baseline;margin:10px 0 3px}
+.bar{display:flex;gap:2px;height:10px;border-radius:5px;overflow:hidden}
+.bar i{background:var(--a)}.bar i+i{background:var(--b)}
+nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:12px 0 16px}
+button{font:inherit;font-weight:650;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:8px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--a)}button:focus-visible{outline:3px solid #d97715;outline-offset:2px}
+button[aria-pressed=true]{color:white;background:var(--a);border-color:var(--a)}
+article .grid{grid-template-columns:1.25fr 1fr;align-items:start;gap:clamp(16px,3vw,32px)}
+table{width:100%;border-collapse:collapse;text-align:right}
+th,td{padding:5px 9px;border-bottom:1px solid var(--line)}
+th{font-size:14px;font-weight:600}tr>:first-child{text-align:left}
+thead{background:var(--paper)}thead th{width:26%}thead th:first-child{width:48%}
+.alert{color:var(--rust);background:#fff2e7;font-weight:700}
+aside{border-left:3px solid var(--line);padding-left:16px}
+aside h3:not(:first-child){margin-top:16px}
+.strip{display:block;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+@media(max-width:800px){
+ .grid,article .grid{grid-template-columns:1fr;gap:12px}
+ nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:510px){
+ main{width:95%}section,figure{padding:14px 10px}h2{font-size:18px}
+ button{font-size:14px;padding:2px}nav{gap:4px}
+ th,td{padding:6px 3px;font-size:13px}small,footer{font-size:13px}
+}
+@media print{nav{display:none}article[hidden]{display:block}article{break-inside:avoid;margin:20px 0}*{print-color-adjust:exact}}
+</style>
+<noscript><style>nav{display:none}article[hidden]{display:block}article{margin:20px 0}</style></noscript>
+</head>
+<body><main>
+<header>
+<small>行情流实验台　/　WebSocket 业务负载调度　/　离线回放</small>
+<h1>连接数各占一半，推送量也各占一半吗？</h1>
+<p>3 台 APISIX 把连接分给 A、B 两台 Stream。起初 A、B 各有 3 条连接。A 每条订阅 9 个主题，B 每条只订阅 1 个。每份订阅每秒产生 10 帧，每帧 512 字节。</p>
+</header>
+<section id="comparison">
+<h2>从同一起点出发，各加 6 条连接</h2>
+<p>每条新连接订阅 4 个主题，两组最终都有 3 × 9 + 3 × 1 + 6 × 4 = 54 份订阅。看第一行的连接分布，再看客户端实际收到多少帧。</p>
+<div class="grid"><figure id="compare-count"><figcaption>按连接数分配</figcaption><div class="labels"><span class="a">A　6</span>
+<small>连接数</small><span class="b">B　6</span></div>
+<div class="bar" aria-hidden="true"><i style="flex:6"></i><i style="flex:6"></i></div><div class="labels"><span class="a">A　39</span>
+<small>订阅份数</small><span class="b">B　15</span></div>
+<div class="bar" aria-hidden="true"><i style="flex:39"></i><i style="flex:15"></i></div><div class="labels"><span class="a">A　390.17</span>
+<small>客户端接收（帧/秒）</small><span class="b">B　147.40</span></div>
+<div class="bar" aria-hidden="true"><i style="flex:390.17"></i><i style="flex:147.4"></i></div></figure><figure id="compare-work"><figcaption>按业务负载分配</figcaption><div class="labels"><span class="a">A　3</span>
+<small>连接数</small><span class="b">B　9</span></div>
+<div class="bar" aria-hidden="true"><i style="flex:3"></i><i style="flex:9"></i></div><div class="labels"><span class="a">A　27</span>
+<small>订阅份数</small><span class="b">B　27</span></div>
+<div class="bar" aria-hidden="true"><i style="flex:27"></i><i style="flex:27"></i></div><div class="labels"><span class="a">A　269.42</span>
+<small>客户端接收（帧/秒）</small><span class="b">B　269.42</span></div>
+<div class="bar" aria-hidden="true"><i style="flex:269.42"></i><i style="flex:269.42"></i></div></figure></div>
+<small>每条横带表示该行总量的 100%，左边是 A，右边是 B。同一主题被两条连接订阅，计作两份。</small>
+<p>按连接数分配时，A 的订阅量是 B 的 <b>39 ÷ 15 = 2.6 倍</b>。按业务负载分配时，6 条新连接都去了 B，B 的订阅量增至 <b>3 + 6 × 4 = 27 份</b>，正好与 A 持平。</p>
+<p>握手完成后客户端才发送订阅。按负载选点时，网关先比较两台的实测负载，在本入口给每条新连接暂计 4 份订阅的工作量。已有连接留在原节点。</p>
+</section>
+<section>
+<h2>如果 B 订阅更少，下一条还该给它吗？</h2>
+<p>选第 04 步看 B 的发送队列和丢帧，再选第 05 步，看看哪台多接了 1 条连接。</p>
+<nav id="stages" aria-label="选择实测阶段"><button type="button" data-key="base" aria-controls="stage-base" aria-pressed="true">01 起点</button><button type="button" data-key="count" aria-controls="stage-count" aria-pressed="false">02 按连接</button><button type="button" data-key="work" aria-controls="stage-work" aria-pressed="false">03 按负载</button><button type="button" data-key="slow" aria-controls="stage-slow" aria-pressed="false">04 放慢写入</button><button type="button" data-key="guard" aria-controls="stage-guard" aria-pressed="false">05 避开积压</button><button type="button" data-key="recover" aria-controls="stage-recover" aria-pressed="false">06 恢复</button></nav>
+<div aria-live="polite"><article id="stage-base"><div class="grid"><table aria-label="两台 Stream 的实测指标"><thead><tr><th scope="col">指标</th>
+<th class="a" scope="col">A</th><th class="b" scope="col">B</th></tr></thead>
+<tbody><tr data-metric="connections"><th scope="row">连接数</th><td data-node="A">3</td><td data-node="B">3</td></tr><tr data-metric="topics"><th scope="row">订阅份数</th><td data-node="A">27</td><td data-node="B">3</td></tr><tr data-metric="fps"><th scope="row">服务端发送（帧/秒）</th><td data-node="A">272.73</td><td data-node="B">30.30</td></tr><tr data-metric="received_fps"><th scope="row">客户端接收（帧/秒）</th><td data-node="A">267.61</td><td data-node="B">29.73</td></tr><tr data-metric="queued"><th scope="row">队列峰值（帧）</th><td data-node="A">0</td><td data-node="B">0</td></tr><tr data-metric="dropped"><th scope="row">期间丢帧（帧）</th><td data-node="A">0</td><td data-node="B">0</td></tr><tr data-metric="cpu_m"><th scope="row">CPU（毫核）</th><td data-node="A">5.96</td><td data-node="B">3.11</td></tr><tr data-metric="payload_kib"><th scope="row">应用载荷（KiB/s）</th><td data-node="A">136.36</td><td data-node="B">15.15</td></tr><tr data-metric="tx_kib"><th scope="row">网卡发送（KiB/s）</th><td data-node="A">155.68</td><td data-node="B">17.88</td></tr><tr data-metric="seconds"><th scope="row">服务端采样（秒）</th><td data-node="A">2.77</td><td data-node="B">2.77</td></tr></tbody></table>
+<aside><h3>同样的三条连接</h3><p>每台 APISIX 各给 A、B 一条连接。A 的每条连接订 9 个主题，B 的每条只订 1 个。</p>
+<h3>按订阅份数推算每秒产生的帧数</h3><p>A　27 × 10 = <b>270 帧/秒</b></p><p>B　3 × 10 = <b>30 帧/秒</b></p>
+<p>对照发送和接收两行，观察实际速率。发送队列积压时，即便发出的帧少，节点也可能正在丢帧。</p>
+<h3>本次实验的队列保护规则</h3>
+<p>每条连接最多排队 64 帧。网关刷新负载时，若节点合计排队达到 32 帧或发现新增丢帧，就暂停给这台节点分配新连接。</p>
+</aside></div></article><article id="stage-count" hidden><div class="grid"><table aria-label="两台 Stream 的实测指标"><thead><tr><th scope="col">指标</th>
+<th class="a" scope="col">A</th><th class="b" scope="col">B</th></tr></thead>
+<tbody><tr data-metric="connections"><th scope="row">连接数</th><td data-node="A">6</td><td data-node="B">6</td></tr><tr data-metric="topics"><th scope="row">订阅份数</th><td data-node="A">39</td><td data-node="B">15</td></tr><tr data-metric="fps"><th scope="row">服务端发送（帧/秒）</th><td data-node="A">395.31</td><td data-node="B">149.34</td></tr><tr data-metric="received_fps"><th scope="row">客户端接收（帧/秒）</th><td data-node="A">390.17</td><td data-node="B">147.40</td></tr><tr data-metric="queued"><th scope="row">队列峰值（帧）</th><td data-node="A">0</td><td data-node="B">0</td></tr><tr data-metric="dropped"><th scope="row">期间丢帧（帧）</th><td data-node="A">0</td><td data-node="B">0</td></tr><tr data-metric="cpu_m"><th scope="row">CPU（毫核）</th><td data-node="A">9.89</td><td data-node="B">8.95</td></tr><tr data-metric="payload_kib"><th scope="row">应用载荷（KiB/s）</th><td data-node="A">197.66</td><td data-node="B">74.67</td></tr><tr data-metric="tx_kib"><th scope="row">网卡发送（KiB/s）</th><td data-node="A">225.36</td><td data-node="B">85.53</td></tr><tr data-metric="seconds"><th scope="row">服务端采样（秒）</th><td data-node="A">2.73</td><td data-node="B">2.73</td></tr></tbody></table>
+<aside><h3>按连接数分配</h3><p>每个入口新增两条连接，每条订 4 个主题。按本地连接数挑较少的一台，A 和 B 各新增 3 条。</p>
+<h3>按订阅份数推算每秒产生的帧数</h3><p>A　39 × 10 = <b>390 帧/秒</b></p><p>B　15 × 10 = <b>150 帧/秒</b></p>
+<p>对照发送和接收两行，观察实际速率。发送队列积压时，即便发出的帧少，节点也可能正在丢帧。</p>
+<h3>本次实验的队列保护规则</h3>
+<p>每条连接最多排队 64 帧。网关刷新负载时，若节点合计排队达到 32 帧或发现新增丢帧，就暂停给这台节点分配新连接。</p>
+</aside></div></article><article id="stage-work" hidden><div class="grid"><table aria-label="两台 Stream 的实测指标"><thead><tr><th scope="col">指标</th>
+<th class="a" scope="col">A</th><th class="b" scope="col">B</th></tr></thead>
+<tbody><tr data-metric="connections"><th scope="row">连接数</th><td data-node="A">3</td><td data-node="B">9</td></tr><tr data-metric="topics"><th scope="row">订阅份数</th><td data-node="A">27</td><td data-node="B">27</td></tr><tr data-metric="fps"><th scope="row">服务端发送（帧/秒）</th><td data-node="A">265.77</td><td data-node="B">274.62</td></tr><tr data-metric="received_fps"><th scope="row">客户端接收（帧/秒）</th><td data-node="A">269.42</td><td data-node="B">269.42</td></tr><tr data-metric="queued"><th scope="row">队列峰值（帧）</th><td data-node="A">0</td><td data-node="B">0</td></tr><tr data-metric="dropped"><th scope="row">期间丢帧（帧）</th><td data-node="A">0</td><td data-node="B">0</td></tr><tr data-metric="cpu_m"><th scope="row">CPU（毫核）</th><td data-node="A">4.45</td><td data-node="B">8.80</td></tr><tr data-metric="payload_kib"><th scope="row">应用载荷（KiB/s）</th><td data-node="A">132.88</td><td data-node="B">137.31</td></tr><tr data-metric="tx_kib"><th scope="row">网卡发送（KiB/s）</th><td data-node="A">151.73</td><td data-node="B">156.76</td></tr><tr data-metric="seconds"><th scope="row">服务端采样（秒）</th><td data-node="A">2.74</td><td data-node="B">2.74</td></tr></tbody></table>
+<aside><h3>按业务负载分配</h3><p>回到原六条连接，再接入相同的六条。握手前只知道历史负载，每条暂按 4 个主题估计，三台入口独立选点。</p><h3>握手前，入口 0 看到了什么？</h3>
+<p>当时 A 有 27 份订阅，B 有 3 份。按各项占参考值的最大比例打分，A 为 45.0%，B 为 5.0%。</p><p>两台均可接入。第一条给 B，本入口给 B 暂加 4 ÷ 60 ≈ 6.7 个百分点，B 仍更轻，第二条也给 B。</p>
+<h3>按订阅份数推算每秒产生的帧数</h3><p>A　27 × 10 = <b>270 帧/秒</b></p><p>B　27 × 10 = <b>270 帧/秒</b></p>
+<p>对照发送和接收两行，观察实际速率。发送队列积压时，即便发出的帧少，节点也可能正在丢帧。</p>
+<h3>本次实验的队列保护规则</h3>
+<p>每条连接最多排队 64 帧。网关刷新负载时，若节点合计排队达到 32 帧或发现新增丢帧，就暂停给这台节点分配新连接。</p>
+</aside></div></article><article id="stage-slow" hidden><div class="grid"><table aria-label="两台 Stream 的实测指标"><thead><tr><th scope="col">指标</th>
+<th class="a" scope="col">A</th><th class="b" scope="col">B</th></tr></thead>
+<tbody><tr data-metric="connections"><th scope="row">连接数</th><td data-node="A">3</td><td data-node="B">4</td></tr><tr data-metric="topics"><th scope="row">订阅份数</th><td data-node="A">27</td><td data-node="B">12</td></tr><tr data-metric="fps"><th scope="row">服务端发送（帧/秒）</th><td data-node="A">264.03</td><td data-node="B">50.38</td></tr><tr data-metric="received_fps"><th scope="row">客户端接收（帧/秒）</th><td data-node="A">269.81</td><td data-node="B">49.96</td></tr><tr data-metric="queued"><th scope="row">队列峰值（帧）</th><td data-node="A">0</td><td data-node="B" class="alert">64</td></tr><tr data-metric="dropped"><th scope="row">期间丢帧（帧）</th><td data-node="A">0</td><td data-node="B" class="alert">190</td></tr><tr data-metric="cpu_m"><th scope="row">CPU（毫核）</th><td data-node="A">4.99</td><td data-node="B">7.26</td></tr><tr data-metric="payload_kib"><th scope="row">应用载荷（KiB/s）</th><td data-node="A">132.02</td><td data-node="B">25.19</td></tr><tr data-metric="tx_kib"><th scope="row">网卡发送（KiB/s）</th><td data-node="A">150.72</td><td data-node="B">29.29</td></tr><tr data-metric="seconds"><th scope="row">服务端采样（秒）</th><td data-node="A">2.76</td><td data-node="B">2.76</td></tr></tbody></table>
+<aside><h3>让一条连接发不动</h3><p>在 B 上新增一条九主题订阅，故意让服务端每帧等 50 毫秒。每秒生成 90 帧，最多写出约 20 帧，队列满后丢弃新帧。</p>
+<h3>按订阅份数推算每秒产生的帧数</h3><p>A　27 × 10 = <b>270 帧/秒</b></p><p>B　12 × 10 = <b>120 帧/秒</b></p>
+<p>对照发送和接收两行，观察实际速率。发送队列积压时，即便发出的帧少，节点也可能正在丢帧。</p>
+<h3>本次实验的队列保护规则</h3>
+<p>每条连接最多排队 64 帧。网关刷新负载时，若节点合计排队达到 32 帧或发现新增丢帧，就暂停给这台节点分配新连接。</p>
+</aside></div></article><article id="stage-guard" hidden><div class="grid"><table aria-label="两台 Stream 的实测指标"><thead><tr><th scope="col">指标</th>
+<th class="a" scope="col">A</th><th class="b" scope="col">B</th></tr></thead>
+<tbody><tr data-metric="connections"><th scope="row">连接数</th><td data-node="A">4</td><td data-node="B">4</td></tr><tr data-metric="topics"><th scope="row">订阅份数</th><td data-node="A">31</td><td data-node="B">12</td></tr><tr data-metric="fps"><th scope="row">服务端发送（帧/秒）</th><td data-node="A">310.33</td><td data-node="B">49.70</td></tr><tr data-metric="received_fps"><th scope="row">客户端接收（帧/秒）</th><td data-node="A">305.20</td><td data-node="B">49.23</td></tr><tr data-metric="queued"><th scope="row">队列峰值（帧）</th><td data-node="A">0</td><td data-node="B" class="alert">64</td></tr><tr data-metric="dropped"><th scope="row">期间丢帧（帧）</th><td data-node="A">0</td><td data-node="B" class="alert">197</td></tr><tr data-metric="cpu_m"><th scope="row">CPU（毫核）</th><td data-node="A">6.90</td><td data-node="B">7.23</td></tr><tr data-metric="payload_kib"><th scope="row">应用载荷（KiB/s）</th><td data-node="A">155.17</td><td data-node="B">24.85</td></tr><tr data-metric="tx_kib"><th scope="row">网卡发送（KiB/s）</th><td data-node="A">177.08</td><td data-node="B">28.95</td></tr><tr data-metric="seconds"><th scope="row">服务端采样（秒）</th><td data-node="A">2.80</td><td data-node="B">2.80</td></tr></tbody></table>
+<aside><h3>给积压节点暂停引流</h3><p>B 的订阅仍然更少，但已存在持续积压和丢帧。新连接改去 A。已有慢连接仍在，改路由不能消除它的积压。</p><h3>握手前，入口 0 看到了什么？</h3>
+<p>当时 A 有 27 份订阅，B 有 12 份。按各项占参考值的最大比例打分，A 为 45.0%，B 为 20.0%。</p><p>B 在调度采样时有 64 帧排队，采样内新增 70 帧丢弃。即使分低，仍被排除，下一条给了 A。表内数据测于分配之后。</p>
+<h3>按订阅份数推算每秒产生的帧数</h3><p>A　31 × 10 = <b>310 帧/秒</b></p><p>B　12 × 10 = <b>120 帧/秒</b></p>
+<p>对照发送和接收两行，观察实际速率。发送队列积压时，即便发出的帧少，节点也可能正在丢帧。</p>
+<h3>本次实验的队列保护规则</h3>
+<p>每条连接最多排队 64 帧。网关刷新负载时，若节点合计排队达到 32 帧或发现新增丢帧，就暂停给这台节点分配新连接。</p>
+</aside></div></article><article id="stage-recover" hidden><div class="grid"><table aria-label="两台 Stream 的实测指标"><thead><tr><th scope="col">指标</th>
+<th class="a" scope="col">A</th><th class="b" scope="col">B</th></tr></thead>
+<tbody><tr data-metric="connections"><th scope="row">连接数</th><td data-node="A">3</td><td data-node="B">3</td></tr><tr data-metric="topics"><th scope="row">订阅份数</th><td data-node="A">27</td><td data-node="B">3</td></tr><tr data-metric="fps"><th scope="row">服务端发送（帧/秒）</th><td data-node="A">274.51</td><td data-node="B">29.41</td></tr><tr data-metric="received_fps"><th scope="row">客户端接收（帧/秒）</th><td data-node="A">270.10</td><td data-node="B">29.30</td></tr><tr data-metric="queued"><th scope="row">队列峰值（帧）</th><td data-node="A">0</td><td data-node="B">0</td></tr><tr data-metric="dropped"><th scope="row">期间丢帧（帧）</th><td data-node="A">0</td><td data-node="B">0</td></tr><tr data-metric="cpu_m"><th scope="row">CPU（毫核）</th><td data-node="A">5.28</td><td data-node="B">2.93</td></tr><tr data-metric="payload_kib"><th scope="row">应用载荷（KiB/s）</th><td data-node="A">137.25</td><td data-node="B">14.71</td></tr><tr data-metric="tx_kib"><th scope="row">网卡发送（KiB/s）</th><td data-node="A">156.70</td><td data-node="B">17.40</td></tr><tr data-metric="seconds"><th scope="row">服务端采样（秒）</th><td data-node="A">2.75</td><td data-node="B">2.75</td></tr></tbody></table>
+<aside><h3>解除慢写并复查</h3><p>关闭慢连接和探测连接，重新采样。B 的排队深度与本窗口丢帧数回到零，历史累计丢帧仍保留。</p>
+<h3>按订阅份数推算每秒产生的帧数</h3><p>A　27 × 10 = <b>270 帧/秒</b></p><p>B　3 × 10 = <b>30 帧/秒</b></p>
+<p>对照发送和接收两行，观察实际速率。发送队列积压时，即便发出的帧少，节点也可能正在丢帧。</p>
+<h3>本次实验的队列保护规则</h3>
+<p>每条连接最多排队 64 帧。网关刷新负载时，若节点合计排队达到 32 帧或发现新增丢帧，就暂停给这台节点分配新连接。</p>
+</aside></div></article></div>
+<small class="strip">队列峰值取节点上所有连接排队帧数之和的采样最大值，丢帧数取期间新增量。客户端与服务端分别计时，两行速率之差不能直接当作丢帧数。</small>
+<small>应用载荷只算推送内容，网卡发送量还包括协议开销和其他出站流量。CPU 为采样期间的平均用量，1,000 毫核等于 1 核。</small>
+</section>
+<footer>本次实验使用两台临时 Go 服务模拟推送，在服务端放慢一条连接的写入速度。无真实行情，数据仅反映本次实验。回放不会发起网络请求。</footer>
+</main>
+<script>
+const buttons = document.querySelectorAll('#stages button');
+buttons.forEach(button => button.addEventListener('click', () => {
+  buttons.forEach(b => {
+    b.setAttribute('aria-pressed', b === button);
+    document.getElementById(b.getAttribute('aria-controls')).hidden = b !== button;
+  });
+}));
+</script>
+</body></html>

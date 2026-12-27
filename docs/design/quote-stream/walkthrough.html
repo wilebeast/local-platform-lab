@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从一条行情到两块屏幕 · 流式网关架构实战</title>
+<style>
+:root{--ink:#142d47;--dim:#415c73;--blue:#2259a1;--green:#006f67;--gold:#935008;--line:#cedce6;--tint:#eff5fa}
+*{box-sizing:border-box}
+body{margin:0;background:#fafcfe;color:var(--ink);font:16px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main,header{width:min(1040px,92vw);margin:auto}
+header,nav,.pair,.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid var(--line);padding:18px 0;font-size:14px}
+nav{gap:20px}a{color:var(--blue);text-underline-offset:4px}nav a{text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,4.6vw,44px);text-wrap:balance;line-height:1.28;letter-spacing:-.04em;margin:34px 0 10px}
+h2{font-size:clamp(21px,3vw,27px);line-height:1.4;margin:5px 0 14px}h3{font-size:19px;line-height:1.55}
+p{max-width:49em;margin:8px 0 15px}small,.note{color:var(--dim);font-size:14px}
+section{padding:34px 0;border-bottom:1px solid var(--line)}.index{color:var(--green);font-weight:650;font-size:15px}
+#story{padding:10px 0 30px}
+button,summary{cursor:pointer}button{color:var(--dim);font:inherit;font-weight:550;border:0;background:transparent;padding:10px 4px}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #bc6900;outline-offset:2px}
+#stages{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-size:15px}
+#stages button{border-bottom:3px solid var(--line)}
+#stages button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+#stages button:hover:not([aria-pressed=true]){background:var(--tint);color:var(--blue)}
+.stage{border:1px solid var(--line);border-top:0;background:white}
+#flow{display:grid;grid-template-columns:25% 14% 22% 14% 25%;align-items:center;padding:25px 3%;background-image:radial-gradient(#e1eaf2 .9px,transparent .9px);background-size:16px 16px}
+.node{background:#f1f6fc;border:1.5px solid var(--blue);border-radius:9px;padding:14px 8px;text-align:center;line-height:1.55}
+.node strong,.node span,.node small{display:block}.node strong{font-size:18px}.node span{font-size:15px;font-weight:550}
+#feed{color:var(--green);border-color:var(--green);background:#e9f7f4}
+#quoteState{font-size:19px}#feed[data-tone="old"],.screen[data-tone="old"]{color:var(--gold);border-color:var(--gold);background:#fff6e8}
+.line{display:grid;text-align:center;color:var(--green);font-size:13px;font-weight:600;gap:3px}
+.line i{display:block;height:2px;background:currentColor;position:relative}.line i:after{content:'';position:absolute;right:0;top:-4px;border:5px solid transparent;border-left:8px solid currentColor;border-right:0}
+.screen{display:flex;align-items:center;justify-content:space-evenly;text-align:left;gap:5px;padding:12px 6px}
+.screen b{font-size:23px}.screen span{font-weight:500}.screen[data-tone="off"]{color:var(--dim);border-color:#abbfd0;background:#f6f8fa}
+.screen[data-tone="live"]{color:var(--green);border-color:var(--green);background:#e9f7f4}
+.screens{display:grid;gap:20px}.fork{width:100%;height:104px;overflow:visible}
+path{fill:none;stroke-width:2;stroke:var(--green);vector-effect:non-scaling-stroke}
+path.off{stroke:#95aabb;stroke-dasharray:4 5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);background:var(--tint);padding:8px 0;text-align:center}
+.stats>div+div{border-left:1px solid var(--line)}.stats b{font-size:22px;margin-left:8px}
+.bar{padding:16px 3%;align-items:flex-start;flex-wrap:nowrap;justify-content:space-between}
+.bar p{margin:4px 0;font-size:15px;text-wrap:pretty;max-width:54em}.bar button{background:var(--green);color:white;padding:6px 14px;border-radius:5px;white-space:nowrap}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);padding:12px 3%;background:#f7fafc;gap:8px;color:var(--dim);font-size:14px}
+.timeline strong{display:block;color:var(--ink);font:600 16px/1.5 ui-monospace,Menlo,monospace}
+details{margin-top:16px}summary{color:var(--blue);font-weight:550}img{display:block;width:100%;height:auto;margin:14px auto}
+pre{padding:18px;font:14px/1.65 Menlo,monospace;background:#112c45;color:white;white-space:pre-wrap;overflow-wrap:anywhere}
+code{font: .91em Menlo,monospace;color:var(--blue);overflow-wrap:anywhere}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:20px 0 12px}
+.cols>div{border-top:3px solid var(--blue);padding-top:10px}.cols>div:first-child{border-color:var(--green)}
+.cols p{font-size:15px;margin:7px 0}.cols small{display:block;margin-top:8px}
+table{border-collapse:collapse;text-align:left;width:100%;font-size:15px;margin:14px 0}th,td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}th{background:var(--tint)}td:first-child{width:23%;font-weight:550}
+aside{padding:12px 18px;border-left:4px solid var(--green);background:#edf8f5;margin:15px 0}
+.route{font-size:15px;line-height:2.1;margin:16px 0;padding:12px 18px;background:var(--tint)}
+.route b{color:var(--green);display:inline-block;min-width:6em}footer{padding:28px 0 50px}
+@media(max-width:760px){
+nav{gap:12px}header{gap:6px}h1{margin-top:20px}#stages{grid-template-columns:repeat(4,1fr);font-size:14px}#stages button{padding:8px 0}
+#flow{grid-template-columns:1fr 1fr;gap:8px 0;padding:14px 3%}.node{padding:9px 4px}.node strong{font-size:16px}.node span,.node small{font-size:13px}
+#feed,.line,#gateway,.screens{grid-column:1/-1}.line{display:block}.line i,.fork{display:none}.line:after{content:" ↓"}.line span:last-child{margin-left:10px}
+#gateway small:after{content:"  ↓"} .screens{grid-template-columns:1fr 1fr;gap:10px}.screen{justify-content:center;gap:10px}.screen b{font-size:18px}
+.stats>div{font-size:13px}.stats b{display:block;margin:0;line-height:1.25}.timeline{grid-template-columns:1fr 1fr}.bar{flex-direction:column}.bar button{align-self:flex-end}
+.cols{grid-template-columns:1fr;gap:10px}th,td{font-size:14px;padding:8px 5px}td:first-child{width:29%}section{padding:24px 0}.route b{display:block}body{font-size:15px}
+}
+@media print{header,button,#stages{display:none}section,table,.stage{break-inside:avoid}}
+</style>
+<header>
+<b>流式网关实战</b>
+<nav><a href="#story">流程</a><a href="#biz">业务</a><a href="#app">应用</a><a href="#data">数据</a><a href="#tech">技术</a><a href="index.html">完整技术方案</a></nav>
+</header>
+<main>
+<h1>一条行情，怎样送到两块屏幕？</h1>
+<p>两个页面都显示「已连接」，却都看不到价格。沿着报价走一遍，看看什么时候能显示、谁决定撤下，以及一个人退订后，另一个人能否继续看。</p>
+<section id="story" aria-label="业务流程演示">
+<div id="stages" role="group" aria-label="选择场景"></div>
+<div class="stage">
+<div id="flow">
+<div class="node" id="feed"><strong>Quote 行情服务</strong><span id="quoteState"></span><small id="source"></small></div>
+<div class="line"><span>1 条 gRPC</span><i></i><span>每秒一批</span></div>
+<div class="node" id="gateway"><strong>Stream 网关</strong><span id="cached"></span><small>按订阅推送</small></div>
+<svg class="fork" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path id="wireA" d="M0 50 H32 Q42 50 42 40 V13 Q42 3 52 3 H100"/><path id="wireB" d="M0 50 H32 Q42 50 42 60 V87 Q42 97 52 97 H100"/></svg>
+<div class="screens">
+<div id="clientA" class="node screen"><b>A</b><div><small>WebSocket 已连接</small><span id="valueA"></span></div></div>
+<div id="clientB" class="node screen"><b>B</b><div><small>WebSocket 已连接</small><span id="valueB"></span></div></div>
+</div>
+</div>
+<div class="stats"><div>页面连接<b>2</b></div><div>行情订阅<b id="subscriptions"></b></div><div>上游行情流<b>1</b></div></div>
+<div class="bar" aria-live="polite"><div><h3 id="why"></h3><p id="explain"></p></div><button id="next" type="button">下一步</button></div>
+<div class="timeline">
+<div>报价 quoted_at<strong id="quoted"></strong></div>
+<div>采样 sampled_at<strong id="sampled"></strong></div>
+<div>封装 event_at<strong id="event"></strong></div>
+<div>截止 valid_until<strong id="expiry"></strong></div>
+</div>
+</div>
+<p class="note">离线推演，时间为 UTC。上方时间属于网关最新批次。宽屏图中，灰色虚线表示未订阅，绿色实线表示正在交付。切换步骤不会操作<a href="http://127.0.0.1:18765/">本地实验台</a>。</p>
+<details><summary>看这一刻的消息和接收方</summary><p id="recipients"></p><pre id="frame"></pre></details>
+<details><summary>展开单个页面的完整订阅时序图</summary><img src="figures/04-sequence.png" alt="建连、订阅确认、实时报价、末次报价、清空、恢复和退订"></details>
+</section>
+<section id="biz">
+<div class="index">业务架构</div>
+<h2>用户说「我要看价格」，平台具体答应了什么？</h2>
+<p>先订一个可以验收的目标。用户停留在行情页时能看到当前参考价。来源停止更新后，用户能识别旧价，超过展示期限就看不到这个数字。其他用户的操作不改变自己的订阅。</p>
+<div class="cols">
+<div><h3>行情生产</h3><p>决定市场观测能否形成价格、依据有多新、还能展示多久。断源时指出哪些旧价仍可短暂展示。</p><small>对报价事实负责</small></div>
+<div><h3>订阅和交付</h3><p>识别每个页面想看什么，向已订阅的页面分发同一份公开结果。一个页面退出或变慢，其他页面仍能更新。</p><small>对交付对象和顺序负责</small></div>
+<div><h3>展示与撤价</h3><p>区分实时、末次和无价。即使网络中断，页面仍能按原截止撤价。重新连接后重建订阅。</p><small>对用户此刻看到的内容负责</small></div>
+</div>
+<aside>用户能按屏幕上的 0.99995 兑换 10,000 USDT 吗？首页数字只表达行情。目标方案把参考汇率交给 Quote 在同一批次内计算，实际能否成交、费率和资金变化由兑换业务裁决。实验没有接入兑换。</aside>
+<details><summary>看目标业务架构图，区分看价、试算和成交</summary><img src="figures/01-business.png" alt="行情、交付与成交的责任边界"></details>
+</section>
+<section id="app">
+<div class="index">应用架构</div>
+<h2>页面点订阅，为什么行情服务收不到这条命令？</h2>
+<p>这里有两次订阅。网关启动时订阅 Quote 的公开行情全集。页面稍后订阅的是网关的 <code>price</code> 主题。页面 A 退订只会改变 A 的连接状态。</p>
+<div class="route">
+<div><b>订阅请求</b> 页面 A / B → Stream 的连接任务 → 修改本连接的 active</div>
+<div><b>行情数据</b> Quote → Stream 的共享接收任务 → 最新公开帧 → 各已订阅连接 → 页面</div>
+<div><b>教学控制</b> 暂停 / 恢复按钮 → Stream 的实验 HTTP 接口 → Quote 的模拟源</div>
+</div>
+<table>
+<thead><tr><th>应用或模块</th><th>拥有的状态</th><th>可对照的实现</th></tr></thead>
+<tbody>
+<tr><td>Quote</td><td>模拟源开关、当前整批价格、下次更新信号。采样时换掉整批，锁外发送。</td><td><a href="../../../labs/quote-stream/quote/main.go">sampleLocked 和 SubscribePrices</a></td></tr>
+<tr><td>Stream 共享接收</td><td>一条上游流、已接受的最大采样时间、最新公开帧。校验后过滤内部字段，每批编码一次。</td><td><a href="../../../labs/quote-stream/src/main.rs">pump 和 project</a></td></tr>
+<tr><td>Stream 连接任务</td><td>一个 Socket、一份订阅状态、待回复的心跳。单个任务串行写应答与行情。</td><td><a href="../../../labs/quote-stream/src/main.rs">session 和 command</a></td></tr>
+<tr><td>浏览器</td><td>待确认命令、最新价格、最后一批的到达时间及本地截止计时。</td><td><code>web/index.html</code> 中的 receive、accept 和 render</td></tr>
+</tbody></table>
+<p>第一次订阅先回命令应答，再发首份可用快照。订阅已生效也可能暂时没有价格。重复订阅不会多开任务。退订应答之后，这个页面不能继续收到该主题的推送。</p>
+<details><summary>对照目标应用架构图，查看 BFF 和业务服务接在哪里</summary><img src="figures/02-apps.png" alt="设备、BFF、Stream、Quote 与兑换服务的调用关系"><p>目标方案还支持 BFF 调用 GetPrices 读一次首屏。实验页面直接通过 WebSocket 拿首帧。若两路并用，晚到的首屏查询不能覆盖更新的推送。</p></details>
+</section>
+<section id="data">
+<div class="index">数据架构与结构</div>
+<h2>报价没变，为什么还有新消息？</h2>
+<p>一个币种的一次定价、一秒钟的公开全集，以及网关发出的一条消息，分别有自己的时间。报价可以跨批次沿用，一份公开消息还能发给多个页面。每个页面的订阅状态单独保存。</p>
+<div class="route">
+<div><b>Quote 内部</b> PriceSnapshot（1 批）包含 0 到多个 PricePoint（每币一行）。本实验最多 1 行。</div>
+<div><b>网关内部</b> 一个进程共享一份最新 Batch。多个连接各自有读取位置和订阅开关。</div>
+<div><b>面向页面</b> 公开帧保留 sampled_at 和 prices，增加 topic 和 event_at，剥离内部追踪标识。</div>
+</div>
+<table>
+<thead><tr><th>对象或字段</th><th>每一份数据在回答什么问题？</th></tr></thead>
+<tbody>
+<tr><td>PricePoint</td><td><code>symbol</code> 是 USDT，<code>price</code> 是每单位以 USD 计价的十进制字符串。<code>quality</code> 是形成时的质量分。断源后即使还是 100，也要看 <code>status</code> 和截止。</td></tr>
+<tr><td>basis_at<br>quoted_at</td><td>采用的最早输入是什么时候？这笔报价是什么时候形成的？实验里两者相同。多源设计按最早依据限制寿命，防止用刚算出的价格掩盖老数据。</td></tr>
+<tr><td>valid_until</td><td>最晚能展示到何时？本例为最后新报价时间加 10 秒，达到截止即撤价。多源方案取依据和定价各加 10 秒后的较早值。</td></tr>
+<tr><td>PriceSnapshot</td><td><code>sampled_at</code> 是本轮采样时刻。内部 <code>boot_id + seq</code> 标识同一启动周期内的轮次，另有 <code>snapshot_id</code> 和 <code>config_version</code>。本地网关用采样时间拒绝重复或倒序批次。</td></tr>
+<tr><td>公开 push</td><td><code>event_at</code> 是 Stream 封装消息的时间。它既不代表市场刚报了新价，也不能用来续期。命令用 <code>id</code> 关联应答，行情用 <code>topic</code> 路由。</td></tr>
+<tr><td>连接上下文</td><td><code>connection_id</code> 标识本次连接。实验只支持一个公开主题，每条连接用一个 <code>active</code> 布尔值即可。重连要重新订阅。</td></tr>
+</tbody></table>
+<p>例如 12:00:00 最后一次定价，12:00:01 再采样，12:00:01.200 网关封装。这时距原截止 12:00:10 只剩 <b>8.8 秒</b>，网络传输还会再消耗一部分。即使下一秒又收到消息，原截止也不后移。</p>
+<p><a href="contracts/quote.proto">打开内部 Protobuf</a>　<a href="contracts/stream.jsonl">核对公开帧样例</a></p>
+<details><summary>对照目标数据架构图，补上多源输入与计算依据</summary><img src="figures/03-data.png" alt="来源样本到定价、批次和内部计算证据"><p>目标方案中，每家来源的原始观测 FeedSample 经单位与方向换算得到 NormalizedInput。Quote 筛选后生成 PricePoint，计算证据留在内部。实验直接构造 PricePoint，三家来源的数量和质量分均为模拟值。</p></details>
+</section>
+<section id="tech">
+<div class="index">技术架构</div>
+<h2>一台手机卡住，另一台为什么还能更新？</h2>
+<div class="route">
+<div><b>外部入口</b> 浏览器 → 127.0.0.1:18765 → Kind 节点 30876 → stream:8080</div>
+<div><b>内部订阅</b> Stream Pod（Rust / Tokio / Tonic）→ quote:50051 → Quote Pod（Go）</div>
+<div><b>教学控制</b> Stream → quote:8081。HTTP 只用于模拟断源、恢复和读取统计。</div>
+</div>
+<p>本地集群只有一个节点，两个服务各一个副本。Stream 的 <code>pump</code> 把最新全量批次写入 Tokio <code>watch</code>。假设 A 发完第 10 批就阻塞，B 仍可拿到第 11、12 批。A 恢复时可以直接读第 12 批，因为里面有全部可展示价格。单次写入超过 5 秒，连接任务退出。</p>
+<p>每条 WebSocket 的原生 Ping 周期为 20 秒。心跳只能检查对端是否应答，判断价格是否有效还要看下表。</p>
+<table>
+<thead><tr><th>发生什么</th><th>网关看到什么</th><th>用户看到什么</th></tr></thead>
+<tbody>
+<tr><td>模拟报价源暂停</td><td>每秒仍收到新批次，先有末次报价，到期收到有效空集 <code>prices=[]</code>。</td><td>先标末次，到期清空。连接和订阅都保留。</td></tr>
+<tr><td>gRPC 断流</td><td>流结束、出错或等待消息达 2.5 秒时将缓存置空，等 800 毫秒后重新尝试建流。这里没有收到业务空集。</td><td>若 WebSocket 还在，连续 2.5 秒没有新批次就降为末次，最迟在原截止撤价。原订阅可继续等待。</td></tr>
+<tr><td>浏览器断开</td><td>清理本连接的订阅和计数。其他连接和共享上游继续。</td><td>检测断开后立即降级，原价最多保留到原截止。手动重连并重订。</td></tr>
+<tr><td>页面主动退订</td><td>仅关闭该连接的行情发送开关，连接继续保持。</td><td>收到退订成功应答就清价，无须再等 10 秒。</td></tr>
+</tbody></table>
+<aside><b>空集与断流有什么区别？</b> 合法空集说明 Quote 完成了一轮采样，当前没有可展示价格。断流时网关不知道现在有没有价格，不能擅自发空集。两者最终都可能显示横线，恢复方式不同。</aside>
+<details><summary>看目标部署图，哪些能力还没有实装？</summary><img src="figures/05-runtime.png" alt="目标部署的网络边界、独立伸缩与后续事件通道"><p>本机限定模拟 USDT、固定价和匿名公开流。目标方案增加正式加密入口、鉴权、限流、多个行情源、跨实例切换和分区容灾。一个 Stream 进程通常维持一条行情流，三个独立进程通常有三条。共享减少上游重复工作，向设备的网络开销仍按订阅连接数增长。</p></details>
+</section>
+<section>
+<h2>换成到账通知，这套设计还能照搬吗？</h2>
+<p>设设备离线时发生了两笔入账。行情页重连取最新价足够，通知页只拿第二笔就会漏掉第一笔。能复用的是长连接和命令应答，消息留存与恢复要由业务语义决定。</p>
+<table>
+<thead><tr><th>用途</th><th>谁拥有原始事实</th><th>断开后如何恢复</th></tr></thead>
+<tbody>
+<tr><td>公开行情 · 实验</td><td>Quote 保存最新全集</td><td>重订后取最新全集，可跳过中间批次。</td></tr>
+<tr><td>账户提示 · 规划</td><td>业务服务持久化消息及游标</td><td>认证并确认当前账户后重订，按已保存游标补拉和去重。</td></tr>
+<tr><td>对话分段 · 规划</td><td>对话服务保存请求、顺序与终态</td><td>按请求号与最后连续序号查缺段，核对完成或取消结果。</td></tr>
+</tbody></table>
+</section>
+<footer><a href="#story">回到场景</a>　<a href="../../../labs/quote-stream/README.md">实验手册</a>　<a href="index.html">完整方案和五张原图</a></footer>
+</main>
+<script>
+const byId=id=>document.getElementById(id);
+const steps=[
+  ['已连接',-2,'','两条连接，为什么还没有行情？','Stream 启动就向 Quote 订了一条流。A 和 B 都收到 connected，尚未声明想看 price。'],
+  ['A 订阅',-1,'A','A 先收到确认，再收到价格','A 发送 subscribe，网关将 A 的 active 设为真，写出成功应答，再读取最新批次。B 依然空闲。'],
+  ['B 订阅',0,'AB','两次交付，共享一份行情','B 加入后，两个连接各自写一份推送。Quote 侧仍只有一条订阅。记住这一秒的报价时间，接下来暂停模拟源。'],
+  ['断源',1,'AB','报价时间停了，采样时间还在走','Quote 仍在工作。它把上一轮的价格标成 last_known，保留原报价时间和原截止。两个页面都应标明末次报价。'],
+  ['到期',10,'AB','价格消失了，订阅仍然有效','到 12:00:10 这一轮，Quote 发出完整空列表，两个页面撤价。即使这批没送到，浏览器也会根据原截止自行清价。'],
+  ['恢复',12,'AB','数值相同，为什么又能显示？','假设第 12 秒有了新观测。报价时间已经前进，截止改为 12:00:22。两个页面沿用已有订阅，无须再次发送命令。'],
+  ['A 退订',13,'B','A 仍在线，只有 B 收到下一批','网关写出 A 的退订成功应答，A 清除价格。B 继续接收行情。即使 B 也退订，这个网关实例仍保留一条上游流。']
+];
+const clock=value=>value==null?'—':new Date(value).toISOString().slice(11,23);
+const track=byId('stages');
+let selected=0;
+steps.forEach(([name],i)=>{
+ const b=document.createElement('button');
+ b.textContent=name;
+ b.onclick=()=>show(i);
+ track.appendChild(b);
+});
+function show(i){
+ selected=i;
+ const [,sec,clients,title,description]=steps[i];
+ [...track.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ const sample=1798027200000+sec*1000;
+ const state=sec===10?'empty':sec===1?'old':'live';
+ const quoted=state==='old'?sample-1000:sample;
+ const point=state==='empty'?null:{symbol:'USDT',price:'0.99995',quality:100,status:state==='old'?'last_known':'live',quoted_at:quoted,basis_at:quoted,valid_until:quoted+10000};
+ const frame={op:'push',topic:'price',event_at:sample+200,data:{sampled_at:sample,prices:point?[point]:[]}};
+ const label=state==='live'?'实时':state==='old'?'末次':'已过期';
+ byId('feed').dataset.tone=state;
+ byId('quoteState').textContent=point?point.status:'prices = []';
+ byId('source').textContent=state==='live'?'有新观测':'没有新观测';
+ byId('cached').textContent=point?'当前帧含 1 个价格':'当前帧为空集';
+ for(const name of ['A','B']){
+  const on=clients.includes(name);
+  byId('wire'+name).classList.toggle('off',!on);
+  byId('client'+name).dataset.tone=on?state:'off';
+  byId('value'+name).textContent=on?label+(point?'  '+point.price:'，清价'):'未订阅';
+ }
+ byId('subscriptions').textContent=clients.length;
+ byId('why').textContent=title;
+ byId('explain').textContent=description;
+ byId('quoted').textContent=clock(point?.quoted_at);
+ byId('sampled').textContent=clock(sample);
+ byId('event').textContent=clock(frame.event_at);
+ byId('expiry').textContent=clock(point?.valid_until);
+ byId('next').textContent=i===steps.length-1?'从头再看':'下一步';
+ byId('recipients').textContent=clients?'公开帧接收方为 '+clients.split('').join('、')+'。时间字段使用 UTC 毫秒。':'网关已经准备好这份公开帧。没有订阅者，两个页面都收不到它。';
+ byId('frame').textContent=JSON.stringify(frame,null,2);
+}
+byId('next').onclick=()=>show((selected+1)%steps.length);
+show(0);
+</script>
+</html>

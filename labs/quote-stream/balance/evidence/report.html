@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>行情流实验台 · 双层负载均衡</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef3f8;color:#173451;font:15px/1.6 system-ui,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,93%);margin:32px auto;overflow-wrap:anywhere}
+h1,h2,h3,dd,p{margin:0}h1{font-size:24px}h2{font-size:20px}h3{font-size:17px}
+small,dt,footer{color:#52677d;font-size:13px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 14px}
+button,article{background:white;border:1px solid #d5dfea;border-radius:8px}
+button{padding:7px 14px;font:inherit;color:inherit;cursor:pointer}
+button:hover{border-color:#1852bc}button[aria-pressed=true]{color:white;background:#1852bc}
+:focus-visible{outline:3px solid #e28720;outline-offset:3px}
+article{padding:clamp(15px,3vw,30px);border-radius:15px;margin-bottom:12px}
+p{margin-top:6px;color:#173e7d;white-space:pre-wrap}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(114px,1fr));gap:12px;margin:20px 0 0}
+aside{margin:20px 0}svg{display:block;background:#f6f9fc;width:100%;height:100px;margin:10px 0;border-block:1px dashed #bdd0e0}
+dd{font-size:21px;font-weight:600}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;border-block:1px solid #d5dfea;padding:22px 0;margin:20px 0}
+section{color:#1852bc}section+section{color:#00735d}
+.bar{display:grid;grid-template-columns:1fr auto;gap:4px 8px;margin-top:14px;align-items:baseline}
+code{font-size:13px;color:#173451}
+.track{grid-column:1/-1;background:#e5edf4;border-radius:4px;overflow:hidden}
+.fill{height:15px;background:currentColor}
+@media(max-width:720px){.charts{grid-template-columns:1fr}}
+@media print{nav{display:none}article[hidden]{display:block}article{break-inside:avoid}.track{print-color-adjust:exact}}
+</style>
+<main>
+<h1>行情流实验台 · 双层负载均衡</h1>
+<small>WebSocket 实测回放 · 建议先比较 03 和 06，观察同样的 1,200 条连接怎样落在不同实例上。</small>
+<nav aria-label="选择实验阶段"><button>01　保持 1000 条</button><button>02　只扩容</button><button>03　再接 200 条</button><button>04　代理中断后</button><button>05　主动排空后</button><button>06　同规模重新建连</button></nav>
+<div aria-live="polite"><article>
+<h2>01　保持 1000 条</h2><p>从两台 APISIX、三台 Stream 起步。对比每层的柱高，同时核对近 4 秒有报价的订阅数。</p>
+<dl><div><dt>目标连接</dt><dd>1,000</dd></div><div><dt>已连接</dt><dd>1,000</dd></div><div><dt>已订阅</dt><dd>1,000</dd></div><div><dt>近 4 秒收到实时报价</dt><dd>1,000</dd></div><div><dt>上游 gRPC 流</dt><dd>3</dd></div></dl>
+<div class="charts">
+<section><h3>入口 Nginx → APISIX</h3><small>2 个 Pod · 合计 1,000 条连接</small><div class="bar"><code>apisix-0</code><b>500　<small>50.0%</small></b><div class="track"><div class="fill" style="width:58.8235%"></div></div></div><div class="bar"><code>apisix-1</code><b>500　<small>50.0%</small></b><div class="track"><div class="fill" style="width:58.8235%"></div></div></div></section>
+<section><h3>APISIX → Stream</h3><small>3 个 Pod · 合计 1,000 条连接</small><div class="bar"><code>stream-0</code><b>332　<small>33.2%</small></b><div class="track"><div class="fill" style="width:39.0588%"></div></div></div><div class="bar"><code>stream-1</code><b>334　<small>33.4%</small></b><div class="track"><div class="fill" style="width:39.2941%"></div></div></div><div class="bar"><code>stream-2</code><b>334　<small>33.4%</small></b><div class="track"><div class="fill" style="width:39.2941%"></div></div></div></section>
+</div>
+
+<h3>客户端累计计数</h3>
+<small>按进程累计。1006 计入异常，1001 表示主动排空，本实验不计错。采样于 2026-12-27T04:49:51+00:00。</small>
+<dl><div><dt>断连</dt><dd>0</dd></div><div><dt>重连</dt><dd>0</dd></div><div><dt>异常</dt><dd>0</dd></div><div><dt>订阅回执</dt><dd>1,000</dd></div><div><dt>建连失败</dt><dd>0</dd></div><div><dt>关闭码 1001</dt><dd>0</dd></div><div><dt>关闭码 1006</dt><dd>0</dd></div><div><dt>有效报价帧</dt><dd>54,505</dd></div></dl>
+</article><article>
+<h2>02　只扩容</h2><p>两层各增加一个 Pod，原连接保持。观察第四条上游行情流与新实例的客户端连接数。</p>
+<dl><div><dt>目标连接</dt><dd>1,000</dd></div><div><dt>已连接</dt><dd>1,000</dd></div><div><dt>已订阅</dt><dd>1,000</dd></div><div><dt>近 4 秒收到实时报价</dt><dd>1,000</dd></div><div><dt>上游 gRPC 流</dt><dd>4</dd></div></dl>
+<div class="charts">
+<section><h3>入口 Nginx → APISIX</h3><small>3 个 Pod · 合计 1,000 条连接</small><div class="bar"><code>apisix-0</code><b>500　<small>50.0%</small></b><div class="track"><div class="fill" style="width:58.8235%"></div></div></div><div class="bar"><code>apisix-1</code><b>500　<small>50.0%</small></b><div class="track"><div class="fill" style="width:58.8235%"></div></div></div><div class="bar"><code>apisix-2</code><b>0　<small>0.0%</small></b><div class="track"><div class="fill" style="width:0.0000%"></div></div></div></section>
+<section><h3>APISIX → Stream</h3><small>4 个 Pod · 合计 1,000 条连接</small><div class="bar"><code>stream-0</code><b>332　<small>33.2%</small></b><div class="track"><div class="fill" style="width:39.0588%"></div></div></div><div class="bar"><code>stream-1</code><b>334　<small>33.4%</small></b><div class="track"><div class="fill" style="width:39.2941%"></div></div></div><div class="bar"><code>stream-2</code><b>334　<small>33.4%</small></b><div class="track"><div class="fill" style="width:39.2941%"></div></div></div><div class="bar"><code>stream-3</code><b>0　<small>0.0%</small></b><div class="track"><div class="fill" style="width:0.0000%"></div></div></div></section>
+</div>
+
+<h3>客户端累计计数</h3>
+<small>按进程累计。1006 计入异常，1001 表示主动排空，本实验不计错。采样于 2026-12-27T04:49:58+00:00。</small>
+<dl><div><dt>断连</dt><dd>0</dd></div><div><dt>重连</dt><dd>0</dd></div><div><dt>异常</dt><dd>0</dd></div><div><dt>订阅回执</dt><dd>1,000</dd></div><div><dt>建连失败</dt><dd>0</dd></div><div><dt>关闭码 1001</dt><dd>0</dd></div><div><dt>关闭码 1006</dt><dd>0</dd></div><div><dt>有效报价帧</dt><dd>62,505</dd></div></dl>
+</article><article>
+<h2>03　再接 200 条</h2><p>Nginx 和每个 APISIX 各自选点。两层的最少连接计数相互独立。比较新 Pod 在两层各拿到了多少条。</p>
+<dl><div><dt>目标连接</dt><dd>1,200</dd></div><div><dt>已连接</dt><dd>1,200</dd></div><div><dt>已订阅</dt><dd>1,200</dd></div><div><dt>近 4 秒收到实时报价</dt><dd>1,200</dd></div><div><dt>上游 gRPC 流</dt><dd>4</dd></div></dl>
+<div class="charts">
+<section><h3>入口 Nginx → APISIX</h3><small>3 个 Pod · 合计 1,200 条连接</small><div class="bar"><code>apisix-0</code><b>567　<small>47.2%</small></b><div class="track"><div class="fill" style="width:66.7059%"></div></div></div><div class="bar"><code>apisix-1</code><b>567　<small>47.2%</small></b><div class="track"><div class="fill" style="width:66.7059%"></div></div></div><div class="bar"><code>apisix-2</code><b>66　<small>5.5%</small></b><div class="track"><div class="fill" style="width:7.7647%"></div></div></div></section>
+<section><h3>APISIX → Stream</h3><small>4 个 Pod · 合计 1,200 条连接</small><div class="bar"><code>stream-0</code><b>382　<small>31.8%</small></b><div class="track"><div class="fill" style="width:44.9412%"></div></div></div><div class="bar"><code>stream-1</code><b>384　<small>32.0%</small></b><div class="track"><div class="fill" style="width:45.1765%"></div></div></div><div class="bar"><code>stream-2</code><b>385　<small>32.1%</small></b><div class="track"><div class="fill" style="width:45.2941%"></div></div></div><div class="bar"><code>stream-3</code><b>49　<small>4.1%</small></b><div class="track"><div class="fill" style="width:5.7647%"></div></div></div></section>
+</div>
+
+<h3>客户端累计计数</h3>
+<small>按进程累计。1006 计入异常，1001 表示主动排空，本实验不计错。采样于 2026-12-27T04:50:01+00:00。</small>
+<dl><div><dt>断连</dt><dd>0</dd></div><div><dt>重连</dt><dd>0</dd></div><div><dt>异常</dt><dd>0</dd></div><div><dt>订阅回执</dt><dd>1,200</dd></div><div><dt>建连失败</dt><dd>0</dd></div><div><dt>关闭码 1001</dt><dd>0</dd></div><div><dt>关闭码 1006</dt><dd>0</dd></div><div><dt>有效报价帧</dt><dd>66,069</dd></div></dl>
+</article><article>
+<h2>04　代理中断后</h2><p>删除实验 Pod apisix-0，客户端检测到连接中断后，退避重连并重新订阅。同名 Pod 已重建，旧连接不会自动回去。</p>
+<dl><div><dt>目标连接</dt><dd>1,200</dd></div><div><dt>已连接</dt><dd>1,200</dd></div><div><dt>已订阅</dt><dd>1,200</dd></div><div><dt>近 4 秒收到实时报价</dt><dd>1,200</dd></div><div><dt>上游 gRPC 流</dt><dd>4</dd></div></dl>
+<div class="charts">
+<section><h3>入口 Nginx → APISIX</h3><small>3 个 Pod · 合计 1,200 条连接</small><div class="bar"><code>apisix-0</code><b>0　<small>0.0%</small></b><div class="track"><div class="fill" style="width:0.0000%"></div></div></div><div class="bar"><code>apisix-1</code><b>850　<small>70.8%</small></b><div class="track"><div class="fill" style="width:100.0000%"></div></div></div><div class="bar"><code>apisix-2</code><b>350　<small>29.2%</small></b><div class="track"><div class="fill" style="width:41.1765%"></div></div></div></section>
+<section><h3>APISIX → Stream</h3><small>4 个 Pod · 合计 1,200 条连接</small><div class="bar"><code>stream-0</code><b>341　<small>28.4%</small></b><div class="track"><div class="fill" style="width:40.1176%"></div></div></div><div class="bar"><code>stream-1</code><b>342　<small>28.5%</small></b><div class="track"><div class="fill" style="width:40.2353%"></div></div></div><div class="bar"><code>stream-2</code><b>342　<small>28.5%</small></b><div class="track"><div class="fill" style="width:40.2353%"></div></div></div><div class="bar"><code>stream-3</code><b>175　<small>14.6%</small></b><div class="track"><div class="fill" style="width:20.5882%"></div></div></div></section>
+</div>
+<aside>
+<h3>恢复过程 · 本阶段断连 567 条</h3>
+<small>从发起操作到首次采到全部恢复共 4.80 秒。最近 4 秒内收到实时报价的在线客户端最少为 633 个。</small>
+<svg role="img" aria-label="有新报价的客户端，采样最低 633，最终 1200" viewBox="0 0 1000 100" preserveAspectRatio="none">
+<polyline points="12.50,1.00 62.50,1.00 114.58,1.00 164.58,1.00 214.58,1.00 264.58,1.00 314.58,1.00 364.58,1.00 412.50,1.00 460.42,47.30 508.33,40.04 558.33,20.03 608.33,20.03 658.33,20.03 706.25,20.03 754.17,20.03 806.25,20.03 856.25,20.03 904.17,20.03 952.08,2.63 1000.00,1.00" stroke="#1852bc" stroke-width="3" fill="none" vector-effect="non-scaling-stroke"/></svg>
+<small>横轴从 0 到 4.80 秒，纵轴从 0 到 1,200 个客户端。连线只连接采样点，未采样区间可能有更低值。</small>
+</aside>
+<h3>客户端累计计数</h3>
+<small>按进程累计。1006 计入异常，1001 表示主动排空，本实验不计错。采样于 2026-12-27T04:50:24+00:00。</small>
+<dl><div><dt>断连</dt><dd>567</dd></div><div><dt>重连</dt><dd>567</dd></div><div><dt>异常</dt><dd>567</dd></div><div><dt>订阅回执</dt><dd>1,767</dd></div><div><dt>建连失败</dt><dd>0</dd></div><div><dt>关闭码 1001</dt><dd>0</dd></div><div><dt>关闭码 1006</dt><dd>567</dd></div><div><dt>有效报价帧</dt><dd>93,770</dd></div></dl>
+</article><article>
+<h2>05　主动排空后</h2><p>先从上游地址表摘掉 stream-0，再分 50 组发出关闭码 1001。该 Pod 仍运行，客户端已迁走，所以 Quote 仍有四条流。</p>
+<dl><div><dt>目标连接</dt><dd>1,200</dd></div><div><dt>已连接</dt><dd>1,200</dd></div><div><dt>已订阅</dt><dd>1,200</dd></div><div><dt>近 4 秒收到实时报价</dt><dd>1,200</dd></div><div><dt>上游 gRPC 流</dt><dd>4</dd></div></dl>
+<div class="charts">
+<section><h3>入口 Nginx → APISIX</h3><small>3 个 Pod · 合计 1,200 条连接</small><div class="bar"><code>apisix-0</code><b>113　<small>9.4%</small></b><div class="track"><div class="fill" style="width:13.2941%"></div></div></div><div class="bar"><code>apisix-1</code><b>710　<small>59.2%</small></b><div class="track"><div class="fill" style="width:83.5294%"></div></div></div><div class="bar"><code>apisix-2</code><b>377　<small>31.4%</small></b><div class="track"><div class="fill" style="width:44.3529%"></div></div></div></section>
+<section><h3>APISIX → Stream</h3><small>4 个 Pod · 合计 1,200 条连接</small><div class="bar"><code>stream-0</code><b>0　<small>0.0%</small></b><div class="track"><div class="fill" style="width:0.0000%"></div></div></div><div class="bar"><code>stream-1</code><b>456　<small>38.0%</small></b><div class="track"><div class="fill" style="width:53.6471%"></div></div></div><div class="bar"><code>stream-2</code><b>455　<small>37.9%</small></b><div class="track"><div class="fill" style="width:53.5294%"></div></div></div><div class="bar"><code>stream-3</code><b>289　<small>24.1%</small></b><div class="track"><div class="fill" style="width:34.0000%"></div></div></div></section>
+</div>
+<aside>
+<h3>恢复过程 · 本阶段断连 341 条</h3>
+<small>从发起操作到首次采到全部恢复共 5.57 秒。最近 4 秒内收到实时报价的在线客户端最少为 1,164 个。</small>
+<svg role="img" aria-label="有新报价的客户端，采样最低 1164，最终 1200" viewBox="0 0 1000 100" preserveAspectRatio="none">
+<polyline points="14.36,1.49 59.25,2.63 102.33,3.53 145.42,3.12 188.51,3.69 231.60,3.53 272.89,3.45 315.98,3.78 357.27,3.37 400.36,3.20 443.45,3.94 488.33,3.37 531.42,3.20 574.51,3.04 617.59,3.04 660.68,3.53 701.97,3.20 745.06,3.37 788.15,3.29 831.24,3.12 872.53,3.53 915.62,2.71 956.91,1.41 1000.00,1.00" stroke="#1852bc" stroke-width="3" fill="none" vector-effect="non-scaling-stroke"/></svg>
+<small>横轴从 0 到 5.57 秒，纵轴从 0 到 1,200 个客户端。连线只连接采样点，未采样区间可能有更低值。</small>
+</aside>
+<h3>客户端累计计数</h3>
+<small>按进程累计。1006 计入异常，1001 表示主动排空，本实验不计错。采样于 2026-12-27T04:51:00+00:00。</small>
+<dl><div><dt>断连</dt><dd>908</dd></div><div><dt>重连</dt><dd>908</dd></div><div><dt>异常</dt><dd>567</dd></div><div><dt>订阅回执</dt><dd>2,108</dd></div><div><dt>建连失败</dt><dd>0</dd></div><div><dt>关闭码 1001</dt><dd>341</dd></div><div><dt>关闭码 1006</dt><dd>567</dd></div><div><dt>有效报价帧</dt><dd>135,978</dd></div></dl>
+</article><article>
+<h2>06　同规模重新建连</h2><p>作为对照，主动退出全部模拟客户端，恢复四台 Stream 后重新接入 1200 条。只在实验环境做全量重建。</p>
+<dl><div><dt>目标连接</dt><dd>1,200</dd></div><div><dt>已连接</dt><dd>1,200</dd></div><div><dt>已订阅</dt><dd>1,200</dd></div><div><dt>近 4 秒收到实时报价</dt><dd>1,200</dd></div><div><dt>上游 gRPC 流</dt><dd>4</dd></div></dl>
+<div class="charts">
+<section><h3>入口 Nginx → APISIX</h3><small>3 个 Pod · 合计 1,200 条连接</small><div class="bar"><code>apisix-0</code><b>400　<small>33.3%</small></b><div class="track"><div class="fill" style="width:47.0588%"></div></div></div><div class="bar"><code>apisix-1</code><b>400　<small>33.3%</small></b><div class="track"><div class="fill" style="width:47.0588%"></div></div></div><div class="bar"><code>apisix-2</code><b>400　<small>33.3%</small></b><div class="track"><div class="fill" style="width:47.0588%"></div></div></div></section>
+<section><h3>APISIX → Stream</h3><small>4 个 Pod · 合计 1,200 条连接</small><div class="bar"><code>stream-0</code><b>300　<small>25.0%</small></b><div class="track"><div class="fill" style="width:35.2941%"></div></div></div><div class="bar"><code>stream-1</code><b>300　<small>25.0%</small></b><div class="track"><div class="fill" style="width:35.2941%"></div></div></div><div class="bar"><code>stream-2</code><b>300　<small>25.0%</small></b><div class="track"><div class="fill" style="width:35.2941%"></div></div></div><div class="bar"><code>stream-3</code><b>300　<small>25.0%</small></b><div class="track"><div class="fill" style="width:35.2941%"></div></div></div></section>
+</div>
+
+<h3>客户端累计计数</h3>
+<small>按进程累计。1006 计入异常，1001 表示主动排空，本实验不计错。采样于 2026-12-27T04:55:19+00:00。</small>
+<dl><div><dt>断连</dt><dd>908</dd></div><div><dt>重连</dt><dd>908</dd></div><div><dt>异常</dt><dd>567</dd></div><div><dt>订阅回执</dt><dd>3,308</dd></div><div><dt>建连失败</dt><dd>0</dd></div><div><dt>关闭码 1001</dt><dd>341</dd></div><div><dt>关闭码 1006</dt><dd>567</dd></div><div><dt>有效报价帧</dt><dd>374,274</dd></div></dl>
+</article></div>
+<footer>所有柱形共用 0 至 850 条连接的刻度。百分比按各层连接总数计算。两层分别统计，无法从汇总数据还原单条连接经过的 Pod 组合。</footer>
+</main>
+<script>
+const buttons = document.querySelectorAll('button');
+const panels = document.querySelectorAll('article');
+function select(index) {
+  buttons.forEach((button, i) => button.setAttribute('aria-pressed', i === index));
+  panels.forEach((panel, i) => panel.hidden = i !== index);
+}
+buttons.forEach((button, i) => button.onclick = () => select(i));
+select(0);
+</script></html>

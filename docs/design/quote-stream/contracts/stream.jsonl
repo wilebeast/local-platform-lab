@@ -1,0 +1,9 @@
+{"op":"connected","code":200,"data":{"connection_id":"c7","server_at":1798027200000,"heartbeat_ms":20000}}
+{"id":"s1","op":"subscribe","topics":["price"]}
+{"id":"s1","op":"subscribe","code":200,"data":{"topics":["price"]}}
+{"op":"push","topic":"price","event_at":1798027200200,"data":{"sampled_at":1798027200000,"prices":[{"symbol":"USDT","price":"0.99995","quality":100,"status":"live","quoted_at":1798027200000,"basis_at":1798027200000,"valid_until":1798027210000}]}}
+{"op":"push","topic":"price","event_at":1798027201200,"data":{"sampled_at":1798027201000,"prices":[{"symbol":"USDT","price":"0.99995","quality":100,"status":"last_known","quoted_at":1798027200000,"basis_at":1798027200000,"valid_until":1798027210000}]}}
+{"op":"push","topic":"price","event_at":1798027210200,"data":{"sampled_at":1798027210000,"prices":[]}}
+{"op":"push","topic":"price","event_at":1798027212200,"data":{"sampled_at":1798027212000,"prices":[{"symbol":"USDT","price":"0.99995","quality":100,"status":"live","quoted_at":1798027212000,"basis_at":1798027212000,"valid_until":1798027222000}]}}
+{"id":"u1","op":"unsubscribe","topics":["price"]}
+{"id":"u1","op":"unsubscribe","code":200,"data":{"topics":["price"]}}

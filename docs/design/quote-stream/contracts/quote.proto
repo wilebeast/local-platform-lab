@@ -1,0 +1,54 @@
+syntax = "proto3";
+package market.quote.review.v1;
+
+// Candidate wire contract. Public projection strips all internal identifiers.
+service Quote {
+  rpc GetPrices (GetPricesRequest) returns (PriceSnapshot);
+  rpc SubscribePrices (SubscribePricesRequest) returns (stream PriceSnapshot);
+  rpc GetSwapQuote (GetSwapQuoteRequest) returns (SwapReference);
+}
+message GetPricesRequest {}
+message SubscribePricesRequest {}
+message GetSwapQuoteRequest {
+  string from = 1;
+  string to = 2;
+}
+enum PriceStatus {
+  PRICE_STATUS_UNSPECIFIED = 0;
+  PRICE_STATUS_LIVE = 1;
+  PRICE_STATUS_LAST_KNOWN = 2;
+  PRICE_STATUS_FIXED = 3;
+}
+message PricePoint {
+  string symbol = 1;
+  string price = 2; // USD per unit, decimal, never exponent notation
+  int64 quoted_at = 3;
+  int64 basis_at = 4;
+  uint32 quality = 5;
+  int64 valid_until = 6;
+  PriceStatus status = 7;
+  string calculation_id = 8;
+  uint32 independent_sources = 9;
+  bool path_approved = 10; // allowed for reference-rate calculation
+}
+message PriceSnapshot {
+  string snapshot_id = 1;
+  string boot_id = 2;
+  uint64 seq = 3;
+  int64 sampled_at = 4;
+  string config_version = 5;
+  repeated PricePoint prices = 6; // full set, excluding the USD numeraire
+}
+message SwapReference {
+  string from = 1;
+  string to = 2;
+  PricePoint from_quote = 3;
+  PricePoint to_quote = 4;
+  string exchange_rate = 5;
+  int64 evaluated_at = 6;
+  int64 valid_until = 7;
+  string snapshot_id = 8;
+  string config_version = 9;
+  string adjustment = 10; // ratio, e.g. 0.00015
+  string pricing_version = 11;
+}

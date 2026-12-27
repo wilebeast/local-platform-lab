@@ -1,0 +1,3023 @@
+{
+  "stages": [
+    {
+      "key": "base",
+      "title": "同样的三条连接",
+      "note": "每台 APISIX 各给 A、B 一条连接。A 的每条连接订 9 个主题，B 的每条只订 1 个。",
+      "nodes": [
+        {
+          "node": "A",
+          "connections": 3,
+          "topics": 27,
+          "received_fps": 267.61,
+          "seconds": 2.772,
+          "fps": 272.73,
+          "payload_kib": 136.36,
+          "tx_kib": 155.68,
+          "cpu_m": 5.96,
+          "queued": 0,
+          "dropped": 0
+        },
+        {
+          "node": "B",
+          "connections": 3,
+          "topics": 3,
+          "received_fps": 29.73,
+          "seconds": 2.772,
+          "fps": 30.3,
+          "payload_kib": 15.15,
+          "tx_kib": 17.88,
+          "cpu_m": 3.11,
+          "queued": 0,
+          "dropped": 0
+        }
+      ],
+      "matrix": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "samples": [
+        [
+          {
+            "at_ms": 1798354090371,
+            "bytes": 82944,
+            "connections": 3,
+            "cpu_us": 14002,
+            "dropped": 0,
+            "frames": 162,
+            "node": "A",
+            "queued": 0,
+            "subscribers": 3,
+            "topics": 27,
+            "tx_bytes": 96993
+          },
+          {
+            "at_ms": 1798354090371,
+            "bytes": 7680,
+            "connections": 3,
+            "cpu_us": 10964,
+            "dropped": 0,
+            "frames": 15,
+            "node": "B",
+            "queued": 0,
+            "subscribers": 3,
+            "topics": 3,
+            "tx_bytes": 11505
+          }
+        ],
+        [
+          {
+            "at_ms": 1798354090924,
+            "bytes": 165888,
+            "connections": 3,
+            "cpu_us": 16934,
+            "dropped": 0,
+            "frames": 324,
+            "node": "A",
+            "queued": 0,
+            "subscribers": 3,
+            "topics": 27,
+            "tx_bytes": 191613
+          },
+          {
+            "at_ms": 1798354090920,
+            "bytes": 16896,
+            "connections": 3,
+            "cpu_us": 12936,
+            "dropped": 0,
+            "frames": 33,
+            "node": "B",
+            "queued": 0,
+            "subscribers": 3,
+            "topics": 3,
+            "tx_bytes": 22314
+          }
+        ],
+        [
+          {
+            "at_ms": 1798354091471,
+            "bytes": 235008,
+            "connections": 3,
+            "cpu_us": 21300,
+            "dropped": 0,
+            "frames": 459,
+            "node": "A",
+            "queued": 0,
+            "subscribers": 3,
+            "topics": 27,
+            "tx_bytes": 270661
+          },
+          {
+            "at_ms": 1798354091471,
+            "bytes": 24576,
+            "connections": 3,
+            "cpu_us": 14686,
+            "dropped": 0,
+            "frames": 48,
+            "node": "B",
+            "queued": 0,
+            "subscribers": 3,
+            "topics": 3,
+            "tx_bytes": 31518
+          }
+        ],
+        [
+          {
+            "at_ms": 1798354092040,
+            "bytes": 317952,
+            "connections": 3,
+            "cpu_us": 24214,
+            "dropped": 0,
+            "frames": 621,
+            "node": "A",
+            "queued": 0,
+            "subscribers": 3,
+            "topics": 27,
+            "tx_bytes": 365283
+          },
+          {
+            "at_ms": 1798354092040,
+            "bytes": 33792,
+            "connections": 3,
+            "cpu_us": 16345,
+            "dropped": 0,
+            "frames": 66,
+            "node": "B",
+            "queued": 0,
+            "subscribers": 3,
+            "topics": 3,
+            "tx_bytes": 42328
+          }
+        ],
+        [
+          {
+            "at_ms": 1798354092584,
+            "bytes": 387072,
+            "connections": 3,
+            "cpu_us": 26933,
+            "dropped": 0,
+            "frames": 756,
+            "node": "A",
+            "queued": 0,
+            "subscribers": 3,
+            "topics": 27,
+            "tx_bytes": 444261
+          },
+          {
+            "at_ms": 1798354092584,
+            "bytes": 41472,
+            "connections": 3,
+            "cpu_us": 17915,
+            "dropped": 0,
+            "frames": 81,
+            "node": "B",
+            "queued": 0,
+            "subscribers": 3,
+            "topics": 3,
+            "tx_bytes": 51392
+          }
+        ],
+        [
+          {
+            "at_ms": 1798354093143,
+            "bytes": 470016,
+            "connections": 3,
+            "cpu_us": 30531,
+            "dropped": 0,
+            "frames": 918,
+            "node": "A",
+            "queued": 0,
+            "subscribers": 3,
+            "topics": 27,
+            "tx_bytes": 538883
+          },
+          {
+            "at_ms": 1798354093143,
+            "bytes": 50688,
+            "connections": 3,
+            "cpu_us": 19577,
+            "dropped": 0,
+            "frames": 99,
+            "node": "B",
+            "queued": 0,
+            "subscribers": 3,
+            "topics": 3,
+            "tx_bytes": 62272
+          }
+        ]
+      ],
+      "clients": [
+        {
+          "at_ms": 1798354090320,
+          "clients": [
+            {
+              "id": 0,
+              "gate": 0,
+              "node": "A",
+              "topics": 9,
+              "frames": 54,
+              "bytes": 27648,
+              "seen": 9
+            },
+            {
+              "id": 1,
+              "gate": 1,
+              "node": "A",
+              "topics": 9,
+              "frames": 54,
+              "bytes": 27648,
+              "seen": 9
+            },
+            {
+              "id": 2,
+              "gate": 2,
+              "node": "A",
+              "topics": 9,
+              "frames": 54,
+              "bytes": 27648,
+              "seen": 9
+            },
+            {
+              "id": 3,
+              "gate": 0,
+              "node": "B",
+              "topics": 1,
+              "frames": 5,
+              "bytes": 2560,
+              "seen": 1
+            },
+            {
+              "id": 4,
+              "gate": 1,
+              "node": "B",
+              "topics": 1,
+              "frames": 5,
+              "bytes": 2560,
+              "seen": 1
+            },
+            {
+              "id": 5,
+              "gate": 2,
+              "node": "B",
+              "topics": 1,
+              "frames": 5,
+              "bytes": 2560,
+              "seen": 1
+            }
+          ]
+        },
+        {
+          "at_ms": 1798354093145,
+          "clients": [
+            {
+              "id": 0,
+              "gate": 0,
+              "node": "A",
+              "topics": 9,
+              "frames": 306,
+              "bytes": 156672,
+              "seen": 9
+            },
+            {
+              "id": 1,
+              "gate": 1,
+              "node": "A",
+              "topics": 9,
+              "frames": 306,
+              "bytes": 156672,
+              "seen": 9
+            },
+            {
+              "id": 2,
+              "gate": 2,
+              "node": "A",
+              "topics": 9,
+              "frames": 306,
+              "bytes": 156672,
+              "seen": 9
+            },
+            {
+              "id": 3,
+              "gate": 0,
+              "node": "B",
+              "topics": 1,
+              "frames": 33,
+              "bytes": 16896,
+              "seen": 1
+            },
+            {
+              "id": 4,
+              "gate": 1,
+              "node": "B",
+              "topics": 1,
+              "frames": 33,
+              "bytes": 16896,
+              "seen": 1
+            },
+            {
+              "id": 5,
+              "gate": 2,
+              "node": "B",
+              "topics": 1,
+              "frames": 33,
+              "bytes": 16896,
+              "seen": 1
+            }
+          ]
+        }
+      ],
+      "gates": [
+        {
+          "last_pick": 2,
+          "refused": 0,
+          "active": [
+            1,
+            1
+          ],
+          "received": 2,
+          "released": 0
+        },
+        {
+          "refused": 0,
+          "received": 2,
+          "released": 0,
+          "last_pick": 2,
+          "active": [
+            1,
+            1
+          ]
+        },
+        {
+          "refused": 0,
+          "received": 2,
+          "released": 0,
+          "last_pick": 2,
+          "active": [
+            1,
+            1
+          ]
+        }
+      ],
+      "retained": 0
+    },
+    {
+      "key": "count",
+      "title": "按连接数分配",
+      "note": "每个入口新增两条连接，每条订 4 个主题。按本地连接数挑较少的一台，A 和 B 各新增 3 条。",
+      "nodes": [
+        {
+          "node": "A",
+          "connections": 6,
+          "topics": 39,
+          "received_fps": 390.17,
+          "seconds": 2.732,
+          "fps": 395.31,
+          "payload_kib": 197.66,
+          "tx_kib": 225.36,
+          "cpu_m": 9.89,
+          "queued": 0,
+          "dropped": 0
+        },
+        {
+          "node": "B",
+          "connections": 6,
+          "topics": 15,
+          "received_fps": 147.4,
+          "seconds": 2.732,
+          "fps": 149.34,
+          "payload_kib": 74.67,
+          "tx_kib": 85.53,
+          "cpu_m": 8.95,
+          "queued": 0,
+          "dropped": 0
+        }
+      ],
+      "matrix": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "samples": [
+        [
+          {
+            "at_ms": 1798354093797,
+            "bytes": 583680,
+            "connections": 6,
+            "cpu_us": 35912,
+            "dropped": 0,
+            "frames": 1140,
+            "node": "A",
+            "queued": 0,
+            "subscribers": 6,
+            "topics": 39,
+            "tx_bytes": 670296
+          },
+          {
+            "at_ms": 1798354093797,
+            "bytes": 90624,
+            "connections": 6,
+            "cpu_us": 23606,
+            "dropped": 0,
+            "frames": 177,
+            "node": "B",
+            "queued": 0,
+            "subscribers": 6,
+            "topics": 15,
+            "tx_bytes": 109873
+          }
+        ],
+        [
+          {
+            "at_ms": 1798354094351,
+            "bytes": 697344,
+            "connections": 6,
+            "cpu_us": 42183,
+            "dropped": 0,
+            "frames": 1362,
+            "node": "A",
+            "queued": 0,
+            "subscribers": 6,
+            "topics": 39,
+            "tx_bytes": 799839
+          },
+          {
+            "at_ms": 1798354094351,
+            "bytes": 130560,
+            "connections": 6,
+            "cpu_us": 27682,
+            "dropped": 0,
+            "frames": 255,
+            "node": "B",
+            "queued": 0,
+            "subscribers": 6,
+            "topics": 15,
+            "tx_bytes": 155606
+          }
+        ],
+        [
+          {
+            "at_ms": 1798354094900,
+            "bytes": 817152,
+            "connections": 6,
+            "cpu_us": 48081,
+            "dropped": 0,
+            "frames": 1596,
+            "node": "A",
+            "queued": 0,
+            "subscribers": 6,
+            "topics": 39,
+            "tx_bytes": 936366
+          },
+          {
+            "at_ms": 1798354094900,
+            "bytes": 175104,
+            "connections": 6,
+            "cpu_us": 30957,
+            "dropped": 0,
+            "frames": 342,
+            "node": "B",
+            "queued": 0,
+            "subscribers": 6,
+            "topics": 15,
+            "tx_bytes": 206578
+          }
+        ],
+        [
+          {
+            "at_ms": 1798354095442,
+            "bytes": 916992,
+            "connections": 6,
+            "cpu_us": 52570,
+            "dropped": 0,
+            "frames": 1791,
+            "node": "A",
+            "queued": 0,
+            "subscribers": 6,
+            "topics": 39,
+            "tx_bytes": 1050401
+          },
+          {
+            "at_ms": 1798354095441,
+            "bytes": 215040,
+            "connections": 6,
+            "cpu_us": 33878,
+            "dropped": 0,
+            "frames": 420,
+            "node": "B",
+            "queued": 0,
+            "subscribers": 6,
+            "topics": 15,
+            "tx_bytes": 252452
+          }
+        ],
+        [
+          {
+            "at_ms": 1798354095985,
+            "bytes": 1022976,
+            "connections": 6,
+            "cpu_us": 57215,
+            "dropped": 0,
+            "frames": 1998,
+            "node": "A",
+            "queued": 0,
+            "subscribers": 6,
+            "topics": 39,
+            "tx_bytes": 1171215
+          },
+          {
+            "at_ms": 1798354095985,
+            "bytes": 259584,
+            "connections": 6,
+            "cpu_us": 36768,
+            "dropped": 0,
+            "frames": 507,
+            "node": "B",
+            "queued": 0,
+            "subscribers": 6,
+            "topics": 15,
+            "tx_bytes": 303424
+          }
+        ],
+        [
+          {
+            "at_ms": 1798354096529,
+            "bytes": 1136640,
+            "connections": 6,
+            "cpu_us": 62943,
+            "dropped": 0,
+            "frames": 2220,
+            "node": "A",
+            "queued": 0,
+            "subscribers": 6,
+            "topics": 39,
+            "tx_bytes": 1300760
+          },
+          {
+            "at_ms": 1798354096529,
+            "bytes": 299520,
+            "connections": 6,
+            "cpu_us": 48052,
+            "dropped": 0,
+            "frames": 585,
+            "node": "B",
+            "queued": 0,
+            "subscribers": 6,
+            "topics": 15,
+            "tx_bytes": 349158
+          }
+        ]
+      ],
+      "clients": [
+        {
+          "at_ms": 1798354093763,
+          "clients": [
+            {
+              "id": 0,
+              "gate": 0,
+              "node": "A",
+              "topics": 9,
+              "frames": 360,
+              "bytes": 184320,
+              "seen": 9
+            },
+            {
+              "id": 1,
+              "gate": 1,
+              "node": "A",
+              "topics": 9,
+              "frames": 360,
+              "bytes": 184320,
+              "seen": 9
+            },
+            {
+              "id": 2,
+              "gate": 2,
+              "node": "A",
+              "topics": 9,
+              "frames": 360,
+              "bytes": 184320,
+              "seen": 9
+            },
+            {
+              "id": 3,
+              "gate": 0,
+              "node": "B",
+              "topics": 1,
+              "frames": 39,
+              "bytes": 19968,
+              "seen": 1
+            },
+            {
+              "id": 4,
+              "gate": 1,
+              "node": "B",
+              "topics": 1,
+              "frames": 39,
+              "bytes": 19968,
+              "seen": 1
+            },
+            {
+              "id": 5,
+              "gate": 2,
+              "node": "B",
+              "topics": 1,
+              "frames": 39,
+              "bytes": 19968,
+              "seen": 1
+            },
+            {
+              "id": 10,
+              "gate": 0,
+              "node": "B",
+              "topics": 4,
+              "frames": 20,
+              "bytes": 10240,
+              "seen": 4
+            },
+            {
+              "id": 11,
+              "gate": 1,
+              "node": "B",
+              "topics": 4,
+              "frames": 20,
+              "bytes": 10240,
+              "seen": 4
+            },
+            {
+              "id": 12,
+              "gate": 2,
+              "node": "A",
+              "topics": 4,
+              "frames": 20,
+              "bytes": 10240,
+              "seen": 4
+            },
+            {
+              "id": 13,
+              "gate": 0,
+              "node": "A",
+              "topics": 4,
+              "frames": 20,
+              "bytes": 10240,
+              "seen": 4
+            },
+            {
+              "id": 14,
+              "gate": 1,
+              "node": "A",
+              "topics": 4,
+              "frames": 20,
+              "bytes": 10240,
+              "seen": 4
+            },
+            {
+              "id": 15,
+              "gate": 2,
+              "node": "B",
+              "topics": 4,
+              "frames": 20,
+              "bytes": 10240,
+              "seen": 4
+            }
+          ]
+        },
+        {
+          "at_ms": 1798354096531,
+          "clients": [
+            {
+              "id": 0,
+              "gate": 0,
+              "node": "A",
+              "topics": 9,
+              "frames": 612,
+              "bytes": 313344,
+              "seen": 9
+            },
+            {
+              "id": 1,
+              "gate": 1,
+              "node": "A",
+              "topics": 9,
+              "frames": 612,
+              "bytes": 313344,
+              "seen": 9
+            },
+            {
+              "id": 2,
+              "gate": 2,
+              "node": "A",
+              "topics": 9,
+              "frames": 612,
+              "bytes": 313344,
+              "seen": 9
+            },
+            {
+              "id": 3,
+              "gate": 0,
+              "node": "B",
+              "topics": 1,
+              "frames": 67,
+              "bytes": 34304,
+              "seen": 1
+            },
+            {
+              "id": 4,
+              "gate": 1,
+              "node": "B",
+              "topics": 1,
+              "frames": 67,
+              "bytes": 34304,
+              "seen": 1
+            },
+            {
+              "id": 5,
+              "gate": 2,
+              "node": "B",
+              "topics": 1,
+              "frames": 67,
+              "bytes": 34304,
+              "seen": 1
+            },
+            {
+              "id": 10,
+              "gate": 0,
+              "node": "B",
+              "topics": 4,
+              "frames": 128,
+              "bytes": 65536,
+              "seen": 4
+            },
+            {
+              "id": 11,
+              "gate": 1,
+              "node": "B",
+              "topics": 4,
+              "frames": 128,
+              "bytes": 65536,
+              "seen": 4
+            },
+            {
+              "id": 12,
+              "gate": 2,
+              "node": "A",
+              "topics": 4,
+              "frames": 128,
+              "bytes": 65536,
+              "seen": 4
+            },
+            {
+              "id": 13,
+              "gate": 0,
+              "node": "A",
+              "topics": 4,
+              "frames": 128,
+              "bytes": 65536,
+              "seen": 4
+            },
+            {
+              "id": 14,
+              "gate": 1,
+              "node": "A",
+              "topics": 4,
+              "frames": 128,
+              "bytes": 65536,
+              "seen": 4
+            },
+            {
+              "id": 15,
+              "gate": 2,
+              "node": "B",
+              "topics": 4,
+              "frames": 128,
+              "bytes": 65536,
+              "seen": 4
+            }
+          ]
+        }
+      ],
+      "gates": [
+        {
+          "last_pick": 2,
+          "refused": 0,
+          "active": [
+            2,
+            2
+          ],
+          "received": 4,
+          "released": 0
+        },
+        {
+          "refused": 0,
+          "received": 4,
+          "released": 0,
+          "last_pick": 2,
+          "active": [
+            2,
+            2
+          ]
+        },
+        {
+          "refused": 0,
+          "received": 4,
+          "released": 0,
+          "last_pick": 2,
+          "active": [
+            2,
+            2
+          ]
+        }
+      ],
+      "retained": 6
+    },
+    {
+      "key": "work",
+      "title": "按业务负载分配",
+      "note": "回到原六条连接，再接入相同的六条。握手前只知道历史负载，每条暂按 4 个主题估计，三台入口独立选点。",
+      "nodes": [
+        {
+          "node": "A",
+          "connections": 3,
+          "topics": 27,
+          "received_fps": 269.42,
+          "seconds": 2.743,
+          "fps": 265.77,
+          "payload_kib": 132.88,
+          "tx_kib": 151.73,
+          "cpu_m": 4.45,
+          "queued": 0,
+          "dropped": 0
+        },
+        {
+          "node": "B",
+          "connections": 9,
+          "topics": 27,
+          "received_fps": 269.42,
+          "seconds": 2.742,
+          "fps": 274.62,
+          "payload_kib": 137.31,
+          "tx_kib": 156.76,
+          "cpu_m": 8.8,
+          "queued": 0,
+          "dropped": 0
+        }
+      ],
+      "matrix": [
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "samples": [
+        [
+          {
+            "at_ms": 1798354099329,
+            "bytes": 1529856,
+            "connections": 3,
+            "cpu_us": 79119,
+            "dropped": 0,
+            "frames": 2988,
+            "node": "A",
+            "queued": 0,
+            "subscribers": 3,
+            "topics": 27,
+            "tx_bytes": 1752652
+          },
+          {
+            "at_ms": 1798354099329,
+            "bytes": 410112,
+            "connections": 9,
+            "cpu_us": 61435,
+            "dropped": 0,
+            "frames": 801,
+            "node": "B",
+            "queued": 0,
+            "subscribers": 9,
+            "topics": 27,
+            "tx_bytes": 483151
+          }
+        ],
+        [
+          {
+            "at_ms": 1798354099882,
+            "bytes": 1598976,
+            "connections": 3,
+            "cpu_us": 81587,
+            "dropped": 0,
+            "frames": 3123,
+            "node": "A",
+            "queued": 0,
+            "subscribers": 3,
+            "topics": 27,
+            "tx_bytes": 1831563
+          },
+          {
+            "at_ms": 1798354099882,
+            "bytes": 491520,
+            "connections": 9,
+            "cpu_us": 66192,
+            "dropped": 0,
+            "frames": 960,
+            "node": "B",
+            "queued": 0,
+            "subscribers": 9,
+            "topics": 27,
+            "tx_bytes": 576027
+          }
+        ],
+        [
+          {
+            "at_ms": 1798354100427,
+            "bytes": 1681920,
+            "connections": 3,
+            "cpu_us": 84182,
+            "dropped": 0,
+            "frames": 3285,
+            "node": "A",
+            "queued": 0,
+            "subscribers": 3,
+            "topics": 27,
+            "tx_bytes": 1926188
+          },
+          {
+            "at_ms": 1798354100427,
+            "bytes": 562176,
+            "connections": 9,
+            "cpu_us": 70894,
+            "dropped": 0,
+            "frames": 1098,
+            "node": "B",
+            "queued": 0,
+            "subscribers": 9,
+            "topics": 27,
+            "tx_bytes": 656681
+          }
+        ],
+        [
+          {
+            "at_ms": 1798354100972,
+            "bytes": 1751040,
+            "connections": 3,
+            "cpu_us": 86646,
+            "dropped": 0,
+            "frames": 3420,
+            "node": "A",
+            "queued": 0,
+            "subscribers": 3,
+            "topics": 27,
+            "tx_bytes": 2005169
+          },
+          {
+            "at_ms": 1798354100974,
+            "bytes": 643584,
+            "connections": 9,
+            "cpu_us": 76203,
+            "dropped": 0,
+            "frames": 1257,
+            "node": "B",
+            "queued": 0,
+            "subscribers": 9,
+            "topics": 27,
+            "tx_bytes": 749558
+          }
+        ],
+        [
+          {
+            "at_ms": 1798354101527,
+            "bytes": 1833984,
+            "connections": 3,
+            "cpu_us": 89458,
+            "dropped": 0,
+            "frames": 3582,
+            "node": "A",
+            "queued": 0,
+            "subscribers": 3,
+            "topics": 27,
+            "tx_bytes": 2099934
+          },
+          {
+            "at_ms": 1798354101527,
+            "bytes": 714240,
+            "connections": 9,
+            "cpu_us": 81683,
+            "dropped": 0,
+            "frames": 1395,
+            "node": "B",
+            "queued": 0,
+            "subscribers": 9,
+            "topics": 27,
+            "tx_bytes": 830423
+          }
+        ],
+        [
+          {
+            "at_ms": 1798354102072,
+            "bytes": 1903104,
+            "connections": 3,
+            "cpu_us": 91323,
+            "dropped": 0,
+            "frames": 3717,
+            "node": "A",
+            "queued": 0,
+            "subscribers": 3,
+            "topics": 27,
+            "tx_bytes": 2178845
+          },
+          {
+            "at_ms": 1798354102071,
+            "bytes": 795648,
+            "connections": 9,
+            "cpu_us": 85552,
+            "dropped": 0,
+            "frames": 1554,
+            "node": "B",
+            "queued": 0,
+            "subscribers": 9,
+            "topics": 27,
+            "tx_bytes": 923300
+          }
+        ]
+      ],
+      "clients": [
+        {
+          "at_ms": 1798354099266,
+          "clients": [
+            {
+              "id": 0,
+              "gate": 0,
+              "node": "A",
+              "topics": 9,
+              "frames": 855,
+              "bytes": 437760,
+              "seen": 9
+            },
+            {
+              "id": 1,
+              "gate": 1,
+              "node": "A",
+              "topics": 9,
+              "frames": 855,
+              "bytes": 437760,
+              "seen": 9
+            },
+            {
+              "id": 2,
+              "gate": 2,
+              "node": "A",
+              "topics": 9,
+              "frames": 855,
+              "bytes": 437760,
+              "seen": 9
+            },
+            {
+              "id": 3,
+              "gate": 0,
+              "node": "B",
+              "topics": 1,
+              "frames": 94,
+              "bytes": 48128,
+              "seen": 1
+            },
+            {
+              "id": 4,
+              "gate": 1,
+              "node": "B",
+              "topics": 1,
+              "frames": 94,
+              "bytes": 48128,
+              "seen": 1
+            },
+            {
+              "id": 5,
+              "gate": 2,
+              "node": "B",
+              "topics": 1,
+              "frames": 94,
+              "bytes": 48128,
+              "seen": 1
+            },
+            {
+              "id": 20,
+              "gate": 0,
+              "node": "B",
+              "topics": 4,
+              "frames": 20,
+              "bytes": 10240,
+              "seen": 4
+            },
+            {
+              "id": 21,
+              "gate": 1,
+              "node": "B",
+              "topics": 4,
+              "frames": 20,
+              "bytes": 10240,
+              "seen": 4
+            },
+            {
+              "id": 22,
+              "gate": 2,
+              "node": "B",
+              "topics": 4,
+              "frames": 20,
+              "bytes": 10240,
+              "seen": 4
+            },
+            {
+              "id": 23,
+              "gate": 0,
+              "node": "B",
+              "topics": 4,
+              "frames": 20,
+              "bytes": 10240,
+              "seen": 4
+            },
+            {
+              "id": 24,
+              "gate": 1,
+              "node": "B",
+              "topics": 4,
+              "frames": 20,
+              "bytes": 10240,
+              "seen": 4
+            },
+            {
+              "id": 25,
+              "gate": 2,
+              "node": "B",
+              "topics": 4,
+              "frames": 20,
+              "bytes": 10240,
+              "seen": 4
+            }
+          ]
+        },
+        {
+          "at_ms": 1798354102072,
+          "clients": [
+            {
+              "id": 0,
+              "gate": 0,
+              "node": "A",
+              "topics": 9,
+              "frames": 1107,
+              "bytes": 566784,
+              "seen": 9
+            },
+            {
+              "id": 1,
+              "gate": 1,
+              "node": "A",
+              "topics": 9,
+              "frames": 1107,
+              "bytes": 566784,
+              "seen": 9
+            },
+            {
+              "id": 2,
+              "gate": 2,
+              "node": "A",
+              "topics": 9,
+              "frames": 1107,
+              "bytes": 566784,
+              "seen": 9
+            },
+            {
+              "id": 3,
+              "gate": 0,
+              "node": "B",
+              "topics": 1,
+              "frames": 122,
+              "bytes": 62464,
+              "seen": 1
+            },
+            {
+              "id": 4,
+              "gate": 1,
+              "node": "B",
+              "topics": 1,
+              "frames": 122,
+              "bytes": 62464,
+              "seen": 1
+            },
+            {
+              "id": 5,
+              "gate": 2,
+              "node": "B",
+              "topics": 1,
+              "frames": 122,
+              "bytes": 62464,
+              "seen": 1
+            },
+            {
+              "id": 20,
+              "gate": 0,
+              "node": "B",
+              "topics": 4,
+              "frames": 132,
+              "bytes": 67584,
+              "seen": 4
+            },
+            {
+              "id": 21,
+              "gate": 1,
+              "node": "B",
+              "topics": 4,
+              "frames": 132,
+              "bytes": 67584,
+              "seen": 4
+            },
+            {
+              "id": 22,
+              "gate": 2,
+              "node": "B",
+              "topics": 4,
+              "frames": 132,
+              "bytes": 67584,
+              "seen": 4
+            },
+            {
+              "id": 23,
+              "gate": 0,
+              "node": "B",
+              "topics": 4,
+              "frames": 132,
+              "bytes": 67584,
+              "seen": 4
+            },
+            {
+              "id": 24,
+              "gate": 1,
+              "node": "B",
+              "topics": 4,
+              "frames": 132,
+              "bytes": 67584,
+              "seen": 4
+            },
+            {
+              "id": 25,
+              "gate": 2,
+              "node": "B",
+              "topics": 4,
+              "frames": 132,
+              "bytes": 67584,
+              "seen": 4
+            }
+          ]
+        }
+      ],
+      "gates": [
+        {
+          "snapshot": {
+            "observed": 1798354098.742,
+            "loads": [
+              {
+                "fps": 269.73026973027,
+                "dropped": 0,
+                "score": 0.45,
+                "queued": 0,
+                "payload_kib": 134.86513486513,
+                "tx_kib": 154.57199050949,
+                "cpu_m": 4.9340659340659,
+                "reason": "ok",
+                "topics": 27
+              },
+              {
+                "fps": 29.97002997003,
+                "dropped": 0,
+                "score": 0.05,
+                "queued": 0,
+                "payload_kib": 14.985014985015,
+                "tx_kib": 18.294205794206,
+                "cpu_m": 2.8971028971029,
+                "reason": "ok",
+                "topics": 3
+              }
+            ],
+            "pending": [
+              0,
+              2
+            ]
+          },
+          "last_pick": 2,
+          "refused": 0,
+          "active": [
+            1,
+            3
+          ],
+          "received": 6,
+          "released": 2
+        },
+        {
+          "refused": 0,
+          "received": 6,
+          "released": 2,
+          "snapshot": {
+            "observed": 1798354098.743,
+            "loads": [
+              {
+                "dropped": 0,
+                "score": 0.45,
+                "queued": 0,
+                "payload_kib": 134.86513486513,
+                "tx_kib": 154.84027691059,
+                "cpu_m": 4.6273726273726,
+                "reason": "ok",
+                "fps": 269.73026973027,
+                "topics": 27
+              },
+              {
+                "dropped": 0,
+                "score": 0.05,
+                "queued": 0,
+                "payload_kib": 14.97005988024,
+                "tx_kib": 18.9328374501,
+                "cpu_m": 3.0109780439122,
+                "reason": "ok",
+                "fps": 29.940119760479,
+                "topics": 3
+              }
+            ],
+            "pending": [
+              0,
+              2
+            ]
+          },
+          "last_pick": 2,
+          "active": [
+            1,
+            3
+          ]
+        },
+        {
+          "refused": 0,
+          "received": 6,
+          "released": 2,
+          "snapshot": {
+            "observed": 1798354098.744,
+            "loads": [
+              {
+                "score": 0.45,
+                "queued": 0,
+                "payload_kib": 134.86513486513,
+                "tx_kib": 155.23734078422,
+                "cpu_m": 5.003996003996,
+                "topics": 27,
+                "fps": 269.73026973027,
+                "reason": "ok",
+                "dropped": 0
+              },
+              {
+                "score": 0.05,
+                "queued": 0,
+                "payload_kib": 14.97005988024,
+                "tx_kib": 18.47574382485,
+                "cpu_m": 3.1067864271457,
+                "topics": 3,
+                "fps": 29.940119760479,
+                "reason": "ok",
+                "dropped": 0
+              }
+            ],
+            "pending": [
+              0,
+              2
+            ]
+          },
+          "last_pick": 2,
+          "active": [
+            1,
+            3
+          ]
+        }
+      ],
+      "retained": 6
+    },
+    {
+      "key": "slow",
+      "title": "让一条连接发不动",
+      "note": "在 B 上新增一条九主题订阅，故意让服务端每帧等 50 毫秒。每秒生成 90 帧，最多写出约 20 帧，队列满后丢弃新帧。",
+      "nodes": [
+        {
+          "node": "A",
+          "connections": 3,
+          "topics": 27,
+          "received_fps": 269.81,
+          "seconds": 2.761,
+          "fps": 264.03,
+          "payload_kib": 132.02,
+          "tx_kib": 150.72,
+          "cpu_m": 4.99,
+          "queued": 0,
+          "dropped": 0
+        },
+        {
+          "node": "B",
+          "connections": 4,
+          "topics": 12,
+          "received_fps": 49.96,
+          "seconds": 2.759,
+          "fps": 50.38,
+          "payload_kib": 25.19,
+          "tx_kib": 29.29,
+          "cpu_m": 7.26,
+          "queued": 64,
+          "dropped": 190
+        }
+      ],
+      "matrix": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "samples": [
+        [
+          {
+            "at_ms": 1798354106208,
+            "bytes": 2483712,
+            "connections": 3,
+            "cpu_us": 128722,
+            "dropped": 0,
+            "frames": 4851,
+            "node": "A",
+            "queued": 0,
+            "subscribers": 3,
+            "topics": 27,
+            "tx_bytes": 2843080
+          },
+          {
+            "at_ms": 1798354106209,
+            "bytes": 888832,
+            "connections": 4,
+            "cpu_us": 114174,
+            "dropped": 71,
+            "frames": 1736,
+            "node": "B",
+            "queued": 64,
+            "subscribers": 4,
+            "topics": 12,
+            "tx_bytes": 1035234
+          }
+        ],
+        [
+          {
+            "at_ms": 1798354106748,
+            "bytes": 2552832,
+            "connections": 3,
+            "cpu_us": 130873,
+            "dropped": 0,
+            "frames": 4986,
+            "node": "A",
+            "queued": 0,
+            "subscribers": 3,
+            "topics": 27,
+            "tx_bytes": 2921992
+          },
+          {
+            "at_ms": 1798354106748,
+            "bytes": 903680,
+            "connections": 4,
+            "cpu_us": 118186,
+            "dropped": 106,
+            "frames": 1765,
+            "node": "B",
+            "queued": 63,
+            "subscribers": 4,
+            "topics": 12,
+            "tx_bytes": 1052455
+          }
+        ],
+        [
+          {
+            "at_ms": 1798354107326,
+            "bytes": 2635776,
+            "connections": 3,
+            "cpu_us": 133253,
+            "dropped": 0,
+            "frames": 5148,
+            "node": "A",
+            "queued": 0,
+            "subscribers": 3,
+            "topics": 27,
+            "tx_bytes": 3016758
+          },
+          {
+            "at_ms": 1798354107326,
+            "bytes": 918528,
+            "connections": 4,
+            "cpu_us": 122284,
+            "dropped": 148,
+            "frames": 1794,
+            "node": "B",
+            "queued": 64,
+            "subscribers": 4,
+            "topics": 12,
+            "tx_bytes": 1069817
+          }
+        ],
+        [
+          {
+            "at_ms": 1798354107877,
+            "bytes": 2704896,
+            "connections": 3,
+            "cpu_us": 136934,
+            "dropped": 0,
+            "frames": 5283,
+            "node": "A",
+            "queued": 0,
+            "subscribers": 3,
+            "topics": 27,
+            "tx_bytes": 3095670
+          },
+          {
+            "at_ms": 1798354107876,
+            "bytes": 931840,
+            "connections": 4,
+            "cpu_us": 125480,
+            "dropped": 183,
+            "frames": 1820,
+            "node": "B",
+            "queued": 63,
+            "subscribers": 4,
+            "topics": 12,
+            "tx_bytes": 1085293
+          }
+        ],
+        [
+          {
+            "at_ms": 1798354108420,
+            "bytes": 2787840,
+            "connections": 3,
+            "cpu_us": 140110,
+            "dropped": 0,
+            "frames": 5445,
+            "node": "A",
+            "queued": 0,
+            "subscribers": 3,
+            "topics": 27,
+            "tx_bytes": 3190296
+          },
+          {
+            "at_ms": 1798354108421,
+            "bytes": 946688,
+            "connections": 4,
+            "cpu_us": 129553,
+            "dropped": 226,
+            "frames": 1849,
+            "node": "B",
+            "queued": 63,
+            "subscribers": 4,
+            "topics": 12,
+            "tx_bytes": 1102515
+          }
+        ],
+        [
+          {
+            "at_ms": 1798354108969,
+            "bytes": 2856960,
+            "connections": 3,
+            "cpu_us": 142504,
+            "dropped": 0,
+            "frames": 5580,
+            "node": "A",
+            "queued": 0,
+            "subscribers": 3,
+            "topics": 27,
+            "tx_bytes": 3269208
+          },
+          {
+            "at_ms": 1798354108968,
+            "bytes": 960000,
+            "connections": 4,
+            "cpu_us": 134198,
+            "dropped": 261,
+            "frames": 1875,
+            "node": "B",
+            "queued": 62,
+            "subscribers": 4,
+            "topics": 12,
+            "tx_bytes": 1117991
+          }
+        ]
+      ],
+      "clients": [
+        {
+          "at_ms": 1798354106168,
+          "clients": [
+            {
+              "id": 0,
+              "gate": 0,
+              "node": "A",
+              "topics": 9,
+              "frames": 1476,
+              "bytes": 755712,
+              "seen": 9
+            },
+            {
+              "id": 1,
+              "gate": 1,
+              "node": "A",
+              "topics": 9,
+              "frames": 1476,
+              "bytes": 755712,
+              "seen": 9
+            },
+            {
+              "id": 2,
+              "gate": 2,
+              "node": "A",
+              "topics": 9,
+              "frames": 1476,
+              "bytes": 755712,
+              "seen": 9
+            },
+            {
+              "id": 3,
+              "gate": 0,
+              "node": "B",
+              "topics": 1,
+              "frames": 163,
+              "bytes": 83456,
+              "seen": 1
+            },
+            {
+              "id": 4,
+              "gate": 1,
+              "node": "B",
+              "topics": 1,
+              "frames": 163,
+              "bytes": 83456,
+              "seen": 1
+            },
+            {
+              "id": 5,
+              "gate": 2,
+              "node": "B",
+              "topics": 1,
+              "frames": 163,
+              "bytes": 83456,
+              "seen": 1
+            },
+            {
+              "id": 30,
+              "gate": 0,
+              "node": "B",
+              "topics": 9,
+              "frames": 34,
+              "bytes": 17408,
+              "seen": 9
+            }
+          ]
+        },
+        {
+          "at_ms": 1798354108970,
+          "clients": [
+            {
+              "id": 0,
+              "gate": 0,
+              "node": "A",
+              "topics": 9,
+              "frames": 1728,
+              "bytes": 884736,
+              "seen": 9
+            },
+            {
+              "id": 1,
+              "gate": 1,
+              "node": "A",
+              "topics": 9,
+              "frames": 1728,
+              "bytes": 884736,
+              "seen": 9
+            },
+            {
+              "id": 2,
+              "gate": 2,
+              "node": "A",
+              "topics": 9,
+              "frames": 1728,
+              "bytes": 884736,
+              "seen": 9
+            },
+            {
+              "id": 3,
+              "gate": 0,
+              "node": "B",
+              "topics": 1,
+              "frames": 191,
+              "bytes": 97792,
+              "seen": 1
+            },
+            {
+              "id": 4,
+              "gate": 1,
+              "node": "B",
+              "topics": 1,
+              "frames": 191,
+              "bytes": 97792,
+              "seen": 1
+            },
+            {
+              "id": 5,
+              "gate": 2,
+              "node": "B",
+              "topics": 1,
+              "frames": 191,
+              "bytes": 97792,
+              "seen": 1
+            },
+            {
+              "id": 30,
+              "gate": 0,
+              "node": "B",
+              "topics": 9,
+              "frames": 90,
+              "bytes": 46080,
+              "seen": 9
+            }
+          ]
+        }
+      ],
+      "gates": [
+        {
+          "snapshot": {
+            "observed": 1798354104.287,
+            "loads": [
+              {
+                "fps": 268.92430278884,
+                "dropped": 0,
+                "score": 0.45,
+                "queued": 0,
+                "payload_kib": 134.46215139442,
+                "tx_kib": 154.64217349353,
+                "cpu_m": 16.772908366534,
+                "reason": "ok",
+                "topics": 27
+              },
+              {
+                "fps": 29.791459781529,
+                "dropped": 0,
+                "score": 0.05,
+                "queued": 0,
+                "payload_kib": 14.895729890765,
+                "tx_kib": 19.570040963257,
+                "cpu_m": 8.2601787487587,
+                "reason": "ok",
+                "topics": 3
+              }
+            ],
+            "pending": [
+              0,
+              1
+            ]
+          },
+          "last_pick": 2,
+          "refused": 0,
+          "active": [
+            1,
+            2
+          ],
+          "received": 7,
+          "released": 4
+        },
+        {
+          "refused": 0,
+          "received": 6,
+          "released": 4,
+          "snapshot": {
+            "observed": 1798354104.285,
+            "loads": [
+              {
+                "dropped": 0,
+                "score": 0.45,
+                "queued": 0,
+                "payload_kib": 134.46215139442,
+                "tx_kib": 153.71424458416,
+                "cpu_m": 17.669322709163,
+                "reason": "ok",
+                "fps": 268.92430278884,
+                "topics": 27
+              },
+              {
+                "dropped": 0,
+                "score": 0.05,
+                "queued": 0,
+                "payload_kib": 14.925373134328,
+                "tx_kib": 18.095071517413,
+                "cpu_m": 7.1970149253731,
+                "reason": "ok",
+                "fps": 29.850746268657,
+                "topics": 3
+              }
+            ],
+            "pending": [
+              0,
+              0
+            ]
+          },
+          "last_pick": 2,
+          "active": [
+            1,
+            1
+          ]
+        },
+        {
+          "refused": 0,
+          "received": 6,
+          "released": 4,
+          "snapshot": {
+            "observed": 1798354104.285,
+            "loads": [
+              {
+                "score": 0.45,
+                "queued": 0,
+                "payload_kib": 134.46215139442,
+                "tx_kib": 154.17431835159,
+                "cpu_m": 16.769920318725,
+                "topics": 27,
+                "fps": 268.92430278884,
+                "reason": "ok",
+                "dropped": 0
+              },
+              {
+                "score": 0.05,
+                "queued": 0,
+                "payload_kib": 14.925373134328,
+                "tx_kib": 18.359375,
+                "cpu_m": 7.3641791044776,
+                "topics": 3,
+                "fps": 29.850746268657,
+                "reason": "ok",
+                "dropped": 0
+              }
+            ],
+            "pending": [
+              0,
+              0
+            ]
+          },
+          "last_pick": 2,
+          "active": [
+            1,
+            1
+          ]
+        }
+      ],
+      "retained": 6
+    },
+    {
+      "key": "guard",
+      "title": "给积压节点暂停引流",
+      "note": "B 的订阅仍然更少，但已存在持续积压和丢帧。新连接改去 A。已有慢连接仍在，改路由不能消除它的积压。",
+      "nodes": [
+        {
+          "node": "A",
+          "connections": 4,
+          "topics": 31,
+          "received_fps": 305.2,
+          "seconds": 2.797,
+          "fps": 310.33,
+          "payload_kib": 155.17,
+          "tx_kib": 177.08,
+          "cpu_m": 6.9,
+          "queued": 0,
+          "dropped": 0
+        },
+        {
+          "node": "B",
+          "connections": 4,
+          "topics": 12,
+          "received_fps": 49.23,
+          "seconds": 2.797,
+          "fps": 49.7,
+          "payload_kib": 24.85,
+          "tx_kib": 28.95,
+          "cpu_m": 7.23,
+          "queued": 64,
+          "dropped": 197
+        }
+      ],
+      "matrix": [
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "samples": [
+        [
+          {
+            "at_ms": 1798354110681,
+            "bytes": 3102208,
+            "connections": 4,
+            "cpu_us": 155745,
+            "dropped": 0,
+            "frames": 6059,
+            "node": "A",
+            "queued": 0,
+            "subscribers": 4,
+            "topics": 31,
+            "tx_bytes": 3552333
+          },
+          {
+            "at_ms": 1798354110681,
+            "bytes": 1003008,
+            "connections": 4,
+            "cpu_us": 149046,
+            "dropped": 380,
+            "frames": 1959,
+            "node": "B",
+            "queued": 63,
+            "subscribers": 4,
+            "topics": 12,
+            "tx_bytes": 1170663
+          }
+        ],
+        [
+          {
+            "at_ms": 1798354111244,
+            "bytes": 3197440,
+            "connections": 4,
+            "cpu_us": 160791,
+            "dropped": 0,
+            "frames": 6245,
+            "node": "A",
+            "queued": 0,
+            "subscribers": 4,
+            "topics": 31,
+            "tx_bytes": 3660927
+          },
+          {
+            "at_ms": 1798354111245,
+            "bytes": 1017856,
+            "connections": 4,
+            "cpu_us": 154126,
+            "dropped": 422,
+            "frames": 1988,
+            "node": "B",
+            "queued": 64,
+            "subscribers": 4,
+            "topics": 12,
+            "tx_bytes": 1187886
+          }
+        ],
+        [
+          {
+            "at_ms": 1798354111785,
+            "bytes": 3276800,
+            "connections": 4,
+            "cpu_us": 164861,
+            "dropped": 0,
+            "frames": 6400,
+            "node": "A",
+            "queued": 0,
+            "subscribers": 4,
+            "topics": 31,
+            "tx_bytes": 3751619
+          },
+          {
+            "at_ms": 1798354111785,
+            "bytes": 1031168,
+            "connections": 4,
+            "cpu_us": 158567,
+            "dropped": 458,
+            "frames": 2014,
+            "node": "B",
+            "queued": 62,
+            "subscribers": 4,
+            "topics": 12,
+            "tx_bytes": 1203503
+          }
+        ],
+        [
+          {
+            "at_ms": 1798354112325,
+            "bytes": 3369984,
+            "connections": 4,
+            "cpu_us": 168138,
+            "dropped": 0,
+            "frames": 6582,
+            "node": "A",
+            "queued": 0,
+            "subscribers": 4,
+            "topics": 31,
+            "tx_bytes": 3857885
+          },
+          {
+            "at_ms": 1798354112325,
+            "bytes": 1046016,
+            "connections": 4,
+            "cpu_us": 162334,
+            "dropped": 500,
+            "frames": 2043,
+            "node": "B",
+            "queued": 63,
+            "subscribers": 4,
+            "topics": 12,
+            "tx_bytes": 1220726
+          }
+        ],
+        [
+          {
+            "at_ms": 1798354112893,
+            "bytes": 3451392,
+            "connections": 4,
+            "cpu_us": 171433,
+            "dropped": 0,
+            "frames": 6741,
+            "node": "A",
+            "queued": 0,
+            "subscribers": 4,
+            "topics": 31,
+            "tx_bytes": 3950765
+          },
+          {
+            "at_ms": 1798354112895,
+            "bytes": 1059328,
+            "connections": 4,
+            "cpu_us": 165669,
+            "dropped": 535,
+            "frames": 2069,
+            "node": "B",
+            "queued": 62,
+            "subscribers": 4,
+            "topics": 12,
+            "tx_bytes": 1236203
+          }
+        ],
+        [
+          {
+            "at_ms": 1798354113478,
+            "bytes": 3546624,
+            "connections": 4,
+            "cpu_us": 175057,
+            "dropped": 0,
+            "frames": 6927,
+            "node": "A",
+            "queued": 0,
+            "subscribers": 4,
+            "topics": 31,
+            "tx_bytes": 4059499
+          },
+          {
+            "at_ms": 1798354113478,
+            "bytes": 1074176,
+            "connections": 4,
+            "cpu_us": 169270,
+            "dropped": 577,
+            "frames": 2098,
+            "node": "B",
+            "queued": 63,
+            "subscribers": 4,
+            "topics": 12,
+            "tx_bytes": 1253566
+          }
+        ]
+      ],
+      "clients": [
+        {
+          "at_ms": 1798354110636,
+          "clients": [
+            {
+              "id": 0,
+              "gate": 0,
+              "node": "A",
+              "topics": 9,
+              "frames": 1881,
+              "bytes": 963072,
+              "seen": 9
+            },
+            {
+              "id": 1,
+              "gate": 1,
+              "node": "A",
+              "topics": 9,
+              "frames": 1881,
+              "bytes": 963072,
+              "seen": 9
+            },
+            {
+              "id": 2,
+              "gate": 2,
+              "node": "A",
+              "topics": 9,
+              "frames": 1881,
+              "bytes": 963072,
+              "seen": 9
+            },
+            {
+              "id": 3,
+              "gate": 0,
+              "node": "B",
+              "topics": 1,
+              "frames": 208,
+              "bytes": 106496,
+              "seen": 1
+            },
+            {
+              "id": 4,
+              "gate": 1,
+              "node": "B",
+              "topics": 1,
+              "frames": 208,
+              "bytes": 106496,
+              "seen": 1
+            },
+            {
+              "id": 5,
+              "gate": 2,
+              "node": "B",
+              "topics": 1,
+              "frames": 208,
+              "bytes": 106496,
+              "seen": 1
+            },
+            {
+              "id": 30,
+              "gate": 0,
+              "node": "B",
+              "topics": 9,
+              "frames": 122,
+              "bytes": 62464,
+              "seen": 9
+            },
+            {
+              "id": 31,
+              "gate": 0,
+              "node": "A",
+              "topics": 4,
+              "frames": 20,
+              "bytes": 10240,
+              "seen": 4
+            }
+          ]
+        },
+        {
+          "at_ms": 1798354113480,
+          "clients": [
+            {
+              "id": 0,
+              "gate": 0,
+              "node": "A",
+              "topics": 9,
+              "frames": 2133,
+              "bytes": 1092096,
+              "seen": 9
+            },
+            {
+              "id": 1,
+              "gate": 1,
+              "node": "A",
+              "topics": 9,
+              "frames": 2133,
+              "bytes": 1092096,
+              "seen": 9
+            },
+            {
+              "id": 2,
+              "gate": 2,
+              "node": "A",
+              "topics": 9,
+              "frames": 2133,
+              "bytes": 1092096,
+              "seen": 9
+            },
+            {
+              "id": 3,
+              "gate": 0,
+              "node": "B",
+              "topics": 1,
+              "frames": 236,
+              "bytes": 120832,
+              "seen": 1
+            },
+            {
+              "id": 4,
+              "gate": 1,
+              "node": "B",
+              "topics": 1,
+              "frames": 236,
+              "bytes": 120832,
+              "seen": 1
+            },
+            {
+              "id": 5,
+              "gate": 2,
+              "node": "B",
+              "topics": 1,
+              "frames": 236,
+              "bytes": 120832,
+              "seen": 1
+            },
+            {
+              "id": 30,
+              "gate": 0,
+              "node": "B",
+              "topics": 9,
+              "frames": 178,
+              "bytes": 91136,
+              "seen": 9
+            },
+            {
+              "id": 31,
+              "gate": 0,
+              "node": "A",
+              "topics": 4,
+              "frames": 132,
+              "bytes": 67584,
+              "seen": 4
+            }
+          ]
+        }
+      ],
+      "gates": [
+        {
+          "snapshot": {
+            "observed": 1798354110.113,
+            "loads": [
+              {
+                "fps": 269.46107784431,
+                "dropped": 0,
+                "score": 0.45,
+                "queued": 0,
+                "payload_kib": 134.73053892216,
+                "tx_kib": 154.88943987026,
+                "cpu_m": 6.0279441117764,
+                "reason": "ok",
+                "topics": 27
+              },
+              {
+                "fps": 49.850448654038,
+                "dropped": 70,
+                "score": 0.2,
+                "queued": 64,
+                "payload_kib": 24.925224327019,
+                "tx_kib": 30.212098080758,
+                "cpu_m": 8.061814556331,
+                "reason": "backlog",
+                "topics": 12
+              }
+            ],
+            "pending": [
+              1,
+              0
+            ]
+          },
+          "last_pick": 1,
+          "refused": 0,
+          "active": [
+            2,
+            2
+          ],
+          "received": 8,
+          "released": 4
+        },
+        {
+          "refused": 0,
+          "received": 6,
+          "released": 4,
+          "snapshot": {
+            "observed": 1798354110.112,
+            "loads": [
+              {
+                "dropped": 0,
+                "score": 0.45,
+                "queued": 0,
+                "payload_kib": 134.73053892216,
+                "tx_kib": 154.88943987026,
+                "cpu_m": 5.875249500998,
+                "reason": "ok",
+                "fps": 269.46107784431,
+                "topics": 27
+              },
+              {
+                "dropped": 70,
+                "score": 0.2,
+                "queued": 64,
+                "payload_kib": 25.9222333001,
+                "tx_kib": 31.209107053838,
+                "cpu_m": 8.0578265204387,
+                "reason": "backlog",
+                "fps": 51.844466600199,
+                "topics": 12
+              }
+            ],
+            "pending": [
+              0,
+              0
+            ]
+          },
+          "last_pick": 2,
+          "active": [
+            1,
+            1
+          ]
+        },
+        {
+          "refused": 0,
+          "received": 6,
+          "released": 4,
+          "snapshot": {
+            "observed": 1798354110.113,
+            "loads": [
+              {
+                "score": 0.45,
+                "queued": 0,
+                "payload_kib": 134.73053892216,
+                "tx_kib": 154.82511539421,
+                "cpu_m": 6.1626746506986,
+                "topics": 27,
+                "fps": 269.46107784431,
+                "reason": "ok",
+                "dropped": 0
+              },
+              {
+                "score": 0.2,
+                "queued": 64,
+                "payload_kib": 24.925224327019,
+                "tx_kib": 30.011527916251,
+                "cpu_m": 7.9980059820538,
+                "topics": 12,
+                "fps": 49.850448654038,
+                "reason": "backlog",
+                "dropped": 70
+              }
+            ],
+            "pending": [
+              0,
+              0
+            ]
+          },
+          "last_pick": 2,
+          "active": [
+            1,
+            1
+          ]
+        }
+      ],
+      "retained": 6
+    },
+    {
+      "key": "recover",
+      "title": "解除慢写并复查",
+      "note": "关闭慢连接和探测连接，重新采样。B 的排队深度与本窗口丢帧数回到零，历史累计丢帧仍保留。",
+      "nodes": [
+        {
+          "node": "A",
+          "connections": 3,
+          "topics": 27,
+          "received_fps": 270.1,
+          "seconds": 2.754,
+          "fps": 274.51,
+          "payload_kib": 137.25,
+          "tx_kib": 156.7,
+          "cpu_m": 5.28,
+          "queued": 0,
+          "dropped": 0
+        },
+        {
+          "node": "B",
+          "connections": 3,
+          "topics": 3,
+          "received_fps": 29.3,
+          "seconds": 2.754,
+          "fps": 29.41,
+          "payload_kib": 14.71,
+          "tx_kib": 17.4,
+          "cpu_m": 2.93,
+          "queued": 0,
+          "dropped": 0
+        }
+      ],
+      "matrix": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "samples": [
+        [
+          {
+            "at_ms": 1798354116153,
+            "bytes": 3921920,
+            "connections": 3,
+            "cpu_us": 191446,
+            "dropped": 0,
+            "frames": 7660,
+            "node": "A",
+            "queued": 0,
+            "subscribers": 3,
+            "topics": 27,
+            "tx_bytes": 4490419
+          },
+          {
+            "at_ms": 1798354116154,
+            "bytes": 1117184,
+            "connections": 3,
+            "cpu_us": 179795,
+            "dropped": 584,
+            "frames": 2182,
+            "node": "B",
+            "queued": 0,
+            "subscribers": 3,
+            "topics": 3,
+            "tx_bytes": 1306778
+          }
+        ],
+        [
+          {
+            "at_ms": 1798354116707,
+            "bytes": 4004864,
+            "connections": 3,
+            "cpu_us": 194210,
+            "dropped": 0,
+            "frames": 7822,
+            "node": "A",
+            "queued": 0,
+            "subscribers": 3,
+            "topics": 27,
+            "tx_bytes": 4585115
+          },
+          {
+            "at_ms": 1798354116706,
+            "bytes": 1124864,
+            "connections": 3,
+            "cpu_us": 181340,
+            "dropped": 584,
+            "frames": 2197,
+            "node": "B",
+            "queued": 0,
+            "subscribers": 3,
+            "topics": 3,
+            "tx_bytes": 1315851
+          }
+        ],
+        [
+          {
+            "at_ms": 1798354117254,
+            "bytes": 4073984,
+            "connections": 3,
+            "cpu_us": 197229,
+            "dropped": 0,
+            "frames": 7957,
+            "node": "A",
+            "queued": 0,
+            "subscribers": 3,
+            "topics": 27,
+            "tx_bytes": 4664027
+          },
+          {
+            "at_ms": 1798354117255,
+            "bytes": 1134080,
+            "connections": 3,
+            "cpu_us": 183163,
+            "dropped": 584,
+            "frames": 2215,
+            "node": "B",
+            "queued": 0,
+            "subscribers": 3,
+            "topics": 3,
+            "tx_bytes": 1326670
+          }
+        ],
+        [
+          {
+            "at_ms": 1798354117796,
+            "bytes": 4143104,
+            "connections": 3,
+            "cpu_us": 200670,
+            "dropped": 0,
+            "frames": 8092,
+            "node": "A",
+            "queued": 0,
+            "subscribers": 3,
+            "topics": 27,
+            "tx_bytes": 4743079
+          },
+          {
+            "at_ms": 1798354117797,
+            "bytes": 1141760,
+            "connections": 3,
+            "cpu_us": 184941,
+            "dropped": 584,
+            "frames": 2230,
+            "node": "B",
+            "queued": 0,
+            "subscribers": 3,
+            "topics": 3,
+            "tx_bytes": 1335883
+          }
+        ],
+        [
+          {
+            "at_ms": 1798354118359,
+            "bytes": 4226048,
+            "connections": 3,
+            "cpu_us": 203438,
+            "dropped": 0,
+            "frames": 8254,
+            "node": "A",
+            "queued": 0,
+            "subscribers": 3,
+            "topics": 27,
+            "tx_bytes": 4837705
+          },
+          {
+            "at_ms": 1798354118359,
+            "bytes": 1150976,
+            "connections": 3,
+            "cpu_us": 186524,
+            "dropped": 584,
+            "frames": 2248,
+            "node": "B",
+            "queued": 0,
+            "subscribers": 3,
+            "topics": 3,
+            "tx_bytes": 1346702
+          }
+        ],
+        [
+          {
+            "at_ms": 1798354118907,
+            "bytes": 4308992,
+            "connections": 3,
+            "cpu_us": 205992,
+            "dropped": 0,
+            "frames": 8416,
+            "node": "A",
+            "queued": 0,
+            "subscribers": 3,
+            "topics": 27,
+            "tx_bytes": 4932331
+          },
+          {
+            "at_ms": 1798354118908,
+            "bytes": 1158656,
+            "connections": 3,
+            "cpu_us": 187853,
+            "dropped": 584,
+            "frames": 2263,
+            "node": "B",
+            "queued": 0,
+            "subscribers": 3,
+            "topics": 3,
+            "tx_bytes": 1355845
+          }
+        ]
+      ],
+      "clients": [
+        {
+          "at_ms": 1798354116110,
+          "clients": [
+            {
+              "id": 0,
+              "gate": 0,
+              "node": "A",
+              "topics": 9,
+              "frames": 2376,
+              "bytes": 1216512,
+              "seen": 9
+            },
+            {
+              "id": 1,
+              "gate": 1,
+              "node": "A",
+              "topics": 9,
+              "frames": 2376,
+              "bytes": 1216512,
+              "seen": 9
+            },
+            {
+              "id": 2,
+              "gate": 2,
+              "node": "A",
+              "topics": 9,
+              "frames": 2376,
+              "bytes": 1216512,
+              "seen": 9
+            },
+            {
+              "id": 3,
+              "gate": 0,
+              "node": "B",
+              "topics": 1,
+              "frames": 263,
+              "bytes": 134656,
+              "seen": 1
+            },
+            {
+              "id": 4,
+              "gate": 1,
+              "node": "B",
+              "topics": 1,
+              "frames": 263,
+              "bytes": 134656,
+              "seen": 1
+            },
+            {
+              "id": 5,
+              "gate": 2,
+              "node": "B",
+              "topics": 1,
+              "frames": 263,
+              "bytes": 134656,
+              "seen": 1
+            }
+          ]
+        },
+        {
+          "at_ms": 1798354118909,
+          "clients": [
+            {
+              "id": 0,
+              "gate": 0,
+              "node": "A",
+              "topics": 9,
+              "frames": 2628,
+              "bytes": 1345536,
+              "seen": 9
+            },
+            {
+              "id": 1,
+              "gate": 1,
+              "node": "A",
+              "topics": 9,
+              "frames": 2628,
+              "bytes": 1345536,
+              "seen": 9
+            },
+            {
+              "id": 2,
+              "gate": 2,
+              "node": "A",
+              "topics": 9,
+              "frames": 2628,
+              "bytes": 1345536,
+              "seen": 9
+            },
+            {
+              "id": 3,
+              "gate": 0,
+              "node": "B",
+              "topics": 1,
+              "frames": 290,
+              "bytes": 148480,
+              "seen": 1
+            },
+            {
+              "id": 4,
+              "gate": 1,
+              "node": "B",
+              "topics": 1,
+              "frames": 290,
+              "bytes": 148480,
+              "seen": 1
+            },
+            {
+              "id": 5,
+              "gate": 2,
+              "node": "B",
+              "topics": 1,
+              "frames": 291,
+              "bytes": 148992,
+              "seen": 1
+            }
+          ]
+        }
+      ],
+      "gates": [
+        {
+          "snapshot": {
+            "observed": 1798354115.7,
+            "loads": [
+              {
+                "fps": 296.11166500499,
+                "dropped": 0,
+                "score": 0.49351944167498,
+                "queued": 0,
+                "payload_kib": 148.05583250249,
+                "tx_kib": 170.36780284148,
+                "cpu_m": 6.357926221336,
+                "reason": "ok",
+                "topics": 27
+              },
+              {
+                "fps": 29.940119760479,
+                "dropped": 0,
+                "score": 0.05,
+                "queued": 0,
+                "payload_kib": 14.97005988024,
+                "tx_kib": 18.758381674152,
+                "cpu_m": 3.8572854291417,
+                "reason": "ok",
+                "topics": 3
+              }
+            ],
+            "pending": [
+              0,
+              0
+            ]
+          },
+          "last_pick": 1,
+          "refused": 0,
+          "active": [
+            1,
+            1
+          ],
+          "received": 8,
+          "released": 6
+        },
+        {
+          "refused": 0,
+          "received": 6,
+          "released": 4,
+          "snapshot": {
+            "observed": 1798354115.7,
+            "loads": [
+              {
+                "dropped": 0,
+                "score": 0.4940119760479,
+                "queued": 0,
+                "payload_kib": 148.20359281437,
+                "tx_kib": 170.53783058882,
+                "cpu_m": 6.1646706586826,
+                "reason": "ok",
+                "fps": 296.40718562874,
+                "topics": 27
+              },
+              {
+                "dropped": 0,
+                "score": 0.05,
+                "queued": 0,
+                "payload_kib": 14.955134596211,
+                "tx_kib": 19.012299040379,
+                "cpu_m": 3.8554336989033,
+                "reason": "ok",
+                "fps": 29.910269192423,
+                "topics": 3
+              }
+            ],
+            "pending": [
+              0,
+              0
+            ]
+          },
+          "last_pick": 2,
+          "active": [
+            1,
+            1
+          ]
+        },
+        {
+          "refused": 0,
+          "received": 6,
+          "released": 4,
+          "snapshot": {
+            "observed": 1798354115.7,
+            "loads": [
+              {
+                "score": 0.4940119760479,
+                "queued": 0,
+                "payload_kib": 148.20359281437,
+                "tx_kib": 169.53787737026,
+                "cpu_m": 6.1487025948104,
+                "topics": 27,
+                "fps": 296.40718562874,
+                "reason": "ok",
+                "dropped": 0
+              },
+              {
+                "score": 0.05,
+                "queued": 0,
+                "payload_kib": 14.97005988024,
+                "tx_kib": 17.953351110279,
+                "cpu_m": 3.6666666666667,
+                "topics": 3,
+                "fps": 29.940119760479,
+                "reason": "ok",
+                "dropped": 0
+              }
+            ],
+            "pending": [
+              0,
+              0
+            ]
+          },
+          "last_pick": 2,
+          "active": [
+            1,
+            1
+          ]
+        }
+      ],
+      "retained": 6
+    }
+  ],
+  "final": {
+    "gates": [
+      {
+        "snapshot": {
+          "observed": 1798354125.225,
+          "loads": [
+            {
+              "fps": 269.46107784431,
+              "dropped": 0,
+              "score": 0.45,
+              "queued": 0,
+              "payload_kib": 134.73053892216,
+              "tx_kib": 154.41967627246,
+              "cpu_m": 4.0708582834331,
+              "reason": "ok",
+              "topics": 27
+            },
+            {
+              "fps": 29.940119760479,
+              "dropped": 0,
+              "score": 0.05,
+              "queued": 0,
+              "payload_kib": 14.97005988024,
+              "tx_kib": 19.290520521457,
+              "cpu_m": 2.8263473053892,
+              "reason": "ok",
+              "topics": 3
+            }
+          ],
+          "pending": [
+            0,
+            0
+          ]
+        },
+        "last_pick": 2,
+        "refused": 1,
+        "active": [
+          0,
+          0
+        ],
+        "received": 9,
+        "released": 9
+      },
+      {
+        "refused": 0,
+        "received": 6,
+        "released": 6,
+        "snapshot": {
+          "observed": 1798354125.225,
+          "loads": [
+            {
+              "dropped": 0,
+              "score": 0.45,
+              "queued": 0,
+              "payload_kib": 134.5962113659,
+              "tx_kib": 155.26662200897,
+              "cpu_m": 4.4975074775673,
+              "reason": "ok",
+              "fps": 269.1924227318,
+              "topics": 27
+            },
+            {
+              "dropped": 0,
+              "score": 0.05,
+              "queued": 0,
+              "payload_kib": 14.97005988024,
+              "tx_kib": 17.953351110279,
+              "cpu_m": 2.8273453093812,
+              "reason": "ok",
+              "fps": 29.940119760479,
+              "topics": 3
+            }
+          ],
+          "pending": [
+            0,
+            0
+          ]
+        },
+        "last_pick": 2,
+        "active": [
+          0,
+          0
+        ]
+      },
+      {
+        "refused": 0,
+        "received": 6,
+        "released": 6,
+        "snapshot": {
+          "observed": 1798354125.225,
+          "loads": [
+            {
+              "score": 0.45,
+              "queued": 0,
+              "payload_kib": 134.73053892216,
+              "tx_kib": 154.41967627246,
+              "cpu_m": 4.1477045908184,
+              "topics": 27,
+              "fps": 269.46107784431,
+              "reason": "ok",
+              "dropped": 0
+            },
+            {
+              "score": 0.05,
+              "queued": 0,
+              "payload_kib": 14.97005988024,
+              "tx_kib": 18.956228168663,
+              "cpu_m": 3.0339321357285,
+              "topics": 3,
+              "fps": 29.940119760479,
+              "reason": "ok",
+              "dropped": 0
+            }
+          ],
+          "pending": [
+            0,
+            0
+          ]
+        },
+        "last_pick": 2,
+        "active": [
+          0,
+          0
+        ]
+      }
+    ],
+    "nodes": [
+      {
+        "at_ms": 1798354127515,
+        "bytes": 5345792,
+        "connections": 0,
+        "cpu_us": 247120,
+        "dropped": 0,
+        "frames": 10441,
+        "node": "A",
+        "queued": 0,
+        "subscribers": 0,
+        "topics": 0,
+        "tx_bytes": 6116229
+      },
+      {
+        "at_ms": 1798354127515,
+        "bytes": 1277440,
+        "connections": 0,
+        "cpu_us": 212528,
+        "dropped": 584,
+        "frames": 2495,
+        "node": "B",
+        "queued": 0,
+        "subscribers": 0,
+        "topics": 0,
+        "tx_bytes": 1497000
+      }
+    ]
+  },
+  "stale_status": 503,
+  "restored": "B"
+}

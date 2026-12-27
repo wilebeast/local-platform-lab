@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>行情流实验台 · WebSocket 全局选点</title>
+<style>
+*{box-sizing:border-box}
+:root{--blue:#1852bc;--green:#00735d;--ink:#173451;--muted:#50677e;--line:#d5dfea;--paper:#f4f7fb}
+body{margin:0;background:#eef3f8;color:var(--ink);font:15px/1.65 system-ui,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1040px,94%);margin:clamp(16px,3vw,38px) auto;overflow-wrap:anywhere}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(23px,4vw,30px);line-height:1.4;margin:4px 0 6px}
+h2{font-size:20px}h3{font-size:16px}
+small,footer,caption{color:var(--muted);font-size:14px}
+header small{color:var(--blue);font-weight:600}
+nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:20px 0 12px}
+button,article,.compare{background:white;border:1px solid var(--line)}
+button{font:inherit;font-size:14px;color:inherit;cursor:pointer;border-radius:9px;padding:10px 2px;min-height:44px}
+button b{margin-right:.5em}
+button:hover{border-color:var(--blue)}
+button[aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}
+:focus-visible{outline:3px solid #e28720;outline-offset:3px}
+article,.compare{padding:clamp(14px,2.5vw,26px);border-radius:16px;margin-bottom:14px}
+.heading,figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:3px 12px;flex-wrap:wrap}
+.heading strong{font-size:22px;color:var(--ink);margin:0 4px}
+.note{color:#173e7d;white-space:pre-wrap;margin:4px 0 16px}
+.lesson{display:grid;grid-template-columns:1.82fr 1fr;gap:clamp(16px,2.4vw,28px);align-items:center}
+table{width:100%;border-collapse:collapse;text-align:center;white-space:nowrap}
+caption{text-align:left;white-space:normal;padding-bottom:6px}
+th,td{border-bottom:1px solid var(--line);padding:8px 4px}
+th{font-weight:600;font-size:14px}td{font-size:18px}
+tr>:first-child{text-align:left;padding-left:10px}
+thead,tfoot,tr>:last-child{background:var(--paper)}
+thead{color:var(--muted)}
+tfoot,tr>:last-child{font-weight:700}
+.local{color:var(--blue)}.global{color:var(--green)}
+td.local,td.global{font-weight:750;box-shadow:inset 0 -3px currentColor}
+td.local{background:#e9f1ff}td.global{background:#def6ef}
+aside{border-left:3px solid var(--line);padding-left:18px}
+aside p{margin-top:8px}
+.compare small{display:block;margin:3px 0}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4%;margin:16px 0 12px}
+figure{--accent:#ab4b14}
+figure+figure{--accent:var(--green)}
+figcaption{font-weight:650;color:var(--accent);margin-bottom:6px}
+figcaption span{font-size:14px}
+.bar{display:grid;grid-template-columns:4.5em minmax(0,1fr) 7em;gap:8px;align-items:center;font-size:14px;padding:4px 0}
+.track{background:#e6edf5;height:17px;display:flex;position:relative}
+.track:after{content:"";position:absolute;inset:0;background:linear-gradient(to left,white 1.5px,transparent 1.5px) 0 0 / calc(100% / 31) 100%}
+.track i{background:#69829e}
+.track i+i{background:var(--accent)}
+.formula{white-space:nowrap;text-align:right}
+.formula b{color:var(--accent)}
+.takeaway{padding-top:12px;border-top:1px solid var(--line)}
+footer{padding:0 2px}
+@media(max-width:920px){
+ nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .lesson{grid-template-columns:1fr}
+ aside{padding-left:12px}
+ .charts{gap:20px}
+}
+@media(max-width:760px){
+ .charts{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ main{width:95%}
+ h2{font-size:17px}
+ article,.compare{padding:14px 10px}
+ nav{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px;gap:6px}
+ caption,small,footer{font-size:13px}
+ .heading strong{font-size:18px}
+ .pod{display:block}
+ th,td{padding:8px 2px}th{font-size:12px}td{font-size:16px}
+ tr>:first-child{padding-left:3px}
+}
+@media(max-width:365px){
+ th{font-size:11px}.bar{font-size:13px;gap:4px}
+ .track:after{background-image:linear-gradient(to left,white 1px,transparent 1px)}
+}
+@media print{
+ nav{display:none}
+ article[hidden]{display:block}
+ article,.compare{break-inside:avoid}
+ *{print-color-adjust:exact}
+}
+</style>
+<noscript><style>nav{display:none}article[hidden]{display:block}</style></noscript>
+</head>
+<body>
+<main>
+<header>
+<small>行情流实验台　/　WebSocket 全局选点　/　离线回放</small>
+<h1>都知道哪台连接最少，为什么还会挤到同一台？</h1>
+<p>三个 APISIX 3.13 实例在握手时都问同一个 Go 调度器。先跟着第十条连接走一遍，再看 30 条连接同时进来会怎样。</p>
+</header>
+<nav aria-label="选择实验阶段"><button type="button" aria-controls="stage-0" aria-pressed="true"><b>01</b>保留九条连接</button><button type="button" aria-controls="stage-1" aria-pressed="false"><b>02</b>第十条连接</button><button type="button" aria-controls="stage-2" aria-pressed="false"><b>03</b>共享旧快照</button><button type="button" aria-controls="stage-3" aria-pressed="false"><b>04</b>恢复原来九条</button><button type="button" aria-controls="stage-4" aria-pressed="false"><b>05</b>选点时立即预占</button><button type="button" aria-controls="stage-5" aria-pressed="false"><b>06</b>全部断开</button></nav>
+<div aria-live="polite"><article id="stage-0">
+<div class="heading"><h2>01　保留九条连接</h2><small>共<strong>9</strong>条连接</small></div>
+<p class="note">指定下一条请求进入 APISIX-0。它自己通往 Stream-0 的连接为零，但另外两个入口各有一条。看列合计，哪台最空？</p>
+<div class="lesson">
+<table>
+<caption>每格为入口到 Stream 的连接数。蓝色标第一行最少，绿色标列合计最少。并列都标出。</caption>
+<thead><tr><th scope="col">入口</th><th scope="col"><span class="pod">stream-</span>0</th><th scope="col"><span class="pod">stream-</span>1</th><th scope="col"><span class="pod">stream-</span>2</th><th scope="col"><span class="pod">stream-</span>3</th><th scope="col">合计</th></tr></thead>
+<tbody><tr><th scope="row" class="local">apisix-0</th><td class="local">0</td><td>1</td><td>1</td><td>1</td><td>3</td></tr><tr><th scope="row" class="">apisix-1</th><td>1</td><td>1</td><td>1</td><td>0</td><td>3</td></tr><tr><th scope="row" class="">apisix-2</th><td>1</td><td>1</td><td>1</td><td>0</td><td>3</td></tr></tbody><tfoot><tr><th scope="row" class="global">列合计</th><td>2</td><td>3</td><td>3</td><td class="global">1</td><td>9</td></tr></tfoot>
+</table>
+<aside><h3>两个最小值，两个答案</h3>
+<p><b class="local">横着看第一行</b>，apisix-0 到 stream-0 只有 0 条，局部最少。</p>
+<p><b class="global">竖着加 stream-3 这一列</b>，总共 1 + 0 + 0 = 1 条，全局最少。</p>
+<p>点第 02 步，核对哪一格多了 1。</p></aside>
+</div>
+</article><article id="stage-1" hidden>
+<div class="heading"><h2>02　第十条连接</h2><small>共<strong>10</strong>条连接</small></div>
+<p class="note">三个入口向同一个调度器申请名额。它选中总数为 1 的 Stream-3，先把计数改为 2，再把目标交给 APISIX-0。</p>
+<div class="lesson">
+<table>
+<caption>每格为入口到 Stream 的连接数。蓝色标第一行最少，绿色标列合计最少。并列都标出。</caption>
+<thead><tr><th scope="col">入口</th><th scope="col"><span class="pod">stream-</span>0</th><th scope="col"><span class="pod">stream-</span>1</th><th scope="col"><span class="pod">stream-</span>2</th><th scope="col"><span class="pod">stream-</span>3</th><th scope="col">合计</th></tr></thead>
+<tbody><tr><th scope="row" class="local">apisix-0</th><td class="local">0</td><td>1</td><td>1</td><td>2</td><td>4</td></tr><tr><th scope="row" class="">apisix-1</th><td>1</td><td>1</td><td>1</td><td>0</td><td>3</td></tr><tr><th scope="row" class="">apisix-2</th><td>1</td><td>1</td><td>1</td><td>0</td><td>3</td></tr></tbody><tfoot><tr><th scope="row" class="global">列合计</th><td class="global">2</td><td>3</td><td>3</td><td class="global">2</td><td>10</td></tr></tfoot>
+</table>
+<aside><h3>同一个入口，两种选择</h3>
+<p>上次实验中，APISIX 自己运行 <code>least_conn</code>，第十条去了 <b>stream-0</b>。</p>
+<p>这次调度器看三台入口的合计，选了 <b>stream-3</b>。它从 1 条变成 2 条，和 stream-0 并列最少。</p></aside>
+</div>
+</article><article id="stage-2" hidden>
+<div class="heading"><h2>03　共享旧快照</h2><small>共<strong>39</strong>条连接</small></div>
+<p class="note">故意固定选点用的快照，模拟 30 次握手都发生在下一次刷新之前。每个入口各发起 10 次，看到的最小值一直是 1。</p>
+<div class="lesson">
+<table>
+<caption>每格为入口到 Stream 的连接数。蓝色标第一行最少，绿色标列合计最少。并列都标出。</caption>
+<thead><tr><th scope="col">入口</th><th scope="col"><span class="pod">stream-</span>0</th><th scope="col"><span class="pod">stream-</span>1</th><th scope="col"><span class="pod">stream-</span>2</th><th scope="col"><span class="pod">stream-</span>3</th><th scope="col">合计</th></tr></thead>
+<tbody><tr><th scope="row" class="local">apisix-0</th><td class="local">0</td><td>1</td><td>1</td><td>11</td><td>13</td></tr><tr><th scope="row" class="">apisix-1</th><td>1</td><td>1</td><td>1</td><td>10</td><td>13</td></tr><tr><th scope="row" class="">apisix-2</th><td>1</td><td>1</td><td>1</td><td>10</td><td>13</td></tr></tbody><tfoot><tr><th scope="row" class="global">列合计</th><td class="global">2</td><td>3</td><td>3</td><td>31</td><td>39</td></tr></tfoot>
+</table>
+<aside><h3>第一条选完，第二条看见了吗？</h3>
+<p>先断开第十条，从 2 / 3 / 3 / 1 开始。第一个请求让 stream-3 的预占计数升到 2，第二次选择时读到的却还是 1。</p>
+<p>并发请求一拥而上，stream-3 最终有 1 + 30 = <b>31 条</b>。所有入口同时追着同一个最小值，造成了新热点。</p></aside>
+</div>
+</article><article id="stage-3" hidden>
+<div class="heading"><h2>04　恢复原来九条</h2><small>共<strong>9</strong>条连接</small></div>
+<p class="note">只断开刚才新增的 30 条。逐条核对原来的九个上游 socket 都还在，等待调度器收回名额，再测试相同的流量。</p>
+<div class="lesson">
+<table>
+<caption>每格为入口到 Stream 的连接数。蓝色标第一行最少，绿色标列合计最少。并列都标出。</caption>
+<thead><tr><th scope="col">入口</th><th scope="col"><span class="pod">stream-</span>0</th><th scope="col"><span class="pod">stream-</span>1</th><th scope="col"><span class="pod">stream-</span>2</th><th scope="col"><span class="pod">stream-</span>3</th><th scope="col">合计</th></tr></thead>
+<tbody><tr><th scope="row" class="local">apisix-0</th><td class="local">0</td><td>1</td><td>1</td><td>1</td><td>3</td></tr><tr><th scope="row" class="">apisix-1</th><td>1</td><td>1</td><td>1</td><td>0</td><td>3</td></tr><tr><th scope="row" class="">apisix-2</th><td>1</td><td>1</td><td>1</td><td>0</td><td>3</td></tr></tbody><tfoot><tr><th scope="row" class="global">列合计</th><td>2</td><td>3</td><td>3</td><td class="global">1</td><td>9</td></tr></tfoot>
+</table>
+<aside><h3>为什么要先退回起点？</h3>
+<p>如果沿用第 03 步的分布，最空的是 stream-0，只有 2 条。退回起点后，最空的又是 stream-3，只有 1 条。</p>
+<p>对照第 01 步，逐格核对这 9 条连接的分布，再预测每台会分到多少条新连接。</p></aside>
+</div>
+</article><article id="stage-4" hidden>
+<div class="heading"><h2>05　选点时立即预占</h2><small>共<strong>39</strong>条连接</small></div>
+<p class="note">调度器在同一把锁内选择最少的节点并加一。下一次选择已经能看到前面的预占，即使之前的握手还在进行。</p>
+<div class="lesson">
+<table>
+<caption>每格为入口到 Stream 的连接数。蓝色标第一行最少，绿色标列合计最少。并列都标出。</caption>
+<thead><tr><th scope="col">入口</th><th scope="col"><span class="pod">stream-</span>0</th><th scope="col"><span class="pod">stream-</span>1</th><th scope="col"><span class="pod">stream-</span>2</th><th scope="col"><span class="pod">stream-</span>3</th><th scope="col">合计</th></tr></thead>
+<tbody><tr><th scope="row" class="local">apisix-0</th><td class="local">2</td><td>4</td><td>4</td><td>3</td><td>13</td></tr><tr><th scope="row" class="">apisix-1</th><td>3</td><td>3</td><td>3</td><td>4</td><td>13</td></tr><tr><th scope="row" class="">apisix-2</th><td>5</td><td>3</td><td>3</td><td>2</td><td>13</td></tr></tbody><tfoot><tr><th scope="row" class="global">列合计</th><td>10</td><td>10</td><td>10</td><td class="global">9</td><td>39</td></tr></tfoot>
+</table>
+<aside><h3>为什么还有一台少一条？</h3>
+<p>按规则手算，第一条预占 stream-3 后，下一次选点看到 2 / 3 / 3 / 2。并列取编号小的，轮到 stream-0。</p>
+<p>39 ÷ 4 = 9 余 3。看最后一行，3 台各 10 条，剩下一台 9 条，已经尽可能均匀。</p></aside>
+</div>
+</article><article id="stage-5" hidden>
+<div class="heading"><h2>06　全部断开</h2><small>共<strong>0</strong>条连接</small></div>
+<p class="note">关闭所有订阅后，再试一次错误协议和一次正确协议。累计 74 次成功、1 次被拒，调度器预占与归还各 75 次。</p>
+<div class="lesson">
+<table>
+<caption>每格为入口到 Stream 的连接数。连接已清空，所有单元格均为零。</caption>
+<thead><tr><th scope="col">入口</th><th scope="col"><span class="pod">stream-</span>0</th><th scope="col"><span class="pod">stream-</span>1</th><th scope="col"><span class="pod">stream-</span>2</th><th scope="col"><span class="pod">stream-</span>3</th><th scope="col">合计</th></tr></thead>
+<tbody><tr><th scope="row" class="">apisix-0</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row" class="">apisix-1</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row" class="">apisix-2</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></tbody><tfoot><tr><th scope="row" class="">列合计</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></tfoot>
+</table>
+<aside><h3>有 TCP 连接，就有用户在订阅吗？</h3>
+<p>子协议不匹配，握手返回 HTTP 400。此时 APISIX-0 到上游还有 1 条 TCP 连接，Stream 订阅和调度器预占都已归零。</p>
+<p>HTTP 连接可以留在池中。下一次合法握手复用了其中 1 条，收到报价后断开。表格记录最后一次断开后的结果。</p></aside>
+</div>
+</article></div>
+<section class="compare">
+<h2>两次都从 9 条开始，新增的 30 条去了哪里？</h2>
+<small>对照第 03 步和第 05 步，两轮各有 39 个客户端收到下一帧实时报价。每格代表一条连接，蓝灰色表示原有连接，右侧按「原有 + 新增 = 合计」列出。</small>
+<div class="charts"><figure><figcaption><h3>03　共享旧快照</h3><span>最多与最少相差 29 条</span></figcaption><div class="bar">
+<span>stream-0</span>
+<div class="track" aria-hidden="true"><i style="width:6.451613%"></i><i style="width:0.000000%"></i></div>
+<span class="formula">2 + <b>0</b> = <strong>2</strong></span>
+</div><div class="bar">
+<span>stream-1</span>
+<div class="track" aria-hidden="true"><i style="width:9.677419%"></i><i style="width:0.000000%"></i></div>
+<span class="formula">3 + <b>0</b> = <strong>3</strong></span>
+</div><div class="bar">
+<span>stream-2</span>
+<div class="track" aria-hidden="true"><i style="width:9.677419%"></i><i style="width:0.000000%"></i></div>
+<span class="formula">3 + <b>0</b> = <strong>3</strong></span>
+</div><div class="bar">
+<span>stream-3</span>
+<div class="track" aria-hidden="true"><i style="width:3.225806%"></i><i style="width:96.774194%"></i></div>
+<span class="formula">1 + <b>30</b> = <strong>31</strong></span>
+</div></figure><figure><figcaption><h3>05　选点时立即预占</h3><span>最多与最少相差 1 条</span></figcaption><div class="bar">
+<span>stream-0</span>
+<div class="track" aria-hidden="true"><i style="width:6.451613%"></i><i style="width:25.806452%"></i></div>
+<span class="formula">2 + <b>8</b> = <strong>10</strong></span>
+</div><div class="bar">
+<span>stream-1</span>
+<div class="track" aria-hidden="true"><i style="width:9.677419%"></i><i style="width:22.580645%"></i></div>
+<span class="formula">3 + <b>7</b> = <strong>10</strong></span>
+</div><div class="bar">
+<span>stream-2</span>
+<div class="track" aria-hidden="true"><i style="width:9.677419%"></i><i style="width:22.580645%"></i></div>
+<span class="formula">3 + <b>7</b> = <strong>10</strong></span>
+</div><div class="bar">
+<span>stream-3</span>
+<div class="track" aria-hidden="true"><i style="width:3.225806%"></i><i style="width:25.806452%"></i></div>
+<span class="formula">1 + <b>8</b> = <strong>9</strong></span>
+</div></figure></div>
+<p class="takeaway">看 <b>stream-3</b> 这一行。它在两轮都从 1 条起步，用旧快照时接了 30 条新连接，立即预占时接了 8 条。关键在于下一次选择能否看见前一次已经占用的名额。</p>
+</section>
+<footer>回放展示采样时这批 WebSocket 的连接数。每个入口的分配会随握手顺序变化。连接数接近，也可能因订阅内容不同而产生不同的带宽和 CPU 开销。</footer>
+</main>
+<script>
+const buttons = document.querySelectorAll('nav button');
+const panels = document.querySelectorAll('article');
+buttons.forEach((button, index) => {
+  button.addEventListener('click', () => {
+    buttons.forEach((b, i) => b.setAttribute('aria-pressed', i === index));
+    panels.forEach((panel, i) => panel.hidden = i !== index);
+  });
+});
+</script>
+</body>
+</html>

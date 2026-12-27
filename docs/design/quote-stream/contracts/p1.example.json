@@ -1,0 +1,37 @@
+{
+  "config_version": "review-p1",
+  "effective_at": 1798027200000,
+  "numeraire": "USD",
+  "sample_ms": 1000,
+  "http_after_ms": 2000,
+  "max_sample_age_ms": 3000,
+  "max_lead_ms": 250,
+  "display_ms": 10000,
+  "switch_after_ms": 2500,
+  "markets": [{
+    "symbol": "USDT",
+    "inputs": [
+      {"venue":"A", "pair":"USDT/USD", "weight":60, "source_key":"sample-a"},
+      {"venue":"B", "pair":"USDT/USD", "weight":20, "source_key":"sample-b"},
+      {"venue":"C", "pair":"USDT/USD", "weight":20, "source_key":"sample-c"}
+    ],
+    "warn_spread": "0.01",
+    "isolate_spread": "0.05",
+    "recover_below": "0.01",
+    "recover_rounds": 2,
+    "recovery_min_quality": 70,
+    "recovery_min_sources": 2
+  }],
+  "swap": {
+    "pricing_version": "review-adjustment-1",
+    "min_quality": 70,
+    "min_sources": 2,
+    "max_age_ms": 3000,
+    "max_leg_skew_ms": 1000,
+    "rate_scale": 8,
+    "directions": [
+      {"from":"USDT","to":"USD","adjustment":"0.00015"},
+      {"from":"USD","to":"USDT","adjustment":"0.00015"}
+    ]
+  }
+}

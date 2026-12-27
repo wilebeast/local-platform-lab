@@ -1,0 +1,5 @@
+FROM scratch
+ARG SERVICE
+COPY ${SERVICE} /run-lab
+USER 65532:65532
+ENTRYPOINT ["/run-lab"]

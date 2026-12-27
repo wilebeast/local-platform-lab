@@ -1,0 +1,117 @@
+[
+  {
+    "apisix": {
+      "apisix-0": 500,
+      "apisix-1": 500
+    },
+    "stream": {
+      "stream-0": 333,
+      "stream-1": 334,
+      "stream-2": 333
+    },
+    "driver": {
+      "target": 1000,
+      "connected": 1000,
+      "subscribed": 1000,
+      "fresh": 1000,
+      "disconnects": 0,
+      "reconnects": 0,
+      "errors": 0,
+      "frames": 7331,
+      "acks": 1000,
+      "dial_errors": 0,
+      "close_1001": 0,
+      "close_1006": 0
+    },
+    "upstreams": 3,
+    "stage": "扩容前",
+    "utc": "2026-12-27T05:40:44+00:00",
+    "worker_pid": 15,
+    "worker_start_ticks": 1088963,
+    "old_sockets_kept": 1000,
+    "nginx": "nginx version: nginx/1.29.8",
+    "probe_peers": [
+      "apisix-0",
+      "apisix-1"
+    ],
+    "dns_peers": [
+      "apisix-0",
+      "apisix-1"
+    ]
+  },
+  {
+    "apisix": {
+      "apisix-0": 500,
+      "apisix-1": 500,
+      "apisix-2": 0
+    },
+    "stream": {
+      "stream-0": 333,
+      "stream-1": 334,
+      "stream-2": 333
+    },
+    "driver": {
+      "target": 1000,
+      "connected": 1000,
+      "subscribed": 1000,
+      "fresh": 1000,
+      "disconnects": 0,
+      "reconnects": 0,
+      "errors": 0,
+      "frames": 12331,
+      "acks": 1000,
+      "dial_errors": 0,
+      "close_1001": 0,
+      "close_1006": 0
+    },
+    "upstreams": 3,
+    "stage": "发现第三台",
+    "utc": "2026-12-27T05:40:48+00:00",
+    "worker_pid": 15,
+    "worker_start_ticks": 1088963,
+    "old_sockets_kept": 1000,
+    "probe_peers": [
+      "apisix-0",
+      "apisix-1",
+      "apisix-2"
+    ],
+    "dns_peers": [
+      "apisix-0",
+      "apisix-1",
+      "apisix-2"
+    ],
+    "probe_observed_s": 4.18
+  },
+  {
+    "apisix": {
+      "apisix-0": 500,
+      "apisix-1": 500,
+      "apisix-2": 200
+    },
+    "stream": {
+      "stream-0": 400,
+      "stream-1": 400,
+      "stream-2": 400
+    },
+    "driver": {
+      "target": 1200,
+      "connected": 1200,
+      "subscribed": 1200,
+      "fresh": 1200,
+      "disconnects": 0,
+      "reconnects": 0,
+      "errors": 0,
+      "frames": 15895,
+      "acks": 1200,
+      "dial_errors": 0,
+      "close_1001": 0,
+      "close_1006": 0
+    },
+    "upstreams": 3,
+    "stage": "新增 200 条",
+    "utc": "2026-12-27T05:40:51+00:00",
+    "worker_pid": 15,
+    "worker_start_ticks": 1088963,
+    "old_sockets_kept": 1000
+  }
+]

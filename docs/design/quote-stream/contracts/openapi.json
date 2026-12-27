@@ -1,0 +1,854 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Quote 公开只读接口（评审草案）",
+    "version": "1.0.0-review",
+    "description": "候选协议。外部为 UTC 毫秒和十进制字符串。兑换结果要求双方代码与各自报价一致，当前时间须早于截止。主体费用另行计算。"
+  },
+  "security": [],
+  "paths": {
+    "/v3/quote/prices": {
+      "get": {
+        "operationId": "getPrices",
+        "summary": "当前可展示币种全集，USD 不在列表中",
+        "responses": {
+          "200": {
+            "description": "成功。服务端保证币种、时间、精度及用途约束",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                },
+                "description": "不允许缓存续鲜"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PricesResponse"
+                },
+                "example": {
+                  "code": 200,
+                  "message": "ok",
+                  "data": {
+                    "sampled_at": 1798027200000,
+                    "prices": [
+                      {
+                        "symbol": "USDT",
+                        "price": "0.99995",
+                        "quality": 100,
+                        "status": "live",
+                        "quoted_at": 1798027200000,
+                        "basis_at": 1798027200000,
+                        "valid_until": 1798027210000
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_argument",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                },
+                "description": "不允许缓存续鲜"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error400"
+                },
+                "example": {
+                  "code": 9002,
+                  "message": "invalid_argument",
+                  "data": null
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                },
+                "description": "不允许缓存续鲜"
+              },
+              "Retry-After": {
+                "description": "建议等待秒数",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error429"
+                },
+                "example": {
+                  "code": 429,
+                  "message": "rate_limited",
+                  "data": null
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "unavailable",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                },
+                "description": "不允许缓存续鲜"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error503"
+                },
+                "example": {
+                  "code": 503,
+                  "message": "unavailable",
+                  "data": null
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "deadline_exceeded",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                },
+                "description": "不允许缓存续鲜"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error504"
+                },
+                "example": {
+                  "code": 504,
+                  "message": "deadline_exceeded",
+                  "data": null
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/quote/swap": {
+      "get": {
+        "operationId": "getSwapQuote",
+        "summary": "方向性参考汇率，同一批次。无锁价和成交许可",
+        "responses": {
+          "200": {
+            "description": "成功。服务端保证币种、时间、精度及用途约束",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                },
+                "description": "不允许缓存续鲜"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwapResponse"
+                },
+                "example": {
+                  "code": 200,
+                  "message": "ok",
+                  "data": {
+                    "from": "USDT",
+                    "to": "USD",
+                    "exchange_rate": "0.99980000",
+                    "evaluated_at": 1798027200200,
+                    "valid_until": 1798027203000,
+                    "from_quote": {
+                      "symbol": "USDT",
+                      "price": "0.99995",
+                      "quality": 100,
+                      "status": "live",
+                      "quoted_at": 1798027200000,
+                      "basis_at": 1798027200000,
+                      "valid_until": 1798027210000
+                    },
+                    "to_quote": {
+                      "symbol": "USD",
+                      "price": "1",
+                      "quality": 100,
+                      "status": "fixed",
+                      "quoted_at": 1798027200000,
+                      "basis_at": 1798027200000,
+                      "valid_until": 1798027210000
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_argument",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                },
+                "description": "不允许缓存续鲜"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error400"
+                },
+                "example": {
+                  "code": 9002,
+                  "message": "invalid_argument",
+                  "data": null
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                },
+                "description": "不允许缓存续鲜"
+              },
+              "Retry-After": {
+                "description": "建议等待秒数",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error429"
+                },
+                "example": {
+                  "code": 429,
+                  "message": "rate_limited",
+                  "data": null
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "unavailable",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                },
+                "description": "不允许缓存续鲜"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error503"
+                },
+                "example": {
+                  "code": 503,
+                  "message": "unavailable",
+                  "data": null
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "deadline_exceeded",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                },
+                "description": "不允许缓存续鲜"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error504"
+                },
+                "example": {
+                  "code": 504,
+                  "message": "deadline_exceeded",
+                  "data": null
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "no_valid_quote",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                },
+                "description": "不允许缓存续鲜"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error422"
+                },
+                "example": {
+                  "code": 11000,
+                  "message": "no_valid_quote",
+                  "data": null
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Z0-9]+$",
+              "description": "大写代码，按已启用资产清单验证"
+            },
+            "description": "卖出资产，须与买入资产不同"
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Z0-9]+$",
+              "description": "大写代码，按已启用资产清单验证"
+            },
+            "description": "买入资产，仅限支持的方向"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Point": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "symbol",
+          "price",
+          "quality",
+          "status",
+          "quoted_at",
+          "basis_at",
+          "valid_until"
+        ],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "pattern": "^(?!USD$)[A-Z0-9]+$",
+            "description": "大写代码，按已启用资产清单验证"
+          },
+          "price": {
+            "type": "string",
+            "pattern": "^(?!0(?:\\.0+)?$)(?:0|[1-9][0-9]{0,17})(?:\\.[0-9]{1,18})?$",
+            "description": "每单位资产的 USD 价格，正十进制，最多 18 位整数和 18 位小数"
+          },
+          "quality": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "live",
+              "last_known"
+            ]
+          },
+          "quoted_at": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "UTC Unix 毫秒"
+          },
+          "basis_at": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "UTC Unix 毫秒"
+          },
+          "valid_until": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "UTC Unix 毫秒"
+          }
+        }
+      },
+      "LiveLeg": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "symbol",
+          "price",
+          "quality",
+          "status",
+          "quoted_at",
+          "basis_at",
+          "valid_until"
+        ],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "pattern": "^(?!USD$)[A-Z0-9]+$",
+            "description": "大写代码，按已启用资产清单验证"
+          },
+          "price": {
+            "type": "string",
+            "pattern": "^(?!0(?:\\.0+)?$)(?:0|[1-9][0-9]{0,17})(?:\\.[0-9]{1,18})?$",
+            "description": "每单位资产的 USD 价格，正十进制，最多 18 位整数和 18 位小数"
+          },
+          "quality": {
+            "type": "integer",
+            "minimum": 70,
+            "maximum": 100
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "live"
+            ]
+          },
+          "quoted_at": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "UTC Unix 毫秒"
+          },
+          "basis_at": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "UTC Unix 毫秒"
+          },
+          "valid_until": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "UTC Unix 毫秒"
+          }
+        }
+      },
+      "FixedUSD": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "symbol",
+          "price",
+          "quality",
+          "status",
+          "quoted_at",
+          "basis_at",
+          "valid_until"
+        ],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "enum": [
+              "USD"
+            ]
+          },
+          "price": {
+            "type": "string",
+            "enum": [
+              "1"
+            ]
+          },
+          "quality": {
+            "type": "integer",
+            "enum": [
+              100
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "fixed"
+            ]
+          },
+          "quoted_at": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "UTC Unix 毫秒"
+          },
+          "basis_at": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "UTC Unix 毫秒"
+          },
+          "valid_until": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "UTC Unix 毫秒"
+          }
+        }
+      },
+      "FullSet": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sampled_at",
+          "prices"
+        ],
+        "properties": {
+          "sampled_at": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "UTC Unix 毫秒"
+          },
+          "prices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Point"
+            },
+            "description": "全量覆盖，symbol 唯一，空数组表示无可展示币种"
+          }
+        }
+      },
+      "PricesResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "type": "integer",
+            "enum": [
+              200
+            ]
+          },
+          "message": {
+            "type": "string",
+            "enum": [
+              "ok"
+            ]
+          },
+          "data": {
+            "$ref": "#/components/schemas/FullSet"
+          }
+        }
+      },
+      "SwapResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "type": "integer",
+            "enum": [
+              200
+            ]
+          },
+          "message": {
+            "type": "string",
+            "enum": [
+              "ok"
+            ]
+          },
+          "data": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "from",
+              "to",
+              "from_quote",
+              "to_quote",
+              "exchange_rate",
+              "evaluated_at",
+              "valid_until"
+            ],
+            "properties": {
+              "from": {
+                "type": "string",
+                "pattern": "^[A-Z0-9]+$",
+                "description": "大写代码，按已启用资产清单验证"
+              },
+              "to": {
+                "type": "string",
+                "pattern": "^[A-Z0-9]+$",
+                "description": "大写代码，按已启用资产清单验证"
+              },
+              "from_quote": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/LiveLeg"
+                  },
+                  {
+                    "$ref": "#/components/schemas/FixedUSD"
+                  }
+                ]
+              },
+              "to_quote": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/LiveLeg"
+                  },
+                  {
+                    "$ref": "#/components/schemas/FixedUSD"
+                  }
+                ]
+              },
+              "exchange_rate": {
+                "type": "string",
+                "pattern": "^(?!0\\.00000000$)(?:0|[1-9][0-9]*)\\.[0-9]{8}$",
+                "description": "每单位卖出币可换得的买入币数量，含公共调整，向零截断 8 位"
+              },
+              "evaluated_at": {
+                "type": "integer",
+                "format": "int64",
+                "minimum": 1,
+                "maximum": 9007199254740991,
+                "description": "UTC Unix 毫秒"
+              },
+              "valid_until": {
+                "type": "integer",
+                "format": "int64",
+                "minimum": 1,
+                "maximum": 9007199254740991,
+                "description": "UTC Unix 毫秒"
+              }
+            }
+          }
+        }
+      },
+      "Error400": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "type": "integer",
+            "enum": [
+              9002
+            ]
+          },
+          "message": {
+            "type": "string",
+            "enum": [
+              "invalid_argument"
+            ]
+          },
+          "data": {
+            "type": "object",
+            "nullable": true,
+            "enum": [
+              null
+            ]
+          }
+        }
+      },
+      "Error429": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "type": "integer",
+            "enum": [
+              429
+            ]
+          },
+          "message": {
+            "type": "string",
+            "enum": [
+              "rate_limited"
+            ]
+          },
+          "data": {
+            "type": "object",
+            "nullable": true,
+            "enum": [
+              null
+            ]
+          }
+        }
+      },
+      "Error503": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "type": "integer",
+            "enum": [
+              503
+            ]
+          },
+          "message": {
+            "type": "string",
+            "enum": [
+              "unavailable"
+            ]
+          },
+          "data": {
+            "type": "object",
+            "nullable": true,
+            "enum": [
+              null
+            ]
+          }
+        }
+      },
+      "Error504": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "type": "integer",
+            "enum": [
+              504
+            ]
+          },
+          "message": {
+            "type": "string",
+            "enum": [
+              "deadline_exceeded"
+            ]
+          },
+          "data": {
+            "type": "object",
+            "nullable": true,
+            "enum": [
+              null
+            ]
+          }
+        }
+      },
+      "Error422": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "type": "integer",
+            "enum": [
+              11000
+            ]
+          },
+          "message": {
+            "type": "string",
+            "enum": [
+              "no_valid_quote"
+            ]
+          },
+          "data": {
+            "type": "object",
+            "nullable": true,
+            "enum": [
+              null
+            ]
+          }
+        }
+      }
+    }
+  }
+}

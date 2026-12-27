@@ -1,0 +1,112 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: quote-stream-lab
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: quote
+  namespace: quote-stream-lab
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: { app: quote }
+  template:
+    metadata:
+      labels: { app: quote }
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: quote
+          image: stream-lab/quote:@QUOTE@
+          imagePullPolicy: Never
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: ["ALL"] }
+          ports:
+            - { name: grpc, containerPort: 50051 }
+            - { name: control, containerPort: 8081 }
+          readinessProbe:
+            httpGet: { path: /healthz, port: control }
+            periodSeconds: 2
+          livenessProbe:
+            httpGet: { path: /healthz, port: control }
+            periodSeconds: 10
+          resources:
+            requests: { cpu: 20m, memory: 24Mi }
+            limits: { cpu: 300m, memory: 96Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: quote
+  namespace: quote-stream-lab
+spec:
+  type: ClusterIP
+  selector: { app: quote }
+  ports:
+    - { name: grpc, port: 50051, targetPort: grpc }
+    - { name: control, port: 8081, targetPort: control }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: stream
+  namespace: quote-stream-lab
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: { app: stream }
+  template:
+    metadata:
+      labels: { app: stream }
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: stream
+          image: stream-lab/stream:@STREAM@
+          imagePullPolicy: Never
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: ["ALL"] }
+          ports:
+            - { name: web, containerPort: 8080 }
+          readinessProbe:
+            httpGet: { path: /readyz, port: web }
+            periodSeconds: 2
+          livenessProbe:
+            httpGet: { path: /healthz, port: web }
+            periodSeconds: 10
+          resources:
+            requests: { cpu: 20m, memory: 24Mi }
+            limits: { cpu: 300m, memory: 96Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: stream
+  namespace: quote-stream-lab
+spec:
+  type: NodePort
+  selector: { app: stream }
+  ports:
+    - { name: web, port: 8080, targetPort: web, nodePort: 30876 }

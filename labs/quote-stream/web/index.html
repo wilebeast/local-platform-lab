@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>行情流实验台</title>
+<style>
+:root {
+  --ink:#173451; --quiet:#52677d; --rule:#d5dfea; --blue:#1852bc;
+  --green:#00735d; --amber:#a54a00; --red:#aa3543;
+  --mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+}
+* {box-sizing:border-box}
+body {margin:0;background:#eef3f8;color:var(--ink);font:15px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main {width:min(1120px,93%);margin:auto;padding:28px 0 52px}
+h1,h2,p,dl,dd {margin:0}
+h1 {font-size:23px;letter-spacing:.02em}
+h2 {font-size:17px}
+small,dt,.hint {font-size:13px;color:var(--quiet)}
+code,time,pre {font-family:var(--mono)}
+header,.row,.cluster,.brand,.status {display:flex;align-items:center;gap:12px}
+header,.row {justify-content:space-between;flex-wrap:wrap}
+header {margin-bottom:22px}
+.brand svg {width:39px;color:var(--blue)}
+.cluster {flex-wrap:wrap}
+button {font:inherit;font-size:14px;font-weight:600;line-height:1.5;border:1px solid #b4c6db;color:var(--ink);background:white;padding:8px 16px;border-radius:7px;cursor:pointer}
+button:hover:enabled {border-color:var(--blue);color:var(--blue);background:#f3f7ff}
+.primary {background:var(--blue);color:white;border-color:var(--blue)}
+.primary:hover:enabled {background:#103e94;color:white}
+button:disabled {opacity:.55;cursor:default}
+:focus-visible {outline:3px solid #e28720;outline-offset:3px}
+.status {gap:7px;font-weight:600;font-size:14px}
+.status:before {content:"";width:9px;height:9px;background:currentColor;border-radius:50%}
+[data-tone="good"] {--tone:var(--green)}
+[data-tone="old"] {--tone:var(--amber)}
+[data-tone="bad"] {--tone:var(--red)}
+.status,.signal {color:var(--tone,var(--quiet))}
+.panel {background:white;border:1px solid var(--rule);border-radius:15px;overflow:hidden}
+.desk {display:grid;grid-template-columns:minmax(0,1.85fr) minmax(315px,1fr)}
+.market,aside {padding:clamp(20px,2.5vw,32px);min-width:0}
+.market {display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+.pair {font-size:20px}
+#price {font-size:clamp(46px,5.4vw,76px);letter-spacing:-.045em;line-height:1.12;font-weight:600;overflow-wrap:anywhere}
+.signal {display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+#ttl {font-size:26px;font-weight:600;line-height:1.2}
+.scale {position:relative;height:18px;border-radius:3px;background:#e5edf4;margin:9px 0 6px;overflow:hidden}
+.scale:after {content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 3px),white calc(10% - 3px) 10%)}
+#fill {height:100%;background:currentColor;transform-origin:left;transform:scaleX(0)}
+.clocks,.counts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.clocks dd {font:clamp(14px,1.45vw,19px)/1.6 var(--mono);letter-spacing:-.025em}
+.clocks code {font-size:12px;color:var(--quiet)}
+aside {background:#f8fafd;border-left:1px solid var(--rule)}
+aside section+section {padding-top:19px;margin-top:20px;border-top:1px solid var(--rule)}
+aside p {margin:7px 0 13px;overflow-wrap:anywhere}
+aside button {width:100%}
+.counts {margin:10px 0}
+.counts dd {font-size:23px;font-weight:600}
+#coach {padding:16px clamp(20px,2.5vw,32px);background:#e3edff;color:#173e7d;border-top:1px solid #cbdcf9;display:flex;gap:14px}
+#coach strong {white-space:nowrap}
+[role=alert]:not(:empty) {color:var(--red);font-size:14px;margin:8px 0}
+.logs {margin-top:20px}
+.logs .row {padding:16px 22px}
+#log {max-height:395px;overflow:auto}
+#log:empty:after {content:"等待第一帧";display:block;padding:14px 22px;border-top:1px solid var(--rule);color:var(--quiet)}
+details {border-top:1px solid #e2e9f1}
+summary {display:grid;align-items:center;grid-template-columns:106px 50px 125px 1fr 12px;gap:12px;list-style:none;cursor:pointer;padding:10px 23px;font-size:14px}
+summary::-webkit-details-marker {display:none}
+summary:after {content:"";width:7px;height:7px;transform:rotate(45deg);border:solid var(--quiet);border-width:0 1.5px 1.5px 0}
+details[open] summary:after {transform:rotate(225deg)}
+summary:hover,details[open] summary {background:#f3f8ff}
+summary:focus-visible {outline-offset:-3px}
+summary span:last-child {overflow-wrap:anywhere}
+summary time {color:var(--quiet);font-size:13px}
+.in {color:var(--green)}
+.out {color:var(--blue)}
+pre {padding:14px 23px;background:#163655;color:#e3f1ff;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font-size:13px}
+footer {display:flex;gap:8px 14px;justify-content:space-between;margin-top:14px;flex-wrap:wrap}
+@media(max-width:860px) {
+  .desk {grid-template-columns:1fr}
+  aside {border:0;border-top:1px solid var(--rule);display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  aside section+section {padding:0;margin:0;border:none}
+  aside section:last-of-type {grid-column:1/-1}
+  .counts {display:flex;gap:22px;flex-wrap:wrap}
+  .clocks dd {font-size:16px}
+}
+@media(max-width:580px) {
+  main {padding-top:18px}
+  header .cluster {width:100%;justify-content:space-between}
+  .market,aside {padding:16px}
+  .market {gap:18px}
+  aside {display:block}
+  aside section+section {padding-top:14px;margin-top:14px;border-top:1px solid var(--rule)}
+  .clocks {display:block}
+  .clocks div {display:grid;grid-template-columns:52px 1fr auto;align-items:center}
+  .clocks dd {grid-column:3;grid-row:1;font-size:14px}
+  .clocks code {grid-column:2;grid-row:1}
+  #coach {padding:13px 16px;display:block;font-size:14px}
+  #coach strong {display:block}
+  summary {padding:10px 16px;grid-template-columns:97px auto 1fr 10px;gap:3px 8px}
+  summary span:last-child {grid-row:2;grid-column:1/4}
+  summary:after {grid-column:4;grid-row:1/3}
+  .logs .row {padding:14px 16px}
+  #price {font-size:42px}
+  #ttl {font-size:21px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h7l5-12 8 24 6-12h8"/><path d="M3 11h5M3 29h8M29 11h8M32 29h5" opacity=".48"/></svg>
+    <h1>行情流实验台</h1>
+  </div>
+  <div class="cluster">
+    <span class="status" id="connection" role="status">未连接</span>
+    <button id="connect">连接</button>
+  </div>
+</header>
+<div class="panel">
+  <div class="desk">
+    <section class="market">
+      <div class="row">
+        <h2 class="pair">USDT / USD</h2>
+        <button class="primary" id="subscribe" disabled>订阅行情</button>
+      </div>
+      <div>
+        <div id="price">—</div>
+        <div id="freshness" class="status" role="status">未订阅</div>
+      </div>
+      <div id="life">
+        <div class="signal"><strong>剩余有效期</strong><span id="ttl">—</span></div>
+        <div class="scale" aria-hidden="true"><div id="fill"></div></div>
+        <div class="row hint"><span>最长 10 秒</span><span>到期 <time id="expiry">—</time></span></div>
+      </div>
+      <dl class="clocks">
+        <div><dt>报价</dt><dd id="quoted">—</dd><code>quoted_at</code></div>
+        <div><dt>采样</dt><dd id="sampled">—</dd><code>sampled_at</code></div>
+        <div><dt>事件</dt><dd id="event">—</dd><code>event_at</code></div>
+      </dl>
+    </section>
+    <aside>
+      <section>
+        <div class="row"><h2>模拟报价源</h2><span class="status" id="source" role="status">查询中</span></div>
+        <p class="hint">所有客户端共用一个源。暂停会影响所有人，需手动恢复。</p>
+        <button id="toggle" disabled>暂停报价源</button>
+        <div role="alert" id="sourceError"></div>
+      </section>
+      <section>
+        <h2>网关共享情况</h2>
+        <dl class="counts">
+          <div><dt>上游流</dt><dd id="streams">—</dd></div>
+          <div><dt>连接数</dt><dd id="sockets">—</dd></div>
+          <div><dt>订阅数</dt><dd id="subscribers">—</dd></div>
+        </dl>
+        <p class="hint">另开一个标签页并订阅，观察这三个数。每 2 秒刷新。</p>
+      </section>
+      <section>
+        <div class="row"><h2>本页连接</h2><span id="topic" class="hint">未订阅</span></div>
+        <p class="hint"><code id="identifier">—</code><br>浏览器自动应答原生心跳。</p>
+        <div role="alert" id="streamError"></div>
+      </section>
+    </aside>
+  </div>
+  <div id="coach"><strong>动手试试</strong><span id="guidance" role="status">先连接网关，再订阅行情。</span></div>
+</div>
+<section class="logs panel">
+  <div class="row">
+    <div><h2>收发帧</h2><small>最近 80 帧，点击展开原始 JSON</small></div>
+    <button id="freeze">冻结记录</button>
+  </div>
+  <div id="log"></div>
+</section>
+<footer class="hint"><code>/v3/stream　market.v1</code><span>时间均为 UTC，收发帧按浏览器时间记录。模拟行情仅供实验。</span></footer>
+</main>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const set = (id, value) => {
+  const node = el(id);
+  if (node.textContent !== value) node.textContent = value;
+};
+function status(id, label, tone = '') {
+  set(id, label);
+  if (el(id).dataset.tone !== tone) el(id).dataset.tone = tone;
+}
+const time = ms => ms == null ? '—' : new Date(ms).toISOString().slice(11,23);
+const validTime = ms => Number.isSafeInteger(ms) && ms > 0 && ms < 8640000000000000;
+
+let socket, ready = false, subscribed = false, pending, timeout, sequence = 0;
+let paused, controlling = false, polling = false;
+let offset = 0, quote, batch, lastUpdate, hasFrame = false, hasQuote = false;
+let lastQuoteAt = 0, deletedAt = 0, previousPrice;
+const now = () => performance.now() + offset;
+
+function render() {
+  const lifetime = quote ? Math.max(0, quote.valid_until - now()) : 0;
+  const stale = !subscribed || !hasFrame || performance.now() - lastUpdate >= 2500;
+  const live = lifetime && quote.status === 'live' && !stale;
+  const tone = live ? 'good' : lifetime ? 'old' : hasQuote ? 'bad' : '';
+  const label = live ? '实时报价' : lifetime ? '末次报价' : hasQuote ? '报价已过期' :
+    !subscribed ? '未订阅' : hasFrame ? '暂无报价' : '等待首帧';
+  status('freshness', label, tone);
+  el('life').dataset.tone = tone;
+  set('price', lifetime ? quote.price : '—');
+  set('ttl', hasQuote ? (Math.ceil(lifetime / 100) / 10).toFixed(1) + ' 秒' : '—');
+  el('fill').style.transform = 'scaleX(' + Math.min(1, lifetime / 10000) + ')';
+  set('quoted', time(quote?.quoted_at));
+  set('expiry', time(quote?.valid_until));
+  set('sampled', time(batch?.data.sampled_at));
+  set('event', time(batch?.event_at));
+  set('connect', socket ? '断开连接' : '连接');
+  el('subscribe').disabled = !ready || !!pending;
+  set('subscribe', subscribed ? '退订行情' : '订阅行情');
+  set('topic', pending ? '等待确认' : subscribed ? '已订阅 price' : '未订阅');
+  let message;
+  if (!socket) message = lifetime ? '连接已断开。末次报价只保留到原截止时间，重新连接后请再次订阅。' : '点击连接，等网关发来 connected。';
+  else if (!ready) message = '等待网关确认连接。';
+  else if (!subscribed) message = '连接已就绪。点击订阅行情，观察订阅确认和第一帧的顺序。';
+  else if (!hasFrame) message = '订阅已确认，等待新的行情批次。';
+  else if (stale) message = '已超过 2.5 秒没有新批次。页面会将报价降为末次值，到期自动清除。';
+  else if (lifetime && !live) message = '对照三个时刻。采样与事件仍在更新，报价时间和到期时间停住了。等倒计时归零。';
+  else if (!lifetime) message = paused ? '连接还在，旧价已清除。恢复报价源，看看同一个价格如何获得新时间。' : '当前没有有效报价，展开最近的推送查看 prices。';
+  else if (paused) message = '报价源已暂停。留意下一批价格的状态和剩余有效期。';
+  else if (recovered) message = '对照恢复前后的帧。价格相同，报价时刻已经更新。试试退订行情，观察连接状态。';
+  else message = '暂停报价源，观察连接状态和报价时间。新批次能让旧价多显示 10 秒吗？';
+  set('guidance', message);
+}
+
+let recovered = false, interrupted = false;
+function accept(frame) {
+  const data = frame.data;
+  if (!validTime(data?.sampled_at) || !validTime(frame.event_at) || !Array.isArray(data.prices)) {
+    return disconnect('行情批次不完整，请重新连接。');
+  }
+  if (batch && data.sampled_at <= batch.data.sampled_at) return;
+  const row = data.prices.find(item => item?.symbol === 'USDT');
+  if (row) {
+    if (!validTime(row.quoted_at) || !validTime(row.valid_until) ||
+        !['live', 'last_known'].includes(row.status) || typeof row.price !== 'string') {
+      return disconnect('报价格式异常，请重新连接。');
+    }
+    if (row.quoted_at <= deletedAt || row.quoted_at < lastQuoteAt ||
+        (row.quoted_at === lastQuoteAt && row.price !== previousPrice)) return;
+    if (row.status === 'last_known') interrupted = true;
+    else if (interrupted && row.quoted_at > lastQuoteAt) {
+      recovered = row.price === previousPrice;
+      interrupted = false;
+    }
+    previousPrice = row.price;
+    lastQuoteAt = row.quoted_at;
+    quote = row;
+    hasQuote = true;
+  } else {
+    interrupted = true;
+    deletedAt = data.sampled_at;
+    quote = null;
+  }
+  batch = frame;
+  lastUpdate = performance.now();
+  hasFrame = true;
+  render();
+}
+
+let frozen = false;
+el('freeze').onclick = () => {
+  frozen = !frozen;
+  set('freeze', frozen ? '继续记录' : '冻结记录');
+};
+function record(raw, frame, sent = false) {
+  if (frozen) return;
+  const log = el('log');
+  const item = document.createElement('details');
+  const summary = document.createElement('summary');
+  const rows = frame?.data?.prices;
+  const info = sent ? 'price' : frame?.op === 'push' && Array.isArray(rows) ?
+    (rows.length ? rows[0]?.status + '　' + rows[0]?.price : 'prices = []') :
+    [frame?.code, frame?.message ?? frame?.data?.connection_id ?? frame?.data?.topics?.[0]].join(' ');
+  for (const [tag, text, cls] of [
+    ['time', time(Date.now())], ['span', sent ? '发出' : '收到', sent ? 'out' : 'in'],
+    ['code', frame?.op ?? '未知'], ['span', info]
+  ]) {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    if (cls) node.className = cls;
+    summary.append(node);
+  }
+  const pre = document.createElement('pre');
+  pre.textContent = raw;
+  item.append(summary, pre);
+  log.prepend(item);
+  if (log.childElementCount > 80) log.lastElementChild.remove();
+}
+
+function disconnect(reason = '') {
+  clearTimeout(timeout);
+  const old = socket;
+  socket = pending = null;
+  ready = subscribed = hasFrame = false;
+  old?.close();
+  set('streamError', reason);
+  status('connection', '已断开', reason ? 'bad' : '');
+  set('identifier', '—');
+  render();
+}
+
+function receive(raw) {
+  let frame;
+  try { frame = JSON.parse(raw); } catch {}
+  record(raw, frame);
+  if (!frame) return disconnect('收到无效 JSON，请重新连接。');
+  if (!ready) {
+    if (frame.op !== 'connected' || frame.code !== 200 || !validTime(frame.data?.server_at)) {
+      return disconnect('未收到有效的连接确认，请重新连接。');
+    }
+    clearTimeout(timeout);
+    offset = Math.max(offset, frame.data.server_at - performance.now());
+    ready = true;
+    status('connection', '已连接', 'good');
+    set('identifier', frame.data.connection_id);
+  } else if (frame.op === 'push') {
+    if (subscribed && frame.topic === 'price') accept(frame);
+    return;
+  } else if (pending && pending.id === frame.id && pending.op === frame.op) {
+    clearTimeout(timeout);
+    pending = null;
+    if (frame.code !== 200) {
+      set('streamError', '指令失败 ' + frame.code + '，请稍后重试。');
+    } else {
+      subscribed = frame.op === 'subscribe';
+      hasFrame = false;
+      if (!subscribed) {
+        quote = batch = null;
+        hasQuote = interrupted = recovered = false;
+      }
+    }
+  }
+  render();
+}
+function connect() {
+  set('streamError', '');
+  status('connection', '连接中');
+  const url = new URL('/v3/stream', location.href);
+  url.protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+  try { socket = new WebSocket(url, 'market.v1'); }
+  catch { return disconnect('无法连接，请通过实验服务打开此页。'); }
+  const current = socket;
+  current.onmessage = event => { if (socket === current) receive(event.data); };
+  current.onclose = event => {
+    if (socket === current) disconnect('连接关闭 ' + event.code + '，请重新连接。');
+  };
+  timeout = setTimeout(() => disconnect('连接确认超时，请重新连接。'), 8000);
+  render();
+}
+el('connect').onclick = () => socket ? disconnect() : connect();
+el('subscribe').onclick = () => {
+  if (!ready || pending || socket.readyState !== WebSocket.OPEN) return;
+  const op = subscribed ? 'unsubscribe' : 'subscribe';
+  pending = {id: op[0] + (++sequence), op, topics: ['price']};
+  const raw = JSON.stringify(pending);
+  socket.send(raw);
+  record(raw, pending, true);
+  set('streamError', '');
+  timeout = setTimeout(() => disconnect('指令确认超时，请重新连接。'), 8000);
+  render();
+};
+
+async function request(path, options = {}) {
+  const controller = new AbortController();
+  const deadline = setTimeout(() => controller.abort(), 4500);
+  try {
+    const response = await fetch('/lab/' + path, {cache:'no-store', signal:controller.signal, ...options});
+    if (!response.ok) throw Error();
+    const data = await response.json();
+    if (typeof data.paused !== 'boolean') throw Error();
+    return data;
+  } finally { clearTimeout(deadline); }
+}
+function sourceState(value) {
+  paused = value;
+  status('source', value == null ? '未知' : value ? '已暂停' : '运行中', value == null ? '' : value ? 'old' : 'good');
+  set('toggle', paused ? '恢复报价源' : '暂停报价源');
+  el('toggle').disabled = controlling || value == null;
+  render();
+}
+let revision = 0;
+async function poll() {
+  if (polling || controlling) return;
+  polling = true;
+  const token = revision;
+  try {
+    const data = await request('status');
+    if (token !== revision) return;
+    set('streams', data.upstream_streams);
+    set('sockets', data.connections);
+    set('subscribers', data.subscribers);
+    set('sourceError', '');
+    sourceState(data.paused);
+  } catch {
+    if (token !== revision) return;
+    for (const id of ['streams', 'sockets', 'subscribers']) set(id, '—');
+    sourceState(undefined);
+    set('sourceError', '无法读取网关状态，稍后自动重试。');
+  } finally { polling = false; }
+}
+el('toggle').onclick = async () => {
+  if (controlling || paused == null) return;
+  revision++;
+  controlling = true;
+  el('toggle').disabled = true;
+  set('sourceError', '');
+  try {
+    const data = await request(paused ? 'resume' : 'pause', {method:'POST', headers:{'X-Lab':'stream'}});
+    sourceState(data.paused);
+  } catch {
+    sourceState(undefined);
+    set('sourceError', '操作结果未知，正在重新查询。');
+  } finally {
+    controlling = false;
+    el('toggle').disabled = paused == null;
+  }
+};
+connect();
+poll();
+setInterval(poll, 2000);
+setInterval(render, 100);
+document.addEventListener('visibilitychange', render);
+</script>
+</body>
+</html>
