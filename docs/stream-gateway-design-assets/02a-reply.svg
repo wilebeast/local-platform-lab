@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1470" viewBox="0 0 1080 1470">
+  <title>小周的查询先完成，结果怎么送回？</title>
+  <desc>向下跟着绿色箭头读。虚线一侧的请求仍在等待。</desc>
+  <rect x="0" y="0" width="1080" height="1470" rx="0" fill="#F7F7F2" stroke="none" stroke-width="2" />
+  <rect x="54" y="42" width="12" height="34" rx="1" fill="#00766A" stroke="none" stroke-width="2" />
+  <text x="87" y="71" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="36" font-weight="650" text-anchor="start" fill="#00766A">流式网关设计   /   查询回包 · 目标设计</text>
+  <text x="1026" y="71" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="35" font-weight="600" text-anchor="end" fill="#45616A">图 02A</text>
+  <text x="54" y="159" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="55" font-weight="700" text-anchor="start" fill="#112F3D">小周的查询先完成，结果怎么送回？</text>
+  <text x="54" y="230" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="38" font-weight="500" text-anchor="start" fill="#45616A">向下跟着绿色箭头读。虚线一侧的请求仍在等待。</text>
+  <rect x="54" y="282" width="972" height="264" rx="18" fill="#FFFFFF" stroke="none" stroke-width="2" />
+  <text x="540" y="343" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="41" font-weight="700" text-anchor="middle" fill="#112F3D">Quote   ·   两次查询共用一条 HTTP/2 连接</text>
+  <rect x="78" y="382" width="924" height="132" rx="18" fill="#112F3D" stroke="none" stroke-width="2" />
+  <line x1="540" y1="404" x2="540" y2="492" stroke="#70939B" stroke-width="3" stroke-dasharray="none" />
+  <text x="309" y="463" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="44" font-weight="600" text-anchor="middle" fill="#D0DFE3">流 1   ·   等待中</text>
+  <text x="771" y="463" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="44" font-weight="700" text-anchor="middle" fill="#7AF6D2">流 3   ·   先返回</text>
+  <rect x="54" y="612" width="972" height="212" rx="18" fill="#FFFFFF" stroke="none" stroke-width="2" />
+  <text x="540" y="673" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="41" font-weight="700" text-anchor="middle" fill="#112F3D">BFF   ·   两个请求各自写回响应</text>
+  <rect x="97" y="704" width="424" height="94" rx="18" fill="#E6EDFC" stroke="none" stroke-width="2" />
+  <text x="309" y="766" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="43" font-weight="650" text-anchor="middle" fill="#2655AE">小林的查询</text>
+  <rect x="559" y="704" width="424" height="94" rx="18" fill="#DFF1EB" stroke="none" stroke-width="2" />
+  <text x="771" y="766" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="43" font-weight="650" text-anchor="middle" fill="#00766A">小周的查询</text>
+  <rect x="54" y="957" width="972" height="212" rx="18" fill="#FFFFFF" stroke="none" stroke-width="2" />
+  <text x="540" y="1018" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="41" font-weight="700" text-anchor="middle" fill="#112F3D">APISIX   ·   按请求上下文找到来路</text>
+  <rect x="97" y="1049" width="424" height="94" rx="18" fill="#E6EDFC" stroke="none" stroke-width="2" />
+  <text x="309" y="1111" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="43" font-weight="650" text-anchor="middle" fill="#2655AE">U1 对应 D1</text>
+  <rect x="559" y="1049" width="424" height="94" rx="18" fill="#DFF1EB" stroke="none" stroke-width="2" />
+  <text x="771" y="1111" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="43" font-weight="650" text-anchor="middle" fill="#00766A">U2 对应 D2</text>
+  <line x1="309" y1="514" x2="309" y2="612" stroke="#879CA5" stroke-width="5" stroke-dasharray="10 11" />
+  <line x1="771" y1="514" x2="771" y2="602" stroke="#00766A" stroke-width="5" stroke-dasharray="none" />
+  <polygon points="771,612 759,593 783,593" fill="#00766A" />
+  <line x1="309" y1="824" x2="309" y2="957" stroke="#879CA5" stroke-width="5" stroke-dasharray="10 11" />
+  <line x1="771" y1="824" x2="771" y2="947" stroke="#00766A" stroke-width="5" stroke-dasharray="none" />
+  <polygon points="771,957 759,938 783,938" fill="#00766A" />
+  <text x="232" y="903.5" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="42" font-weight="650" text-anchor="middle" fill="#45616A">U1</text>
+  <text x="844" y="903.5" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="42" font-weight="700" text-anchor="middle" fill="#00766A">U2</text>
+  <line x1="309" y1="1169" x2="309" y2="1300" stroke="#879CA5" stroke-width="5" stroke-dasharray="10 11" />
+  <line x1="771" y1="1169" x2="771" y2="1290" stroke="#00766A" stroke-width="5" stroke-dasharray="none" />
+  <polygon points="771,1300 759,1281 783,1281" fill="#00766A" />
+  <text x="232" y="1247.5" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="42" font-weight="650" text-anchor="middle" fill="#45616A">D1</text>
+  <text x="844" y="1247.5" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="42" font-weight="700" text-anchor="middle" fill="#00766A">D2</text>
+  <rect x="97" y="1300" width="424" height="107" rx="18" fill="#2655AE" stroke="none" stroke-width="2" />
+  <text x="309" y="1369" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="39" font-weight="700" text-anchor="middle" fill="#FFFFFF">小林   ·   还在等</text>
+  <rect x="559" y="1300" width="424" height="107" rx="18" fill="#00766A" stroke="none" stroke-width="2" />
+  <text x="771" y="1369" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="39" font-weight="700" text-anchor="middle" fill="#FFFFFF">小周   ·   先看到价格</text>
+</svg>

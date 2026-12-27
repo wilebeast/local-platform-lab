@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1220" viewBox="0 0 1080 1220">
+  <title>如果只发最后一条，会出什么错？</title>
+  <desc>起始总量为 100，连接恢复时只收到第三次更新。</desc>
+  <rect x="0" y="0" width="1080" height="1220" rx="0" fill="#F7F7F2" stroke="none" stroke-width="2" />
+  <rect x="54" y="42" width="12" height="34" rx="1" fill="#00766A" stroke="none" stroke-width="2" />
+  <text x="87" y="71" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="36" font-weight="650" text-anchor="start" fill="#00766A">流式网关设计   /   交付策略 · 教学例子</text>
+  <text x="1026" y="71" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="35" font-weight="600" text-anchor="end" fill="#45616A">06 / 12</text>
+  <text x="54" y="159" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="55" font-weight="700" text-anchor="start" fill="#112F3D">如果只发最后一条，会出什么错？</text>
+  <text x="54" y="230" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="38" font-weight="500" text-anchor="start" fill="#45616A">起始总量为 100，连接恢复时只收到第三次更新。</text>
+  <rect x="54" y="284" width="972" height="378" rx="18" fill="#FFFFFF" stroke="none" stroke-width="2" />
+  <text x="87" y="346" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="41" font-weight="650" text-anchor="start" fill="#112F3D">完整快照，每次给出当前总量</text>
+  <rect x="89" y="386" width="254" height="102" rx="18" fill="#DFF1EB" stroke="none" stroke-width="2" />
+  <text x="216" y="454" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="52" font-weight="700" text-anchor="middle" fill="#00766A">90</text>
+  <line x1="353" y1="437" x2="389" y2="437" stroke="#00766A" stroke-width="5" stroke-dasharray="none" />
+  <polygon points="399,437 380,449 380,425" fill="#00766A" />
+  <rect x="411" y="386" width="254" height="102" rx="18" fill="#DFF1EB" stroke="none" stroke-width="2" />
+  <text x="538" y="454" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="52" font-weight="700" text-anchor="middle" fill="#00766A">80</text>
+  <line x1="675" y1="437" x2="711" y2="437" stroke="#00766A" stroke-width="5" stroke-dasharray="none" />
+  <polygon points="721,437 702,449 702,425" fill="#00766A" />
+  <rect x="733" y="386" width="254" height="102" rx="18" fill="#00766A" stroke="none" stroke-width="2" />
+  <text x="860" y="454" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="52" font-weight="700" text-anchor="middle" fill="#FFFFFF">85</text>
+  <text x="90" y="564" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="42" font-weight="700" text-anchor="start" fill="#00766A">保留最后一份，结果仍为 85。</text>
+  <text x="90" y="621" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="38" font-weight="500" text-anchor="start" fill="#45616A">每一份都能独立还原当前状态。</text>
+  <rect x="54" y="692" width="972" height="378" rx="18" fill="#FFFFFF" stroke="none" stroke-width="2" />
+  <text x="87" y="754" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="41" font-weight="650" text-anchor="start" fill="#112F3D">增量，从原有的 100 开始计算</text>
+  <rect x="89" y="794" width="254" height="102" rx="18" fill="#FCE9DD" stroke="none" stroke-width="2" />
+  <text x="216" y="862" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="52" font-weight="700" text-anchor="middle" fill="#AD431C">−10</text>
+  <line x1="353" y1="845" x2="389" y2="845" stroke="#AD431C" stroke-width="5" stroke-dasharray="none" />
+  <polygon points="399,845 380,857 380,833" fill="#AD431C" />
+  <rect x="411" y="794" width="254" height="102" rx="18" fill="#FCE9DD" stroke="none" stroke-width="2" />
+  <text x="538" y="862" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="52" font-weight="700" text-anchor="middle" fill="#AD431C">−10</text>
+  <line x1="675" y1="845" x2="711" y2="845" stroke="#AD431C" stroke-width="5" stroke-dasharray="none" />
+  <polygon points="721,845 702,857 702,833" fill="#AD431C" />
+  <rect x="733" y="794" width="254" height="102" rx="18" fill="#AD431C" stroke="none" stroke-width="2" />
+  <text x="860" y="862" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="52" font-weight="700" text-anchor="middle" fill="#FFFFFF">+5</text>
+  <text x="90" y="972" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="42" font-weight="700" text-anchor="start" fill="#AD431C">只收到 +5，误算为 105。</text>
+  <text x="90" y="1029" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="38" font-weight="500" text-anchor="start" fill="#45616A">完整计算为 100 − 10 − 10 + 5 = 85。</text>
+  <text x="54" y="1157" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="37" font-weight="600" text-anchor="start" fill="#112F3D">增量缺失时，先补缺口或重取基线，再恢复展示。</text>
+</svg>

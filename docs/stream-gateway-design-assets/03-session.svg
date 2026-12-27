@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1380" viewBox="0 0 1080 1380">
+  <title>订阅成功时，页面能画价格了吗？</title>
+  <desc>从上往下读。省略 HTTP 升级和心跳。</desc>
+  <rect x="0" y="0" width="1080" height="1380" rx="0" fill="#F7F7F2" stroke="none" stroke-width="2" />
+  <rect x="54" y="42" width="12" height="34" rx="1" fill="#00766A" stroke="none" stroke-width="2" />
+  <text x="87" y="71" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="36" font-weight="650" text-anchor="start" fill="#00766A">流式网关设计   /   协作时序 · 公开行情</text>
+  <text x="1026" y="71" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="35" font-weight="600" text-anchor="end" fill="#45616A">03 / 12</text>
+  <text x="54" y="159" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="55" font-weight="700" text-anchor="start" fill="#112F3D">订阅成功时，页面能画价格了吗？</text>
+  <text x="54" y="230" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="38" font-weight="500" text-anchor="start" fill="#45616A">从上往下读。省略 HTTP 升级和心跳。</text>
+  <rect x="54" y="285" width="216" height="87" rx="18" fill="#2655AE" stroke="none" stroke-width="2" />
+  <text x="162" y="343" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="42" font-weight="650" text-anchor="middle" fill="#FFFFFF">页面</text>
+  <line x1="162" y1="372" x2="162" y2="1220" stroke="#2655AE" stroke-width="3" stroke-dasharray="10 10" />
+  <rect x="810" y="285" width="216" height="87" rx="18" fill="#00766A" stroke="none" stroke-width="2" />
+  <text x="918" y="343" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="42" font-weight="650" text-anchor="middle" fill="#FFFFFF">Stream</text>
+  <line x1="918" y1="372" x2="918" y2="1220" stroke="#00766A" stroke-width="3" stroke-dasharray="10 10" />
+  <text x="540" y="454" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="40" font-weight="650" text-anchor="middle" fill="#00766A">connected   连接已就绪</text>
+  <line x1="918" y1="478" x2="172" y2="478" stroke="#00766A" stroke-width="5" stroke-dasharray="none" />
+  <polygon points="162,478 181,466 181,490" fill="#00766A" />
+  <text x="540" y="567" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="40" font-weight="650" text-anchor="middle" fill="#2655AE">s1   订阅 price</text>
+  <line x1="162" y1="591" x2="908" y2="591" stroke="#2655AE" stroke-width="5" stroke-dasharray="none" />
+  <polygon points="918,591 899,603 899,579" fill="#2655AE" />
+  <text x="540" y="680" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="40" font-weight="650" text-anchor="middle" fill="#00766A">s1   受理成功</text>
+  <line x1="918" y1="704" x2="172" y2="704" stroke="#00766A" stroke-width="5" stroke-dasharray="none" />
+  <polygon points="162,704 181,692 181,716" fill="#00766A" />
+  <text x="540" y="888" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="40" font-weight="650" text-anchor="middle" fill="#00766A">push   首份完整快照</text>
+  <line x1="918" y1="912" x2="172" y2="912" stroke="#00766A" stroke-width="5" stroke-dasharray="none" />
+  <polygon points="162,912 181,900 181,924" fill="#00766A" />
+  <text x="540" y="1065" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="40" font-weight="650" text-anchor="middle" fill="#2655AE">u1   退订 price</text>
+  <line x1="162" y1="1089" x2="908" y2="1089" stroke="#2655AE" stroke-width="5" stroke-dasharray="none" />
+  <polygon points="918,1089 899,1101 899,1077" fill="#2655AE" />
+  <text x="540" y="1178" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="40" font-weight="650" text-anchor="middle" fill="#00766A">u1   退订成功</text>
+  <line x1="918" y1="1202" x2="172" y2="1202" stroke="#00766A" stroke-width="5" stroke-dasharray="none" />
+  <polygon points="162,1202 181,1190 181,1214" fill="#00766A" />
+  <rect x="200" y="737" width="680" height="77" rx="18" fill="#FCE9DD" stroke="none" stroke-width="2" />
+  <text x="540" y="789" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="37" font-weight="650" text-anchor="middle" fill="#AD431C">到这里，仍可能没有可显示的价格</text>
+  <line x1="54" y1="1250" x2="1026" y2="1250" stroke="#C6D7D7" stroke-width="3" stroke-dasharray="none" />
+  <text x="540" y="1322" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="38" font-weight="600" text-anchor="middle" fill="#112F3D">收到退订回执后，这次订阅不再产生新推送。</text>
+</svg>

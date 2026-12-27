@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1315" viewBox="0 0 1080 1315">
+  <title>两个页面订阅，上游开几条流？</title>
+  <desc>绿色箭头是快照流向。蓝框内是一个网关进程。</desc>
+  <rect x="0" y="0" width="1080" height="1315" rx="0" fill="#F7F7F2" stroke="none" stroke-width="2" />
+  <rect x="54" y="42" width="12" height="34" rx="1" fill="#00766A" stroke="none" stroke-width="2" />
+  <text x="87" y="71" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="36" font-weight="650" text-anchor="start" fill="#00766A">流式网关设计   /   组件架构 · 单实例实验</text>
+  <text x="1026" y="71" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="35" font-weight="600" text-anchor="end" fill="#45616A">05 / 12</text>
+  <text x="54" y="159" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="55" font-weight="700" text-anchor="start" fill="#112F3D">两个页面订阅，上游开几条流？</text>
+  <text x="54" y="230" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="38" font-weight="500" text-anchor="start" fill="#45616A">绿色箭头是快照流向。蓝框内是一个网关进程。</text>
+  <rect x="181" y="274" width="718" height="100" rx="18" fill="#112F3D" stroke="none" stroke-width="2" />
+  <text x="540" y="339" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="40" font-weight="650" text-anchor="middle" fill="#FFFFFF">Quote   每秒发布一份完整快照</text>
+  <rect x="54" y="455" width="972" height="630" rx="26" fill="#E6EDFC" stroke="none" stroke-width="2" />
+  <text x="86" y="519" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="39" font-weight="700" text-anchor="start" fill="#2655AE">Stream</text>
+  <line x1="540" y1="375" x2="540" y2="534" stroke="#00766A" stroke-width="5" stroke-dasharray="none" />
+  <polygon points="540,544 528,525 552,525" fill="#00766A" />
+  <text x="578" y="436" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="36" font-weight="600" text-anchor="start" fill="#00766A">一条 gRPC 流</text>
+  <rect x="109" y="548" width="862" height="100" rx="18" fill="#FFFFFF" stroke="none" stroke-width="2" />
+  <text x="540" y="611" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="40" font-weight="650" text-anchor="middle" fill="#112F3D">pump 接收   →   project 校验并编码</text>
+  <line x1="540" y1="648" x2="540" y2="706" stroke="#00766A" stroke-width="5" stroke-dasharray="none" />
+  <polygon points="540,716 528,697 552,697" fill="#00766A" />
+  <rect x="109" y="717" width="862" height="110" rx="18" fill="#00766A" stroke="none" stroke-width="2" />
+  <text x="540" y="785" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="40" font-weight="700" text-anchor="middle" fill="#FFFFFF">watch   只保留最新一份公开快照</text>
+  <line x1="302" y1="827" x2="302" y2="897" stroke="#00766A" stroke-width="5" stroke-dasharray="none" />
+  <polygon points="302,907 290,888 314,888" fill="#00766A" />
+  <rect x="105" y="908" width="394" height="126" rx="18" fill="#FFFFFF" stroke="none" stroke-width="2" />
+  <text x="302" y="962" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="40" font-weight="700" text-anchor="middle" fill="#2655AE">连接任务 甲</text>
+  <text x="302" y="1010" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="36" font-weight="500" text-anchor="middle" fill="#45616A">独立控制写入</text>
+  <line x1="302" y1="1035" x2="302" y2="1136" stroke="#00766A" stroke-width="5" stroke-dasharray="none" />
+  <polygon points="302,1146 290,1127 314,1127" fill="#00766A" />
+  <rect x="104" y="1147" width="396" height="93" rx="18" fill="#DFF1EB" stroke="none" stroke-width="2" />
+  <text x="302" y="1208" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="39" font-weight="700" text-anchor="middle" fill="#00766A">浏览器 甲</text>
+  <line x1="778" y1="827" x2="778" y2="897" stroke="#00766A" stroke-width="5" stroke-dasharray="none" />
+  <polygon points="778,907 766,888 790,888" fill="#00766A" />
+  <rect x="581" y="908" width="394" height="126" rx="18" fill="#FFFFFF" stroke="none" stroke-width="2" />
+  <text x="778" y="962" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="40" font-weight="700" text-anchor="middle" fill="#2655AE">连接任务 乙</text>
+  <text x="778" y="1010" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="36" font-weight="500" text-anchor="middle" fill="#45616A">独立控制写入</text>
+  <line x1="778" y1="1035" x2="778" y2="1136" stroke="#00766A" stroke-width="5" stroke-dasharray="none" />
+  <polygon points="778,1146 766,1127 790,1127" fill="#00766A" />
+  <rect x="580" y="1147" width="396" height="93" rx="18" fill="#DFF1EB" stroke="none" stroke-width="2" />
+  <text x="778" y="1208" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="39" font-weight="700" text-anchor="middle" fill="#00766A">浏览器 乙</text>
+  <text x="540" y="1291" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="36" font-weight="600" text-anchor="middle" fill="#112F3D">共享计算和编码。每条下游连接都要发一份。</text>
+</svg>

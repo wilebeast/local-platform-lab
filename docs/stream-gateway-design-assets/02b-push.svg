@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1510" viewBox="0 0 1080 1510">
+  <title>两部手机都在线，行情发给谁？</title>
+  <desc>小周刚退订。箭头表示消息去向，两条通道仍然连通。</desc>
+  <rect x="0" y="0" width="1080" height="1510" rx="0" fill="#F7F7F2" stroke="none" stroke-width="2" />
+  <rect x="54" y="42" width="12" height="34" rx="1" fill="#00766A" stroke="none" stroke-width="2" />
+  <text x="87" y="71" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="36" font-weight="650" text-anchor="start" fill="#00766A">流式网关设计   /   主动推送 · 单个网关</text>
+  <text x="1026" y="71" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="35" font-weight="600" text-anchor="end" fill="#45616A">图 02B</text>
+  <text x="54" y="159" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="55" font-weight="700" text-anchor="start" fill="#112F3D">两部手机都在线，行情发给谁？</text>
+  <text x="54" y="230" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="38" font-weight="500" text-anchor="start" fill="#45616A">小周刚退订。箭头表示消息去向，两条通道仍然连通。</text>
+  <rect x="54" y="282" width="972" height="107" rx="18" fill="#112F3D" stroke="none" stroke-width="2" />
+  <text x="540" y="351" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="45" font-weight="700" text-anchor="middle" fill="#FFFFFF">Quote   ·   发布新报价 26.81 元</text>
+  <line x1="540" y1="389" x2="540" y2="486" stroke="#00766A" stroke-width="5" stroke-dasharray="none" />
+  <polygon points="540,496 528,477 552,477" fill="#00766A" />
+  <text x="579" y="457" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="37" font-weight="650" text-anchor="start" fill="#00766A">一条 gRPC 订阅流</text>
+  <rect x="54" y="497" width="972" height="316" rx="18" fill="#FFFFFF" stroke="none" stroke-width="2" />
+  <text x="540" y="560" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="42" font-weight="700" text-anchor="middle" fill="#112F3D">Stream   ·   哪些连接还订着最新价？</text>
+  <rect x="97" y="604" width="424" height="173" rx="18" fill="#DFF1EB" stroke="none" stroke-width="2" />
+  <text x="309" y="673" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="43" font-weight="700" text-anchor="middle" fill="#00766A">c7   ·   小林</text>
+  <text x="309" y="738" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="39" font-weight="600" text-anchor="middle" fill="#112F3D">仍订阅最新价</text>
+  <rect x="559" y="604" width="424" height="173" rx="18" fill="#FCE9DD" stroke="none" stroke-width="2" />
+  <text x="771" y="673" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="43" font-weight="700" text-anchor="middle" fill="#AD431C">c8   ·   小周</text>
+  <text x="771" y="738" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="39" font-weight="600" text-anchor="middle" fill="#112F3D">已退订最新价</text>
+  <line x1="309" y1="777" x2="309" y2="926" stroke="#00766A" stroke-width="5" stroke-dasharray="none" />
+  <polygon points="309,936 297,917 321,917" fill="#00766A" />
+  <line x1="771" y1="777" x2="771" y2="936" stroke="#879CA5" stroke-width="5" stroke-dasharray="10 11" />
+  <line x1="309" y1="1042" x2="309" y2="1166" stroke="#00766A" stroke-width="5" stroke-dasharray="none" />
+  <polygon points="309,1176 297,1157 321,1157" fill="#00766A" />
+  <line x1="771" y1="1042" x2="771" y2="1176" stroke="#879CA5" stroke-width="5" stroke-dasharray="10 11" />
+  <text x="204" y="886" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="38" font-weight="650" text-anchor="middle" fill="#00766A">推送</text>
+  <text x="904" y="886" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="38" font-weight="650" text-anchor="middle" fill="#45616A">不推送</text>
+  <rect x="54" y="936" width="972" height="106" rx="18" fill="#FFFFFF" stroke="none" stroke-width="2" />
+  <text x="540" y="1004" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="41" font-weight="650" text-anchor="middle" fill="#112F3D">APISIX   ·   各自沿已建立的通道转发</text>
+  <text x="181" y="1121" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="35" font-weight="650" text-anchor="middle" fill="#00766A">WebSocket</text>
+  <text x="899" y="1121" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="35" font-weight="650" text-anchor="middle" fill="#45616A">WebSocket</text>
+  <rect x="97" y="1176" width="424" height="162" rx="18" fill="#DFF1EB" stroke="none" stroke-width="2" />
+  <text x="309.0" y="1249.0" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="44" font-weight="700" text-anchor="middle" fill="#00766A">小林的手机</text>
+  <text x="309.0" y="1304.0" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="36" font-weight="500" text-anchor="middle" fill="#112F3D">收到 26.81 元</text>
+  <rect x="559" y="1176" width="424" height="162" rx="18" fill="#FFFFFF" stroke="none" stroke-width="2" />
+  <text x="771.0" y="1249.0" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="44" font-weight="700" text-anchor="middle" fill="#45616A">小周的手机</text>
+  <text x="771.0" y="1304.0" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="36" font-weight="500" text-anchor="middle" fill="#112F3D">没有新行情推送</text>
+  <line x1="54" y1="1384" x2="1026" y2="1384" stroke="#C6D7D7" stroke-width="3" stroke-dasharray="none" />
+  <text x="540" y="1452" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="40" font-weight="650" text-anchor="middle" fill="#112F3D">退订回执发给小周，新行情只发给小林。</text>
+</svg>

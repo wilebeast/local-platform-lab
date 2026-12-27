@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1280" viewBox="0 0 1080 1280">
+  <title>查询和推送，为什么分两条路？</title>
+  <desc>箭头表示价格数据流向。命令与回执另见图 03。</desc>
+  <rect x="0" y="0" width="1080" height="1280" rx="0" fill="#F7F7F2" stroke="none" stroke-width="2" />
+  <rect x="54" y="42" width="12" height="34" rx="1" fill="#00766A" stroke="none" stroke-width="2" />
+  <text x="87" y="71" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="36" font-weight="650" text-anchor="start" fill="#00766A">流式网关设计   /   应用架构 · 目标设计</text>
+  <text x="1026" y="71" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="35" font-weight="600" text-anchor="end" fill="#45616A">02 / 12</text>
+  <text x="54" y="159" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="55" font-weight="700" text-anchor="start" fill="#112F3D">查询和推送，为什么分两条路？</text>
+  <text x="54" y="230" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="38" font-weight="500" text-anchor="start" fill="#45616A">箭头表示价格数据流向。命令与回执另见图 03。</text>
+  <rect x="54" y="291" width="972" height="151" rx="18" fill="#E6EDFC" stroke="none" stroke-width="2" />
+  <text x="540.0" y="358.5" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="44" font-weight="700" text-anchor="middle" fill="#2655AE">行情服务  Quote</text>
+  <text x="540.0" y="413.5" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="36" font-weight="500" text-anchor="middle" fill="#112F3D">用同一份已发布的完整快照回答查询、供给推送</text>
+  <line x1="287" y1="445" x2="287" y2="580" stroke="#2655AE" stroke-width="5" stroke-dasharray="none" />
+  <polygon points="287,590 275,571 299,571" fill="#2655AE" />
+  <rect x="81" y="486" width="413" height="58" rx="0" fill="#F7F7F2" stroke="none" stroke-width="2" />
+  <text x="287" y="529" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="39" font-weight="650" text-anchor="middle" fill="#2655AE">GetPrices</text>
+  <rect x="54" y="594" width="466" height="166" rx="18" fill="#FFFFFF" stroke="none" stroke-width="2" />
+  <text x="287.0" y="669.0" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="44" font-weight="700" text-anchor="middle" fill="#2655AE">BFF</text>
+  <text x="287.0" y="724.0" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="36" font-weight="500" text-anchor="middle" fill="#112F3D">处理一次 HTTP 查询</text>
+  <line x1="287" y1="761" x2="287" y2="850" stroke="#2655AE" stroke-width="5" stroke-dasharray="none" />
+  <polygon points="287,860 275,841 299,841" fill="#2655AE" />
+  <rect x="130" y="782" width="318" height="57" rx="0" fill="#F7F7F2" stroke="none" stroke-width="2" />
+  <text x="287" y="824" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="36" font-weight="600" text-anchor="middle" fill="#2655AE">HTTP 响应</text>
+  <rect x="54" y="866" width="466" height="96" rx="18" fill="#E6EDFC" stroke="none" stroke-width="2" />
+  <text x="287" y="928" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="40" font-weight="700" text-anchor="middle" fill="#2655AE">打开页面取首屏</text>
+  <line x1="792" y1="445" x2="792" y2="580" stroke="#00766A" stroke-width="5" stroke-dasharray="none" />
+  <polygon points="792,590 780,571 804,571" fill="#00766A" />
+  <rect x="586" y="486" width="413" height="58" rx="0" fill="#F7F7F2" stroke="none" stroke-width="2" />
+  <text x="792" y="529" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="39" font-weight="650" text-anchor="middle" fill="#00766A">SubscribePrices</text>
+  <rect x="559" y="594" width="466" height="166" rx="18" fill="#FFFFFF" stroke="none" stroke-width="2" />
+  <text x="792.0" y="669.0" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="44" font-weight="700" text-anchor="middle" fill="#00766A">Stream</text>
+  <text x="792.0" y="724.0" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="36" font-weight="500" text-anchor="middle" fill="#112F3D">管理连接和订阅</text>
+  <line x1="792" y1="761" x2="792" y2="850" stroke="#00766A" stroke-width="5" stroke-dasharray="none" />
+  <polygon points="792,860 780,841 804,841" fill="#00766A" />
+  <rect x="635" y="782" width="318" height="57" rx="0" fill="#F7F7F2" stroke="none" stroke-width="2" />
+  <text x="792" y="824" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="36" font-weight="600" text-anchor="middle" fill="#00766A">WebSocket 推送</text>
+  <rect x="559" y="866" width="466" height="96" rx="18" fill="#DFF1EB" stroke="none" stroke-width="2" />
+  <text x="792" y="928" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="40" font-weight="700" text-anchor="middle" fill="#00766A">停留页面看更新</text>
+  <rect x="54" y="982" width="971" height="133" rx="18" fill="#112F3D" stroke="none" stroke-width="2" />
+  <text x="540" y="1038" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="43" font-weight="700" text-anchor="middle" fill="#FFFFFF">同一张行情页</text>
+  <text x="540" y="1088" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="36" font-weight="500" text-anchor="middle" fill="#FFFFFF">流接管展示后，迟到的首屏响应不能覆盖新值</text>
+  <text x="54" y="1204" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="39" font-weight="650" text-anchor="start" fill="#112F3D">两个接口复用定价规则，各自处理交付失败。</text>
+</svg>

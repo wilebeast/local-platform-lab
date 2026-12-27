@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1330" viewBox="0 0 1080 1330">
+  <title>扩容后，老连接会跟着搬家吗？</title>
+  <rect x="0" y="0" width="1080" height="1330" fill="#F7F7F2" rx="0" />
+  <rect x="54" y="41" width="12" height="34" fill="#00766A" rx="0" />
+  <text x="86" y="70" fill="#00766A" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="36" font-weight="650" text-anchor="start">流式网关设计   /   实验数据</text>
+  <text x="1026" y="70" fill="#49616B" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="36" font-weight="650" text-anchor="end">08 / 12</text>
+  <text x="54" y="160" fill="#112F3D" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="54" font-weight="700" text-anchor="start">扩容后，老连接会跟着搬家吗？</text>
+  <text x="54" y="233" fill="#49616B" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="38" font-weight="500" text-anchor="start">Nginx 使用最少连接策略，横条表示连接数。</text>
+  <rect x="54" y="281" width="972" height="290" fill="#FFFFFF" rx="24" />
+  <text x="84" y="339" fill="#112F3D" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="42" font-weight="700" text-anchor="start">发现第三台 APISIX</text>
+  <text x="996" y="339" fill="#49616B" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="35" font-weight="500" text-anchor="end">动态 DNS，不重载</text>
+  <text x="84" y="409" fill="#2655AE" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="38" font-weight="600" text-anchor="start">APISIX-0</text>
+  <rect x="295" y="381" width="550" height="32" fill="#E7EFEE" rx="7" />
+  <rect x="295" y="381" width="550" height="32" fill="#2655AE" rx="7" />
+  <text x="996" y="412" fill="#2655AE" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="46" font-weight="700" text-anchor="end">500</text>
+  <text x="84" y="474" fill="#2655AE" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="38" font-weight="600" text-anchor="start">APISIX-1</text>
+  <rect x="295" y="446" width="550" height="32" fill="#E7EFEE" rx="7" />
+  <rect x="295" y="446" width="550" height="32" fill="#2655AE" rx="7" />
+  <text x="996" y="477" fill="#2655AE" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="46" font-weight="700" text-anchor="end">500</text>
+  <text x="84" y="539" fill="#00766A" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="38" font-weight="600" text-anchor="start">APISIX-2</text>
+  <rect x="295" y="511" width="550" height="32" fill="#E7EFEE" rx="7" />
+  <rect x="295" y="511" width="0" height="32" fill="#00766A" rx="7" />
+  <text x="996" y="542" fill="#00766A" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="46" font-weight="700" text-anchor="end">0</text>
+  <rect x="54" y="590" width="972" height="290" fill="#FFFFFF" rx="24" />
+  <text x="84" y="648" fill="#112F3D" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="42" font-weight="700" text-anchor="start">再增加 200 条连接</text>
+  <text x="996" y="648" fill="#49616B" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="35" font-weight="500" text-anchor="end">原有 1,000 条全部保留</text>
+  <text x="84" y="718" fill="#2655AE" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="38" font-weight="600" text-anchor="start">APISIX-0</text>
+  <rect x="295" y="690" width="550" height="32" fill="#E7EFEE" rx="7" />
+  <rect x="295" y="690" width="550" height="32" fill="#2655AE" rx="7" />
+  <text x="996" y="721" fill="#2655AE" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="46" font-weight="700" text-anchor="end">500</text>
+  <text x="84" y="783" fill="#2655AE" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="38" font-weight="600" text-anchor="start">APISIX-1</text>
+  <rect x="295" y="755" width="550" height="32" fill="#E7EFEE" rx="7" />
+  <rect x="295" y="755" width="550" height="32" fill="#2655AE" rx="7" />
+  <text x="996" y="786" fill="#2655AE" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="46" font-weight="700" text-anchor="end">500</text>
+  <text x="84" y="848" fill="#00766A" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="38" font-weight="600" text-anchor="start">APISIX-2</text>
+  <rect x="295" y="820" width="550" height="32" fill="#E7EFEE" rx="7" />
+  <rect x="295" y="820" width="220" height="32" fill="#00766A" rx="7" />
+  <text x="996" y="851" fill="#00766A" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="46" font-weight="700" text-anchor="end">200</text>
+  <rect x="54" y="899" width="972" height="290" fill="#FFFFFF" rx="24" />
+  <text x="84" y="957" fill="#112F3D" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="42" font-weight="700" text-anchor="start">另一次实验</text>
+  <text x="996" y="957" fill="#49616B" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="35" font-weight="500" text-anchor="end">1,200 条全部从头建连</text>
+  <text x="84" y="1027" fill="#2655AE" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="38" font-weight="600" text-anchor="start">APISIX-0</text>
+  <rect x="295" y="999" width="550" height="32" fill="#E7EFEE" rx="7" />
+  <rect x="295" y="999" width="440" height="32" fill="#2655AE" rx="7" />
+  <text x="996" y="1030" fill="#2655AE" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="46" font-weight="700" text-anchor="end">400</text>
+  <text x="84" y="1092" fill="#2655AE" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="38" font-weight="600" text-anchor="start">APISIX-1</text>
+  <rect x="295" y="1064" width="550" height="32" fill="#E7EFEE" rx="7" />
+  <rect x="295" y="1064" width="440" height="32" fill="#2655AE" rx="7" />
+  <text x="996" y="1095" fill="#2655AE" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="46" font-weight="700" text-anchor="end">400</text>
+  <text x="84" y="1157" fill="#00766A" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="38" font-weight="600" text-anchor="start">APISIX-2</text>
+  <rect x="295" y="1129" width="550" height="32" fill="#E7EFEE" rx="7" />
+  <rect x="295" y="1129" width="440" height="32" fill="#00766A" rx="7" />
+  <text x="996" y="1160" fill="#00766A" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="46" font-weight="700" text-anchor="end">400</text>
+  <text x="54" y="1243" fill="#00766A" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="41" font-weight="700" text-anchor="start">第三台接走全部新增连接，仍只有 200 条。</text>
+  <text x="54" y="1300" fill="#49616B" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="37" font-weight="500" text-anchor="start">全量重连只供实验对照。线上要防止集中重连。</text>
+</svg>

@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1280" viewBox="0 0 1080 1280">
+  <title>哪条连接跟不上推送速度？</title>
+  <rect x="0" y="0" width="1080" height="1280" fill="#FBFAF6" rx="0" />
+  <rect x="54" y="41" width="12" height="34" fill="#00776C" rx="0" />
+  <text x="86" y="70" fill="#00776C" font-size="36" font-weight="650" text-anchor="start" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">流式网关实验室   /   拆开看节点 B</text>
+  <text x="1026" y="70" fill="#455E6C" font-size="34" font-weight="600" text-anchor="end" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">02   /   03</text>
+  <text x="54" y="162" fill="#102B3C" font-size="60" font-weight="700" text-anchor="start" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">哪条连接跟不上推送速度？</text>
+  <text x="54" y="240" fill="#455E6C" font-size="38" font-weight="500" text-anchor="start" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">每份订阅每秒产生 10 帧。只放慢一条连接的写入。</text>
+  <text x="54" y="313" fill="#102B3C" font-size="39" font-weight="650" text-anchor="start" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">客户端采样 2.802 秒</text>
+  <text x="1026" y="313" fill="#455E6C" font-size="37" font-weight="500" text-anchor="end" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">速率单位为帧/秒</text>
+  <rect x="54" y="355" width="972" height="3" fill="#D0DCDB" rx="0" />
+  <text x="54" y="420" fill="#00776C" font-size="45" font-weight="700" text-anchor="start" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">3 条正常连接合计</text>
+  <text x="1026" y="420" fill="#455E6C" font-size="38" font-weight="500" text-anchor="end" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">每条订阅 1 个主题</text>
+  <text x="54" y="503" fill="#102B3C" font-size="40" font-weight="500" text-anchor="start" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">按配置生成</text>
+  <rect x="307" y="473" width="539" height="36" fill="#E5EBEB" rx="0" />
+  <rect x="307" y="473" width="180" height="36" fill="#8099A8" rx="0" />
+  <text x="1026" y="505" fill="#102B3C" font-size="48" font-weight="700" text-anchor="end" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">30</text>
+  <text x="54" y="581" fill="#102B3C" font-size="40" font-weight="500" text-anchor="start" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">客户端收到</text>
+  <rect x="307" y="551" width="539" height="36" fill="#E5EBEB" rx="0" />
+  <rect x="307" y="551" width="180" height="36" fill="#00776C" rx="0" />
+  <text x="1026" y="583" fill="#00776C" font-size="48" font-weight="700" text-anchor="end" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">29.98</text>
+  <rect x="54" y="638" width="972" height="3" fill="#D0DCDB" rx="0" />
+  <text x="54" y="703" fill="#AC3C1B" font-size="45" font-weight="700" text-anchor="start" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">1 条慢写连接</text>
+  <text x="1026" y="703" fill="#455E6C" font-size="38" font-weight="500" text-anchor="end" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">每条订阅 9 个主题</text>
+  <text x="54" y="786" fill="#102B3C" font-size="40" font-weight="500" text-anchor="start" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">按配置生成</text>
+  <rect x="307" y="756" width="539" height="36" fill="#E5EBEB" rx="0" />
+  <rect x="307" y="756" width="539" height="36" fill="#8099A8" rx="0" />
+  <text x="1026" y="788" fill="#102B3C" font-size="48" font-weight="700" text-anchor="end" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">90</text>
+  <text x="54" y="864" fill="#102B3C" font-size="40" font-weight="500" text-anchor="start" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">客户端收到</text>
+  <rect x="307" y="834" width="539" height="36" fill="#E5EBEB" rx="0" />
+  <rect x="307" y="834" width="120" height="36" fill="#AC3C1B" rx="0" />
+  <text x="1026" y="866" fill="#AC3C1B" font-size="48" font-weight="700" text-anchor="end" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">19.99</text>
+  <rect x="54" y="921" width="972" height="3" fill="#D0DCDB" rx="0" />
+  <text x="54" y="986" fill="#102B3C" font-size="42" font-weight="700" text-anchor="start" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">B 节点合计，服务端采样 2.759 秒</text>
+  <rect x="54" y="1028" width="451" height="156" fill="#E1F3EC" rx="16" />
+  <rect x="525" y="1028" width="501" height="156" fill="#FDE8DB" rx="16" />
+  <text x="279" y="1080" fill="#00776C" font-size="38" font-weight="600" text-anchor="middle" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">排队峰值</text>
+  <text x="279" y="1152" fill="#00776C" font-size="54" font-weight="700" text-anchor="middle" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">64 帧</text>
+  <text x="776" y="1080" fill="#AC3C1B" font-size="38" font-weight="600" text-anchor="middle" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">采样期间新增丢帧</text>
+  <text x="776" y="1152" fill="#AC3C1B" font-size="47" font-weight="700" text-anchor="middle" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">261 − 71 = 190 帧</text>
+  <text x="54" y="1250" fill="#455E6C" font-size="38" font-weight="500" text-anchor="start" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">每条连接各有一个队列，最多容纳 64 帧。</text>
+</svg>

@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1330" viewBox="0 0 1080 1330">
+  <title>同样增加 30 条，为什么会扎堆？</title>
+  <rect x="0" y="0" width="1080" height="1330" fill="#F7F7F2" rx="0" />
+  <rect x="54" y="41" width="12" height="34" fill="#00766A" rx="0" />
+  <text x="86" y="70" fill="#00766A" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="36" font-weight="650" text-anchor="start">流式网关设计   /   实验数据</text>
+  <text x="1026" y="70" fill="#49616B" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="36" font-weight="650" text-anchor="end">09 / 12</text>
+  <text x="54" y="160" fill="#112F3D" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="54" font-weight="700" text-anchor="start">同样增加 30 条，为什么会扎堆？</text>
+  <text x="54" y="233" fill="#49616B" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="36" font-weight="500" text-anchor="start">四台 Stream 先有 9 条连接，再由三个入口各接 10 条。</text>
+  <rect x="54" y="280" width="972" height="544" fill="#FFFFFF" rx="24" />
+  <text x="83" y="346" fill="#112F3D" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="43" font-weight="700" text-anchor="start">实验一  /  共用一台调度器</text>
+  <text x="438" y="426" fill="#49616B" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="37" font-weight="550" text-anchor="middle">节点 0</text>
+  <text x="596" y="426" fill="#49616B" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="37" font-weight="550" text-anchor="middle">节点 1</text>
+  <text x="754" y="426" fill="#49616B" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="37" font-weight="550" text-anchor="middle">节点 2</text>
+  <text x="912" y="426" fill="#49616B" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="37" font-weight="550" text-anchor="middle">节点 3</text>
+  <text x="83" y="510" fill="#112F3D" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="39" font-weight="650" text-anchor="start">起点</text>
+  <rect x="366" y="457" width="144" height="78" fill="#EFF2F0" rx="12" />
+  <text x="438" y="512" fill="#112F3D" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="49" font-weight="700" text-anchor="middle">2</text>
+  <rect x="524" y="457" width="144" height="78" fill="#EFF2F0" rx="12" />
+  <text x="596" y="512" fill="#112F3D" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="49" font-weight="700" text-anchor="middle">3</text>
+  <rect x="682" y="457" width="144" height="78" fill="#EFF2F0" rx="12" />
+  <text x="754" y="512" fill="#112F3D" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="49" font-weight="700" text-anchor="middle">3</text>
+  <rect x="840" y="457" width="144" height="78" fill="#EFF2F0" rx="12" />
+  <text x="912" y="512" fill="#112F3D" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="49" font-weight="700" text-anchor="middle">1</text>
+  <text x="83" y="601" fill="#AD431C" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="39" font-weight="650" text-anchor="start">冻结旧读数</text>
+  <rect x="366" y="548" width="144" height="78" fill="#FCE9DE" rx="12" />
+  <text x="438" y="603" fill="#AD431C" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="49" font-weight="700" text-anchor="middle">2</text>
+  <rect x="524" y="548" width="144" height="78" fill="#FCE9DE" rx="12" />
+  <text x="596" y="603" fill="#AD431C" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="49" font-weight="700" text-anchor="middle">3</text>
+  <rect x="682" y="548" width="144" height="78" fill="#FCE9DE" rx="12" />
+  <text x="754" y="603" fill="#AD431C" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="49" font-weight="700" text-anchor="middle">3</text>
+  <rect x="840" y="548" width="144" height="78" fill="#AD431C" rx="12" />
+  <text x="912" y="603" fill="#FFFFFF" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="49" font-weight="700" text-anchor="middle">31</text>
+  <text x="83" y="692" fill="#00766A" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="39" font-weight="650" text-anchor="start">选中即预占</text>
+  <rect x="366" y="639" width="144" height="78" fill="#E1F1EA" rx="12" />
+  <text x="438" y="694" fill="#00766A" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="49" font-weight="700" text-anchor="middle">10</text>
+  <rect x="524" y="639" width="144" height="78" fill="#E1F1EA" rx="12" />
+  <text x="596" y="694" fill="#00766A" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="49" font-weight="700" text-anchor="middle">10</text>
+  <rect x="682" y="639" width="144" height="78" fill="#E1F1EA" rx="12" />
+  <text x="754" y="694" fill="#00766A" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="49" font-weight="700" text-anchor="middle">10</text>
+  <rect x="840" y="639" width="144" height="78" fill="#E1F1EA" rx="12" />
+  <text x="912" y="694" fill="#00766A" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="49" font-weight="700" text-anchor="middle">9</text>
+  <text x="83" y="786" fill="#49616B" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="37" font-weight="500" text-anchor="start">都看到节点 3 只有 1 条，就会把 30 条都给它。</text>
+  <rect x="54" y="855" width="972" height="364" fill="#FFFFFF" rx="24" />
+  <text x="83" y="924" fill="#112F3D" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="42" font-weight="700" text-anchor="start">实验二  /  各入口自己选，配对跑 10 轮</text>
+  <text x="83" y="985" fill="#49616B" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="36" font-weight="500" text-anchor="start">每轮都算「最多 − 最少」，再取平均，单位为条。</text>
+  <text x="83" y="1077" fill="#2655AE" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="39" font-weight="650" text-anchor="start">随机选一台</text>
+  <rect x="314" y="1043" width="535" height="40" fill="#E7EFEE" rx="8" />
+  <rect x="314" y="1043" width="535" height="40" fill="#2655AE" rx="8" />
+  <text x="992" y="1081" fill="#2655AE" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="51" font-weight="700" text-anchor="end">7.3</text>
+  <text x="83" y="1170" fill="#00766A" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="39" font-weight="650" text-anchor="start">本地 P2C</text>
+  <rect x="314" y="1136" width="535" height="40" fill="#E7EFEE" rx="8" />
+  <rect x="314" y="1136" width="235" height="40" fill="#00766A" rx="8" />
+  <text x="992" y="1174" fill="#00766A" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="51" font-weight="700" text-anchor="end">3.2</text>
+  <text x="54" y="1296" fill="#00766A" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="36" font-weight="650" text-anchor="start">P2C 抽两台再比较。平均差距缩小，单台仍可能超限。</text>
+</svg>

@@ -93,6 +93,8 @@
 
 ## 其他工程实践
 
+- [从一条 WebSocket 连接开始，徒手设计一个流式网关](../wechat-stream-gateway-design.md)（[手机阅读版](../stream-gateway-design-assets/read.html)、[14 张 PNG、绘图源码与实测依据](../stream-gateway-design-assets/README.md)、[单实例实验](../../labs/quote-stream/README.md)、[扩容和故障回放](../../labs/quote-stream/balance/evidence/report.html)）
+- [WebSocket 负载均衡实战｜12 条连接，为什么我把 9 条给了同一台？](../wechat-stream-workload-balancing.md)（[手机阅读版](../stream-workload-balancing-assets/read.html)、[3 张配图和源码](../stream-workload-balancing-assets/README.md)、[六步负载回放](../../labs/quote-stream/balance/evidence/load.html)、[实验手册](../../labs/quote-stream/balance/README.md)）
 - [别再为每个业务重做“补充资料”：一套通用问卷服务如何设计](<../wechat-generic-questionnaire-service-design.md>)（含[8 张原创配图、封面与实现核对说明](<../generic-questionnaire-service-assets/README.md>)）
 - [我们把 Go 微服务的 gRPC 调用“配置化”了：从 JSON 到 Protobuf、热更新与失败回退](<../wechat-generic-rpc-practice.md>)
 - [从 CronJob 到任务中心：一次把 XXL-JOB 调度、阻塞、超时、补跑与幂等讲清楚](<../wechat-xxl-job-scheduling-principles-and-practice.md>)

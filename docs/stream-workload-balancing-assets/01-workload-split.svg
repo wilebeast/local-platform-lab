@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1280" viewBox="0 0 1080 1280">
+  <title>连接数均分，推送量也均分吗？</title>
+  <rect x="0" y="0" width="1080" height="1280" fill="#FBFAF6" rx="0" />
+  <rect x="54" y="41" width="12" height="34" fill="#00776C" rx="0" />
+  <text x="86" y="70" fill="#00776C" font-size="36" font-weight="650" text-anchor="start" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">流式网关实验室   /   分配新连接</text>
+  <text x="1026" y="70" fill="#455E6C" font-size="34" font-weight="600" text-anchor="end" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">01   /   03</text>
+  <text x="54" y="162" fill="#102B3C" font-size="60" font-weight="700" text-anchor="start" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">连接数均分，推送量也均分吗？</text>
+  <text x="54" y="239" fill="#455E6C" font-size="38" font-weight="500" text-anchor="start" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">起点相同。两台各有 3 条连接，A 订 27 份，B 订 3 份。</text>
+  <text x="54" y="297" fill="#455E6C" font-size="38" font-weight="500" text-anchor="start" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">每轮新增 6 条连接，每条订阅 4 个主题。</text>
+  <rect x="54" y="350" width="972" height="3" fill="#D0DCDB" rx="0" />
+  <text x="54" y="419" fill="#102B3C" font-size="46" font-weight="700" text-anchor="start" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">按连接数</text>
+  <text x="371" y="419" fill="#3057A1" font-size="38" font-weight="650" text-anchor="middle" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">节点 A</text>
+  <text x="941" y="419" fill="#00776C" font-size="38" font-weight="650" text-anchor="middle" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">节点 B</text>
+  <text x="54" y="508" fill="#102B3C" font-size="40" font-weight="550" text-anchor="start" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">连接数</text>
+  <text x="371" y="510" fill="#3057A1" font-size="45" font-weight="700" text-anchor="middle" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">6</text>
+  <text x="941" y="510" fill="#00776C" font-size="45" font-weight="700" text-anchor="middle" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">6</text>
+  <rect x="472" y="478" width="180" height="34" fill="#3057A1" rx="0" />
+  <rect x="660" y="478" width="180" height="34" fill="#00776C" rx="0" />
+  <text x="54" y="594" fill="#102B3C" font-size="40" font-weight="550" text-anchor="start" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">订阅份数</text>
+  <text x="371" y="596" fill="#3057A1" font-size="45" font-weight="700" text-anchor="middle" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">39</text>
+  <text x="941" y="596" fill="#00776C" font-size="45" font-weight="700" text-anchor="middle" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">15</text>
+  <rect x="472" y="564" width="260" height="34" fill="#3057A1" rx="0" />
+  <rect x="740" y="564" width="100" height="34" fill="#00776C" rx="0" />
+  <text x="54" y="680" fill="#102B3C" font-size="40" font-weight="550" text-anchor="start" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">客户端收帧</text>
+  <text x="371" y="682" fill="#3057A1" font-size="45" font-weight="700" text-anchor="middle" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">390.17</text>
+  <text x="941" y="682" fill="#00776C" font-size="45" font-weight="700" text-anchor="middle" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">147.40</text>
+  <rect x="472" y="650" width="261" height="34" fill="#3057A1" rx="0" />
+  <rect x="741" y="650" width="99" height="34" fill="#00776C" rx="0" />
+  <rect x="54" y="748" width="972" height="3" fill="#D0DCDB" rx="0" />
+  <text x="54" y="817" fill="#102B3C" font-size="46" font-weight="700" text-anchor="start" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">按负载</text>
+  <text x="371" y="817" fill="#3057A1" font-size="38" font-weight="650" text-anchor="middle" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">节点 A</text>
+  <text x="941" y="817" fill="#00776C" font-size="38" font-weight="650" text-anchor="middle" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">节点 B</text>
+  <text x="54" y="906" fill="#102B3C" font-size="40" font-weight="550" text-anchor="start" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">连接数</text>
+  <text x="371" y="908" fill="#3057A1" font-size="45" font-weight="700" text-anchor="middle" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">3</text>
+  <text x="941" y="908" fill="#00776C" font-size="45" font-weight="700" text-anchor="middle" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">9</text>
+  <rect x="472" y="876" width="90" height="34" fill="#3057A1" rx="0" />
+  <rect x="570" y="876" width="270" height="34" fill="#00776C" rx="0" />
+  <text x="54" y="992" fill="#102B3C" font-size="40" font-weight="550" text-anchor="start" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">订阅份数</text>
+  <text x="371" y="994" fill="#3057A1" font-size="45" font-weight="700" text-anchor="middle" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">27</text>
+  <text x="941" y="994" fill="#00776C" font-size="45" font-weight="700" text-anchor="middle" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">27</text>
+  <rect x="472" y="962" width="180" height="34" fill="#3057A1" rx="0" />
+  <rect x="660" y="962" width="180" height="34" fill="#00776C" rx="0" />
+  <text x="54" y="1078" fill="#102B3C" font-size="40" font-weight="550" text-anchor="start" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">客户端收帧</text>
+  <text x="371" y="1080" fill="#3057A1" font-size="45" font-weight="700" text-anchor="middle" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">269.42</text>
+  <text x="941" y="1080" fill="#00776C" font-size="45" font-weight="700" text-anchor="middle" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">269.42</text>
+  <rect x="472" y="1048" width="180" height="34" fill="#3057A1" rx="0" />
+  <rect x="660" y="1048" width="180" height="34" fill="#00776C" rx="0" />
+  <rect x="54" y="1146" width="972" height="3" fill="#D0DCDB" rx="0" />
+  <text x="54" y="1203" fill="#455E6C" font-size="38" font-weight="500" text-anchor="start" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">每行横条代表该行总量，左侧是 A，右侧是 B。</text>
+  <text x="54" y="1253" fill="#455E6C" font-size="38" font-weight="500" text-anchor="start" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">客户端收帧按节点汇总，单位为帧/秒。</text>
+</svg>

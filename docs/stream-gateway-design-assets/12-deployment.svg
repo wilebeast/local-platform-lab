@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1500" viewBox="0 0 1080 1500">
+  <title>故障发生在哪一段，谁来恢复？</title>
+  <desc>箭头表示主动发起的连接，行情沿反向传递。</desc>
+  <rect x="0" y="0" width="1080" height="1500" rx="0" fill="#F7F7F2" stroke="none" stroke-width="2" />
+  <rect x="54" y="42" width="12" height="34" rx="1" fill="#00766A" stroke="none" stroke-width="2" />
+  <text x="87" y="71" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="36" font-weight="650" text-anchor="start" fill="#00766A">流式网关设计   /   技术架构 · 参考部署</text>
+  <text x="1026" y="71" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="35" font-weight="600" text-anchor="end" fill="#45616A">12 / 12</text>
+  <text x="54" y="159" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="55" font-weight="700" text-anchor="start" fill="#112F3D">故障发生在哪一段，谁来恢复？</text>
+  <text x="54" y="230" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="38" font-weight="500" text-anchor="start" fill="#45616A">箭头表示主动发起的连接，行情沿反向传递。</text>
+  <rect x="282" y="280" width="516" height="92" rx="18" fill="#112F3D" stroke="none" stroke-width="2" />
+  <text x="540" y="340" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="43" font-weight="700" text-anchor="middle" fill="#FFFFFF">浏览器 / App</text>
+  <line x1="540" y1="372" x2="540" y2="440" stroke="#00766A" stroke-width="5" stroke-dasharray="none" />
+  <polygon points="540,450 528,431 552,431" fill="#00766A" />
+  <text x="581" y="422" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="35" font-weight="650" text-anchor="start" fill="#00766A">WSS</text>
+  <rect x="54" y="452" width="972" height="98" rx="18" fill="#FFFFFF" stroke="none" stroke-width="2" />
+  <text x="540" y="516" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="41" font-weight="650" text-anchor="middle" fill="#112F3D">Nginx   ·   为新握手选择入口</text>
+  <line x1="279" y1="550" x2="279" y2="613" stroke="#00766A" stroke-width="5" stroke-dasharray="none" />
+  <polygon points="279,623 267,604 291,604" fill="#00766A" />
+  <rect x="54" y="624" width="450" height="111" rx="18" fill="#E6EDFC" stroke="none" stroke-width="2" />
+  <text x="279" y="693" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="43" font-weight="700" text-anchor="middle" fill="#2655AE">APISIX  0</text>
+  <line x1="801" y1="550" x2="801" y2="613" stroke="#00766A" stroke-width="5" stroke-dasharray="none" />
+  <polygon points="801,623 789,604 813,604" fill="#00766A" />
+  <rect x="576" y="624" width="450" height="111" rx="18" fill="#E6EDFC" stroke="none" stroke-width="2" />
+  <text x="801" y="693" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="43" font-weight="700" text-anchor="middle" fill="#2655AE">APISIX  1</text>
+  <line x1="279" y1="735" x2="279" y2="799" stroke="#2655AE" stroke-width="5" stroke-dasharray="none" />
+  <line x1="801" y1="735" x2="801" y2="799" stroke="#2655AE" stroke-width="5" stroke-dasharray="none" />
+  <line x1="209" y1="799" x2="871" y2="799" stroke="#2655AE" stroke-width="5" stroke-dasharray="none" />
+  <line x1="209" y1="799" x2="209" y2="856" stroke="#2655AE" stroke-width="5" stroke-dasharray="none" />
+  <polygon points="209,866 197,847 221,847" fill="#2655AE" />
+  <rect x="54" y="867" width="310" height="105" rx="18" fill="#DFF1EB" stroke="none" stroke-width="2" />
+  <text x="209" y="931" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="41" font-weight="700" text-anchor="middle" fill="#00766A">Stream 0</text>
+  <line x1="209" y1="972" x2="209" y2="1064" stroke="#00766A" stroke-width="5" stroke-dasharray="none" />
+  <polygon points="209,1074 197,1055 221,1055" fill="#00766A" />
+  <line x1="540" y1="799" x2="540" y2="856" stroke="#2655AE" stroke-width="5" stroke-dasharray="none" />
+  <polygon points="540,866 528,847 552,847" fill="#2655AE" />
+  <rect x="385" y="867" width="310" height="105" rx="18" fill="#DFF1EB" stroke="none" stroke-width="2" />
+  <text x="540" y="931" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="41" font-weight="700" text-anchor="middle" fill="#00766A">Stream 1</text>
+  <line x1="540" y1="972" x2="540" y2="1064" stroke="#00766A" stroke-width="5" stroke-dasharray="none" />
+  <polygon points="540,1074 528,1055 552,1055" fill="#00766A" />
+  <line x1="871" y1="799" x2="871" y2="856" stroke="#2655AE" stroke-width="5" stroke-dasharray="none" />
+  <polygon points="871,866 859,847 883,847" fill="#2655AE" />
+  <rect x="716" y="867" width="310" height="105" rx="18" fill="#DFF1EB" stroke="none" stroke-width="2" />
+  <text x="871" y="931" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="41" font-weight="700" text-anchor="middle" fill="#00766A">Stream 2</text>
+  <line x1="871" y1="972" x2="871" y2="1064" stroke="#00766A" stroke-width="5" stroke-dasharray="none" />
+  <polygon points="871,1074 859,1055 883,1055" fill="#00766A" />
+  <rect x="54" y="1076" width="972" height="102" rx="18" fill="#FFFFFF" stroke="none" stroke-width="2" />
+  <text x="540" y="1141" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="39" font-weight="650" text-anchor="middle" fill="#112F3D">Quote   ·   每个 Stream 各开一条 gRPC 流</text>
+  <line x1="540" y1="1178" x2="540" y2="1220" stroke="#00766A" stroke-width="5" stroke-dasharray="none" />
+  <polygon points="540,1230 528,1211 552,1211" fill="#00766A" />
+  <rect x="246" y="1231" width="588" height="86" rx="18" fill="#112F3D" stroke="none" stroke-width="2" />
+  <text x="540" y="1287" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="40" font-weight="650" text-anchor="middle" fill="#FFFFFF">市场数据源</text>
+  <text x="54" y="1383" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="39" font-weight="650" text-anchor="start" fill="#2655AE">入口或 Stream 中断，设备重连、重订。</text>
+  <text x="54" y="1444" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="38" font-weight="650" text-anchor="start" fill="#00766A">上游流中断，Stream 重订，设备检查有效期。</text>
+</svg>
